@@ -52,7 +52,7 @@ final class Payload implements BaseModel
     public ?string $direction;
 
     /**
-     * Customer-facing cause of the fax failure. Mapped from the more granular `internal_failure_reason`.
+     * Customer-facing cause of the fax failure. Mapped from the more granular `internal_failure_reason`. For the possible values, see [Possible failure reasons](https://developers.telnyx.com/docs/programmable-fax/send-a-fax-api#possible-failure-reasons).
      */
     #[Optional('failure_reason')]
     public ?string $failureReason;
@@ -188,7 +188,7 @@ final class Payload implements BaseModel
     }
 
     /**
-     * Customer-facing cause of the fax failure. Mapped from the more granular `internal_failure_reason`.
+     * Customer-facing cause of the fax failure. Mapped from the more granular `internal_failure_reason`. For the possible values, see [Possible failure reasons](https://developers.telnyx.com/docs/programmable-fax/send-a-fax-api#possible-failure-reasons).
      */
     public function withFailureReason(string $failureReason): self
     {

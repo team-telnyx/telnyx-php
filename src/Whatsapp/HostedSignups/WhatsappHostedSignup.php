@@ -27,7 +27,7 @@ final class WhatsappHostedSignup implements BaseModel
     use SdkModel;
 
     /**
-     * Hosted signup ID.
+     * Hosted signup ID. Not a signup session ID. Telnyx returns it as `hosted_signup_id` on the signup session the URL produces.
      */
     #[Optional]
     public ?string $id;
@@ -106,7 +106,7 @@ final class WhatsappHostedSignup implements BaseModel
     }
 
     /**
-     * Hosted signup ID.
+     * Hosted signup ID. Not a signup session ID. Telnyx returns it as `hosted_signup_id` on the signup session the URL produces.
      */
     public function withID(string $id): self
     {

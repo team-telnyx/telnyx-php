@@ -9,6 +9,7 @@ use Telnyx\Calls\Actions\ActionAnswerParams\PreferredCodecs;
 use Telnyx\Calls\Actions\ActionAnswerParams\Record;
 use Telnyx\Calls\Actions\ActionAnswerParams\RecordChannels;
 use Telnyx\Calls\Actions\ActionAnswerParams\RecordFormat;
+use Telnyx\Calls\Actions\ActionAnswerParams\RecordRedaction;
 use Telnyx\Calls\Actions\ActionAnswerParams\RecordTrack;
 use Telnyx\Calls\Actions\ActionAnswerParams\RecordTrim;
 use Telnyx\Calls\Actions\ActionAnswerParams\StreamTrack;
@@ -69,12 +70,14 @@ use Telnyx\Core\Conversion\ListOf;
  *   conversationRelayConfig?: null|ConversationRelayEmbeddedConfig|ConversationRelayEmbeddedConfigShape,
  *   customHeaders?: list<CustomSipHeader|CustomSipHeaderShape>|null,
  *   deepfakeDetection?: null|DeepfakeDetection|DeepfakeDetectionShape,
+ *   enableReconnect?: bool|null,
  *   preferredCodecs?: null|PreferredCodecs|value-of<PreferredCodecs>,
  *   record?: null|Record|value-of<Record>,
  *   recordChannels?: null|RecordChannels|value-of<RecordChannels>,
  *   recordCustomFileName?: string|null,
  *   recordFormat?: null|RecordFormat|value-of<RecordFormat>,
  *   recordMaxLength?: int|null,
+ *   recordRedaction?: list<RecordRedaction|value-of<RecordRedaction>>|null,
  *   recordTimeoutSecs?: int|null,
  *   recordTrack?: null|RecordTrack|value-of<RecordTrack>,
  *   recordTrim?: null|RecordTrim|value-of<RecordTrim>,
@@ -147,6 +150,12 @@ final class ActionAnswerParams implements BaseModel
     public ?DeepfakeDetection $deepfakeDetection;
 
     /**
+     * Whether Telnyx reconnects to `stream_url` when the WebSocket connection drops unexpectedly. A reconnect uses the same `stream_url`, including its query string, and the same authentication token. Telnyx currently makes up to 4 connection attempts per disconnect, over several seconds. If the connection can't be restored, Telnyx sends a `streaming.failed` webhook and the call continues. When `false`, a disconnect ends the stream; if streaming had already started, Telnyx sends `streaming.stopped` instead of `streaming.failed`. See [Reconnects](https://developers.telnyx.com/docs/voice/programmable-voice/media-streaming#reconnects).
+     */
+    #[Optional('enable_reconnect')]
+    public ?bool $enableReconnect;
+
+    /**
      * The list of comma-separated codecs in a preferred order for the forked media to be received.
      *
      * @var value-of<PreferredCodecs>|null $preferredCodecs
@@ -189,6 +198,14 @@ final class ActionAnswerParams implements BaseModel
      */
     #[Optional('record_max_length')]
     public ?int $recordMaxLength;
+
+    /**
+     * Applies to the recording started with `record`. Silences spoken details of the given kinds in the recording: `pci` (card number, expiry date, security code), `pii` (personal details such as names, phone numbers, addresses and other identifying numbers) and `phi` (health details such as medications, doses and conditions). Redaction works on English speech only. Redacted recordings are charged at the Deepgram speech-to-text rate.
+     *
+     * @var list<value-of<RecordRedaction>>|null $recordRedaction
+     */
+    #[Optional('record_redaction', list: RecordRedaction::class)]
+    public ?array $recordRedaction;
 
     /**
      * The number of seconds that Telnyx will wait for the recording to be stopped if silence is detected when `record` is specified. The timer only starts when the speech is detected. Please note that call transcription is used to detect silence and the related charge will be applied. The minimum value is 0. The default value is 0 (infinite).
@@ -349,6 +366,7 @@ final class ActionAnswerParams implements BaseModel
      * @param Record|value-of<Record>|null $record
      * @param RecordChannels|value-of<RecordChannels>|null $recordChannels
      * @param RecordFormat|value-of<RecordFormat>|null $recordFormat
+     * @param list<RecordRedaction|value-of<RecordRedaction>>|null $recordRedaction
      * @param RecordTrack|value-of<RecordTrack>|null $recordTrack
      * @param RecordTrim|value-of<RecordTrim>|null $recordTrim
      * @param list<SipHeader|SipHeaderShape>|null $sipHeaders
@@ -372,12 +390,14 @@ final class ActionAnswerParams implements BaseModel
         ConversationRelayEmbeddedConfig|array|null $conversationRelayConfig = null,
         ?array $customHeaders = null,
         DeepfakeDetection|array|null $deepfakeDetection = null,
+        ?bool $enableReconnect = null,
         PreferredCodecs|string|null $preferredCodecs = null,
         Record|string|null $record = null,
         RecordChannels|string|null $recordChannels = null,
         ?string $recordCustomFileName = null,
         RecordFormat|string|null $recordFormat = null,
         ?int $recordMaxLength = null,
+        ?array $recordRedaction = null,
         ?int $recordTimeoutSecs = null,
         RecordTrack|string|null $recordTrack = null,
         RecordTrim|string|null $recordTrim = null,
@@ -407,12 +427,14 @@ final class ActionAnswerParams implements BaseModel
         null !== $conversationRelayConfig && $self['conversationRelayConfig'] = $conversationRelayConfig;
         null !== $customHeaders && $self['customHeaders'] = $customHeaders;
         null !== $deepfakeDetection && $self['deepfakeDetection'] = $deepfakeDetection;
+        null !== $enableReconnect && $self['enableReconnect'] = $enableReconnect;
         null !== $preferredCodecs && $self['preferredCodecs'] = $preferredCodecs;
         null !== $record && $self['record'] = $record;
         null !== $recordChannels && $self['recordChannels'] = $recordChannels;
         null !== $recordCustomFileName && $self['recordCustomFileName'] = $recordCustomFileName;
         null !== $recordFormat && $self['recordFormat'] = $recordFormat;
         null !== $recordMaxLength && $self['recordMaxLength'] = $recordMaxLength;
+        null !== $recordRedaction && $self['recordRedaction'] = $recordRedaction;
         null !== $recordTimeoutSecs && $self['recordTimeoutSecs'] = $recordTimeoutSecs;
         null !== $recordTrack && $self['recordTrack'] = $recordTrack;
         null !== $recordTrim && $self['recordTrim'] = $recordTrim;
@@ -524,6 +546,17 @@ final class ActionAnswerParams implements BaseModel
     }
 
     /**
+     * Whether Telnyx reconnects to `stream_url` when the WebSocket connection drops unexpectedly. A reconnect uses the same `stream_url`, including its query string, and the same authentication token. Telnyx currently makes up to 4 connection attempts per disconnect, over several seconds. If the connection can't be restored, Telnyx sends a `streaming.failed` webhook and the call continues. When `false`, a disconnect ends the stream; if streaming had already started, Telnyx sends `streaming.stopped` instead of `streaming.failed`. See [Reconnects](https://developers.telnyx.com/docs/voice/programmable-voice/media-streaming#reconnects).
+     */
+    public function withEnableReconnect(bool $enableReconnect): self
+    {
+        $self = clone $this;
+        $self['enableReconnect'] = $enableReconnect;
+
+        return $self;
+    }
+
+    /**
      * The list of comma-separated codecs in a preferred order for the forked media to be received.
      *
      * @param PreferredCodecs|value-of<PreferredCodecs> $preferredCodecs
@@ -595,6 +628,19 @@ final class ActionAnswerParams implements BaseModel
     {
         $self = clone $this;
         $self['recordMaxLength'] = $recordMaxLength;
+
+        return $self;
+    }
+
+    /**
+     * Applies to the recording started with `record`. Silences spoken details of the given kinds in the recording: `pci` (card number, expiry date, security code), `pii` (personal details such as names, phone numbers, addresses and other identifying numbers) and `phi` (health details such as medications, doses and conditions). Redaction works on English speech only. Redacted recordings are charged at the Deepgram speech-to-text rate.
+     *
+     * @param list<RecordRedaction|value-of<RecordRedaction>> $recordRedaction
+     */
+    public function withRecordRedaction(array $recordRedaction): self
+    {
+        $self = clone $this;
+        $self['recordRedaction'] = $recordRedaction;
 
         return $self;
     }

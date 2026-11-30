@@ -8,6 +8,7 @@ use Telnyx\AI\McpServers\McpServer;
 use Telnyx\AI\McpServers\McpServerCreateParams;
 use Telnyx\AI\McpServers\McpServerListParams;
 use Telnyx\AI\McpServers\McpServerUpdateParams;
+use Telnyx\AI\McpServers\McpStoreFieldMapping;
 use Telnyx\Client;
 use Telnyx\Core\Contracts\BaseResponse;
 use Telnyx\Core\Exceptions\APIException;
@@ -17,6 +18,7 @@ use Telnyx\RequestOptions;
 use Telnyx\ServiceContracts\AI\McpServersRawContract;
 
 /**
+ * @phpstan-import-type McpStoreFieldMappingShape from \Telnyx\AI\McpServers\McpStoreFieldMapping
  * @phpstan-import-type RequestOpts from \Telnyx\RequestOptions
  */
 final class McpServersRawService implements McpServersRawContract
@@ -38,6 +40,7 @@ final class McpServersRawService implements McpServersRawContract
      *   url: string,
      *   allowedTools?: list<string>|null,
      *   apiKeyRef?: string|null,
+     *   storeFieldsAsVariables?: list<McpStoreFieldMapping|McpStoreFieldMappingShape>|null,
      *   idempotencyKey?: string,
      * }|McpServerCreateParams $params
      * @param RequestOpts|null $requestOptions
@@ -110,6 +113,7 @@ final class McpServersRawService implements McpServersRawContract
      *   apiKeyRef?: string|null,
      *   createdAt?: \DateTimeInterface,
      *   name?: string,
+     *   storeFieldsAsVariables?: list<McpStoreFieldMapping|McpStoreFieldMappingShape>|null,
      *   type?: string,
      *   url?: string,
      * }|McpServerUpdateParams $params

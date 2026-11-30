@@ -50,6 +50,7 @@ use Telnyx\Services\DetailRecordsService;
 use Telnyx\Services\DialMetricsService;
 use Telnyx\Services\DialogflowConnectionsService;
 use Telnyx\Services\DirService;
+use Telnyx\Services\DNSServersService;
 use Telnyx\Services\DocumentLinksService;
 use Telnyx\Services\DocumentsService;
 use Telnyx\Services\DynamicEmergencyAddressesService;
@@ -81,6 +82,7 @@ use Telnyx\Services\GlobalIPLatencyService;
 use Telnyx\Services\GlobalIPProtocolsService;
 use Telnyx\Services\GlobalIPsService;
 use Telnyx\Services\GlobalIPUsageService;
+use Telnyx\Services\IamService;
 use Telnyx\Services\InboundChannelsService;
 use Telnyx\Services\InexplicitNumberOrdersService;
 use Telnyx\Services\InfringementClaimsService;
@@ -177,6 +179,7 @@ use Telnyx\Services\SipRegistrationStatusService;
 use Telnyx\Services\SpeechToTextService;
 use Telnyx\Services\SpendLimitsService;
 use Telnyx\Services\StorageService;
+use Telnyx\Services\SttIntegrationsService;
 use Telnyx\Services\SubNumberOrdersReportService;
 use Telnyx\Services\SubNumberOrdersService;
 use Telnyx\Services\TailscaleSubnetRoutersService;
@@ -1244,6 +1247,21 @@ class Client extends BaseClient
      */
     public MeetingBotService $meetingBot;
 
+    /**
+     * @api
+     */
+    public DNSServersService $dnsServers;
+
+    /**
+     * @api
+     */
+    public IamService $iam;
+
+    /**
+     * @api
+     */
+    public SttIntegrationsService $sttIntegrations;
+
     private ?string $oauthAccessToken = null;
 
     private ?int $oauthTokenExpiresAt = null;
@@ -1519,6 +1537,9 @@ class Client extends BaseClient
         $this->agentGateways = new AgentGatewaysService($this);
         $this->calendarConnections = new CalendarConnectionsService($this);
         $this->meetingBot = new MeetingBotService($this);
+        $this->dnsServers = new DNSServersService($this);
+        $this->iam = new IamService($this);
+        $this->sttIntegrations = new SttIntegrationsService($this);
     }
 
     /** @return array<string,string> */

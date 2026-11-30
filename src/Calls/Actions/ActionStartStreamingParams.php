@@ -22,6 +22,12 @@ use Telnyx\Core\Contracts\BaseModel;
  *
  * Please find more details about media streaming messages specification under the [link](https://developers.telnyx.com/docs/voice/programmable-voice/media-streaming).
  *
+ * **Expected Webhooks:**
+ *
+ * - `streaming.started`
+ * - `streaming.stopped`
+ * - `streaming.failed`
+ *
  * @see Telnyx\Services\Calls\ActionsService::startStreaming()
  *
  * @phpstan-import-type CustomParameterShape from \Telnyx\Calls\Actions\ActionStartStreamingParams\CustomParameter
@@ -33,6 +39,7 @@ use Telnyx\Core\Contracts\BaseModel;
  *   customParameters?: list<CustomParameter|CustomParameterShape>|null,
  *   dialogflowConfig?: null|DialogflowConfig|DialogflowConfigShape,
  *   enableDialogflow?: bool|null,
+ *   enableReconnect?: bool|null,
  *   streamAuthToken?: string|null,
  *   streamBidirectionalCodec?: null|StreamBidirectionalCodec|value-of<StreamBidirectionalCodec>,
  *   streamBidirectionalMode?: null|StreamBidirectionalMode|value-of<StreamBidirectionalMode>,
@@ -77,6 +84,12 @@ final class ActionStartStreamingParams implements BaseModel
      */
     #[Optional('enable_dialogflow')]
     public ?bool $enableDialogflow;
+
+    /**
+     * Whether Telnyx reconnects to `stream_url` when the WebSocket connection drops unexpectedly. A reconnect uses the same `stream_url`, including its query string, and the same authentication token. Telnyx currently makes up to 4 connection attempts per disconnect, over several seconds. If the connection can't be restored, Telnyx sends a `streaming.failed` webhook and the call continues. When `false`, a disconnect ends the stream; if streaming had already started, Telnyx sends `streaming.stopped` instead of `streaming.failed`. See [Reconnects](https://developers.telnyx.com/docs/voice/programmable-voice/media-streaming#reconnects).
+     */
+    #[Optional('enable_reconnect')]
+    public ?bool $enableReconnect;
 
     /**
      * An authentication token to be sent as part of the WebSocket connection. Maximum length is 4000 characters.
@@ -172,6 +185,7 @@ final class ActionStartStreamingParams implements BaseModel
         ?array $customParameters = null,
         DialogflowConfig|array|null $dialogflowConfig = null,
         ?bool $enableDialogflow = null,
+        ?bool $enableReconnect = null,
         ?string $streamAuthToken = null,
         StreamBidirectionalCodec|string|null $streamBidirectionalCodec = null,
         StreamBidirectionalMode|string|null $streamBidirectionalMode = null,
@@ -188,6 +202,7 @@ final class ActionStartStreamingParams implements BaseModel
         null !== $customParameters && $self['customParameters'] = $customParameters;
         null !== $dialogflowConfig && $self['dialogflowConfig'] = $dialogflowConfig;
         null !== $enableDialogflow && $self['enableDialogflow'] = $enableDialogflow;
+        null !== $enableReconnect && $self['enableReconnect'] = $enableReconnect;
         null !== $streamAuthToken && $self['streamAuthToken'] = $streamAuthToken;
         null !== $streamBidirectionalCodec && $self['streamBidirectionalCodec'] = $streamBidirectionalCodec;
         null !== $streamBidirectionalMode && $self['streamBidirectionalMode'] = $streamBidirectionalMode;
@@ -254,6 +269,17 @@ final class ActionStartStreamingParams implements BaseModel
     {
         $self = clone $this;
         $self['enableDialogflow'] = $enableDialogflow;
+
+        return $self;
+    }
+
+    /**
+     * Whether Telnyx reconnects to `stream_url` when the WebSocket connection drops unexpectedly. A reconnect uses the same `stream_url`, including its query string, and the same authentication token. Telnyx currently makes up to 4 connection attempts per disconnect, over several seconds. If the connection can't be restored, Telnyx sends a `streaming.failed` webhook and the call continues. When `false`, a disconnect ends the stream; if streaming had already started, Telnyx sends `streaming.stopped` instead of `streaming.failed`. See [Reconnects](https://developers.telnyx.com/docs/voice/programmable-voice/media-streaming#reconnects).
+     */
+    public function withEnableReconnect(bool $enableReconnect): self
+    {
+        $self = clone $this;
+        $self['enableReconnect'] = $enableReconnect;
 
         return $self;
     }

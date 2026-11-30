@@ -8,6 +8,7 @@ use Telnyx\Core\Attributes\Optional;
 use Telnyx\Core\Concerns\SdkModel;
 use Telnyx\Core\Contracts\BaseModel;
 use Telnyx\Core\Omitted;
+use Telnyx\UacConnections\UacExternalSettings\SecureMedia;
 use Telnyx\UacConnections\UacExternalSettings\Transport;
 
 /**
@@ -20,6 +21,7 @@ use Telnyx\UacConnections\UacExternalSettings\Transport;
  *   outboundProxy?: string|null,
  *   password?: string|null,
  *   proxy?: string|null,
+ *   secureMedia?: null|SecureMedia|value-of<SecureMedia>,
  *   transport?: null|Transport|value-of<Transport>,
  *   userAgent?: string|null,
  *   username?: string|null,
@@ -67,6 +69,14 @@ final class UacExternalSettings implements BaseModel
     public ?string $proxy;
 
     /**
+     * Controls media encryption for calls from Telnyx to the external PBX. auto follows the SIP transport: SRTP with TLS, plain RTP with UDP or TCP. always requires SRTP on any transport. never uses plain RTP on any transport, including TLS. This does not change SIP signaling transport or PBX-to-Telnyx media behavior. Omit on update to preserve the saved value; send auto to restore transport-based behavior. Null and values outside the enum are rejected.
+     *
+     * @var value-of<SecureMedia>|null $secureMedia
+     */
+    #[Optional('secure_media', enum: SecureMedia::class)]
+    public ?string $secureMedia;
+
+    /**
      * The transport protocol used for SIP signaling when communicating with the external SIP peer. One of UDP, TLS, or TCP.
      *
      * @var value-of<Transport>|null $transport
@@ -97,6 +107,7 @@ final class UacExternalSettings implements BaseModel
      * You must use named parameters to construct any parameters with a default value.
      *
      * @param Omitted|Transport|value-of<Transport>|null $transport
+     * @param SecureMedia|value-of<SecureMedia>|null $secureMedia
      */
     public static function with(
         string|Omitted|null $authUsername = Omitted::VALUE,
@@ -107,6 +118,7 @@ final class UacExternalSettings implements BaseModel
         string|Omitted|null $userAgent = Omitted::VALUE,
         ?string $password = null,
         ?string $proxy = null,
+        SecureMedia|string|null $secureMedia = null,
         ?string $username = null,
     ): self {
         $self = new self;
@@ -117,6 +129,7 @@ final class UacExternalSettings implements BaseModel
         Omitted::VALUE !== $outboundProxy && $self['outboundProxy'] = $outboundProxy;
         null !== $password && $self['password'] = $password;
         null !== $proxy && $self['proxy'] = $proxy;
+        null !== $secureMedia && $self['secureMedia'] = $secureMedia;
         Omitted::VALUE !== $transport && $self['transport'] = $transport;
         Omitted::VALUE !== $userAgent && $self['userAgent'] = $userAgent;
         null !== $username && $self['username'] = $username;
@@ -186,6 +199,19 @@ final class UacExternalSettings implements BaseModel
     {
         $self = clone $this;
         $self['proxy'] = $proxy;
+
+        return $self;
+    }
+
+    /**
+     * Controls media encryption for calls from Telnyx to the external PBX. auto follows the SIP transport: SRTP with TLS, plain RTP with UDP or TCP. always requires SRTP on any transport. never uses plain RTP on any transport, including TLS. This does not change SIP signaling transport or PBX-to-Telnyx media behavior. Omit on update to preserve the saved value; send auto to restore transport-based behavior. Null and values outside the enum are rejected.
+     *
+     * @param SecureMedia|value-of<SecureMedia> $secureMedia
+     */
+    public function withSecureMedia(SecureMedia|string $secureMedia): self
+    {
+        $self = clone $this;
+        $self['secureMedia'] = $secureMedia;
 
         return $self;
     }

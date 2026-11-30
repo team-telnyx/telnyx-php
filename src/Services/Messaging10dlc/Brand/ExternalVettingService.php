@@ -8,6 +8,8 @@ use Telnyx\Client;
 use Telnyx\Core\Exceptions\APIException;
 use Telnyx\Core\Omitted;
 use Telnyx\Messaging10dlc\Brand\ExternalVetting\ExternalVetting;
+use Telnyx\Messaging10dlc\Brand\ExternalVetting\ExternalVetting10dlc;
+use Telnyx\Messaging10dlc\Brand\ExternalVetting\ExternalVettingListParams\VettingStatus;
 use Telnyx\RequestOptions;
 use Telnyx\ServiceContracts\Messaging10dlc\Brand\ExternalVettingContract;
 
@@ -34,9 +36,10 @@ final class ExternalVettingService implements ExternalVettingContract
     /**
      * @api
      *
-     * Get list of valid external vetting record for a given brand
+     * Get list of external vetting records for a given brand. Only ACTIVE records are returned unless `vettingStatus` is set.
      *
      * @param string $brandID unique identifier of the brand
+     * @param list<VettingStatus|value-of<VettingStatus>> $vettingStatus Filter vetting records by status. Repeat the parameter to include multiple statuses, for example `?vettingStatus=ACTIVE&vettingStatus=EXPIRED`.
      * @param RequestOpts|null $requestOptions
      *
      * @return list<ExternalVetting>
@@ -45,10 +48,13 @@ final class ExternalVettingService implements ExternalVettingContract
      */
     public function list(
         string $brandID,
-        RequestOptions|array|null $requestOptions = null
+        array $vettingStatus = ['ACTIVE'],
+        RequestOptions|array|null $requestOptions = null,
     ): array {
+        $params = ['vettingStatus' => $vettingStatus];
+
         // @phpstan-ignore-next-line argument.type
-        $response = $this->raw->list($brandID, requestOptions: $requestOptions);
+        $response = $this->raw->list($brandID, params: $params, requestOptions: $requestOptions);
 
         return $response->parse();
     }
@@ -74,7 +80,7 @@ final class ExternalVettingService implements ExternalVettingContract
         string $vettingID,
         ?string $vettingToken = null,
         RequestOptions|array|null $requestOptions = null,
-    ): ExternalVetting {
+    ): ExternalVetting10dlc {
         $params = array_filter(
             [
                 'evpID' => $evpID,
@@ -109,7 +115,7 @@ final class ExternalVettingService implements ExternalVettingContract
         string $evpID,
         string $vettingClass,
         RequestOptions|array|null $requestOptions = null,
-    ): ExternalVetting {
+    ): ExternalVetting10dlc {
         $params = ['evpID' => $evpID, 'vettingClass' => $vettingClass];
 
         // @phpstan-ignore-next-line argument.type

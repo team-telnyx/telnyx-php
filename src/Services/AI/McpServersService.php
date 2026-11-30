@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Telnyx\Services\AI;
 
 use Telnyx\AI\McpServers\McpServer;
+use Telnyx\AI\McpServers\McpStoreFieldMapping;
 use Telnyx\Client;
 use Telnyx\Core\Exceptions\APIException;
 use Telnyx\Core\Omitted;
@@ -13,6 +14,7 @@ use Telnyx\RequestOptions;
 use Telnyx\ServiceContracts\AI\McpServersContract;
 
 /**
+ * @phpstan-import-type McpStoreFieldMappingShape from \Telnyx\AI\McpServers\McpStoreFieldMapping
  * @phpstan-import-type RequestOpts from \Telnyx\RequestOptions
  */
 final class McpServersService implements McpServersContract
@@ -40,6 +42,7 @@ final class McpServersService implements McpServersContract
      * @param string $url Body param
      * @param list<string>|Omitted|null $allowedTools Body param
      * @param string|Omitted|null $apiKeyRef Body param
+     * @param list<McpStoreFieldMapping|McpStoreFieldMappingShape>|Omitted|null $storeFieldsAsVariables Body param: Store fields of this server's tool results as dynamic variables, like a webhook tool's `store_fields_as_variables`. Each entry names the MCP tool, the dynamic variable, and a dot-separated path into the tool's JSON result (read from its text content). A missing path or a non-JSON result leaves the variable unset; the tool result the assistant receives is unchanged. Variable names starting with `telnyx_` are reserved. Applies to voice conversations.
      * @param string $idempotencyKey Header param: Optional opaque, unquoted key for safely retrying the same logical request. Keys must contain 1 to 255 letters, numbers, hyphens, or underscores. Generate a unique UUID v4 for each operation and reuse it only when retrying that operation with the same request. Invalid headers—including duplicate, empty, malformed, or overlong values—return 400 with error code 10015. A request already in progress with the same key returns 409; reusing the key with a different request returns 422. Only successful responses are replayed, for up to 24 hours. Do not include sensitive data in the key.
      * @param RequestOpts|null $requestOptions
      *
@@ -51,6 +54,7 @@ final class McpServersService implements McpServersContract
         string $url,
         array|Omitted|null $allowedTools = Omitted::VALUE,
         string|Omitted|null $apiKeyRef = Omitted::VALUE,
+        array|Omitted|null $storeFieldsAsVariables = Omitted::VALUE,
         ?string $idempotencyKey = null,
         RequestOptions|array|null $requestOptions = null,
     ): McpServer {
@@ -61,6 +65,7 @@ final class McpServersService implements McpServersContract
                 'url' => $url,
                 'allowedTools' => $allowedTools,
                 'apiKeyRef' => $apiKeyRef,
+                'storeFieldsAsVariables' => $storeFieldsAsVariables,
                 'idempotencyKey' => $idempotencyKey ?? Omitted::VALUE,
             ],
             static fn ($value) => Omitted::VALUE !== $value,
@@ -99,6 +104,7 @@ final class McpServersService implements McpServersContract
      *
      * @param string $mcpServerID unique identifier of the mcp server
      * @param list<string>|Omitted|null $allowedTools
+     * @param list<McpStoreFieldMapping|McpStoreFieldMappingShape>|Omitted|null $storeFieldsAsVariables Store fields of this server's tool results as dynamic variables, like a webhook tool's `store_fields_as_variables`. Each entry names the MCP tool, the dynamic variable, and a dot-separated path into the tool's JSON result (read from its text content). A missing path or a non-JSON result leaves the variable unset; the tool result the assistant receives is unchanged. Variable names starting with `telnyx_` are reserved. Applies to voice conversations.
      * @param RequestOpts|null $requestOptions
      *
      * @throws APIException
@@ -110,6 +116,7 @@ final class McpServersService implements McpServersContract
         string|Omitted|null $apiKeyRef = Omitted::VALUE,
         ?\DateTimeInterface $createdAt = null,
         ?string $name = null,
+        array|Omitted|null $storeFieldsAsVariables = Omitted::VALUE,
         ?string $type = null,
         ?string $url = null,
         RequestOptions|array|null $requestOptions = null,
@@ -121,6 +128,7 @@ final class McpServersService implements McpServersContract
                 'apiKeyRef' => $apiKeyRef,
                 'createdAt' => $createdAt ?? Omitted::VALUE,
                 'name' => $name ?? Omitted::VALUE,
+                'storeFieldsAsVariables' => $storeFieldsAsVariables,
                 'type' => $type ?? Omitted::VALUE,
                 'url' => $url ?? Omitted::VALUE,
             ],

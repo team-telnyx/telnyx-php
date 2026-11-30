@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace Telnyx\Calls;
 
 use Telnyx\AzureVoiceSettings;
-use Telnyx\Calls\Actions\AssemblyAIVoiceSettings;
 use Telnyx\Calls\Actions\AwsVoiceSettings;
 use Telnyx\Calls\Actions\ConversationRelayTranscriptionEngineConfig;
 use Telnyx\Calls\Actions\ElevenLabsVoiceSettings;
@@ -23,8 +22,6 @@ use Telnyx\ResembleVoiceSettings;
 use Telnyx\XaiVoiceSettings;
 
 /**
- * Language-specific TTS and transcription settings for Conversation Relay.
- *
  * @phpstan-import-type VoiceSettingsVariants from \Telnyx\Calls\ConversationRelayLanguage\VoiceSettings
  * @phpstan-import-type ConversationRelayTranscriptionEngineConfigShape from \Telnyx\Calls\Actions\ConversationRelayTranscriptionEngineConfig
  * @phpstan-import-type VoiceSettingsShape from \Telnyx\Calls\ConversationRelayLanguage\VoiceSettings
@@ -32,7 +29,7 @@ use Telnyx\XaiVoiceSettings;
  * @phpstan-type ConversationRelayLanguageShape = array{
  *   language: string,
  *   speechModel?: string|null,
- *   transcriptionEngine?: null|TranscriptionEngine|value-of<TranscriptionEngine>,
+ *   transcriptionEngine?: string|null|TranscriptionEngine|value-of<TranscriptionEngine>,
  *   transcriptionEngineConfig?: null|ConversationRelayTranscriptionEngineConfig|ConversationRelayTranscriptionEngineConfigShape,
  *   transcriptionProvider?: string|null,
  *   ttsProvider?: string|null,
@@ -58,9 +55,9 @@ final class ConversationRelayLanguage implements BaseModel
     public ?string $speechModel;
 
     /**
-     * Engine to use for speech recognition. Legacy values `A` - `Google`, `B` - `Telnyx` are supported for backward compatibility. When provided in a Conversation Relay language entry, Telnyx derives `transcription_provider` and `speech_model` for that language.
+     * Engine to use for speech recognition. Legacy values `A` - `Google`, `B` - `Telnyx` are supported for backward compatibility. When provided in a Conversation Relay language entry, Telnyx derives `transcription_provider` and `speech_model` for that language. Any other name is the unique name of a community-registered STT engine: its key goes in `transcription_engine_config.api_key_ref` and its model, if any, in `transcription_engine_config.transcription_model` — see [Community STT engines](/docs/voice/stt/community-engines).
      *
-     * @var value-of<TranscriptionEngine>|null $transcriptionEngine
+     * @var string|value-of<TranscriptionEngine>|null $transcriptionEngine
      */
     #[Optional('transcription_engine', enum: TranscriptionEngine::class)]
     public ?string $transcriptionEngine;
@@ -95,7 +92,7 @@ final class ConversationRelayLanguage implements BaseModel
      * @var VoiceSettingsVariants|null $voiceSettings
      */
     #[Optional('voice_settings', union: VoiceSettings::class)]
-    public ElevenLabsVoiceSettings|TelnyxVoiceSettings|AwsVoiceSettings|MinimaxVoiceSettings|AzureVoiceSettings|ResembleVoiceSettings|InworldVoiceSettings|XaiVoiceSettings|SonioxVoiceSettings|AssemblyAIVoiceSettings|null $voiceSettings;
+    public ElevenLabsVoiceSettings|TelnyxVoiceSettings|AwsVoiceSettings|MinimaxVoiceSettings|AzureVoiceSettings|ResembleVoiceSettings|InworldVoiceSettings|XaiVoiceSettings|SonioxVoiceSettings|null $voiceSettings;
 
     /**
      * `new ConversationRelayLanguage()` is missing required properties by the API.
@@ -121,7 +118,7 @@ final class ConversationRelayLanguage implements BaseModel
      *
      * You must use named parameters to construct any parameters with a default value.
      *
-     * @param TranscriptionEngine|value-of<TranscriptionEngine>|null $transcriptionEngine
+     * @param string|TranscriptionEngine|value-of<TranscriptionEngine>|null $transcriptionEngine
      * @param ConversationRelayTranscriptionEngineConfig|ConversationRelayTranscriptionEngineConfigShape|null $transcriptionEngineConfig
      * @param VoiceSettingsShape|null $voiceSettings
      */
@@ -133,7 +130,7 @@ final class ConversationRelayLanguage implements BaseModel
         ?string $transcriptionProvider = null,
         ?string $ttsProvider = null,
         ?string $voice = null,
-        ElevenLabsVoiceSettings|array|TelnyxVoiceSettings|AwsVoiceSettings|MinimaxVoiceSettings|AzureVoiceSettings|ResembleVoiceSettings|InworldVoiceSettings|XaiVoiceSettings|SonioxVoiceSettings|AssemblyAIVoiceSettings|null $voiceSettings = null,
+        ElevenLabsVoiceSettings|array|TelnyxVoiceSettings|AwsVoiceSettings|MinimaxVoiceSettings|AzureVoiceSettings|ResembleVoiceSettings|InworldVoiceSettings|XaiVoiceSettings|SonioxVoiceSettings|null $voiceSettings = null,
     ): self {
         $self = new self;
 
@@ -173,9 +170,9 @@ final class ConversationRelayLanguage implements BaseModel
     }
 
     /**
-     * Engine to use for speech recognition. Legacy values `A` - `Google`, `B` - `Telnyx` are supported for backward compatibility. When provided in a Conversation Relay language entry, Telnyx derives `transcription_provider` and `speech_model` for that language.
+     * Engine to use for speech recognition. Legacy values `A` - `Google`, `B` - `Telnyx` are supported for backward compatibility. When provided in a Conversation Relay language entry, Telnyx derives `transcription_provider` and `speech_model` for that language. Any other name is the unique name of a community-registered STT engine: its key goes in `transcription_engine_config.api_key_ref` and its model, if any, in `transcription_engine_config.transcription_model` — see [Community STT engines](/docs/voice/stt/community-engines).
      *
-     * @param TranscriptionEngine|value-of<TranscriptionEngine> $transcriptionEngine
+     * @param string|TranscriptionEngine|value-of<TranscriptionEngine> $transcriptionEngine
      */
     public function withTranscriptionEngine(
         TranscriptionEngine|string $transcriptionEngine
@@ -240,7 +237,7 @@ final class ConversationRelayLanguage implements BaseModel
      * @param VoiceSettingsShape $voiceSettings
      */
     public function withVoiceSettings(
-        ElevenLabsVoiceSettings|array|TelnyxVoiceSettings|AwsVoiceSettings|MinimaxVoiceSettings|AzureVoiceSettings|ResembleVoiceSettings|InworldVoiceSettings|XaiVoiceSettings|SonioxVoiceSettings|AssemblyAIVoiceSettings $voiceSettings,
+        ElevenLabsVoiceSettings|array|TelnyxVoiceSettings|AwsVoiceSettings|MinimaxVoiceSettings|AzureVoiceSettings|ResembleVoiceSettings|InworldVoiceSettings|XaiVoiceSettings|SonioxVoiceSettings $voiceSettings,
     ): self {
         $self = clone $this;
         $self['voiceSettings'] = $voiceSettings;

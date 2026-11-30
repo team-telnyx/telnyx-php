@@ -75,6 +75,7 @@ final class UacConnectionsTest extends TestCase
                 'outboundProxy' => 'outbound.sip-pbx.acme.example:5061',
                 'password' => 'testtesttest',
                 'proxy' => 'sip-pbx.acme.example',
+                'secureMedia' => 'auto',
                 'transport' => 'TLS',
                 'userAgent' => 'Telnyx-Usage-Voice-Trunk/1.0',
                 'username' => 'ext8492',

@@ -112,7 +112,7 @@ final class TokenKeysRawService implements TokenKeysRawContract
     /**
      * @api
      *
-     * Update gateway token key within the authenticated Telnyx account. Foreign and unknown resource IDs return the same 404 response. Omitted fields are preserved. Null clears max_parallel_requests; null resets budget and rate limits to their maximum. A stale If-Match returns 412.
+     * Update gateway token key within the authenticated Telnyx account. Foreign and unknown resource IDs return the same 404 response. Omitted fields are preserved. Null clears max_budget and max_parallel_requests; null resets rate limits to their maximums. A stale If-Match returns 412.
      *
      * @param string $id Path param
      * @param array{

@@ -20,6 +20,7 @@ use Telnyx\IPConnections\InboundIP;
 use Telnyx\IPConnections\IPConnection;
 use Telnyx\IPConnections\IPConnectionCreateParams;
 use Telnyx\IPConnections\IPConnectionCreateParams\Inbound;
+use Telnyx\IPConnections\IPConnectionCreateParams\TransferCallerID;
 use Telnyx\IPConnections\IPConnectionCreateParams\TransportProtocol;
 use Telnyx\IPConnections\IPConnectionCreateParams\WebhookAPIVersion;
 use Telnyx\IPConnections\IPConnectionDeleteResponse;
@@ -79,6 +80,7 @@ final class IPConnectionsRawService implements IPConnectionsRawContract
      *   outbound?: OutboundIP|OutboundIPShape,
      *   rtcpSettings?: ConnectionRtcpSettings|ConnectionRtcpSettingsShape,
      *   tags?: list<string>,
+     *   transferCallerID?: TransferCallerID|value-of<TransferCallerID>,
      *   transportProtocol?: TransportProtocol|value-of<TransportProtocol>,
      *   webhookAPIVersion?: WebhookAPIVersion|value-of<WebhookAPIVersion>,
      *   webhookEventFailoverURL?: string|null,
@@ -162,6 +164,7 @@ final class IPConnectionsRawService implements IPConnectionsRawContract
      *   outbound?: OutboundIP|OutboundIPShape,
      *   rtcpSettings?: ConnectionRtcpSettings|ConnectionRtcpSettingsShape,
      *   tags?: list<string>,
+     *   transferCallerID?: IPConnectionUpdateParams\TransferCallerID|value-of<IPConnectionUpdateParams\TransferCallerID>,
      *   transportProtocol?: IPConnectionUpdateParams\TransportProtocol|value-of<IPConnectionUpdateParams\TransportProtocol>,
      *   webhookAPIVersion?: IPConnectionUpdateParams\WebhookAPIVersion|value-of<IPConnectionUpdateParams\WebhookAPIVersion>,
      *   webhookEventFailoverURL?: string|null,

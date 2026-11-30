@@ -10,7 +10,7 @@ use Telnyx\Core\Concerns\SdkParams;
 use Telnyx\Core\Contracts\BaseModel;
 
 /**
- * Create a namespace. An organization can have at most five, `default` among them — a sixth returns `403`.
+ * Create a namespace. An organization can have at most three, `default` among them — a fourth returns `403`.
  *
  * @see Telnyx\Services\AI\Memory\NamespacesService::create()
  *

@@ -18,6 +18,7 @@ use Telnyx\Core\Contracts\BaseModel;
  *   filterCreatedAtGte?: \DateTimeInterface|null,
  *   filterCreatedAtLte?: \DateTimeInterface|null,
  *   filterCustomerID?: string|null,
+ *   filterHostedSignupID?: string|null,
  *   filterWabaID?: string|null,
  *   pageNumber?: int|null,
  *   pageSize?: int|null,
@@ -48,6 +49,12 @@ final class SignupListParams implements BaseModel
     public ?string $filterCustomerID;
 
     /**
+     * Filter by the hosted signup ID that produced the session.
+     */
+    #[Optional]
+    public ?string $filterHostedSignupID;
+
+    /**
      * Filter by Meta WABA ID.
      */
     #[Optional]
@@ -73,6 +80,7 @@ final class SignupListParams implements BaseModel
         ?\DateTimeInterface $filterCreatedAtGte = null,
         ?\DateTimeInterface $filterCreatedAtLte = null,
         ?string $filterCustomerID = null,
+        ?string $filterHostedSignupID = null,
         ?string $filterWabaID = null,
         ?int $pageNumber = null,
         ?int $pageSize = null,
@@ -82,6 +90,7 @@ final class SignupListParams implements BaseModel
         null !== $filterCreatedAtGte && $self['filterCreatedAtGte'] = $filterCreatedAtGte;
         null !== $filterCreatedAtLte && $self['filterCreatedAtLte'] = $filterCreatedAtLte;
         null !== $filterCustomerID && $self['filterCustomerID'] = $filterCustomerID;
+        null !== $filterHostedSignupID && $self['filterHostedSignupID'] = $filterHostedSignupID;
         null !== $filterWabaID && $self['filterWabaID'] = $filterWabaID;
         null !== $pageNumber && $self['pageNumber'] = $pageNumber;
         null !== $pageSize && $self['pageSize'] = $pageSize;
@@ -120,6 +129,17 @@ final class SignupListParams implements BaseModel
     {
         $self = clone $this;
         $self['filterCustomerID'] = $filterCustomerID;
+
+        return $self;
+    }
+
+    /**
+     * Filter by the hosted signup ID that produced the session.
+     */
+    public function withFilterHostedSignupID(string $filterHostedSignupID): self
+    {
+        $self = clone $this;
+        $self['filterHostedSignupID'] = $filterHostedSignupID;
 
         return $self;
     }

@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace Telnyx\AI\Assistants\AssistantTool\InferenceEmbeddingTransferTool\Transfer\Targets;
 
+use Telnyx\AI\Assistants\AssistantTool\InferenceEmbeddingTransferTool\Transfer\Targets\TargetsList\MediaEncryption;
+use Telnyx\AI\Assistants\AssistantTool\InferenceEmbeddingTransferTool\Transfer\Targets\TargetsList\SipTransportProtocol;
 use Telnyx\Core\Attributes\Optional;
 use Telnyx\Core\Attributes\Required;
 use Telnyx\Core\Concerns\SdkModel;
@@ -13,10 +15,12 @@ use Telnyx\Core\Contracts\BaseModel;
  * @phpstan-type TargetsListShape = array{
  *   to: string,
  *   extension?: string|null,
+ *   mediaEncryption?: null|MediaEncryption|value-of<MediaEncryption>,
  *   message?: string|null,
  *   name?: string|null,
  *   sipAuthPassword?: string|null,
  *   sipAuthUsername?: string|null,
+ *   sipTransportProtocol?: null|SipTransportProtocol|value-of<SipTransportProtocol>,
  * }
  */
 final class TargetsList implements BaseModel
@@ -35,6 +39,14 @@ final class TargetsList implements BaseModel
      */
     #[Optional]
     public ?string $extension;
+
+    /**
+     * Media encryption for the transfer leg: `SRTP` (SDES-SRTP) or `DTLS` (DTLS-SRTP). Applies when `to` is a SIP URI; ignored for phone numbers.
+     *
+     * @var value-of<MediaEncryption>|null $mediaEncryption
+     */
+    #[Optional('media_encryption', enum: MediaEncryption::class)]
+    public ?string $mediaEncryption;
 
     /**
      * The warm transfer message to deliver to this specific target. When set, it takes precedence over the message the assistant composes from `warm_transfer_instructions`.
@@ -61,6 +73,14 @@ final class TargetsList implements BaseModel
     public ?string $sipAuthUsername;
 
     /**
+     * SIP signaling transport for the transfer leg. Use `TLS` for endpoints that only accept TLS (typically on port 5061), such as Cisco Webex. Applies when `to` is a SIP URI; ignored for phone numbers.
+     *
+     * @var value-of<SipTransportProtocol>|null $sipTransportProtocol
+     */
+    #[Optional('sip_transport_protocol', enum: SipTransportProtocol::class)]
+    public ?string $sipTransportProtocol;
+
+    /**
      * `new TargetsList()` is missing required properties by the API.
      *
      * To enforce required parameters use
@@ -83,24 +103,31 @@ final class TargetsList implements BaseModel
      * Construct an instance from the required parameters.
      *
      * You must use named parameters to construct any parameters with a default value.
+     *
+     * @param MediaEncryption|value-of<MediaEncryption>|null $mediaEncryption
+     * @param SipTransportProtocol|value-of<SipTransportProtocol>|null $sipTransportProtocol
      */
     public static function with(
         string $to,
         ?string $extension = null,
+        MediaEncryption|string|null $mediaEncryption = null,
         ?string $message = null,
         ?string $name = null,
         ?string $sipAuthPassword = null,
         ?string $sipAuthUsername = null,
+        SipTransportProtocol|string|null $sipTransportProtocol = null,
     ): self {
         $self = new self;
 
         $self['to'] = $to;
 
         null !== $extension && $self['extension'] = $extension;
+        null !== $mediaEncryption && $self['mediaEncryption'] = $mediaEncryption;
         null !== $message && $self['message'] = $message;
         null !== $name && $self['name'] = $name;
         null !== $sipAuthPassword && $self['sipAuthPassword'] = $sipAuthPassword;
         null !== $sipAuthUsername && $self['sipAuthUsername'] = $sipAuthUsername;
+        null !== $sipTransportProtocol && $self['sipTransportProtocol'] = $sipTransportProtocol;
 
         return $self;
     }
@@ -123,6 +150,20 @@ final class TargetsList implements BaseModel
     {
         $self = clone $this;
         $self['extension'] = $extension;
+
+        return $self;
+    }
+
+    /**
+     * Media encryption for the transfer leg: `SRTP` (SDES-SRTP) or `DTLS` (DTLS-SRTP). Applies when `to` is a SIP URI; ignored for phone numbers.
+     *
+     * @param MediaEncryption|value-of<MediaEncryption> $mediaEncryption
+     */
+    public function withMediaEncryption(
+        MediaEncryption|string $mediaEncryption
+    ): self {
+        $self = clone $this;
+        $self['mediaEncryption'] = $mediaEncryption;
 
         return $self;
     }
@@ -167,6 +208,20 @@ final class TargetsList implements BaseModel
     {
         $self = clone $this;
         $self['sipAuthUsername'] = $sipAuthUsername;
+
+        return $self;
+    }
+
+    /**
+     * SIP signaling transport for the transfer leg. Use `TLS` for endpoints that only accept TLS (typically on port 5061), such as Cisco Webex. Applies when `to` is a SIP URI; ignored for phone numbers.
+     *
+     * @param SipTransportProtocol|value-of<SipTransportProtocol> $sipTransportProtocol
+     */
+    public function withSipTransportProtocol(
+        SipTransportProtocol|string $sipTransportProtocol
+    ): self {
+        $self = clone $this;
+        $self['sipTransportProtocol'] = $sipTransportProtocol;
 
         return $self;
     }

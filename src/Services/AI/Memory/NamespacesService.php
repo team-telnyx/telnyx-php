@@ -47,7 +47,7 @@ final class NamespacesService implements NamespacesContract
     /**
      * @api
      *
-     * Create a namespace. An organization can have at most five, `default` among them — a sixth returns `403`.
+     * Create a namespace. An organization can have at most three, `default` among them — a fourth returns `403`.
      *
      * @param string $name a name for the new namespace, unique within your organization
      * @param RequestOpts|null $requestOptions

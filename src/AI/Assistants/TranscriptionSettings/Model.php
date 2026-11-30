@@ -15,13 +15,14 @@ namespace Telnyx\AI\Assistants\TranscriptionSettings;
  * - `azure/fast` is a multilingual Azure transcription model.
  * - `assemblyai/universal-3-6-pro` (AssemblyAI Universal-3.6 Pro) is a multilingual streaming model with configurable turn detection. The legacy aliases `assemblyai/universal-3-5-pro` and `assemblyai/universal-streaming` are still accepted and run the same model.
  * - `xai/grok-stt` is a multilingual Grok STT model.
- * - `soniox/stt-rt-v4` and `soniox/stt-rt-v5` are multilingual streaming models with automatic language detection, configurable endpointing, term biasing (`context`), and `language_hints`.
+ * - `soniox/stt-rt-v4`, `soniox/stt-rt-v5`, and `soniox/stt-rt-v6` are multilingual streaming models with automatic language detection, configurable endpointing, term biasing (`context`), and `language_hints`.
  * - `nvidia/parakeet-v3` is a multilingual transcription model with automatic language detection.
  * - `omi-health/omi-med-stt-v1` is an English-only medical transcription model (Parakeet-based).
  * - `humain/realtime` is a streaming model with native Arabic and Arabic/English code-switching support.
  * - `reson8/turns` is a turn-based streaming model covering 10 European languages with automatic language detection.
  * - `cohere/ar-stt` is a non-streaming Arabic and English transcription model.
  * - `telnyx/basira` is a non-streaming Arabic transcription model.
+ * - Any other `model` is the name of a community STT engine published by another organization or registered by you (its default model is used), or `<engine>/<model>` for one of that engine's own models, called with your own key (`api_key_ref`, required). See [Community STT engines](/docs/voice/stt/community-engines) and the [Community STT Engines API](/api-reference/community-stt-engines/register-a-community-stt-engine).
  */
 enum Model: string
 {
@@ -48,6 +49,8 @@ enum Model: string
     case SONIOX_STT_RT_V4 = 'soniox/stt-rt-v4';
 
     case SONIOX_STT_RT_V5 = 'soniox/stt-rt-v5';
+
+    case SONIOX_STT_RT_V6 = 'soniox/stt-rt-v6';
 
     case NVIDIA_PARAKEET_V3 = 'nvidia/parakeet-v3';
 

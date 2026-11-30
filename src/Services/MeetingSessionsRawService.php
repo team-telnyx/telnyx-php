@@ -10,9 +10,12 @@ use Telnyx\Core\Exceptions\APIException;
 use Telnyx\Core\Util;
 use Telnyx\MeetingSessions\MeetingSessionCreateParams;
 use Telnyx\MeetingSessions\MeetingSessionCreateParams\Assistant;
+use Telnyx\MeetingSessions\MeetingSessionCreateParams\RecordingScreenshareParticipants;
 use Telnyx\MeetingSessions\MeetingSessionCreateParams\RecordingView;
 use Telnyx\MeetingSessions\MeetingSessionDeleteRecordingMediaResponse;
+use Telnyx\MeetingSessions\MeetingSessionDeleteTranscriptResponse;
 use Telnyx\MeetingSessions\MeetingSessionGetEventsResponse;
+use Telnyx\MeetingSessions\MeetingSessionGetMeetingResponse;
 use Telnyx\MeetingSessions\MeetingSessionGetRecordingsResponse;
 use Telnyx\MeetingSessions\MeetingSessionGetTranscriptResponse;
 use Telnyx\MeetingSessions\MeetingSessionLeavePolicy;
@@ -32,6 +35,7 @@ use Telnyx\ServiceContracts\MeetingSessionsRawContract;
  * @phpstan-import-type CameraImageShape from \Telnyx\MeetingSessions\MeetingSessionCreateParams\CameraImage
  * @phpstan-import-type MeetingSessionLeavePolicyShape from \Telnyx\MeetingSessions\MeetingSessionLeavePolicy
  * @phpstan-import-type MeetingSessionRecordingDestinationShape from \Telnyx\MeetingSessions\MeetingSessionRecordingDestination
+ * @phpstan-import-type RecordingRetentionShape from \Telnyx\MeetingSessions\MeetingSessionCreateParams\RecordingRetention
  * @phpstan-import-type RequestOpts from \Telnyx\RequestOptions
  */
 final class MeetingSessionsRawService implements MeetingSessionsRawContract
@@ -60,7 +64,9 @@ final class MeetingSessionsRawService implements MeetingSessionsRawContract
      *   metadata?: array<string,mixed>,
      *   recording?: bool,
      *   recordingExport?: MeetingSessionRecordingDestination|MeetingSessionRecordingDestinationShape,
-     *   recordingView?: RecordingView|value-of<RecordingView>,
+     *   recordingRetention?: RecordingRetentionShape,
+     *   recordingScreenshareParticipants?: RecordingScreenshareParticipants|value-of<RecordingScreenshareParticipants>,
+     *   recordingView?: value-of<RecordingView>,
      *   speakOnEnter?: string,
      *   summarizeOnEnd?: bool,
      *   voice?: string,
@@ -235,6 +241,31 @@ final class MeetingSessionsRawService implements MeetingSessionsRawContract
     /**
      * @api
      *
+     * Irreversibly deletes the transcript of a meeting session: every transcript segment, and the transcript.segment entries in the session's event history. The session must have reached a terminal status and its transcript must be finalized (transcript.completed emitted); otherwise the request returns 409 invalid_state. A session that ended before the bot joined returns 200 with nothing to delete. The call is idempotent: repeating it returns 200 with the original transcript_deleted_at and segments_deleted 0. Afterwards the session carries transcript_deleted_at, a transcript.deleted event is emitted, GET /meeting_sessions/{id}/transcript returns an empty list, and POST /meeting_sessions/{id}/artifacts returns 409 transcript_deleted. Artifacts generated before the deletion, webhook payloads already delivered, and recordings are not deleted. A missing or foreign session returns 404.
+     *
+     * @param string $id unique identifier for the meeting session
+     * @param RequestOpts|null $requestOptions
+     *
+     * @return BaseResponse<MeetingSessionDeleteTranscriptResponse>
+     *
+     * @throws APIException
+     */
+    public function deleteTranscript(
+        string $id,
+        RequestOptions|array|null $requestOptions = null
+    ): BaseResponse {
+        // @phpstan-ignore-next-line return.type
+        return $this->client->request(
+            method: 'delete',
+            path: ['meeting_sessions/%1$s/transcript', $id],
+            options: $requestOptions,
+            convert: MeetingSessionDeleteTranscriptResponse::class,
+        );
+    }
+
+    /**
+     * @api
+     *
      * Returns stored events ordered by ascending `seq`. To continue, pass the last returned item's `seq` as `after`. An empty page means no later stored events existed at read time; this operation returns no separate next-page cursor. Default `limit` is 100 and maximum is 1,000.
      *
      * @param string $id unique identifier for the meeting session
@@ -270,7 +301,32 @@ final class MeetingSessionsRawService implements MeetingSessionsRawContract
     /**
      * @api
      *
-     * Retrieve recording export status. Customer Storage exports include recording_export with the bucket, region, key and pending/exported/failed status, or null when no reference is available. The data array is empty for these exports. Download or share the object using the Storage API once its status is exported. Zoom recordings and existing Google Meet or Teams recordings held by the Meeting service continue returning temporary download links in data through this same endpoint and session ID. Those recordings do not require Storage setup or migration. Refresh this endpoint when a link expires. Select the download method from the returned fields, not the platform alone.
+     * Returns the meeting title and timing for a session, a participant list with one entry per participant ID, and the ordered join and leave events. Available while the meeting is live and after it has ended. The bot itself is not listed, and the transcript is not included. `participants[].id` matches `participant_id` on transcript segments.
+     *
+     * @param string $id unique identifier for the meeting session
+     * @param RequestOpts|null $requestOptions
+     *
+     * @return BaseResponse<MeetingSessionGetMeetingResponse>
+     *
+     * @throws APIException
+     */
+    public function retrieveMeeting(
+        string $id,
+        RequestOptions|array|null $requestOptions = null
+    ): BaseResponse {
+        // @phpstan-ignore-next-line return.type
+        return $this->client->request(
+            method: 'get',
+            path: ['meeting_sessions/%1$s/meeting', $id],
+            options: $requestOptions,
+            convert: MeetingSessionGetMeetingResponse::class,
+        );
+    }
+
+    /**
+     * @api
+     *
+     * Retrieve recording export status. Customer Storage exports include recording_export with the bucket, region, key and pending/exported/failed status, or null when no reference is available. The data array is empty for these exports. Download or share the object using the Storage API once its status is exported. Zoom recordings and existing Google Meet or Teams recordings held by the Meeting service continue returning temporary download links in data through this same endpoint and session ID. Those recordings do not require Storage setup or migration. Refresh this endpoint when a link expires. Select the download method from the returned fields, not the platform alone. Sessions created with recording_retention also return a retention object with the automatic deletion state. recording_export keeps reporting exported after the recording has been deleted; read retention.status.
      *
      * @param string $id unique identifier for the meeting session
      * @param RequestOpts|null $requestOptions
@@ -295,7 +351,7 @@ final class MeetingSessionsRawService implements MeetingSessionsRawContract
     /**
      * @api
      *
-     * Returns transcript segments ordered by ascending seq. Default limit is 100, maximum 1000. Continue with after=meta.next_after. On an empty page, meta.next_after preserves a positive supplied after cursor, or is null when no positive cursor was supplied. wait_seconds holds an empty read for up to 25 seconds; a timeout still returns 200.
+     * Returns transcript segments ordered by ascending seq. Default limit is 100, maximum 1000. Continue with after=meta.next_after. On an empty page, meta.next_after preserves a positive supplied after cursor, or is null when no positive cursor was supplied. wait_seconds holds an empty read for up to 25 seconds; a timeout still returns 200. After the transcript has been deleted, this operation returns 200 with an empty list. Each segment carries `participant_id`, the ID of the participant who spoke.
      *
      * @param string $id unique identifier for the meeting session
      * @param array{

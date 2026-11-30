@@ -10,14 +10,17 @@ use Telnyx\Core\Concerns\SdkModel;
 use Telnyx\Core\Contracts\BaseModel;
 use Telnyx\Core\Omitted;
 use Telnyx\MeetingSessions\MeetingSessionGetRecordingsResponse\Data;
+use Telnyx\MeetingSessions\MeetingSessionGetRecordingsResponse\Retention;
 
 /**
  * @phpstan-import-type DataShape from \Telnyx\MeetingSessions\MeetingSessionGetRecordingsResponse\Data
  * @phpstan-import-type MeetingSessionRecordingExportShape from \Telnyx\MeetingSessions\MeetingSessionRecordingExport
+ * @phpstan-import-type RetentionShape from \Telnyx\MeetingSessions\MeetingSessionGetRecordingsResponse\Retention
  *
  * @phpstan-type MeetingSessionGetRecordingsResponseShape = array{
  *   data: list<Data|DataShape>,
  *   recordingExport?: null|MeetingSessionRecordingExport|MeetingSessionRecordingExportShape,
+ *   retention?: null|Retention|RetentionShape,
  * }
  */
 final class MeetingSessionGetRecordingsResponse implements BaseModel
@@ -38,6 +41,12 @@ final class MeetingSessionGetRecordingsResponse implements BaseModel
      */
     #[Optional('recording_export', nullable: true)]
     public ?MeetingSessionRecordingExport $recordingExport;
+
+    /**
+     * Automatic deletion state. Present only for sessions created with recording_retention.
+     */
+    #[Optional]
+    public ?Retention $retention;
 
     /**
      * `new MeetingSessionGetRecordingsResponse()` is missing required properties by the API.
@@ -65,16 +74,19 @@ final class MeetingSessionGetRecordingsResponse implements BaseModel
      *
      * @param list<Data|DataShape> $data
      * @param Omitted|MeetingSessionRecordingExport|MeetingSessionRecordingExportShape|null $recordingExport
+     * @param Retention|RetentionShape|null $retention
      */
     public static function with(
         array $data,
         Omitted|MeetingSessionRecordingExport|array|null $recordingExport = Omitted::VALUE,
+        Retention|array|null $retention = null,
     ): self {
         $self = new self;
 
         $self['data'] = $data;
 
         Omitted::VALUE !== $recordingExport && $self['recordingExport'] = $recordingExport;
+        null !== $retention && $self['retention'] = $retention;
 
         return $self;
     }
@@ -102,6 +114,19 @@ final class MeetingSessionGetRecordingsResponse implements BaseModel
     ): self {
         $self = clone $this;
         $self['recordingExport'] = $recordingExport;
+
+        return $self;
+    }
+
+    /**
+     * Automatic deletion state. Present only for sessions created with recording_retention.
+     *
+     * @param Retention|RetentionShape $retention
+     */
+    public function withRetention(Retention|array $retention): self
+    {
+        $self = clone $this;
+        $self['retention'] = $retention;
 
         return $self;
     }

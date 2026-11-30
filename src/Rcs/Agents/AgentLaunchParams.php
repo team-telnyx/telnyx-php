@@ -11,7 +11,7 @@ use Telnyx\Core\Contracts\BaseModel;
 use Telnyx\Rcs\Agents\AgentLaunchParams\Campaign;
 
 /**
- * Adds the campaign and testing configuration, then starts asynchronous carrier launch. Agent basics must already be submitted. Repeating a launch that is already in progress returns the current agent without creating new work.
+ * Adds the campaign and testing configuration, then starts asynchronous carrier launch. Agent basics must already be submitted. Submitting for launch charges the one-time launch fee and starts the monthly agent fee; a repeated launch does not charge them again. Carrier rejection or a technical failure does not refund the charges or stop the monthly fee automatically; contact support for billing adjustments. Repeating a launch that is already in progress returns the current agent without creating new work.
  *
  * @see Telnyx\Services\Rcs\AgentsService::launch()
  *

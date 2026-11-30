@@ -15,6 +15,7 @@ use Telnyx\SpeechToText\SpeechToTextListProvidersResponse\Data\ServiceType;
  * @phpstan-import-type ServiceTypeShape from \Telnyx\SpeechToText\SpeechToTextListProvidersResponse\Data\ServiceType
  *
  * @phpstan-type DataShape = array{
+ *   community: bool,
  *   hosted: bool,
  *   model: string,
  *   provider: string,
@@ -27,19 +28,25 @@ final class Data implements BaseModel
     use SdkModel;
 
     /**
-     * Whether this model runs on Telnyx-hosted infrastructure (`true`) or is provided by a third-party vendor (`false`).
+     * Whether this entry is a community STT engine (`true`), registered by a Telnyx customer, rather than a built-in provider (`false`). Your organization's own engines are listed in every status they can be used in, drafts included.
+     */
+    #[Required]
+    public bool $community;
+
+    /**
+     * Whether this model runs on Telnyx-hosted infrastructure (`true`) or is provided by a third-party vendor or a community engine (`false`).
      */
     #[Required]
     public bool $hosted;
 
     /**
-     * Provider-scoped model name.
+     * Provider-scoped model name, `<provider>/<model>`. For a community engine, `<engine>/<model>`.
      */
     #[Required]
     public string $model;
 
     /**
-     * STT provider name.
+     * STT provider name: a built-in provider, or a community engine's registered name.
      */
     #[Required]
     public string $provider;
@@ -57,13 +64,16 @@ final class Data implements BaseModel
      *
      * To enforce required parameters use
      * ```
-     * Data::with(hosted: ..., model: ..., provider: ..., serviceTypes: ...)
+     * Data::with(
+     *   community: ..., hosted: ..., model: ..., provider: ..., serviceTypes: ...
+     * )
      * ```
      *
      * Otherwise ensure the following setters are called
      *
      * ```
      * (new Data)
+     *   ->withCommunity(...)
      *   ->withHosted(...)
      *   ->withModel(...)
      *   ->withProvider(...)
@@ -83,13 +93,15 @@ final class Data implements BaseModel
      * @param list<ServiceType|ServiceTypeShape> $serviceTypes
      */
     public static function with(
+        bool $community,
         bool $hosted,
         string $model,
         string $provider,
-        array $serviceTypes
+        array $serviceTypes,
     ): self {
         $self = new self;
 
+        $self['community'] = $community;
         $self['hosted'] = $hosted;
         $self['model'] = $model;
         $self['provider'] = $provider;
@@ -99,7 +111,18 @@ final class Data implements BaseModel
     }
 
     /**
-     * Whether this model runs on Telnyx-hosted infrastructure (`true`) or is provided by a third-party vendor (`false`).
+     * Whether this entry is a community STT engine (`true`), registered by a Telnyx customer, rather than a built-in provider (`false`). Your organization's own engines are listed in every status they can be used in, drafts included.
+     */
+    public function withCommunity(bool $community): self
+    {
+        $self = clone $this;
+        $self['community'] = $community;
+
+        return $self;
+    }
+
+    /**
+     * Whether this model runs on Telnyx-hosted infrastructure (`true`) or is provided by a third-party vendor or a community engine (`false`).
      */
     public function withHosted(bool $hosted): self
     {
@@ -110,7 +133,7 @@ final class Data implements BaseModel
     }
 
     /**
-     * Provider-scoped model name.
+     * Provider-scoped model name, `<provider>/<model>`. For a community engine, `<engine>/<model>`.
      */
     public function withModel(string $model): self
     {
@@ -121,7 +144,7 @@ final class Data implements BaseModel
     }
 
     /**
-     * STT provider name.
+     * STT provider name: a built-in provider, or a community engine's registered name.
      */
     public function withProvider(string $provider): self
     {

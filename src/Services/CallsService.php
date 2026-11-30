@@ -15,6 +15,7 @@ use Telnyx\Calls\CallDialParams\Privacy;
 use Telnyx\Calls\CallDialParams\Record;
 use Telnyx\Calls\CallDialParams\RecordChannels;
 use Telnyx\Calls\CallDialParams\RecordFormat;
+use Telnyx\Calls\CallDialParams\RecordRedaction;
 use Telnyx\Calls\CallDialParams\RecordTrack;
 use Telnyx\Calls\CallDialParams\RecordTrim;
 use Telnyx\Calls\CallDialParams\SipRegion;
@@ -122,6 +123,7 @@ final class CallsService implements CallsContract
      * @param DialogflowConfig|DialogflowConfigShape $dialogflowConfig
      * @param string $diversion The `to` number of an active inbound call, in +E164 format. Telnyx checks whether there is currently an active inbound call where `to` matches this `diversion` value and `from` matches the `from` number supplied for this request. If such a call exists, the `from` number is treated as verified (since it is already on an active inbound call to you) and can be used as the caller id for this outbound call.
      * @param bool $enableDialogflow Enables Dialogflow for the current call. The default value is false.
+     * @param bool $enableReconnect Whether Telnyx reconnects to `stream_url` when the WebSocket connection drops unexpectedly. A reconnect uses the same `stream_url`, including its query string, and the same authentication token. Telnyx currently makes up to 4 connection attempts per disconnect, over several seconds. If the connection can't be restored, Telnyx sends a `streaming.failed` webhook and the call continues. When `false`, a disconnect ends the stream; if streaming had already started, Telnyx sends `streaming.stopped` instead of `streaming.failed`. See [Reconnects](https://developers.telnyx.com/docs/voice/programmable-voice/media-streaming#reconnects).
      * @param string $fromDisplayName The `from_display_name` string to be used as the caller id name (SIP From Display Name) presented to the destination (`to` number). The string should have a maximum of 128 characters, containing only letters, numbers, spaces, and -_~!.+ special characters. If ommited, the display name will be the same as the number in the `from` field.
      * @param string $linkTo Use another call's control id for sharing the same call session id
      * @param MediaEncryption|value-of<MediaEncryption> $mediaEncryption Defines whether media should be encrypted on the call. For SIP URI destinations, media encryption can also be requested per endpoint with the `secure` URI parameter: `;secure=true` or `;secure=srtp` enables SRTP, and `;secure=dtls` enables DTLS. This parameter, when set to `SRTP` or `DTLS`, takes precedence over the per-endpoint `secure` value.
@@ -135,6 +137,7 @@ final class CallsService implements CallsContract
      * @param string $recordCustomFileName The custom recording file name to be used instead of the default `call_leg_id`. Telnyx will still add a Unix timestamp suffix.
      * @param RecordFormat|value-of<RecordFormat> $recordFormat defines the format of the recording ('wav' or 'mp3') when `record` is specified
      * @param int $recordMaxLength Defines the maximum length for the recording in seconds when `record` is specified. The minimum value is 0. The maximum value is 43200. The default value is 0 (infinite).
+     * @param list<RecordRedaction|value-of<RecordRedaction>> $recordRedaction Applies to the recording started with `record`. Silences spoken details of the given kinds in the recording: `pci` (card number, expiry date, security code), `pii` (personal details such as names, phone numbers, addresses and other identifying numbers) and `phi` (health details such as medications, doses and conditions). Redaction works on English speech only. Redacted recordings are charged at the Deepgram speech-to-text rate.
      * @param int $recordTimeoutSecs The number of seconds that Telnyx will wait for the recording to be stopped if silence is detected when `record` is specified. The timer only starts when the speech is detected. Please note that call transcription is used to detect silence and the related charge will be applied. The minimum value is 0. The default value is 0 (infinite).
      * @param RecordTrack|value-of<RecordTrack> $recordTrack The audio track to be recorded. Can be either `both`, `inbound` or `outbound`. If only single track is specified (`inbound`, `outbound`), `channels` configuration is ignored and it will be recorded as mono (single channel).
      * @param RecordTrim|value-of<RecordTrim> $recordTrim when set to `trim-silence`, silence will be removed from the beginning and end of the recording
@@ -192,6 +195,7 @@ final class CallsService implements CallsContract
         DialogflowConfig|array|null $dialogflowConfig = null,
         ?string $diversion = null,
         bool $enableDialogflow = false,
+        bool $enableReconnect = true,
         ?string $fromDisplayName = null,
         ?string $linkTo = null,
         MediaEncryption|string $mediaEncryption = 'disabled',
@@ -205,6 +209,7 @@ final class CallsService implements CallsContract
         ?string $recordCustomFileName = null,
         RecordFormat|string $recordFormat = 'mp3',
         int $recordMaxLength = 0,
+        ?array $recordRedaction = null,
         int $recordTimeoutSecs = 0,
         RecordTrack|string $recordTrack = 'both',
         RecordTrim|string|null $recordTrim = null,
@@ -261,6 +266,7 @@ final class CallsService implements CallsContract
                 'dialogflowConfig' => $dialogflowConfig ?? Omitted::VALUE,
                 'diversion' => $diversion ?? Omitted::VALUE,
                 'enableDialogflow' => $enableDialogflow,
+                'enableReconnect' => $enableReconnect,
                 'fromDisplayName' => $fromDisplayName ?? Omitted::VALUE,
                 'linkTo' => $linkTo ?? Omitted::VALUE,
                 'mediaEncryption' => $mediaEncryption,
@@ -274,6 +280,7 @@ final class CallsService implements CallsContract
                 'recordCustomFileName' => $recordCustomFileName ?? Omitted::VALUE,
                 'recordFormat' => $recordFormat,
                 'recordMaxLength' => $recordMaxLength,
+                'recordRedaction' => $recordRedaction ?? Omitted::VALUE,
                 'recordTimeoutSecs' => $recordTimeoutSecs,
                 'recordTrack' => $recordTrack,
                 'recordTrim' => $recordTrim ?? Omitted::VALUE,

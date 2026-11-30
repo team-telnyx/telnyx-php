@@ -6,6 +6,8 @@ namespace Telnyx\ServiceContracts\Messaging10dlc\Brand;
 
 use Telnyx\Core\Exceptions\APIException;
 use Telnyx\Messaging10dlc\Brand\ExternalVetting\ExternalVetting;
+use Telnyx\Messaging10dlc\Brand\ExternalVetting\ExternalVetting10dlc;
+use Telnyx\Messaging10dlc\Brand\ExternalVetting\ExternalVettingListParams\VettingStatus;
 use Telnyx\RequestOptions;
 
 /**
@@ -17,6 +19,7 @@ interface ExternalVettingContract
      * @api
      *
      * @param string $brandID unique identifier of the brand
+     * @param list<VettingStatus|value-of<VettingStatus>> $vettingStatus Filter vetting records by status. Repeat the parameter to include multiple statuses, for example `?vettingStatus=ACTIVE&vettingStatus=EXPIRED`.
      * @param RequestOpts|null $requestOptions
      *
      * @return list<ExternalVetting>
@@ -25,7 +28,8 @@ interface ExternalVettingContract
      */
     public function list(
         string $brandID,
-        RequestOptions|array|null $requestOptions = null
+        array $vettingStatus = ['ACTIVE'],
+        RequestOptions|array|null $requestOptions = null,
     ): array;
 
     /**
@@ -45,7 +49,7 @@ interface ExternalVettingContract
         string $vettingID,
         ?string $vettingToken = null,
         RequestOptions|array|null $requestOptions = null,
-    ): ExternalVetting;
+    ): ExternalVetting10dlc;
 
     /**
      * @api
@@ -62,5 +66,5 @@ interface ExternalVettingContract
         string $evpID,
         string $vettingClass,
         RequestOptions|array|null $requestOptions = null,
-    ): ExternalVetting;
+    ): ExternalVetting10dlc;
 }

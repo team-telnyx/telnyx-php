@@ -18,6 +18,7 @@ use Telnyx\Webhooks\WhatsappWabaAddedWebhookEvent\Data\Payload\Status;
  *   status: Status|value-of<Status>,
  *   wabaID: string,
  *   errors?: list<string>|null,
+ *   hostedSignupID?: string|null,
  *   phoneNumbers?: list<string>|null,
  * }
  */
@@ -62,6 +63,12 @@ final class Payload implements BaseModel
      */
     #[Optional(list: 'string')]
     public ?array $errors;
+
+    /**
+     * ID of the hosted signup URL that produced the session. Omitted for sessions not started from a hosted signup URL.
+     */
+    #[Optional('hosted_signup_id')]
+    public ?string $hostedSignupID;
 
     /**
      * Phone numbers found on the WABA. Omitted for standard sessions started with a phone_number_id, and for sessions that fail before Telnyx fetches the numbers.
@@ -110,6 +117,7 @@ final class Payload implements BaseModel
         Status|string $status,
         string $wabaID,
         ?array $errors = null,
+        ?string $hostedSignupID = null,
         ?array $phoneNumbers = null,
     ): self {
         $self = new self;
@@ -120,6 +128,7 @@ final class Payload implements BaseModel
         $self['wabaID'] = $wabaID;
 
         null !== $errors && $self['errors'] = $errors;
+        null !== $hostedSignupID && $self['hostedSignupID'] = $hostedSignupID;
         null !== $phoneNumbers && $self['phoneNumbers'] = $phoneNumbers;
 
         return $self;
@@ -181,6 +190,17 @@ final class Payload implements BaseModel
     {
         $self = clone $this;
         $self['errors'] = $errors;
+
+        return $self;
+    }
+
+    /**
+     * ID of the hosted signup URL that produced the session. Omitted for sessions not started from a hosted signup URL.
+     */
+    public function withHostedSignupID(string $hostedSignupID): self
+    {
+        $self = clone $this;
+        $self['hostedSignupID'] = $hostedSignupID;
 
         return $self;
     }

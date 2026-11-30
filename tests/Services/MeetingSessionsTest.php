@@ -8,7 +8,9 @@ use PHPUnit\Framework\TestCase;
 use Telnyx\Client;
 use Telnyx\Core\Util;
 use Telnyx\MeetingSessions\MeetingSessionDeleteRecordingMediaResponse;
+use Telnyx\MeetingSessions\MeetingSessionDeleteTranscriptResponse;
 use Telnyx\MeetingSessions\MeetingSessionGetEventsResponse;
+use Telnyx\MeetingSessions\MeetingSessionGetMeetingResponse;
 use Telnyx\MeetingSessions\MeetingSessionGetRecordingsResponse;
 use Telnyx\MeetingSessions\MeetingSessionGetTranscriptResponse;
 use Telnyx\MeetingSessions\MeetingSessionListResponse;
@@ -87,6 +89,8 @@ final class MeetingSessionsTest extends TestCase
             recordingExport: [
                 'bucket' => 'meeting-recordings', 'prefix' => 'weekly-planning',
             ],
+            recordingRetention: ['days' => 30],
+            recordingScreenshareParticipants: 'overlap',
             recordingView: 'speaker_view',
             speakOnEnter: 'x',
             summarizeOnEnd: true,
@@ -175,6 +179,24 @@ final class MeetingSessionsTest extends TestCase
     }
 
     #[Test]
+    public function testDeleteTranscript(): void
+    {
+        if (UnsupportedMockTests::$skip) {
+            $this->markTestSkipped('Mock server tests are disabled');
+        }
+
+        $result = $this->client->meetingSessions->deleteTranscript(
+            'mtgsess_a1b2c3d4-e5f6-7890-abcd-ef1234567890'
+        );
+
+        // @phpstan-ignore-next-line method.alreadyNarrowedType
+        $this->assertInstanceOf(
+            MeetingSessionDeleteTranscriptResponse::class,
+            $result
+        );
+    }
+
+    #[Test]
     public function testRetrieveEvents(): void
     {
         if (UnsupportedMockTests::$skip) {
@@ -187,6 +209,21 @@ final class MeetingSessionsTest extends TestCase
 
         // @phpstan-ignore-next-line method.alreadyNarrowedType
         $this->assertInstanceOf(MeetingSessionGetEventsResponse::class, $result);
+    }
+
+    #[Test]
+    public function testRetrieveMeeting(): void
+    {
+        if (UnsupportedMockTests::$skip) {
+            $this->markTestSkipped('Mock server tests are disabled');
+        }
+
+        $result = $this->client->meetingSessions->retrieveMeeting(
+            'mtgsess_a1b2c3d4-e5f6-7890-abcd-ef1234567890'
+        );
+
+        // @phpstan-ignore-next-line method.alreadyNarrowedType
+        $this->assertInstanceOf(MeetingSessionGetMeetingResponse::class, $result);
     }
 
     #[Test]

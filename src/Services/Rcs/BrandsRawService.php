@@ -106,7 +106,7 @@ final class BrandsRawService implements BrandsRawContract
     /**
      * @api
      *
-     * Updates one or more fields on a brand while its status is `CREATED`. Submitted brands cannot be changed.
+     * Updates one or more fields on a brand while its status is `CREATED`, `REJECTED`, or `FAILED`. Updating a `REJECTED` or `FAILED` brand must change at least one field. It clears the failure reason and returns the brand to `CREATED` so it can be submitted again. A brand in any other status cannot be changed.
      *
      * @param string $id the Telnyx-assigned brand identifier
      * @param array{

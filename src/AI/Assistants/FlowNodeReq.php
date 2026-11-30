@@ -111,7 +111,7 @@ final class FlowNodeReq implements BaseModel
     public ?string $toolsMode;
 
     /**
-     * Per-node transcription override (model/language/region). Unset fields cascade from the assistant-level transcription. A node that sets `model`, `fallback_models`, or `challenger` doesn't inherit the assistant's `fallback_models` or `challenger`; it uses only the ones it sets. Otherwise it inherits them, and they must fit the model and language the node runs; a change they no longer fit is rejected.
+     * Per-node transcription override (model/language/region). Unset fields cascade from the assistant-level transcription. A node that sets `model`, `fallback_models`, or `challenger` doesn't inherit the assistant's `fallback_models` or `challenger`; it uses only the ones it sets. Otherwise it inherits them, and they must fit the model and language the node runs; a change they no longer fit is rejected. A node that selects a different community STT engine than the assistant's needs its own `api_key_ref`: a key belongs to its engine, so another engine does not inherit it. A node that keeps the assistant's engine inherits the key.
      */
     #[Optional]
     public ?TranscriptionSettings $transcription;
@@ -320,7 +320,7 @@ final class FlowNodeReq implements BaseModel
     }
 
     /**
-     * Per-node transcription override (model/language/region). Unset fields cascade from the assistant-level transcription. A node that sets `model`, `fallback_models`, or `challenger` doesn't inherit the assistant's `fallback_models` or `challenger`; it uses only the ones it sets. Otherwise it inherits them, and they must fit the model and language the node runs; a change they no longer fit is rejected.
+     * Per-node transcription override (model/language/region). Unset fields cascade from the assistant-level transcription. A node that sets `model`, `fallback_models`, or `challenger` doesn't inherit the assistant's `fallback_models` or `challenger`; it uses only the ones it sets. Otherwise it inherits them, and they must fit the model and language the node runs; a change they no longer fit is rejected. A node that selects a different community STT engine than the assistant's needs its own `api_key_ref`: a key belongs to its engine, so another engine does not inherit it. A node that keeps the assistant's engine inherits the key.
      *
      * @param TranscriptionSettings|TranscriptionSettingsShape $transcription
      */

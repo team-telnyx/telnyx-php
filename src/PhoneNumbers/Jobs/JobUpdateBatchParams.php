@@ -10,7 +10,7 @@ use Telnyx\Core\Concerns\SdkModel;
 use Telnyx\Core\Concerns\SdkParams;
 use Telnyx\Core\Contracts\BaseModel;
 use Telnyx\PhoneNumbers\Jobs\JobUpdateBatchParams\Filter;
-use Telnyx\PhoneNumbers\Voice\UpdateVoiceSettings;
+use Telnyx\PhoneNumbers\Voice\NumbersUpdatePhoneNumberVoiceSettingsRequest;
 
 /**
  * Creates a new background job to update a batch of numbers. At most one thousand numbers can be updated per API call. At least one of the updateable fields must be submitted. IMPORTANT: You must either specify filters (using the filter parameters) or specific phone numbers (using the phone_numbers parameter in the request body). If you specify filters, ALL phone numbers that match the given filters (up to 1000 at a time) will be updated. If you want to update only specific numbers, you must use the phone_numbers parameter in the request body. When using the phone_numbers parameter, ensure you follow the correct format as shown in the example (either phone number IDs or phone numbers in E164 format).
@@ -18,7 +18,7 @@ use Telnyx\PhoneNumbers\Voice\UpdateVoiceSettings;
  * @see Telnyx\Services\PhoneNumbers\JobsService::updateBatch()
  *
  * @phpstan-import-type FilterShape from \Telnyx\PhoneNumbers\Jobs\JobUpdateBatchParams\Filter
- * @phpstan-import-type UpdateVoiceSettingsShape from \Telnyx\PhoneNumbers\Voice\UpdateVoiceSettings
+ * @phpstan-import-type NumbersUpdatePhoneNumberVoiceSettingsRequestShape from \Telnyx\PhoneNumbers\Voice\NumbersUpdatePhoneNumberVoiceSettingsRequest
  *
  * @phpstan-type JobUpdateBatchParamsShape = array{
  *   phoneNumbers: list<string>,
@@ -30,7 +30,7 @@ use Telnyx\PhoneNumbers\Voice\UpdateVoiceSettings;
  *   externalPin?: string|null,
  *   hdVoiceEnabled?: bool|null,
  *   tags?: list<string>|null,
- *   voice?: null|UpdateVoiceSettings|UpdateVoiceSettingsShape,
+ *   voice?: null|NumbersUpdatePhoneNumberVoiceSettingsRequest|NumbersUpdatePhoneNumberVoiceSettingsRequestShape,
  * }
  */
 final class JobUpdateBatchParams implements BaseModel
@@ -98,7 +98,7 @@ final class JobUpdateBatchParams implements BaseModel
     public ?array $tags;
 
     #[Optional]
-    public ?UpdateVoiceSettings $voice;
+    public ?NumbersUpdatePhoneNumberVoiceSettingsRequest $voice;
 
     /**
      * `new JobUpdateBatchParams()` is missing required properties by the API.
@@ -127,7 +127,7 @@ final class JobUpdateBatchParams implements BaseModel
      * @param list<string> $phoneNumbers
      * @param Filter|FilterShape|null $filter
      * @param list<string>|null $tags
-     * @param UpdateVoiceSettings|UpdateVoiceSettingsShape|null $voice
+     * @param NumbersUpdatePhoneNumberVoiceSettingsRequest|NumbersUpdatePhoneNumberVoiceSettingsRequestShape|null $voice
      */
     public static function with(
         array $phoneNumbers,
@@ -139,7 +139,7 @@ final class JobUpdateBatchParams implements BaseModel
         ?string $externalPin = null,
         ?bool $hdVoiceEnabled = null,
         ?array $tags = null,
-        UpdateVoiceSettings|array|null $voice = null,
+        NumbersUpdatePhoneNumberVoiceSettingsRequest|array|null $voice = null,
     ): self {
         $self = new self;
 
@@ -264,10 +264,11 @@ final class JobUpdateBatchParams implements BaseModel
     }
 
     /**
-     * @param UpdateVoiceSettings|UpdateVoiceSettingsShape $voice
+     * @param NumbersUpdatePhoneNumberVoiceSettingsRequest|NumbersUpdatePhoneNumberVoiceSettingsRequestShape $voice
      */
-    public function withVoice(UpdateVoiceSettings|array $voice): self
-    {
+    public function withVoice(
+        NumbersUpdatePhoneNumberVoiceSettingsRequest|array $voice
+    ): self {
         $self = clone $this;
         $self['voice'] = $voice;
 

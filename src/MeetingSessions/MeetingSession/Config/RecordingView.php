@@ -11,5 +11,9 @@ enum RecordingView: string
 {
     case GALLERY_VIEW = 'gallery_view';
 
+    case GALLERY_VIEW_V2 = 'gallery_view_v2';
+
+    case AUDIO_ONLY = 'audio_only';
+
     case SPEAKER_VIEW_NO_SIDEBAR = 'speaker_view_no_sidebar';
 }
