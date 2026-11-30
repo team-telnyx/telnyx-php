@@ -19,6 +19,7 @@ use Telnyx\Core\Contracts\BaseModel;
  * @phpstan-type ConversationRelaySettingsShape = array{
  *   url: string,
  *   dtmfDetection?: bool|null,
+ *   events?: list<string>|null,
  *   interruptible?: null|ConversationRelayInterruptible|value-of<ConversationRelayInterruptible>,
  *   interruptibleGreeting?: null|ConversationRelayInterruptible|value-of<ConversationRelayInterruptible>,
  *   languages?: list<ConversationRelayLanguage|ConversationRelayLanguageShape>|null,
@@ -40,6 +41,14 @@ final class ConversationRelaySettings implements BaseModel
      */
     #[Optional('dtmf_detection')]
     public ?bool $dtmfDetection;
+
+    /**
+     * An opt-in array of outbound WebSocket message streams to subscribe to. Recognized values are `speaker-events` (sends `agentSpeaking` and `clientSpeaking` messages) and `tokens-played` (sends `tokensPlayed` messages carrying the text just played over text-to-speech). When omitted, none of these messages are sent. Unrecognized values are accepted and ignored. (The TeXML `<ConversationRelay events="...">` attribute accepts the equivalent space-separated string, which is normalized to this array.).
+     *
+     * @var list<string>|null $events
+     */
+    #[Optional(list: 'string')]
+    public ?array $events;
 
     /**
      * Controls when caller input can interrupt assistant speech. `any` allows speech or DTMF interruptions; `none` disables interruptions; `speech` allows speech only; `dtmf` allows DTMF only.
@@ -92,6 +101,7 @@ final class ConversationRelaySettings implements BaseModel
      *
      * You must use named parameters to construct any parameters with a default value.
      *
+     * @param list<string>|null $events
      * @param ConversationRelayInterruptible|value-of<ConversationRelayInterruptible>|null $interruptible
      * @param ConversationRelayInterruptible|value-of<ConversationRelayInterruptible>|null $interruptibleGreeting
      * @param list<ConversationRelayLanguage|ConversationRelayLanguageShape>|null $languages
@@ -99,6 +109,7 @@ final class ConversationRelaySettings implements BaseModel
     public static function with(
         string $url,
         ?bool $dtmfDetection = null,
+        ?array $events = null,
         ConversationRelayInterruptible|string|null $interruptible = null,
         ConversationRelayInterruptible|string|null $interruptibleGreeting = null,
         ?array $languages = null,
@@ -108,6 +119,7 @@ final class ConversationRelaySettings implements BaseModel
         $self['url'] = $url;
 
         null !== $dtmfDetection && $self['dtmfDetection'] = $dtmfDetection;
+        null !== $events && $self['events'] = $events;
         null !== $interruptible && $self['interruptible'] = $interruptible;
         null !== $interruptibleGreeting && $self['interruptibleGreeting'] = $interruptibleGreeting;
         null !== $languages && $self['languages'] = $languages;
@@ -133,6 +145,19 @@ final class ConversationRelaySettings implements BaseModel
     {
         $self = clone $this;
         $self['dtmfDetection'] = $dtmfDetection;
+
+        return $self;
+    }
+
+    /**
+     * An opt-in array of outbound WebSocket message streams to subscribe to. Recognized values are `speaker-events` (sends `agentSpeaking` and `clientSpeaking` messages) and `tokens-played` (sends `tokensPlayed` messages carrying the text just played over text-to-speech). When omitted, none of these messages are sent. Unrecognized values are accepted and ignored. (The TeXML `<ConversationRelay events="...">` attribute accepts the equivalent space-separated string, which is normalized to this array.).
+     *
+     * @param list<string> $events
+     */
+    public function withEvents(array $events): self
+    {
+        $self = clone $this;
+        $self['events'] = $events;
 
         return $self;
     }

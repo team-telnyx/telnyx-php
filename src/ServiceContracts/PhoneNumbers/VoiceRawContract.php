@@ -7,7 +7,7 @@ namespace Telnyx\ServiceContracts\PhoneNumbers;
 use Telnyx\Core\Contracts\BaseResponse;
 use Telnyx\Core\Exceptions\APIException;
 use Telnyx\DefaultFlatPagination;
-use Telnyx\PhoneNumbers\Actions\PhoneNumberWithVoiceSettings;
+use Telnyx\PhoneNumbers\Actions\NumbersPhoneNumberWithVoiceSettings;
 use Telnyx\PhoneNumbers\Voice\VoiceGetResponse;
 use Telnyx\PhoneNumbers\Voice\VoiceListParams;
 use Telnyx\PhoneNumbers\Voice\VoiceUpdateParams;
@@ -57,7 +57,7 @@ interface VoiceRawContract
      * @param array<string,mixed>|VoiceListParams $params
      * @param RequestOpts|null $requestOptions
      *
-     * @return BaseResponse<DefaultFlatPagination<PhoneNumberWithVoiceSettings>>
+     * @return BaseResponse<DefaultFlatPagination<NumbersPhoneNumberWithVoiceSettings>>
      *
      * @throws APIException
      */

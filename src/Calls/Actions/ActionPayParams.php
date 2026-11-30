@@ -4,11 +4,11 @@ declare(strict_types=1);
 
 namespace Telnyx\Calls\Actions;
 
-use Telnyx\Calls\Actions\ActionPayParams\Currency;
 use Telnyx\Calls\Actions\ActionPayParams\PaymentMethod;
 use Telnyx\Calls\Actions\ActionPayParams\Prompts;
 use Telnyx\Calls\Actions\ActionPayParams\TransactionType;
 use Telnyx\Calls\Actions\ActionPayParams\ValidCardType;
+use Telnyx\Calls\Actions\ActionPayParams\VoiceSettings;
 use Telnyx\Core\Attributes\Optional;
 use Telnyx\Core\Concerns\SdkModel;
 use Telnyx\Core\Concerns\SdkParams;
@@ -23,6 +23,7 @@ use Telnyx\Core\Contracts\BaseModel;
  *
  * - `call.payment.progress`
  * - `call.payment.completed`
+ * - `call.speak.failed` (only when a prompt cannot be played)
  *
  * **Test mode card numbers:** `4111111111111111` (Visa), `5555555555554444` (Mastercard), `378282246310005` (American Express), `6011111111111117` (Discover), `3065930009020004` (Diners Club), `3566002020360505` (JCB), `6200000000000005` (UnionPay), and `6771798021000008` (Maestro). Test-mode connectors reject other card numbers before contacting the configured processor. The UnionPay and Maestro numbers are accepted for processor testing, but Pay currently does not emit a card type for them.
  *
@@ -31,13 +32,14 @@ use Telnyx\Core\Contracts\BaseModel;
  * @phpstan-import-type PostalCodeVariants from \Telnyx\Calls\Actions\ActionPayParams\PostalCode
  * @phpstan-import-type PostalCodeShape from \Telnyx\Calls\Actions\ActionPayParams\PostalCode
  * @phpstan-import-type PromptsShape from \Telnyx\Calls\Actions\ActionPayParams\Prompts
+ * @phpstan-import-type VoiceSettingsShape from \Telnyx\Calls\Actions\ActionPayParams\VoiceSettings
  *
  * @phpstan-type ActionPayParamsShape = array{
  *   amount?: float|null,
  *   clientState?: string|null,
  *   commandID?: string|null,
  *   connectorName?: string|null,
- *   currency?: null|Currency|value-of<Currency>,
+ *   currency?: string|null,
  *   description?: string|null,
  *   interDigitTimeoutMillis?: int|null,
  *   language?: string|null,
@@ -54,6 +56,7 @@ use Telnyx\Core\Contracts\BaseModel;
  *   transactionType?: null|TransactionType|value-of<TransactionType>,
  *   validCardTypes?: list<ValidCardType|value-of<ValidCardType>>|null,
  *   voice?: string|null,
+ *   voiceSettings?: null|VoiceSettings|VoiceSettingsShape,
  * }
  */
 final class ActionPayParams implements BaseModel
@@ -87,11 +90,9 @@ final class ActionPayParams implements BaseModel
     public ?string $connectorName;
 
     /**
-     * Currency used for the transaction. Pay currently supports USD only.
-     *
-     * @var value-of<Currency>|null $currency
+     * ISO 4217 alphabetic currency code for the transaction, in upper or lower case. Pay accepts every code in ISO 4217 List One, including fund codes, except codes without a minor unit (precious metals, SDR, bond-market units, `XTS`, and `XXX`). Pay does not check whether the payment processor supports the currency; the processor rejects unsupported currencies.
      */
-    #[Optional(enum: Currency::class)]
+    #[Optional]
     public ?string $currency;
 
     /**
@@ -197,10 +198,16 @@ final class ActionPayParams implements BaseModel
     public ?array $validCardTypes;
 
     /**
-     * Voice used for payment prompts. Accepts `male`, `female`, or a provider voice in `<Provider>.<Model>.<VoiceId>` format, for example `AWS.Polly.Joanna` or `Telnyx.KokoroTTS.af`.
+     * Voice used for payment prompts. Accepts `male`, `female`, or a provider voice in `<Provider>.<Model>.<VoiceId>` format, for example `AWS.Polly.Joanna`, `Telnyx.KokoroTTS.af`, or `ElevenLabs.eleven_flash_v2_5.<voice_id>`. ElevenLabs voices, including cloned and library voices referenced by their ElevenLabs voice ID, require `voice_settings.api_key_ref`. The voice is used for every prompt in the Pay session, including custom `prompts`. Community TTS voices are not supported for Pay prompts.
      */
     #[Optional]
     public ?string $voice;
+
+    /**
+     * Provider credentials for the prompt `voice`. Pay uses only `api_key_ref` and ignores every other key. Required for ElevenLabs voices.
+     */
+    #[Optional('voice_settings')]
+    public ?VoiceSettings $voiceSettings;
 
     public function __construct()
     {
@@ -212,7 +219,6 @@ final class ActionPayParams implements BaseModel
      *
      * You must use named parameters to construct any parameters with a default value.
      *
-     * @param Currency|value-of<Currency>|null $currency
      * @param array<string,mixed>|null $metadata
      * @param array<string,mixed>|null $parameters
      * @param PaymentMethod|value-of<PaymentMethod>|null $paymentMethod
@@ -220,13 +226,14 @@ final class ActionPayParams implements BaseModel
      * @param Prompts|PromptsShape|null $prompts
      * @param TransactionType|value-of<TransactionType>|null $transactionType
      * @param list<ValidCardType|value-of<ValidCardType>>|null $validCardTypes
+     * @param VoiceSettings|VoiceSettingsShape|null $voiceSettings
      */
     public static function with(
         ?float $amount = null,
         ?string $clientState = null,
         ?string $commandID = null,
         ?string $connectorName = null,
-        Currency|string|null $currency = null,
+        ?string $currency = null,
         ?string $description = null,
         ?int $interDigitTimeoutMillis = null,
         ?string $language = null,
@@ -243,6 +250,7 @@ final class ActionPayParams implements BaseModel
         TransactionType|string|null $transactionType = null,
         ?array $validCardTypes = null,
         ?string $voice = null,
+        VoiceSettings|array|null $voiceSettings = null,
     ): self {
         $self = new self;
 
@@ -267,6 +275,7 @@ final class ActionPayParams implements BaseModel
         null !== $transactionType && $self['transactionType'] = $transactionType;
         null !== $validCardTypes && $self['validCardTypes'] = $validCardTypes;
         null !== $voice && $self['voice'] = $voice;
+        null !== $voiceSettings && $self['voiceSettings'] = $voiceSettings;
 
         return $self;
     }
@@ -316,11 +325,9 @@ final class ActionPayParams implements BaseModel
     }
 
     /**
-     * Currency used for the transaction. Pay currently supports USD only.
-     *
-     * @param Currency|value-of<Currency> $currency
+     * ISO 4217 alphabetic currency code for the transaction, in upper or lower case. Pay accepts every code in ISO 4217 List One, including fund codes, except codes without a minor unit (precious metals, SDR, bond-market units, `XTS`, and `XXX`). Pay does not check whether the payment processor supports the currency; the processor rejects unsupported currencies.
      */
-    public function withCurrency(Currency|string $currency): self
+    public function withCurrency(string $currency): self
     {
         $self = clone $this;
         $self['currency'] = $currency;
@@ -510,12 +517,25 @@ final class ActionPayParams implements BaseModel
     }
 
     /**
-     * Voice used for payment prompts. Accepts `male`, `female`, or a provider voice in `<Provider>.<Model>.<VoiceId>` format, for example `AWS.Polly.Joanna` or `Telnyx.KokoroTTS.af`.
+     * Voice used for payment prompts. Accepts `male`, `female`, or a provider voice in `<Provider>.<Model>.<VoiceId>` format, for example `AWS.Polly.Joanna`, `Telnyx.KokoroTTS.af`, or `ElevenLabs.eleven_flash_v2_5.<voice_id>`. ElevenLabs voices, including cloned and library voices referenced by their ElevenLabs voice ID, require `voice_settings.api_key_ref`. The voice is used for every prompt in the Pay session, including custom `prompts`. Community TTS voices are not supported for Pay prompts.
      */
     public function withVoice(string $voice): self
     {
         $self = clone $this;
         $self['voice'] = $voice;
+
+        return $self;
+    }
+
+    /**
+     * Provider credentials for the prompt `voice`. Pay uses only `api_key_ref` and ignores every other key. Required for ElevenLabs voices.
+     *
+     * @param VoiceSettings|VoiceSettingsShape $voiceSettings
+     */
+    public function withVoiceSettings(VoiceSettings|array $voiceSettings): self
+    {
+        $self = clone $this;
+        $self['voiceSettings'] = $voiceSettings;
 
         return $self;
     }

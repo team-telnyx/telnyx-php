@@ -48,7 +48,7 @@ final class CalendarConnectionUpdateParams implements BaseModel
     public ?string $autoJoinPolicy;
 
     /**
-     * Bot display name; null clears the override.
+     * Bot display name; null clears the override. Must contain at least one non-whitespace character.
      */
     #[Optional('bot_name', nullable: true)]
     public ?string $botName;
@@ -150,7 +150,7 @@ final class CalendarConnectionUpdateParams implements BaseModel
     }
 
     /**
-     * Bot display name; null clears the override.
+     * Bot display name; null clears the override. Must contain at least one non-whitespace character.
      */
     public function withBotName(?string $botName): self
     {

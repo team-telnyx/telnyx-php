@@ -8,6 +8,7 @@ use Telnyx\Core\Attributes\Optional;
 use Telnyx\Core\Concerns\SdkModel;
 use Telnyx\Core\Concerns\SdkParams;
 use Telnyx\Core\Contracts\BaseModel;
+use Telnyx\PhoneNumbers\Voice\VoiceUpdateParams\CallerIDNameLookupTier;
 use Telnyx\PhoneNumbers\Voice\VoiceUpdateParams\InboundCallScreening;
 use Telnyx\PhoneNumbers\Voice\VoiceUpdateParams\UsagePaymentMethod;
 
@@ -25,6 +26,7 @@ use Telnyx\PhoneNumbers\Voice\VoiceUpdateParams\UsagePaymentMethod;
  *   callForwarding?: null|CallForwarding|CallForwardingShape,
  *   callRecording?: null|CallRecording|CallRecordingShape,
  *   callerIDNameEnabled?: bool|null,
+ *   callerIDNameLookupTier?: null|CallerIDNameLookupTier|value-of<CallerIDNameLookupTier>,
  *   cnamListing?: null|CnamListing|CnamListingShape,
  *   inboundCallScreening?: null|InboundCallScreening|value-of<InboundCallScreening>,
  *   mediaFeatures?: null|MediaFeatures|MediaFeaturesShape,
@@ -52,10 +54,18 @@ final class VoiceUpdateParams implements BaseModel
     public ?CallRecording $callRecording;
 
     /**
-     * Controls whether the caller ID name is enabled for this phone number.
+     * Enables inbound caller name lookup for calls to this phone number. Turning lookup off retains the saved lookup tier.
      */
     #[Optional('caller_id_name_enabled')]
     public ?bool $callerIDNameEnabled;
+
+    /**
+     * The inbound caller name lookup tier. The initial tier is `standard`. This setting applies when `caller_id_name_enabled` is true. Omit this field to keep the saved tier.
+     *
+     * @var value-of<CallerIDNameLookupTier>|null $callerIDNameLookupTier
+     */
+    #[Optional('caller_id_name_lookup_tier', enum: CallerIDNameLookupTier::class)]
+    public ?string $callerIDNameLookupTier;
 
     /**
      * The CNAM listing settings for a phone number.
@@ -109,6 +119,7 @@ final class VoiceUpdateParams implements BaseModel
      *
      * @param CallForwarding|CallForwardingShape|null $callForwarding
      * @param CallRecording|CallRecordingShape|null $callRecording
+     * @param CallerIDNameLookupTier|value-of<CallerIDNameLookupTier>|null $callerIDNameLookupTier
      * @param CnamListing|CnamListingShape|null $cnamListing
      * @param InboundCallScreening|value-of<InboundCallScreening>|null $inboundCallScreening
      * @param MediaFeatures|MediaFeaturesShape|null $mediaFeatures
@@ -118,6 +129,7 @@ final class VoiceUpdateParams implements BaseModel
         CallForwarding|array|null $callForwarding = null,
         CallRecording|array|null $callRecording = null,
         ?bool $callerIDNameEnabled = null,
+        CallerIDNameLookupTier|string|null $callerIDNameLookupTier = null,
         CnamListing|array|null $cnamListing = null,
         InboundCallScreening|string|null $inboundCallScreening = null,
         MediaFeatures|array|null $mediaFeatures = null,
@@ -130,6 +142,7 @@ final class VoiceUpdateParams implements BaseModel
         null !== $callForwarding && $self['callForwarding'] = $callForwarding;
         null !== $callRecording && $self['callRecording'] = $callRecording;
         null !== $callerIDNameEnabled && $self['callerIDNameEnabled'] = $callerIDNameEnabled;
+        null !== $callerIDNameLookupTier && $self['callerIDNameLookupTier'] = $callerIDNameLookupTier;
         null !== $cnamListing && $self['cnamListing'] = $cnamListing;
         null !== $inboundCallScreening && $self['inboundCallScreening'] = $inboundCallScreening;
         null !== $mediaFeatures && $self['mediaFeatures'] = $mediaFeatures;
@@ -168,12 +181,26 @@ final class VoiceUpdateParams implements BaseModel
     }
 
     /**
-     * Controls whether the caller ID name is enabled for this phone number.
+     * Enables inbound caller name lookup for calls to this phone number. Turning lookup off retains the saved lookup tier.
      */
     public function withCallerIDNameEnabled(bool $callerIDNameEnabled): self
     {
         $self = clone $this;
         $self['callerIDNameEnabled'] = $callerIDNameEnabled;
+
+        return $self;
+    }
+
+    /**
+     * The inbound caller name lookup tier. The initial tier is `standard`. This setting applies when `caller_id_name_enabled` is true. Omit this field to keep the saved tier.
+     *
+     * @param CallerIDNameLookupTier|value-of<CallerIDNameLookupTier> $callerIDNameLookupTier
+     */
+    public function withCallerIDNameLookupTier(
+        CallerIDNameLookupTier|string $callerIDNameLookupTier
+    ): self {
+        $self = clone $this;
+        $self['callerIDNameLookupTier'] = $callerIDNameLookupTier;
 
         return $self;
     }

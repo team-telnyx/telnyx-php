@@ -118,6 +118,7 @@ final class CredentialConnectionsTest extends TestCase
             ],
             sipUriCallingPreference: 'disabled',
             tags: ['tag1', 'tag2'],
+            transferCallerID: 'from-transferee',
             webhookAPIVersion: '1',
             webhookEventFailoverURL: 'https://failover.example.com',
             webhookEventURL: 'https://example.com',

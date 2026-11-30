@@ -14,6 +14,7 @@ use Telnyx\CredentialConnections\ConnectionNoiseSuppression;
 use Telnyx\CredentialConnections\ConnectionRtcpSettings;
 use Telnyx\CredentialConnections\CredentialConnection;
 use Telnyx\CredentialConnections\CredentialConnectionCreateParams\SipUriCallingPreference;
+use Telnyx\CredentialConnections\CredentialConnectionCreateParams\TransferCallerID;
 use Telnyx\CredentialConnections\CredentialConnectionCreateParams\WebhookAPIVersion;
 use Telnyx\CredentialConnections\CredentialConnectionDeleteResponse;
 use Telnyx\CredentialConnections\CredentialConnectionGetResponse;
@@ -89,6 +90,7 @@ final class CredentialConnectionsService implements CredentialConnectionsContrac
      * @param ConnectionRtcpSettings|ConnectionRtcpSettingsShape $rtcpSettings
      * @param SipUriCallingPreference|value-of<SipUriCallingPreference> $sipUriCallingPreference This feature enables inbound SIP URI calls to your Credential Auth Connection. If enabled for all (unrestricted) then anyone who calls the SIP URI <your-username>@telnyx.com will be connected to your Connection. You can also choose to allow only calls that are originated on any Connections under your account (internal).
      * @param list<string> $tags tags associated with the connection
+     * @param TransferCallerID|value-of<TransferCallerID> $transferCallerID Selects the caller ID presented to the destination of a SIP REFER transfer: from-transferee uses the number of the party being transferred, from-transferor the number of the party initiating the transfer. Optional; defaults to from-transferee when omitted on creation. Only from-transferee and from-transferor are accepted; null and other values are rejected. This API provisions the preference; dialplan behavior is implemented separately.
      * @param WebhookAPIVersion|value-of<WebhookAPIVersion> $webhookAPIVersion Determines which webhook format will be used, Telnyx API v1, v2 or texml. Note - texml can only be set when the outbound object parameter call_parking_enabled is included and set to true.
      * @param string|Omitted|null $webhookEventFailoverURL The failover URL where webhooks related to this connection will be sent if sending to the primary URL fails. Must include a scheme, such as 'https'.
      * @param string $webhookEventURL The URL where webhooks related to this connection will be sent. Must include a scheme, such as 'https'.
@@ -120,6 +122,7 @@ final class CredentialConnectionsService implements CredentialConnectionsContrac
         ConnectionRtcpSettings|array|null $rtcpSettings = null,
         SipUriCallingPreference|string|null $sipUriCallingPreference = null,
         ?array $tags = null,
+        TransferCallerID|string $transferCallerID = 'from-transferee',
         WebhookAPIVersion|string $webhookAPIVersion = '1',
         string|Omitted|null $webhookEventFailoverURL = Omitted::VALUE,
         ?string $webhookEventURL = null,
@@ -150,6 +153,7 @@ final class CredentialConnectionsService implements CredentialConnectionsContrac
                 'rtcpSettings' => $rtcpSettings ?? Omitted::VALUE,
                 'sipUriCallingPreference' => $sipUriCallingPreference ?? Omitted::VALUE,
                 'tags' => $tags ?? Omitted::VALUE,
+                'transferCallerID' => $transferCallerID,
                 'webhookAPIVersion' => $webhookAPIVersion,
                 'webhookEventFailoverURL' => $webhookEventFailoverURL,
                 'webhookEventURL' => $webhookEventURL ?? Omitted::VALUE,
@@ -212,6 +216,7 @@ final class CredentialConnectionsService implements CredentialConnectionsContrac
      * @param ConnectionRtcpSettings|ConnectionRtcpSettingsShape $rtcpSettings
      * @param \Telnyx\CredentialConnections\CredentialConnectionUpdateParams\SipUriCallingPreference|value-of<\Telnyx\CredentialConnections\CredentialConnectionUpdateParams\SipUriCallingPreference> $sipUriCallingPreference This feature enables inbound SIP URI calls to your Credential Auth Connection. If enabled for all (unrestricted) then anyone who calls the SIP URI <your-username>@telnyx.com will be connected to your Connection. You can also choose to allow only calls that are originated on any Connections under your account (internal).
      * @param list<string> $tags tags associated with the connection
+     * @param \Telnyx\CredentialConnections\CredentialConnectionUpdateParams\TransferCallerID|value-of<\Telnyx\CredentialConnections\CredentialConnectionUpdateParams\TransferCallerID> $transferCallerID Selects the caller ID presented to the destination of a SIP REFER transfer: from-transferee uses the number of the party being transferred, from-transferor the number of the party initiating the transfer. Optional; omitting this field preserves the saved value. Only from-transferee and from-transferor are accepted; null and other values are rejected. This API provisions the preference; dialplan behavior is implemented separately.
      * @param string $userName The user name to be used as part of the credentials. Must be 4-32 characters long and alphanumeric values only (no spaces or special characters).
      * @param \Telnyx\CredentialConnections\CredentialConnectionUpdateParams\WebhookAPIVersion|value-of<\Telnyx\CredentialConnections\CredentialConnectionUpdateParams\WebhookAPIVersion> $webhookAPIVersion determines which webhook format will be used, Telnyx API v1 or v2
      * @param string|Omitted|null $webhookEventFailoverURL The failover URL where webhooks related to this connection will be sent if sending to the primary URL fails. Must include a scheme, such as 'https'.
@@ -245,6 +250,7 @@ final class CredentialConnectionsService implements CredentialConnectionsContrac
         ConnectionRtcpSettings|array|null $rtcpSettings = null,
         \Telnyx\CredentialConnections\CredentialConnectionUpdateParams\SipUriCallingPreference|string|null $sipUriCallingPreference = null,
         ?array $tags = null,
+        \Telnyx\CredentialConnections\CredentialConnectionUpdateParams\TransferCallerID|string $transferCallerID = 'from-transferee',
         ?string $userName = null,
         \Telnyx\CredentialConnections\CredentialConnectionUpdateParams\WebhookAPIVersion|string $webhookAPIVersion = '1',
         string|Omitted|null $webhookEventFailoverURL = Omitted::VALUE,
@@ -276,6 +282,7 @@ final class CredentialConnectionsService implements CredentialConnectionsContrac
                 'rtcpSettings' => $rtcpSettings ?? Omitted::VALUE,
                 'sipUriCallingPreference' => $sipUriCallingPreference ?? Omitted::VALUE,
                 'tags' => $tags ?? Omitted::VALUE,
+                'transferCallerID' => $transferCallerID,
                 'userName' => $userName ?? Omitted::VALUE,
                 'webhookAPIVersion' => $webhookAPIVersion,
                 'webhookEventFailoverURL' => $webhookEventFailoverURL,

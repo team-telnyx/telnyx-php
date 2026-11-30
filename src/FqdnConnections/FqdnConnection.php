@@ -16,6 +16,7 @@ use Telnyx\CredentialConnections\ConnectionNoiseSuppression;
 use Telnyx\CredentialConnections\ConnectionRtcpSettings;
 use Telnyx\CredentialConnections\DtmfType;
 use Telnyx\CredentialConnections\EncryptedMedia;
+use Telnyx\FqdnConnections\FqdnConnection\TransferCallerID;
 
 /**
  * @phpstan-import-type InboundFqdnShape from \Telnyx\FqdnConnections\InboundFqdn
@@ -57,6 +58,7 @@ use Telnyx\CredentialConnections\EncryptedMedia;
  *   sendNormalizedTimestamps?: bool|null,
  *   tags?: list<string>|null,
  *   thirdPartyControlEnabled?: bool|null,
+ *   transferCallerID?: null|TransferCallerID|value-of<TransferCallerID>,
  *   transportProtocol?: null|TransportProtocol|value-of<TransportProtocol>,
  *   txtName?: string|null,
  *   txtTtl?: int|null,
@@ -268,6 +270,14 @@ final class FqdnConnection implements BaseModel
     public ?bool $thirdPartyControlEnabled;
 
     /**
+     * Selects the caller ID presented to the destination of a SIP REFER transfer: from-transferee uses the number of the party being transferred, from-transferor the number of the party initiating the transfer. Defaults to from-transferee and returns the saved value. Only from-transferee and from-transferor are accepted; null and other values are rejected. This API provisions the preference; dialplan behavior is implemented separately.
+     *
+     * @var value-of<TransferCallerID>|null $transferCallerID
+     */
+    #[Optional('transfer_caller_id', enum: TransferCallerID::class)]
+    public ?string $transferCallerID;
+
+    /**
      * One of UDP, TLS, or TCP. Applies only to connections with IP authentication or FQDN authentication.
      *
      * @var value-of<TransportProtocol>|null $transportProtocol
@@ -365,6 +375,7 @@ final class FqdnConnection implements BaseModel
      * @param OutboundFqdn|OutboundFqdnShape|null $outbound
      * @param ConnectionRtcpSettings|ConnectionRtcpSettingsShape|null $rtcpSettings
      * @param list<string>|null $tags
+     * @param TransferCallerID|value-of<TransferCallerID>|null $transferCallerID
      * @param TransportProtocol|value-of<TransportProtocol>|null $transportProtocol
      * @param WebhookAPIVersion|value-of<WebhookAPIVersion>|null $webhookAPIVersion
      */
@@ -403,6 +414,7 @@ final class FqdnConnection implements BaseModel
         ?bool $sendNormalizedTimestamps = null,
         ?array $tags = null,
         ?bool $thirdPartyControlEnabled = null,
+        TransferCallerID|string|null $transferCallerID = null,
         TransportProtocol|string|null $transportProtocol = null,
         ?string $txtName = null,
         ?int $txtTtl = null,
@@ -447,6 +459,7 @@ final class FqdnConnection implements BaseModel
         null !== $sendNormalizedTimestamps && $self['sendNormalizedTimestamps'] = $sendNormalizedTimestamps;
         null !== $tags && $self['tags'] = $tags;
         null !== $thirdPartyControlEnabled && $self['thirdPartyControlEnabled'] = $thirdPartyControlEnabled;
+        null !== $transferCallerID && $self['transferCallerID'] = $transferCallerID;
         null !== $transportProtocol && $self['transportProtocol'] = $transportProtocol;
         null !== $txtName && $self['txtName'] = $txtName;
         null !== $txtTtl && $self['txtTtl'] = $txtTtl;
@@ -838,6 +851,20 @@ final class FqdnConnection implements BaseModel
     ): self {
         $self = clone $this;
         $self['thirdPartyControlEnabled'] = $thirdPartyControlEnabled;
+
+        return $self;
+    }
+
+    /**
+     * Selects the caller ID presented to the destination of a SIP REFER transfer: from-transferee uses the number of the party being transferred, from-transferor the number of the party initiating the transfer. Defaults to from-transferee and returns the saved value. Only from-transferee and from-transferor are accepted; null and other values are rejected. This API provisions the preference; dialplan behavior is implemented separately.
+     *
+     * @param TransferCallerID|value-of<TransferCallerID> $transferCallerID
+     */
+    public function withTransferCallerID(
+        TransferCallerID|string $transferCallerID
+    ): self {
+        $self = clone $this;
+        $self['transferCallerID'] = $transferCallerID;
 
         return $self;
     }

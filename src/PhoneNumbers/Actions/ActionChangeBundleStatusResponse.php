@@ -9,10 +9,10 @@ use Telnyx\Core\Concerns\SdkModel;
 use Telnyx\Core\Contracts\BaseModel;
 
 /**
- * @phpstan-import-type PhoneNumberWithVoiceSettingsShape from \Telnyx\PhoneNumbers\Actions\PhoneNumberWithVoiceSettings
+ * @phpstan-import-type NumbersPhoneNumberWithVoiceSettingsShape from \Telnyx\PhoneNumbers\Actions\NumbersPhoneNumberWithVoiceSettings
  *
  * @phpstan-type ActionChangeBundleStatusResponseShape = array{
- *   data?: null|PhoneNumberWithVoiceSettings|PhoneNumberWithVoiceSettingsShape
+ *   data?: null|NumbersPhoneNumberWithVoiceSettings|NumbersPhoneNumberWithVoiceSettingsShape,
  * }
  */
 final class ActionChangeBundleStatusResponse implements BaseModel
@@ -21,7 +21,7 @@ final class ActionChangeBundleStatusResponse implements BaseModel
     use SdkModel;
 
     #[Optional]
-    public ?PhoneNumberWithVoiceSettings $data;
+    public ?NumbersPhoneNumberWithVoiceSettings $data;
 
     public function __construct()
     {
@@ -33,10 +33,10 @@ final class ActionChangeBundleStatusResponse implements BaseModel
      *
      * You must use named parameters to construct any parameters with a default value.
      *
-     * @param PhoneNumberWithVoiceSettings|PhoneNumberWithVoiceSettingsShape|null $data
+     * @param NumbersPhoneNumberWithVoiceSettings|NumbersPhoneNumberWithVoiceSettingsShape|null $data
      */
     public static function with(
-        PhoneNumberWithVoiceSettings|array|null $data = null
+        NumbersPhoneNumberWithVoiceSettings|array|null $data = null
     ): self {
         $self = new self;
 
@@ -46,10 +46,11 @@ final class ActionChangeBundleStatusResponse implements BaseModel
     }
 
     /**
-     * @param PhoneNumberWithVoiceSettings|PhoneNumberWithVoiceSettingsShape $data
+     * @param NumbersPhoneNumberWithVoiceSettings|NumbersPhoneNumberWithVoiceSettingsShape $data
      */
-    public function withData(PhoneNumberWithVoiceSettings|array $data): self
-    {
+    public function withData(
+        NumbersPhoneNumberWithVoiceSettings|array $data
+    ): self {
         $self = clone $this;
         $self['data'] = $data;
 

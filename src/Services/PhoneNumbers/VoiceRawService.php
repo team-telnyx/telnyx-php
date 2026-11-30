@@ -9,7 +9,7 @@ use Telnyx\Core\Contracts\BaseResponse;
 use Telnyx\Core\Exceptions\APIException;
 use Telnyx\Core\Util;
 use Telnyx\DefaultFlatPagination;
-use Telnyx\PhoneNumbers\Actions\PhoneNumberWithVoiceSettings;
+use Telnyx\PhoneNumbers\Actions\NumbersPhoneNumberWithVoiceSettings;
 use Telnyx\PhoneNumbers\Voice\CallForwarding;
 use Telnyx\PhoneNumbers\Voice\CallRecording;
 use Telnyx\PhoneNumbers\Voice\CnamListing;
@@ -19,6 +19,7 @@ use Telnyx\PhoneNumbers\Voice\VoiceListParams;
 use Telnyx\PhoneNumbers\Voice\VoiceListParams\Filter;
 use Telnyx\PhoneNumbers\Voice\VoiceListParams\Sort;
 use Telnyx\PhoneNumbers\Voice\VoiceUpdateParams;
+use Telnyx\PhoneNumbers\Voice\VoiceUpdateParams\CallerIDNameLookupTier;
 use Telnyx\PhoneNumbers\Voice\VoiceUpdateParams\InboundCallScreening;
 use Telnyx\PhoneNumbers\Voice\VoiceUpdateParams\UsagePaymentMethod;
 use Telnyx\PhoneNumbers\Voice\VoiceUpdateResponse;
@@ -78,6 +79,7 @@ final class VoiceRawService implements VoiceRawContract
      *   callForwarding?: CallForwarding|CallForwardingShape,
      *   callRecording?: CallRecording|CallRecordingShape,
      *   callerIDNameEnabled?: bool,
+     *   callerIDNameLookupTier?: CallerIDNameLookupTier|value-of<CallerIDNameLookupTier>,
      *   cnamListing?: CnamListing|CnamListingShape,
      *   inboundCallScreening?: InboundCallScreening|value-of<InboundCallScreening>,
      *   mediaFeatures?: MediaFeatures|MediaFeaturesShape,
@@ -124,7 +126,7 @@ final class VoiceRawService implements VoiceRawContract
      * }|VoiceListParams $params
      * @param RequestOpts|null $requestOptions
      *
-     * @return BaseResponse<DefaultFlatPagination<PhoneNumberWithVoiceSettings>>
+     * @return BaseResponse<DefaultFlatPagination<NumbersPhoneNumberWithVoiceSettings>>
      *
      * @throws APIException
      */
@@ -146,7 +148,7 @@ final class VoiceRawService implements VoiceRawContract
                 ['pageNumber' => 'page[number]', 'pageSize' => 'page[size]']
             ),
             options: $options,
-            convert: PhoneNumberWithVoiceSettings::class,
+            convert: NumbersPhoneNumberWithVoiceSettings::class,
             page: DefaultFlatPagination::class,
         );
     }

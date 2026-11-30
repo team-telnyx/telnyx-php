@@ -9,12 +9,17 @@ use Telnyx\Core\Attributes\Required;
 use Telnyx\Core\Concerns\SdkModel;
 use Telnyx\Core\Contracts\BaseModel;
 use Telnyx\MeetingSessions\MeetingSession\Config\DeepfakeDetection;
+use Telnyx\MeetingSessions\MeetingSession\Config\RecordingRetention\DeleteAt;
+use Telnyx\MeetingSessions\MeetingSession\Config\RecordingRetention\Hours;
+use Telnyx\MeetingSessions\MeetingSession\Config\RecordingScreenshareParticipants;
 use Telnyx\MeetingSessions\MeetingSession\Config\RecordingView;
 use Telnyx\MeetingSessions\MeetingSessionLeavePolicy;
 
 /**
+ * @phpstan-import-type RecordingRetentionVariants from \Telnyx\MeetingSessions\MeetingSession\Config\RecordingRetention
  * @phpstan-import-type DeepfakeDetectionShape from \Telnyx\MeetingSessions\MeetingSession\Config\DeepfakeDetection
  * @phpstan-import-type MeetingSessionLeavePolicyShape from \Telnyx\MeetingSessions\MeetingSessionLeavePolicy
+ * @phpstan-import-type RecordingRetentionShape from \Telnyx\MeetingSessions\MeetingSession\Config\RecordingRetention
  *
  * @phpstan-type ConfigShape = array{
  *   bargeIn: bool,
@@ -25,6 +30,8 @@ use Telnyx\MeetingSessions\MeetingSessionLeavePolicy;
  *   voice: string|null,
  *   leavePolicy?: null|MeetingSessionLeavePolicy|MeetingSessionLeavePolicyShape,
  *   recording?: bool|null,
+ *   recordingRetention?: RecordingRetentionShape|null,
+ *   recordingScreenshareParticipants?: null|RecordingScreenshareParticipants|value-of<RecordingScreenshareParticipants>,
  *   recordingView?: null|RecordingView|value-of<RecordingView>,
  * }
  */
@@ -76,10 +83,29 @@ final class Config implements BaseModel
     public ?MeetingSessionLeavePolicy $leavePolicy;
 
     /**
-     * Recording intent set at creation for Google Meet and Teams. Distinct from the top-level recording field, which reports current activity.
+     * Recording intent set at creation. Distinct from the top-level recording field, which reports current activity.
      */
     #[Optional]
     public ?bool $recording;
+
+    /**
+     * Automatic recording deletion policy set at creation. A days value is returned as hours.
+     *
+     * @var RecordingRetentionVariants|null $recordingRetention
+     */
+    #[Optional('recording_retention')]
+    public Hours|DeleteAt|null $recordingRetention;
+
+    /**
+     * Non-default placement of participant video while a screen is shared. Omitted for the default overlap behavior.
+     *
+     * @var value-of<RecordingScreenshareParticipants>|null $recordingScreenshareParticipants
+     */
+    #[Optional(
+        'recording_screenshare_participants',
+        enum: RecordingScreenshareParticipants::class,
+    )]
+    public ?string $recordingScreenshareParticipants;
 
     /**
      * Non-default recording layout. Omitted for the default speaker_view layout.
@@ -128,6 +154,8 @@ final class Config implements BaseModel
      *
      * @param DeepfakeDetection|DeepfakeDetectionShape $deepfakeDetection
      * @param MeetingSessionLeavePolicy|MeetingSessionLeavePolicyShape|null $leavePolicy
+     * @param RecordingRetentionShape|null $recordingRetention
+     * @param RecordingScreenshareParticipants|value-of<RecordingScreenshareParticipants>|null $recordingScreenshareParticipants
      * @param RecordingView|value-of<RecordingView>|null $recordingView
      */
     public static function with(
@@ -139,6 +167,8 @@ final class Config implements BaseModel
         ?string $voice,
         MeetingSessionLeavePolicy|array|null $leavePolicy = null,
         ?bool $recording = null,
+        Hours|array|DeleteAt|null $recordingRetention = null,
+        RecordingScreenshareParticipants|string|null $recordingScreenshareParticipants = null,
         RecordingView|string|null $recordingView = null,
     ): self {
         $self = new self;
@@ -152,6 +182,8 @@ final class Config implements BaseModel
 
         null !== $leavePolicy && $self['leavePolicy'] = $leavePolicy;
         null !== $recording && $self['recording'] = $recording;
+        null !== $recordingRetention && $self['recordingRetention'] = $recordingRetention;
+        null !== $recordingScreenshareParticipants && $self['recordingScreenshareParticipants'] = $recordingScreenshareParticipants;
         null !== $recordingView && $self['recordingView'] = $recordingView;
 
         return $self;
@@ -241,12 +273,40 @@ final class Config implements BaseModel
     }
 
     /**
-     * Recording intent set at creation for Google Meet and Teams. Distinct from the top-level recording field, which reports current activity.
+     * Recording intent set at creation. Distinct from the top-level recording field, which reports current activity.
      */
     public function withRecording(bool $recording): self
     {
         $self = clone $this;
         $self['recording'] = $recording;
+
+        return $self;
+    }
+
+    /**
+     * Automatic recording deletion policy set at creation. A days value is returned as hours.
+     *
+     * @param RecordingRetentionShape $recordingRetention
+     */
+    public function withRecordingRetention(
+        Hours|array|DeleteAt $recordingRetention
+    ): self {
+        $self = clone $this;
+        $self['recordingRetention'] = $recordingRetention;
+
+        return $self;
+    }
+
+    /**
+     * Non-default placement of participant video while a screen is shared. Omitted for the default overlap behavior.
+     *
+     * @param RecordingScreenshareParticipants|value-of<RecordingScreenshareParticipants> $recordingScreenshareParticipants
+     */
+    public function withRecordingScreenshareParticipants(
+        RecordingScreenshareParticipants|string $recordingScreenshareParticipants
+    ): self {
+        $self = clone $this;
+        $self['recordingScreenshareParticipants'] = $recordingScreenshareParticipants;
 
         return $self;
     }

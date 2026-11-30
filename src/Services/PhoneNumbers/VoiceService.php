@@ -8,7 +8,7 @@ use Telnyx\Client;
 use Telnyx\Core\Exceptions\APIException;
 use Telnyx\Core\Omitted;
 use Telnyx\DefaultFlatPagination;
-use Telnyx\PhoneNumbers\Actions\PhoneNumberWithVoiceSettings;
+use Telnyx\PhoneNumbers\Actions\NumbersPhoneNumberWithVoiceSettings;
 use Telnyx\PhoneNumbers\Voice\CallForwarding;
 use Telnyx\PhoneNumbers\Voice\CallRecording;
 use Telnyx\PhoneNumbers\Voice\CnamListing;
@@ -16,6 +16,7 @@ use Telnyx\PhoneNumbers\Voice\MediaFeatures;
 use Telnyx\PhoneNumbers\Voice\VoiceGetResponse;
 use Telnyx\PhoneNumbers\Voice\VoiceListParams\Filter;
 use Telnyx\PhoneNumbers\Voice\VoiceListParams\Sort;
+use Telnyx\PhoneNumbers\Voice\VoiceUpdateParams\CallerIDNameLookupTier;
 use Telnyx\PhoneNumbers\Voice\VoiceUpdateParams\InboundCallScreening;
 use Telnyx\PhoneNumbers\Voice\VoiceUpdateParams\UsagePaymentMethod;
 use Telnyx\PhoneNumbers\Voice\VoiceUpdateResponse;
@@ -75,7 +76,8 @@ final class VoiceService implements VoiceContract
      * @param string $id identifies the resource
      * @param CallForwarding|CallForwardingShape $callForwarding the call forwarding settings for a phone number
      * @param CallRecording|CallRecordingShape $callRecording the call recording settings for a phone number
-     * @param bool $callerIDNameEnabled controls whether the caller ID name is enabled for this phone number
+     * @param bool $callerIDNameEnabled Enables inbound caller name lookup for calls to this phone number. Turning lookup off retains the saved lookup tier.
+     * @param CallerIDNameLookupTier|value-of<CallerIDNameLookupTier> $callerIDNameLookupTier The inbound caller name lookup tier. The initial tier is `standard`. This setting applies when `caller_id_name_enabled` is true. Omit this field to keep the saved tier.
      * @param CnamListing|CnamListingShape $cnamListing the CNAM listing settings for a phone number
      * @param InboundCallScreening|value-of<InboundCallScreening> $inboundCallScreening The inbound_call_screening setting is a phone number configuration option variable that allows users to configure their settings to block or flag fraudulent calls. It can be set to disabled, reject_calls, or flag_calls. This feature has an additional per-number monthly cost associated with it.
      * @param MediaFeatures|MediaFeaturesShape $mediaFeatures the media features settings for a phone number
@@ -91,6 +93,7 @@ final class VoiceService implements VoiceContract
         CallForwarding|array|null $callForwarding = null,
         CallRecording|array|null $callRecording = null,
         bool $callerIDNameEnabled = false,
+        CallerIDNameLookupTier|string|null $callerIDNameLookupTier = null,
         CnamListing|array|null $cnamListing = null,
         InboundCallScreening|string $inboundCallScreening = 'disabled',
         MediaFeatures|array|null $mediaFeatures = null,
@@ -104,6 +107,7 @@ final class VoiceService implements VoiceContract
                 'callForwarding' => $callForwarding ?? Omitted::VALUE,
                 'callRecording' => $callRecording ?? Omitted::VALUE,
                 'callerIDNameEnabled' => $callerIDNameEnabled,
+                'callerIDNameLookupTier' => $callerIDNameLookupTier ?? Omitted::VALUE,
                 'cnamListing' => $cnamListing ?? Omitted::VALUE,
                 'inboundCallScreening' => $inboundCallScreening,
                 'mediaFeatures' => $mediaFeatures ?? Omitted::VALUE,
@@ -129,7 +133,7 @@ final class VoiceService implements VoiceContract
      * @param Sort|value-of<Sort> $sort Specifies the sort order for results. If not given, results are sorted by created_at in descending order.
      * @param RequestOpts|null $requestOptions
      *
-     * @return DefaultFlatPagination<PhoneNumberWithVoiceSettings>
+     * @return DefaultFlatPagination<NumbersPhoneNumberWithVoiceSettings>
      *
      * @throws APIException
      */

@@ -14,7 +14,7 @@ use Telnyx\RequestOptions;
 use Telnyx\ServiceContracts\AI\Typesafe\V1RawContract;
 
 /**
- * Beta API for evaluating shared context with typed questions and structured answers using Flash or Pro.
+ * API for evaluating shared context with typed questions and structured answers using Flash or Pro.
  *
  * @phpstan-import-type QuestionShape from \Telnyx\AI\Typesafe\V1\V1SystemoneParams\Question
  * @phpstan-import-type StateShape from \Telnyx\AI\Typesafe\V1\V1SystemoneParams\State
@@ -31,7 +31,7 @@ final class V1RawService implements V1RawContract
     /**
      * @api
      *
-     * **Beta API.** Choose telnyx/decision-flash for the lowest cost and latency, or telnyx/decision-pro for decisions that require long context, including inputs beyond Jev’s 32k per-decision limit. Omitted model defaults to telnyx/decision-flash.
+     * Choose telnyx/decision-flash for the lowest cost and latency, or telnyx/decision-pro for decisions that require long context, including inputs beyond Jev’s 32k per-decision limit. Omitted model defaults to telnyx/decision-flash.
      *
      * Evaluate shared context using named choice, noul (yes/no), and score questions. Returns TypeSafe System One-compatible answer shapes, the selected public model alias, and token usage. See the [decision model guide](https://developers.telnyx.com/docs/inference/decision-models) for examples and compatibility limits.
      *

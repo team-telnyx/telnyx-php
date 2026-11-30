@@ -110,7 +110,7 @@ final class ModelMetadata implements BaseModel
     public ?string $baseModel;
 
     /**
-     * Whether the model is in beta. New Telnyx-hosted models launch with `beta: true`; the label is removed once the model is established.
+     * Whether the model is in preview. New Telnyx-hosted models launch in preview; the label is removed once the model is established.
      */
     #[Optional]
     public ?bool $beta;
@@ -122,7 +122,7 @@ final class ModelMetadata implements BaseModel
     public ?string $description;
 
     /**
-     * Whether the model can be used as a base for a fine-tuning job via `POST /v2/ai/fine_tuning/jobs`.
+     * Whether the model can be used as a base for fine-tuning. Fine-tuning jobs are no longer served by the Telnyx API.
      */
     #[Optional('is_fine_tunable')]
     public ?bool $isFineTunable;
@@ -404,7 +404,7 @@ final class ModelMetadata implements BaseModel
     }
 
     /**
-     * Whether the model is in beta. New Telnyx-hosted models launch with `beta: true`; the label is removed once the model is established.
+     * Whether the model is in preview. New Telnyx-hosted models launch in preview; the label is removed once the model is established.
      */
     public function withBeta(bool $beta): self
     {
@@ -426,7 +426,7 @@ final class ModelMetadata implements BaseModel
     }
 
     /**
-     * Whether the model can be used as a base for a fine-tuning job via `POST /v2/ai/fine_tuning/jobs`.
+     * Whether the model can be used as a base for fine-tuning. Fine-tuning jobs are no longer served by the Telnyx API.
      */
     public function withIsFineTunable(bool $isFineTunable): self
     {

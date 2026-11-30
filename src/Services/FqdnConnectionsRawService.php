@@ -18,6 +18,7 @@ use Telnyx\CredentialConnections\EncryptedMedia;
 use Telnyx\DefaultFlatPagination;
 use Telnyx\FqdnConnections\FqdnConnection;
 use Telnyx\FqdnConnections\FqdnConnectionCreateParams;
+use Telnyx\FqdnConnections\FqdnConnectionCreateParams\TransferCallerID;
 use Telnyx\FqdnConnections\FqdnConnectionDeleteResponse;
 use Telnyx\FqdnConnections\FqdnConnectionGetResponse;
 use Telnyx\FqdnConnections\FqdnConnectionListParams;
@@ -78,6 +79,7 @@ final class FqdnConnectionsRawService implements FqdnConnectionsRawContract
      *   outbound?: OutboundFqdn|OutboundFqdnShape,
      *   rtcpSettings?: ConnectionRtcpSettings|ConnectionRtcpSettingsShape,
      *   tags?: list<string>,
+     *   transferCallerID?: TransferCallerID|value-of<TransferCallerID>,
      *   transportProtocol?: TransportProtocol|value-of<TransportProtocol>,
      *   webhookAPIVersion?: WebhookAPIVersion|value-of<WebhookAPIVersion>,
      *   webhookEventFailoverURL?: string|null,
@@ -161,6 +163,7 @@ final class FqdnConnectionsRawService implements FqdnConnectionsRawContract
      *   outbound?: OutboundFqdn|OutboundFqdnShape,
      *   rtcpSettings?: ConnectionRtcpSettings|ConnectionRtcpSettingsShape,
      *   tags?: list<string>,
+     *   transferCallerID?: FqdnConnectionUpdateParams\TransferCallerID|value-of<FqdnConnectionUpdateParams\TransferCallerID>,
      *   transportProtocol?: TransportProtocol|value-of<TransportProtocol>,
      *   webhookAPIVersion?: WebhookAPIVersion|value-of<WebhookAPIVersion>,
      *   webhookEventFailoverURL?: string|null,

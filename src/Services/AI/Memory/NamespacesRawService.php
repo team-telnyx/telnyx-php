@@ -29,7 +29,7 @@ final class NamespacesRawService implements NamespacesRawContract
     /**
      * @api
      *
-     * Create a namespace. An organization can have at most five, `default` among them — a sixth returns `403`.
+     * Create a namespace. An organization can have at most three, `default` among them — a fourth returns `403`.
      *
      * @param array{name: string}|NamespaceCreateParams $params
      * @param RequestOpts|null $requestOptions

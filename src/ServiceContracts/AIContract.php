@@ -5,6 +5,8 @@ declare(strict_types=1);
 namespace Telnyx\ServiceContracts;
 
 use Telnyx\AI\AIGetConversationHistoriesResponse;
+use Telnyx\AI\AIGetSandboxAccessResponse;
+use Telnyx\AI\AIGetSandboxGPUTypesResponse;
 use Telnyx\AI\AIRetrieveConversationHistoriesParams\Region;
 use Telnyx\AI\AISummarizeResponse;
 use Telnyx\Core\Exceptions\APIException;
@@ -54,6 +56,32 @@ interface AIContract
         Region|string|null $region = null,
         RequestOptions|array|null $requestOptions = null,
     ): DefaultFlatPagination;
+
+    /**
+     * @api
+     *
+     * @param RequestOpts|null $requestOptions
+     *
+     * @throws APIException
+     */
+    public function retrieveSandboxAccess(
+        RequestOptions|array|null $requestOptions = null
+    ): AIGetSandboxAccessResponse;
+
+    /**
+     * @api
+     *
+     * @param int $pageNumber page number (1-based)
+     * @param int $pageSize number of items per page (max 100)
+     * @param RequestOpts|null $requestOptions
+     *
+     * @throws APIException
+     */
+    public function retrieveSandboxGPUTypes(
+        int $pageNumber = 1,
+        int $pageSize = 20,
+        RequestOptions|array|null $requestOptions = null,
+    ): AIGetSandboxGPUTypesResponse;
 
     /**
      * @api

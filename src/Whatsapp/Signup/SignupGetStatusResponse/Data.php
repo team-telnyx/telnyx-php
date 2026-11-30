@@ -16,6 +16,7 @@ use Telnyx\Whatsapp\Signup\SignupGetStatusResponse\Data\Status;
  *   createdAt?: \DateTimeInterface|null,
  *   customerID?: string|null,
  *   errors?: list<string>|null,
+ *   hostedSignupID?: string|null,
  *   recordType?: null|RecordType|value-of<RecordType>,
  *   sessionID?: string|null,
  *   state?: null|State|value-of<State>,
@@ -46,6 +47,12 @@ final class Data implements BaseModel
      */
     #[Optional(list: 'string')]
     public ?array $errors;
+
+    /**
+     * ID of the hosted signup URL that produced the session. Omitted for sessions not started from a hosted signup URL.
+     */
+    #[Optional('hosted_signup_id')]
+    public ?string $hostedSignupID;
 
     /** @var value-of<RecordType>|null $recordType */
     #[Optional('record_type', enum: RecordType::class)]
@@ -107,6 +114,7 @@ final class Data implements BaseModel
         ?\DateTimeInterface $createdAt = null,
         ?string $customerID = null,
         ?array $errors = null,
+        ?string $hostedSignupID = null,
         RecordType|string|null $recordType = null,
         ?string $sessionID = null,
         State|string|null $state = null,
@@ -120,6 +128,7 @@ final class Data implements BaseModel
         null !== $createdAt && $self['createdAt'] = $createdAt;
         null !== $customerID && $self['customerID'] = $customerID;
         null !== $errors && $self['errors'] = $errors;
+        null !== $hostedSignupID && $self['hostedSignupID'] = $hostedSignupID;
         null !== $recordType && $self['recordType'] = $recordType;
         null !== $sessionID && $self['sessionID'] = $sessionID;
         null !== $state && $self['state'] = $state;
@@ -159,6 +168,17 @@ final class Data implements BaseModel
     {
         $self = clone $this;
         $self['errors'] = $errors;
+
+        return $self;
+    }
+
+    /**
+     * ID of the hosted signup URL that produced the session. Omitted for sessions not started from a hosted signup URL.
+     */
+    public function withHostedSignupID(string $hostedSignupID): self
+    {
+        $self = clone $this;
+        $self['hostedSignupID'] = $hostedSignupID;
 
         return $self;
     }

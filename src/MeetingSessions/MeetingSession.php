@@ -16,6 +16,7 @@ use Telnyx\MeetingSessions\MeetingSession\AvatarState;
 use Telnyx\MeetingSessions\MeetingSession\Config;
 use Telnyx\MeetingSessions\MeetingSession\Platform;
 use Telnyx\MeetingSessions\MeetingSession\Status;
+use Telnyx\MeetingSessions\MeetingSession\TitleSource;
 
 /**
  * Represents a meeting session. Core serializer fields are required; platform-specific fields are optional. Nullable fields use null when absent. No actor, provider-bot, idempotency, routing, key, or internal fields are exposed.
@@ -52,6 +53,9 @@ use Telnyx\MeetingSessions\MeetingSession\Status;
  *   webhookURL: string|null,
  *   recordingExport?: null|MeetingSessionRecordingExport|MeetingSessionRecordingExportShape,
  *   remoteStateObservedAt?: \DateTimeInterface|null,
+ *   title?: string|null,
+ *   titleSource?: null|TitleSource|value-of<TitleSource>,
+ *   transcriptDeletedAt?: \DateTimeInterface|null,
  * }
  */
 final class MeetingSession implements BaseModel
@@ -225,6 +229,26 @@ final class MeetingSession implements BaseModel
     public ?\DateTimeInterface $remoteStateObservedAt;
 
     /**
+     * Meeting title, or null when none is known. A title read from the meeting is stored shortly after the bot joins, so it can be null on earlier reads.
+     */
+    #[Optional(nullable: true)]
+    public ?string $title;
+
+    /**
+     * Where `title` came from. `calendar` is the title of the calendar event the session was scheduled from. `meeting` is the title the meeting showed the bot after it joined, which can be a generic platform title. Null when `title` is null.
+     *
+     * @var value-of<TitleSource>|null $titleSource
+     */
+    #[Optional('title_source', enum: TitleSource::class, nullable: true)]
+    public ?string $titleSource;
+
+    /**
+     * When the transcript was deleted with DELETE /meeting_sessions/{id}/transcript. Present only after the transcript has been deleted.
+     */
+    #[Optional('transcript_deleted_at')]
+    public ?\DateTimeInterface $transcriptDeletedAt;
+
+    /**
      * `new MeetingSession()` is missing required properties by the API.
      *
      * To enforce required parameters use
@@ -304,6 +328,7 @@ final class MeetingSession implements BaseModel
      * @param Platform|value-of<Platform> $platform
      * @param Status|value-of<Status> $status
      * @param Omitted|MeetingSessionRecordingExport|MeetingSessionRecordingExportShape|null $recordingExport
+     * @param Omitted|TitleSource|value-of<TitleSource>|null $titleSource
      */
     public static function with(
         string $id,
@@ -330,7 +355,10 @@ final class MeetingSession implements BaseModel
         \DateTimeInterface $updatedAt,
         ?string $webhookURL,
         Omitted|MeetingSessionRecordingExport|array|null $recordingExport = Omitted::VALUE,
+        string|Omitted|null $title = Omitted::VALUE,
+        Omitted|TitleSource|string|null $titleSource = Omitted::VALUE,
         ?\DateTimeInterface $remoteStateObservedAt = null,
+        ?\DateTimeInterface $transcriptDeletedAt = null,
     ): self {
         $self = new self;
 
@@ -360,6 +388,9 @@ final class MeetingSession implements BaseModel
 
         Omitted::VALUE !== $recordingExport && $self['recordingExport'] = $recordingExport;
         null !== $remoteStateObservedAt && $self['remoteStateObservedAt'] = $remoteStateObservedAt;
+        Omitted::VALUE !== $title && $self['title'] = $title;
+        Omitted::VALUE !== $titleSource && $self['titleSource'] = $titleSource;
+        null !== $transcriptDeletedAt && $self['transcriptDeletedAt'] = $transcriptDeletedAt;
 
         return $self;
     }
@@ -670,6 +701,42 @@ final class MeetingSession implements BaseModel
     ): self {
         $self = clone $this;
         $self['remoteStateObservedAt'] = $remoteStateObservedAt;
+
+        return $self;
+    }
+
+    /**
+     * Meeting title, or null when none is known. A title read from the meeting is stored shortly after the bot joins, so it can be null on earlier reads.
+     */
+    public function withTitle(?string $title): self
+    {
+        $self = clone $this;
+        $self['title'] = $title;
+
+        return $self;
+    }
+
+    /**
+     * Where `title` came from. `calendar` is the title of the calendar event the session was scheduled from. `meeting` is the title the meeting showed the bot after it joined, which can be a generic platform title. Null when `title` is null.
+     *
+     * @param TitleSource|value-of<TitleSource>|null $titleSource
+     */
+    public function withTitleSource(TitleSource|string|null $titleSource): self
+    {
+        $self = clone $this;
+        $self['titleSource'] = $titleSource;
+
+        return $self;
+    }
+
+    /**
+     * When the transcript was deleted with DELETE /meeting_sessions/{id}/transcript. Present only after the transcript has been deleted.
+     */
+    public function withTranscriptDeletedAt(
+        \DateTimeInterface $transcriptDeletedAt
+    ): self {
+        $self = clone $this;
+        $self['transcriptDeletedAt'] = $transcriptDeletedAt;
 
         return $self;
     }

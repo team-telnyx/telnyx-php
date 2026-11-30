@@ -21,6 +21,7 @@ interface SignupContract
      * @param \DateTimeInterface $filterCreatedAtGte Return sessions created at or after this time (RFC 3339)
      * @param \DateTimeInterface $filterCreatedAtLte Return sessions created at or before this time (RFC 3339)
      * @param string $filterCustomerID Filter by the tech provider customer reference
+     * @param string $filterHostedSignupID Filter by the hosted signup ID that produced the session
      * @param string $filterWabaID Filter by Meta WABA ID
      * @param RequestOpts|null $requestOptions
      *
@@ -32,6 +33,7 @@ interface SignupContract
         ?\DateTimeInterface $filterCreatedAtGte = null,
         ?\DateTimeInterface $filterCreatedAtLte = null,
         ?string $filterCustomerID = null,
+        ?string $filterHostedSignupID = null,
         ?string $filterWabaID = null,
         ?int $pageNumber = null,
         ?int $pageSize = null,

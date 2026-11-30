@@ -173,6 +173,8 @@ Methods:
 Methods:
 
 - <code title="get /ai/conversation_histories">$client->ai-><a href="./src/Services/AIService.php">retrieveConversationHistories</a>(...$params)</code>
+- <code title="get /ai/sandbox-access">$client->ai-><a href="./src/Services/AIService.php">retrieveSandboxAccess</a>()</code>
+- <code title="get /ai/sandbox-gpu-types">$client->ai-><a href="./src/Services/AIService.php">retrieveSandboxGPUTypes</a>(...$params)</code>
 - <code title="post /ai/summarize">$client->ai-><a href="./src/Services/AIService.php">summarize</a>(...$params)</code>
 
 ## Assistants
@@ -393,17 +395,6 @@ Methods:
 - <code title="get /ai/embeddings/buckets/{bucket_name}">$client->ai->embeddings->buckets-><a href="./src/Services/AI/Embeddings/BucketsService.php">retrieve</a>(...$params)</code>
 - <code title="get /ai/embeddings/buckets">$client->ai->embeddings->buckets-><a href="./src/Services/AI/Embeddings/BucketsService.php">list</a>()</code>
 - <code title="delete /ai/embeddings/buckets/{bucket_name}">$client->ai->embeddings->buckets-><a href="./src/Services/AI/Embeddings/BucketsService.php">delete</a>(...$params)</code>
-
-## FineTuning
-
-### Jobs
-
-Methods:
-
-- <code title="post /ai/fine_tuning/jobs">$client->ai->fineTuning->jobs-><a href="./src/Services/AI/FineTuning/JobsService.php">create</a>(...$params)</code>
-- <code title="get /ai/fine_tuning/jobs/{job_id}">$client->ai->fineTuning->jobs-><a href="./src/Services/AI/FineTuning/JobsService.php">retrieve</a>(...$params)</code>
-- <code title="get /ai/fine_tuning/jobs">$client->ai->fineTuning->jobs-><a href="./src/Services/AI/FineTuning/JobsService.php">list</a>()</code>
-- <code title="post /ai/fine_tuning/jobs/{job_id}/cancel">$client->ai->fineTuning->jobs-><a href="./src/Services/AI/FineTuning/JobsService.php">cancel</a>(...$params)</code>
 
 ## Integrations
 
@@ -690,6 +681,48 @@ Methods:
 - <code title="get /ai/tests/test_framework/v1/scenarios/scenario-agent-progress">$client->ai->tests->testFramework->v1->scenarios-><a href="./src/Services/AI/Tests/TestFramework/V1/ScenariosService.php">retrieveScenarioAgentProgress</a>(...$params)</code>
 - <code title="post /ai/tests/test_framework/v1/scenarios/run_scenarios">$client->ai->tests->testFramework->v1->scenarios-><a href="./src/Services/AI/Tests/TestFramework/V1/ScenariosService.php">runScenarios</a>(...$params)</code>
 - <code title="post /ai/tests/test_framework/v1/scenarios/scenario-agent">$client->ai->tests->testFramework->v1->scenarios-><a href="./src/Services/AI/Tests/TestFramework/V1/ScenariosService.php">scenarioAgent</a>(...$params)</code>
+
+## Sandboxes
+
+Methods:
+
+- <code title="post /ai/sandboxes">$client->ai->sandboxes-><a href="./src/Services/AI/SandboxesService.php">create</a>(...$params)</code>
+- <code title="get /ai/sandboxes/{sandbox_id}">$client->ai->sandboxes-><a href="./src/Services/AI/SandboxesService.php">retrieve</a>(...$params)</code>
+- <code title="patch /ai/sandboxes/{sandbox_id}">$client->ai->sandboxes-><a href="./src/Services/AI/SandboxesService.php">update</a>(...$params)</code>
+- <code title="get /ai/sandboxes">$client->ai->sandboxes-><a href="./src/Services/AI/SandboxesService.php">list</a>(...$params)</code>
+- <code title="get /ai/sandboxes/{sandbox_id}/logs">$client->ai->sandboxes-><a href="./src/Services/AI/SandboxesService.php">retrieveLogs</a>(...$params)</code>
+- <code title="get /ai/sandboxes/{sandbox_id}/metrics">$client->ai->sandboxes-><a href="./src/Services/AI/SandboxesService.php">retrieveMetrics</a>(...$params)</code>
+- <code title="get /ai/sandboxes/{sandbox_id}/wait">$client->ai->sandboxes-><a href="./src/Services/AI/SandboxesService.php">retrieveWait</a>(...$params)</code>
+- <code title="post /ai/sandboxes/{sandbox_id}/terminate">$client->ai->sandboxes-><a href="./src/Services/AI/SandboxesService.php">terminate</a>(...$params)</code>
+
+### Execs
+
+Methods:
+
+- <code title="post /ai/sandboxes/{sandbox_id}/execs">$client->ai->sandboxes->execs-><a href="./src/Services/AI/Sandboxes/ExecsService.php">create</a>(...$params)</code>
+- <code title="get /ai/sandboxes/{sandbox_id}/execs/{exec_id}">$client->ai->sandboxes->execs-><a href="./src/Services/AI/Sandboxes/ExecsService.php">retrieve</a>(...$params)</code>
+- <code title="get /ai/sandboxes/{sandbox_id}/execs">$client->ai->sandboxes->execs-><a href="./src/Services/AI/Sandboxes/ExecsService.php">list</a>(...$params)</code>
+- <code title="post /ai/sandboxes/{sandbox_id}/execs/{exec_id}/kill">$client->ai->sandboxes->execs-><a href="./src/Services/AI/Sandboxes/ExecsService.php">kill</a>(...$params)</code>
+
+#### Stdin
+
+Methods:
+
+- <code title="post /ai/sandboxes/{sandbox_id}/execs/{exec_id}/stdin/close">$client->ai->sandboxes->execs->stdin-><a href="./src/Services/AI/Sandboxes/Execs/StdinService.php">close</a>(...$params)</code>
+
+### Files
+
+Methods:
+
+- <code title="put /ai/sandboxes/{sandbox_id}/files">$client->ai->sandboxes->files-><a href="./src/Services/AI/Sandboxes/FilesService.php">create</a>(...$params)</code>
+- <code title="get /ai/sandboxes/{sandbox_id}/files">$client->ai->sandboxes->files-><a href="./src/Services/AI/Sandboxes/FilesService.php">list</a>(...$params)</code>
+- <code title="delete /ai/sandboxes/{sandbox_id}/files">$client->ai->sandboxes->files-><a href="./src/Services/AI/Sandboxes/FilesService.php">deleteAll</a>(...$params)</code>
+
+### Stdin
+
+Methods:
+
+- <code title="post /ai/sandboxes/{sandbox_id}/stdin/close">$client->ai->sandboxes->stdin-><a href="./src/Services/AI/Sandboxes/StdinService.php">close</a>(...$params)</code>
 
 # AuditEvents
 
@@ -1554,7 +1587,7 @@ Methods:
 
 Methods:
 
-- <code title="post /v2/payment/stored_payment_transactions">$client->payment-><a href="./src/Services/PaymentService.php">createStoredPaymentTransaction</a>(...$params)</code>
+- <code title="post /payment/stored_payment_transactions">$client->payment-><a href="./src/Services/PaymentService.php">createStoredPaymentTransaction</a>(...$params)</code>
 
 ## AutoRechargePrefs
 
@@ -2556,9 +2589,9 @@ Methods:
 
 Methods:
 
-- <code title="get /v2/mobile_phone_numbers/{id}">$client->mobilePhoneNumbers-><a href="./src/Services/MobilePhoneNumbersService.php">retrieve</a>(...$params)</code>
-- <code title="patch /v2/mobile_phone_numbers/{id}">$client->mobilePhoneNumbers-><a href="./src/Services/MobilePhoneNumbersService.php">update</a>(...$params)</code>
-- <code title="get /v2/mobile_phone_numbers">$client->mobilePhoneNumbers-><a href="./src/Services/MobilePhoneNumbersService.php">list</a>(...$params)</code>
+- <code title="get /mobile_phone_numbers/{id}">$client->mobilePhoneNumbers-><a href="./src/Services/MobilePhoneNumbersService.php">retrieve</a>(...$params)</code>
+- <code title="patch /mobile_phone_numbers/{id}">$client->mobilePhoneNumbers-><a href="./src/Services/MobilePhoneNumbersService.php">update</a>(...$params)</code>
+- <code title="get /mobile_phone_numbers">$client->mobilePhoneNumbers-><a href="./src/Services/MobilePhoneNumbersService.php">list</a>(...$params)</code>
 
 ## Messaging
 
@@ -2571,11 +2604,11 @@ Methods:
 
 Methods:
 
-- <code title="post /v2/mobile_voice_connections">$client->mobileVoiceConnections-><a href="./src/Services/MobileVoiceConnectionsService.php">create</a>(...$params)</code>
-- <code title="get /v2/mobile_voice_connections/{id}">$client->mobileVoiceConnections-><a href="./src/Services/MobileVoiceConnectionsService.php">retrieve</a>(...$params)</code>
-- <code title="patch /v2/mobile_voice_connections/{id}">$client->mobileVoiceConnections-><a href="./src/Services/MobileVoiceConnectionsService.php">update</a>(...$params)</code>
-- <code title="get /v2/mobile_voice_connections">$client->mobileVoiceConnections-><a href="./src/Services/MobileVoiceConnectionsService.php">list</a>(...$params)</code>
-- <code title="delete /v2/mobile_voice_connections/{id}">$client->mobileVoiceConnections-><a href="./src/Services/MobileVoiceConnectionsService.php">delete</a>(...$params)</code>
+- <code title="post /mobile_voice_connections">$client->mobileVoiceConnections-><a href="./src/Services/MobileVoiceConnectionsService.php">create</a>(...$params)</code>
+- <code title="get /mobile_voice_connections/{id}">$client->mobileVoiceConnections-><a href="./src/Services/MobileVoiceConnectionsService.php">retrieve</a>(...$params)</code>
+- <code title="patch /mobile_voice_connections/{id}">$client->mobileVoiceConnections-><a href="./src/Services/MobileVoiceConnectionsService.php">update</a>(...$params)</code>
+- <code title="get /mobile_voice_connections">$client->mobileVoiceConnections-><a href="./src/Services/MobileVoiceConnectionsService.php">list</a>(...$params)</code>
+- <code title="delete /mobile_voice_connections/{id}">$client->mobileVoiceConnections-><a href="./src/Services/MobileVoiceConnectionsService.php">delete</a>(...$params)</code>
 
 # Messaging10dlc
 
@@ -3304,7 +3337,9 @@ Methods:
 - <code title="get /meeting_sessions">$client->meetingSessions-><a href="./src/Services/MeetingSessionsService.php">list</a>(...$params)</code>
 - <code title="delete /meeting_sessions/{id}">$client->meetingSessions-><a href="./src/Services/MeetingSessionsService.php">delete</a>(...$params)</code>
 - <code title="delete /meeting_sessions/{id}/recording_media">$client->meetingSessions-><a href="./src/Services/MeetingSessionsService.php">deleteRecordingMedia</a>(...$params)</code>
+- <code title="delete /meeting_sessions/{id}/transcript">$client->meetingSessions-><a href="./src/Services/MeetingSessionsService.php">deleteTranscript</a>(...$params)</code>
 - <code title="get /meeting_sessions/{id}/events">$client->meetingSessions-><a href="./src/Services/MeetingSessionsService.php">retrieveEvents</a>(...$params)</code>
+- <code title="get /meeting_sessions/{id}/meeting">$client->meetingSessions-><a href="./src/Services/MeetingSessionsService.php">retrieveMeeting</a>(...$params)</code>
 - <code title="get /meeting_sessions/{id}/recordings">$client->meetingSessions-><a href="./src/Services/MeetingSessionsService.php">retrieveRecordings</a>(...$params)</code>
 - <code title="get /meeting_sessions/{id}/transcript">$client->meetingSessions-><a href="./src/Services/MeetingSessionsService.php">retrieveTranscript</a>(...$params)</code>
 
@@ -3652,3 +3687,133 @@ Methods:
 Methods:
 
 - <code title="get /meeting_bot/calendar/oauth_callback">$client->meetingBot->calendar-><a href="./src/Services/MeetingBot/CalendarService.php">retrieveOAuthCallback</a>(...$params)</code>
+
+# DNSServers
+
+Methods:
+
+- <code title="post /dns_servers">$client->dnsServers-><a href="./src/Services/DNSServersService.php">create</a>(...$params)</code>
+- <code title="get /dns_servers/{id}">$client->dnsServers-><a href="./src/Services/DNSServersService.php">retrieve</a>(...$params)</code>
+- <code title="patch /dns_servers/{id}">$client->dnsServers-><a href="./src/Services/DNSServersService.php">update</a>(...$params)</code>
+- <code title="get /dns_servers">$client->dnsServers-><a href="./src/Services/DNSServersService.php">list</a>(...$params)</code>
+- <code title="delete /dns_servers/{id}">$client->dnsServers-><a href="./src/Services/DNSServersService.php">delete</a>(...$params)</code>
+
+# Iam
+
+Methods:
+
+- <code title="post /iam/explain">$client->iam-><a href="./src/Services/IamService.php">explain</a>(...$params)</code>
+- <code title="get /iam/access_logs">$client->iam-><a href="./src/Services/IamService.php">retrieveAccessLogs</a>(...$params)</code>
+- <code title="post /iam/simulate">$client->iam-><a href="./src/Services/IamService.php">simulate</a>(...$params)</code>
+
+## Actions
+
+Methods:
+
+- <code title="get /iam/actions/{id}">$client->iam->actions-><a href="./src/Services/Iam/ActionsService.php">retrieve</a>(...$params)</code>
+- <code title="get /iam/actions">$client->iam->actions-><a href="./src/Services/Iam/ActionsService.php">list</a>(...$params)</code>
+
+## APIKeys
+
+Methods:
+
+- <code title="get /iam/api_keys">$client->iam->apiKeys-><a href="./src/Services/Iam/APIKeysService.php">list</a>(...$params)</code>
+- <code title="delete /iam/api_keys/{id}">$client->iam->apiKeys-><a href="./src/Services/Iam/APIKeysService.php">delete</a>(...$params)</code>
+
+### Actions
+
+Methods:
+
+- <code title="post /iam/api_keys/{id}/actions/activate">$client->iam->apiKeys->actions-><a href="./src/Services/Iam/APIKeys/ActionsService.php">activate</a>(...$params)</code>
+- <code title="post /iam/api_keys/{id}/actions/deactivate">$client->iam->apiKeys->actions-><a href="./src/Services/Iam/APIKeys/ActionsService.php">deactivate</a>(...$params)</code>
+
+### Scopes
+
+Methods:
+
+- <code title="post /iam/api_keys/{id}/scopes">$client->iam->apiKeys->scopes-><a href="./src/Services/Iam/APIKeys/ScopesService.php">create</a>(...$params)</code>
+- <code title="put /iam/api_keys/{id}/scopes/{scope_id}">$client->iam->apiKeys->scopes-><a href="./src/Services/Iam/APIKeys/ScopesService.php">update</a>(...$params)</code>
+- <code title="get /iam/api_keys/{id}/scopes">$client->iam->apiKeys->scopes-><a href="./src/Services/Iam/APIKeys/ScopesService.php">list</a>(...$params)</code>
+- <code title="delete /iam/api_keys/{id}/scopes/{scope_id}">$client->iam->apiKeys->scopes-><a href="./src/Services/Iam/APIKeys/ScopesService.php">delete</a>(...$params)</code>
+
+## Grants
+
+Methods:
+
+- <code title="post /iam/grants">$client->iam->grants-><a href="./src/Services/Iam/GrantsService.php">create</a>(...$params)</code>
+- <code title="get /iam/grants">$client->iam->grants-><a href="./src/Services/Iam/GrantsService.php">list</a>(...$params)</code>
+- <code title="delete /iam/grants/{id}">$client->iam->grants-><a href="./src/Services/Iam/GrantsService.php">delete</a>(...$params)</code>
+
+## Roles
+
+Methods:
+
+- <code title="post /iam/roles">$client->iam->roles-><a href="./src/Services/Iam/RolesService.php">create</a>(...$params)</code>
+- <code title="get /iam/roles/{id}">$client->iam->roles-><a href="./src/Services/Iam/RolesService.php">retrieve</a>(...$params)</code>
+- <code title="patch /iam/roles/{id}">$client->iam->roles-><a href="./src/Services/Iam/RolesService.php">update</a>(...$params)</code>
+- <code title="get /iam/roles">$client->iam->roles-><a href="./src/Services/Iam/RolesService.php">list</a>(...$params)</code>
+- <code title="delete /iam/roles/{id}">$client->iam->roles-><a href="./src/Services/Iam/RolesService.php">delete</a>(...$params)</code>
+
+### Statements
+
+Methods:
+
+- <code title="post /iam/roles/{role_id}/statements">$client->iam->roles->statements-><a href="./src/Services/Iam/Roles/StatementsService.php">create</a>(...$params)</code>
+- <code title="put /iam/roles/{role_id}/statements/{statement_id}">$client->iam->roles->statements-><a href="./src/Services/Iam/Roles/StatementsService.php">update</a>(...$params)</code>
+- <code title="get /iam/roles/{role_id}/statements">$client->iam->roles->statements-><a href="./src/Services/Iam/Roles/StatementsService.php">list</a>(...$params)</code>
+- <code title="delete /iam/roles/{role_id}/statements/{statement_id}">$client->iam->roles->statements-><a href="./src/Services/Iam/Roles/StatementsService.php">delete</a>(...$params)</code>
+
+## ServiceAccounts
+
+Methods:
+
+- <code title="post /iam/service_accounts">$client->iam->serviceAccounts-><a href="./src/Services/Iam/ServiceAccountsService.php">create</a>(...$params)</code>
+- <code title="get /iam/service_accounts/{id}">$client->iam->serviceAccounts-><a href="./src/Services/Iam/ServiceAccountsService.php">retrieve</a>(...$params)</code>
+- <code title="patch /iam/service_accounts/{id}">$client->iam->serviceAccounts-><a href="./src/Services/Iam/ServiceAccountsService.php">update</a>(...$params)</code>
+- <code title="get /iam/service_accounts">$client->iam->serviceAccounts-><a href="./src/Services/Iam/ServiceAccountsService.php">list</a>(...$params)</code>
+- <code title="delete /iam/service_accounts/{id}">$client->iam->serviceAccounts-><a href="./src/Services/Iam/ServiceAccountsService.php">delete</a>(...$params)</code>
+
+### Actions
+
+Methods:
+
+- <code title="post /iam/service_accounts/{id}/actions/disable">$client->iam->serviceAccounts->actions-><a href="./src/Services/Iam/ServiceAccounts/ActionsService.php">disable</a>(...$params)</code>
+- <code title="post /iam/service_accounts/{id}/actions/enable">$client->iam->serviceAccounts->actions-><a href="./src/Services/Iam/ServiceAccounts/ActionsService.php">enable</a>(...$params)</code>
+
+### Tokens
+
+Methods:
+
+- <code title="post /iam/service_accounts/{id}/tokens">$client->iam->serviceAccounts->tokens-><a href="./src/Services/Iam/ServiceAccounts/TokensService.php">create</a>(...$params)</code>
+- <code title="get /iam/service_accounts/{id}/tokens/{token_id}">$client->iam->serviceAccounts->tokens-><a href="./src/Services/Iam/ServiceAccounts/TokensService.php">retrieve</a>(...$params)</code>
+- <code title="patch /iam/service_accounts/{id}/tokens/{token_id}">$client->iam->serviceAccounts->tokens-><a href="./src/Services/Iam/ServiceAccounts/TokensService.php">update</a>(...$params)</code>
+- <code title="get /iam/service_accounts/{id}/tokens">$client->iam->serviceAccounts->tokens-><a href="./src/Services/Iam/ServiceAccounts/TokensService.php">list</a>(...$params)</code>
+- <code title="delete /iam/service_accounts/{id}/tokens/{token_id}">$client->iam->serviceAccounts->tokens-><a href="./src/Services/Iam/ServiceAccounts/TokensService.php">delete</a>(...$params)</code>
+
+#### Actions
+
+Methods:
+
+- <code title="post /iam/service_accounts/{id}/tokens/{token_id}/actions/activate">$client->iam->serviceAccounts->tokens->actions-><a href="./src/Services/Iam/ServiceAccounts/Tokens/ActionsService.php">activate</a>(...$params)</code>
+- <code title="post /iam/service_accounts/{id}/tokens/{token_id}/actions/deactivate">$client->iam->serviceAccounts->tokens->actions-><a href="./src/Services/Iam/ServiceAccounts/Tokens/ActionsService.php">deactivate</a>(...$params)</code>
+
+## Settings
+
+Methods:
+
+- <code title="get /iam/settings">$client->iam->settings-><a href="./src/Services/Iam/SettingsService.php">list</a>()</code>
+- <code title="patch /iam/settings">$client->iam->settings-><a href="./src/Services/Iam/SettingsService.php">patchAll</a>(...$params)</code>
+
+# SttIntegrations
+
+Methods:
+
+- <code title="post /stt_integrations">$client->sttIntegrations-><a href="./src/Services/SttIntegrationsService.php">create</a>(...$params)</code>
+- <code title="get /stt_integrations/{id}">$client->sttIntegrations-><a href="./src/Services/SttIntegrationsService.php">retrieve</a>(...$params)</code>
+- <code title="patch /stt_integrations/{id}">$client->sttIntegrations-><a href="./src/Services/SttIntegrationsService.php">update</a>(...$params)</code>
+- <code title="get /stt_integrations">$client->sttIntegrations-><a href="./src/Services/SttIntegrationsService.php">list</a>(...$params)</code>
+- <code title="delete /stt_integrations/{id}">$client->sttIntegrations-><a href="./src/Services/SttIntegrationsService.php">delete</a>(...$params)</code>
+- <code title="post /stt_integrations/{id}/disable">$client->sttIntegrations-><a href="./src/Services/SttIntegrationsService.php">disable</a>(...$params)</code>
+- <code title="post /stt_integrations/{id}/enable">$client->sttIntegrations-><a href="./src/Services/SttIntegrationsService.php">enable</a>(...$params)</code>
+- <code title="put /stt_integrations/{id}">$client->sttIntegrations-><a href="./src/Services/SttIntegrationsService.php">replace</a>(...$params)</code>
+- <code title="get /stt_integrations/discoverable">$client->sttIntegrations-><a href="./src/Services/SttIntegrationsService.php">retrieveDiscoverable</a>(...$params)</code>

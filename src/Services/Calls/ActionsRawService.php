@@ -13,6 +13,7 @@ use Telnyx\Calls\Actions\ActionAnswerParams\PreferredCodecs;
 use Telnyx\Calls\Actions\ActionAnswerParams\Record;
 use Telnyx\Calls\Actions\ActionAnswerParams\RecordChannels;
 use Telnyx\Calls\Actions\ActionAnswerParams\RecordFormat;
+use Telnyx\Calls\Actions\ActionAnswerParams\RecordRedaction;
 use Telnyx\Calls\Actions\ActionAnswerParams\RecordTrack;
 use Telnyx\Calls\Actions\ActionAnswerParams\RecordTrim;
 use Telnyx\Calls\Actions\ActionAnswerParams\StreamTrack;
@@ -47,11 +48,11 @@ use Telnyx\Calls\Actions\ActionLeaveQueueResponse;
 use Telnyx\Calls\Actions\ActionPauseRecordingParams;
 use Telnyx\Calls\Actions\ActionPauseRecordingResponse;
 use Telnyx\Calls\Actions\ActionPayParams;
-use Telnyx\Calls\Actions\ActionPayParams\Currency;
 use Telnyx\Calls\Actions\ActionPayParams\PaymentMethod;
 use Telnyx\Calls\Actions\ActionPayParams\Prompts;
 use Telnyx\Calls\Actions\ActionPayParams\TransactionType;
 use Telnyx\Calls\Actions\ActionPayParams\ValidCardType;
+use Telnyx\Calls\Actions\ActionPayParams\VoiceSettings;
 use Telnyx\Calls\Actions\ActionPayResponse;
 use Telnyx\Calls\Actions\ActionReferParams;
 use Telnyx\Calls\Actions\ActionReferResponse;
@@ -88,6 +89,7 @@ use Telnyx\Calls\Actions\ActionStartRecordingParams;
 use Telnyx\Calls\Actions\ActionStartRecordingParams\Channels;
 use Telnyx\Calls\Actions\ActionStartRecordingParams\Format;
 use Telnyx\Calls\Actions\ActionStartRecordingParams\RecordingTrack;
+use Telnyx\Calls\Actions\ActionStartRecordingParams\Redaction;
 use Telnyx\Calls\Actions\ActionStartRecordingParams\TranscriptionLanguage;
 use Telnyx\Calls\Actions\ActionStartRecordingParams\Trim;
 use Telnyx\Calls\Actions\ActionStartRecordingResponse;
@@ -173,14 +175,15 @@ use Telnyx\ServiceContracts\Calls\ActionsRawContract;
  * @phpstan-import-type VoiceSettingsShape from \Telnyx\Calls\Actions\ActionGatherUsingSpeakParams\VoiceSettings as VoiceSettingsShape1
  * @phpstan-import-type PostalCodeShape from \Telnyx\Calls\Actions\ActionPayParams\PostalCode
  * @phpstan-import-type PromptsShape from \Telnyx\Calls\Actions\ActionPayParams\Prompts
- * @phpstan-import-type VoiceSettingsShape from \Telnyx\Calls\Actions\ActionSpeakParams\VoiceSettings as VoiceSettingsShape2
+ * @phpstan-import-type VoiceSettingsShape from \Telnyx\Calls\Actions\ActionPayParams\VoiceSettings as VoiceSettingsShape2
+ * @phpstan-import-type VoiceSettingsShape from \Telnyx\Calls\Actions\ActionSpeakParams\VoiceSettings as VoiceSettingsShape3
  * @phpstan-import-type MessageHistoryShape from \Telnyx\Calls\Actions\ActionStartAIAssistantParams\MessageHistory as MessageHistoryShape1
  * @phpstan-import-type AssistantShape from \Telnyx\Calls\Actions\ActionStartConversationRelayParams\Assistant as AssistantShape1
  * @phpstan-import-type ConversationRelaySettingsShape from \Telnyx\Calls\Actions\ActionStartConversationRelayParams\ConversationRelaySettings
  * @phpstan-import-type ConversationRelayInterruptionSettingsShape from \Telnyx\Calls\ConversationRelayInterruptionSettings
  * @phpstan-import-type ConversationRelayLanguageShape from \Telnyx\Calls\ConversationRelayLanguage
  * @phpstan-import-type ConversationRelayTranscriptionEngineConfigShape from \Telnyx\Calls\Actions\ConversationRelayTranscriptionEngineConfig
- * @phpstan-import-type VoiceSettingsShape from \Telnyx\Calls\Actions\ActionStartConversationRelayParams\VoiceSettings as VoiceSettingsShape3
+ * @phpstan-import-type VoiceSettingsShape from \Telnyx\Calls\Actions\ActionStartConversationRelayParams\VoiceSettings as VoiceSettingsShape4
  * @phpstan-import-type NoiseSuppressionEngineConfigShape from \Telnyx\Calls\Actions\ActionStartNoiseSuppressionParams\NoiseSuppressionEngineConfig
  * @phpstan-import-type CustomParameterShape from \Telnyx\Calls\Actions\ActionStartStreamingParams\CustomParameter
  * @phpstan-import-type DialogflowConfigShape from \Telnyx\Calls\DialogflowConfig
@@ -274,12 +277,14 @@ final class ActionsRawService implements ActionsRawContract
      *   conversationRelayConfig?: ConversationRelayEmbeddedConfig|ConversationRelayEmbeddedConfigShape,
      *   customHeaders?: list<CustomSipHeader|CustomSipHeaderShape>,
      *   deepfakeDetection?: DeepfakeDetection|DeepfakeDetectionShape,
+     *   enableReconnect?: bool,
      *   preferredCodecs?: PreferredCodecs|value-of<PreferredCodecs>,
      *   record?: Record|value-of<Record>,
      *   recordChannels?: RecordChannels|value-of<RecordChannels>,
      *   recordCustomFileName?: string,
      *   recordFormat?: RecordFormat|value-of<RecordFormat>,
      *   recordMaxLength?: int,
+     *   recordRedaction?: list<RecordRedaction|value-of<RecordRedaction>>,
      *   recordTimeoutSecs?: int,
      *   recordTrack?: RecordTrack|value-of<RecordTrack>,
      *   recordTrim?: RecordTrim|value-of<RecordTrim>,
@@ -352,6 +357,7 @@ final class ActionsRawService implements ActionsRawContract
      *   recordCustomFileName?: string,
      *   recordFormat?: ActionBridgeParams\RecordFormat|value-of<ActionBridgeParams\RecordFormat>,
      *   recordMaxLength?: int,
+     *   recordRedaction?: list<ActionBridgeParams\RecordRedaction|value-of<ActionBridgeParams\RecordRedaction>>,
      *   recordTimeoutSecs?: int,
      *   recordTrack?: ActionBridgeParams\RecordTrack|value-of<ActionBridgeParams\RecordTrack>,
      *   recordTrim?: ActionBridgeParams\RecordTrim|value-of<ActionBridgeParams\RecordTrim>,
@@ -814,6 +820,7 @@ final class ActionsRawService implements ActionsRawContract
      *
      * - `call.payment.progress`
      * - `call.payment.completed`
+     * - `call.speak.failed` (only when a prompt cannot be played)
      *
      * **Test mode card numbers:** `4111111111111111` (Visa), `5555555555554444` (Mastercard), `378282246310005` (American Express), `6011111111111117` (Discover), `3065930009020004` (Diners Club), `3566002020360505` (JCB), `6200000000000005` (UnionPay), and `6771798021000008` (Maestro). Test-mode connectors reject other card numbers before contacting the configured processor. The UnionPay and Maestro numbers are accepted for processor testing, but Pay currently does not emit a card type for them.
      *
@@ -823,7 +830,7 @@ final class ActionsRawService implements ActionsRawContract
      *   clientState?: string,
      *   commandID?: string,
      *   connectorName?: string,
-     *   currency?: Currency|value-of<Currency>,
+     *   currency?: string,
      *   description?: string,
      *   interDigitTimeoutMillis?: int,
      *   language?: string,
@@ -840,6 +847,7 @@ final class ActionsRawService implements ActionsRawContract
      *   transactionType?: TransactionType|value-of<TransactionType>,
      *   validCardTypes?: list<ValidCardType|value-of<ValidCardType>>,
      *   voice?: string,
+     *   voiceSettings?: VoiceSettings|VoiceSettingsShape2,
      * }|ActionPayParams $params
      * @param RequestOpts|null $requestOptions
      *
@@ -1092,7 +1100,7 @@ final class ActionsRawService implements ActionsRawContract
      *   serviceLevel?: ActionSpeakParams\ServiceLevel|value-of<ActionSpeakParams\ServiceLevel>,
      *   stop?: string,
      *   targetLegs?: TargetLegs|value-of<TargetLegs>,
-     *   voiceSettings?: VoiceSettingsShape2,
+     *   voiceSettings?: VoiceSettingsShape3,
      * }|ActionSpeakParams $params
      * @param RequestOpts|null $requestOptions
      *
@@ -1188,6 +1196,7 @@ final class ActionsRawService implements ActionsRawContract
      *   conversationRelayURL?: string,
      *   customParameters?: array<string,mixed>,
      *   dtmfDetection?: bool,
+     *   events?: list<string>,
      *   greeting?: string,
      *   interruptible?: ConversationRelayInterruptible|value-of<ConversationRelayInterruptible>,
      *   interruptibleGreeting?: ConversationRelayInterruptible|value-of<ConversationRelayInterruptible>,
@@ -1197,12 +1206,12 @@ final class ActionsRawService implements ActionsRawContract
      *   provider?: string,
      *   structuredProvider?: array<string,mixed>,
      *   transcription?: array<string,mixed>,
-     *   transcriptionEngine?: value-of<TranscriptionEngine>,
+     *   transcriptionEngine?: string|TranscriptionEngine|value-of<TranscriptionEngine>,
      *   transcriptionEngineConfig?: ConversationRelayTranscriptionEngineConfig|ConversationRelayTranscriptionEngineConfigShape,
      *   ttsProvider?: string,
      *   url?: string,
      *   voice?: string,
-     *   voiceSettings?: VoiceSettingsShape3,
+     *   voiceSettings?: VoiceSettingsShape4,
      * }|ActionStartConversationRelayParams $params
      * @param RequestOpts|null $requestOptions
      *
@@ -1280,7 +1289,7 @@ final class ActionsRawService implements ActionsRawContract
     /**
      * @api
      *
-     * Start noise suppression on an active call to reduce background noise. This feature is currently in beta.
+     * Start noise suppression on an active call to reduce background noise.
      *
      * @param string $callControlID Unique identifier and token for controlling the call
      * @param array{
@@ -1393,6 +1402,7 @@ final class ActionsRawService implements ActionsRawContract
      *   maxLength?: int,
      *   playBeep?: bool,
      *   recordingTrack?: RecordingTrack|value-of<RecordingTrack>,
+     *   redaction?: list<Redaction|value-of<Redaction>>,
      *   timeoutSecs?: int,
      *   transcription?: bool,
      *   transcriptionEngine?: ActionStartRecordingParams\TranscriptionEngine|value-of<ActionStartRecordingParams\TranscriptionEngine>,
@@ -1483,6 +1493,12 @@ final class ActionsRawService implements ActionsRawContract
      *
      * Please find more details about media streaming messages specification under the [link](https://developers.telnyx.com/docs/voice/programmable-voice/media-streaming).
      *
+     * **Expected Webhooks:**
+     *
+     * - `streaming.started`
+     * - `streaming.stopped`
+     * - `streaming.failed`
+     *
      * @param string $callControlID Unique identifier and token for controlling the call
      * @param array{
      *   clientState?: string,
@@ -1490,6 +1506,7 @@ final class ActionsRawService implements ActionsRawContract
      *   customParameters?: list<CustomParameter|CustomParameterShape>,
      *   dialogflowConfig?: DialogflowConfig|DialogflowConfigShape,
      *   enableDialogflow?: bool,
+     *   enableReconnect?: bool,
      *   streamAuthToken?: string,
      *   streamBidirectionalCodec?: StreamBidirectionalCodec|value-of<StreamBidirectionalCodec>,
      *   streamBidirectionalMode?: StreamBidirectionalMode|value-of<StreamBidirectionalMode>,
@@ -1538,7 +1555,7 @@ final class ActionsRawService implements ActionsRawContract
      * @param array{
      *   clientState?: string,
      *   commandID?: string,
-     *   transcriptionEngine?: value-of<ActionStartTranscriptionParams\TranscriptionEngine>,
+     *   transcriptionEngine?: string|ActionStartTranscriptionParams\TranscriptionEngine|value-of<ActionStartTranscriptionParams\TranscriptionEngine>,
      *   transcriptionEngineConfig?: TranscriptionEngineConfigShape,
      *   transcriptionTracks?: string,
      * }|ActionStartTranscriptionParams $params
@@ -1721,7 +1738,7 @@ final class ActionsRawService implements ActionsRawContract
     /**
      * @api
      *
-     * Stop noise suppression previously started on an active call. This feature is currently in beta.
+     * Stop noise suppression previously started on an active call.
      *
      * @param string $callControlID Unique identifier and token for controlling the call
      * @param array{
@@ -2017,6 +2034,7 @@ final class ActionsRawService implements ActionsRawContract
      *   recordCustomFileName?: string,
      *   recordFormat?: ActionTransferParams\RecordFormat|value-of<ActionTransferParams\RecordFormat>,
      *   recordMaxLength?: int,
+     *   recordRedaction?: list<ActionTransferParams\RecordRedaction|value-of<ActionTransferParams\RecordRedaction>>,
      *   recordTimeoutSecs?: int,
      *   recordTrack?: ActionTransferParams\RecordTrack|value-of<ActionTransferParams\RecordTrack>,
      *   recordTrim?: ActionTransferParams\RecordTrim|value-of<ActionTransferParams\RecordTrim>,

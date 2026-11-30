@@ -44,7 +44,7 @@ final class Data implements BaseModel
     use SdkModel;
 
     /**
-     * Identity information for the phone number's owner, including name and postal address. Populated when `type=caller-identity` is requested.
+     * Identity information for the phone number's owner — name and postal address plus additional identity, line, and demographic detail. Populated when `type=caller-identity` is requested. Person-only fields (name parts, demographics) are null for a business.
      */
     #[Optional('caller_identity')]
     public ?CallerIdentity $callerIdentity;
@@ -156,7 +156,7 @@ final class Data implements BaseModel
     }
 
     /**
-     * Identity information for the phone number's owner, including name and postal address. Populated when `type=caller-identity` is requested.
+     * Identity information for the phone number's owner — name and postal address plus additional identity, line, and demographic detail. Populated when `type=caller-identity` is requested. Person-only fields (name parts, demographics) are null for a business.
      *
      * @param CallerIdentity|CallerIdentityShape $callerIdentity
      */

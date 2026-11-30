@@ -17,6 +17,7 @@ use Telnyx\Messaging10dlc\PhoneNumberCampaigns\PhoneNumberCampaign\AssignmentSta
  *   phoneNumber: string,
  *   updatedAt: string,
  *   assignmentStatus?: null|AssignmentStatus|value-of<AssignmentStatus>,
+ *   attNumberMappingStatus?: string|null,
  *   brandID?: string|null,
  *   failureReasons?: string|null,
  *   nonTmobileNumberMappingStatus?: string|null,
@@ -55,6 +56,12 @@ final class PhoneNumberCampaign implements BaseModel
     public ?string $assignmentStatus;
 
     /**
+     * The AT&T assignment status of the number. One of `PENDING`, `ADDED`, `FAILED`, or `DELETED`.
+     */
+    #[Optional]
+    public ?string $attNumberMappingStatus;
+
+    /**
      * Brand ID. Empty if the number is associated to a shared campaign.
      */
     #[Optional('brandId')]
@@ -67,7 +74,7 @@ final class PhoneNumberCampaign implements BaseModel
     public ?string $failureReasons;
 
     /**
-     * The assignment status of the number towards other carriers.
+     * The assignment status of the number with carriers other than T-Mobile and AT&T, such as Verizon. The only value is `ADDED`.
      */
     #[Optional]
     public ?string $nonTmobileNumberMappingStatus;
@@ -91,7 +98,7 @@ final class PhoneNumberCampaign implements BaseModel
     public ?string $telnyxCampaignID;
 
     /**
-     * The T-Mobile assignment status of the number.
+     * The T-Mobile assignment status of the number. One of `PENDING`, `ADDED`, `FAILED`, or `DELETED`.
      */
     #[Optional]
     public ?string $tmobileNumberMappingStatus;
@@ -134,6 +141,7 @@ final class PhoneNumberCampaign implements BaseModel
         string $phoneNumber,
         string $updatedAt,
         AssignmentStatus|string|null $assignmentStatus = null,
+        ?string $attNumberMappingStatus = null,
         ?string $brandID = null,
         ?string $failureReasons = null,
         ?string $nonTmobileNumberMappingStatus = null,
@@ -150,6 +158,7 @@ final class PhoneNumberCampaign implements BaseModel
         $self['updatedAt'] = $updatedAt;
 
         null !== $assignmentStatus && $self['assignmentStatus'] = $assignmentStatus;
+        null !== $attNumberMappingStatus && $self['attNumberMappingStatus'] = $attNumberMappingStatus;
         null !== $brandID && $self['brandID'] = $brandID;
         null !== $failureReasons && $self['failureReasons'] = $failureReasons;
         null !== $nonTmobileNumberMappingStatus && $self['nonTmobileNumberMappingStatus'] = $nonTmobileNumberMappingStatus;
@@ -211,6 +220,18 @@ final class PhoneNumberCampaign implements BaseModel
     }
 
     /**
+     * The AT&T assignment status of the number. One of `PENDING`, `ADDED`, `FAILED`, or `DELETED`.
+     */
+    public function withAttNumberMappingStatus(
+        string $attNumberMappingStatus
+    ): self {
+        $self = clone $this;
+        $self['attNumberMappingStatus'] = $attNumberMappingStatus;
+
+        return $self;
+    }
+
+    /**
      * Brand ID. Empty if the number is associated to a shared campaign.
      */
     public function withBrandID(string $brandID): self
@@ -233,7 +254,7 @@ final class PhoneNumberCampaign implements BaseModel
     }
 
     /**
-     * The assignment status of the number towards other carriers.
+     * The assignment status of the number with carriers other than T-Mobile and AT&T, such as Verizon. The only value is `ADDED`.
      */
     public function withNonTmobileNumberMappingStatus(
         string $nonTmobileNumberMappingStatus
@@ -278,7 +299,7 @@ final class PhoneNumberCampaign implements BaseModel
     }
 
     /**
-     * The T-Mobile assignment status of the number.
+     * The T-Mobile assignment status of the number. One of `PENDING`, `ADDED`, `FAILED`, or `DELETED`.
      */
     public function withTmobileNumberMappingStatus(
         string $tmobileNumberMappingStatus

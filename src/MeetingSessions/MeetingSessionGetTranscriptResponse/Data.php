@@ -4,9 +4,11 @@ declare(strict_types=1);
 
 namespace Telnyx\MeetingSessions\MeetingSessionGetTranscriptResponse;
 
+use Telnyx\Core\Attributes\Optional;
 use Telnyx\Core\Attributes\Required;
 use Telnyx\Core\Concerns\SdkModel;
 use Telnyx\Core\Contracts\BaseModel;
+use Telnyx\Core\Omitted;
 
 /**
  * @phpstan-type DataShape = array{
@@ -16,6 +18,7 @@ use Telnyx\Core\Contracts\BaseModel;
  *   seq: int,
  *   speakerLabel: string|null,
  *   text: string,
+ *   participantID?: string|null,
  * }
  */
 final class Data implements BaseModel
@@ -46,6 +49,12 @@ final class Data implements BaseModel
 
     #[Required]
     public string $text;
+
+    /**
+     * ID of the participant who spoke. Matches `participants[].id` on the meeting details operation. Null when the speaker is unknown, for the bot's own speech, and for segments stored before this field was introduced.
+     */
+    #[Optional('participant_id', nullable: true)]
+    public ?string $participantID;
 
     /**
      * `new Data()` is missing required properties by the API.
@@ -91,6 +100,7 @@ final class Data implements BaseModel
         int $seq,
         ?string $speakerLabel,
         string $text,
+        string|Omitted|null $participantID = Omitted::VALUE,
     ): self {
         $self = new self;
 
@@ -100,6 +110,8 @@ final class Data implements BaseModel
         $self['seq'] = $seq;
         $self['speakerLabel'] = $speakerLabel;
         $self['text'] = $text;
+
+        Omitted::VALUE !== $participantID && $self['participantID'] = $participantID;
 
         return $self;
     }
@@ -154,6 +166,17 @@ final class Data implements BaseModel
     {
         $self = clone $this;
         $self['text'] = $text;
+
+        return $self;
+    }
+
+    /**
+     * ID of the participant who spoke. Matches `participants[].id` on the meeting details operation. Null when the speaker is unknown, for the bot's own speech, and for segments stored before this field was introduced.
+     */
+    public function withParticipantID(?string $participantID): self
+    {
+        $self = clone $this;
+        $self['participantID'] = $participantID;
 
         return $self;
     }

@@ -20,7 +20,7 @@ use Telnyx\PhoneNumbers\Jobs\JobUpdateBatchResponse;
 use Telnyx\PhoneNumbers\Jobs\JobUpdateEmergencySettingsBatchParams;
 use Telnyx\PhoneNumbers\Jobs\JobUpdateEmergencySettingsBatchResponse;
 use Telnyx\PhoneNumbers\Jobs\NumbersPhoneNumbersJob;
-use Telnyx\PhoneNumbers\Voice\UpdateVoiceSettings;
+use Telnyx\PhoneNumbers\Voice\NumbersUpdatePhoneNumberVoiceSettingsRequest;
 use Telnyx\RequestOptions;
 use Telnyx\ServiceContracts\PhoneNumbers\JobsRawContract;
 
@@ -29,7 +29,7 @@ use Telnyx\ServiceContracts\PhoneNumbers\JobsRawContract;
  *
  * @phpstan-import-type FilterShape from \Telnyx\PhoneNumbers\Jobs\JobListParams\Filter
  * @phpstan-import-type FilterShape from \Telnyx\PhoneNumbers\Jobs\JobUpdateBatchParams\Filter as FilterShape1
- * @phpstan-import-type UpdateVoiceSettingsShape from \Telnyx\PhoneNumbers\Voice\UpdateVoiceSettings
+ * @phpstan-import-type NumbersUpdatePhoneNumberVoiceSettingsRequestShape from \Telnyx\PhoneNumbers\Voice\NumbersUpdatePhoneNumberVoiceSettingsRequest
  * @phpstan-import-type RequestOpts from \Telnyx\RequestOptions
  */
 final class JobsRawService implements JobsRawContract
@@ -151,7 +151,7 @@ final class JobsRawService implements JobsRawContract
      *   externalPin?: string,
      *   hdVoiceEnabled?: bool,
      *   tags?: list<string>,
-     *   voice?: UpdateVoiceSettings|UpdateVoiceSettingsShape,
+     *   voice?: NumbersUpdatePhoneNumberVoiceSettingsRequest|NumbersUpdatePhoneNumberVoiceSettingsRequestShape,
      * }|JobUpdateBatchParams $params
      * @param RequestOpts|null $requestOptions
      *

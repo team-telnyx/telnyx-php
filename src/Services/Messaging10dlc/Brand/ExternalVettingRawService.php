@@ -9,7 +9,10 @@ use Telnyx\Core\Contracts\BaseResponse;
 use Telnyx\Core\Conversion\ListOf;
 use Telnyx\Core\Exceptions\APIException;
 use Telnyx\Messaging10dlc\Brand\ExternalVetting\ExternalVetting;
+use Telnyx\Messaging10dlc\Brand\ExternalVetting\ExternalVetting10dlc;
 use Telnyx\Messaging10dlc\Brand\ExternalVetting\ExternalVettingImportsParams;
+use Telnyx\Messaging10dlc\Brand\ExternalVetting\ExternalVettingListParams;
+use Telnyx\Messaging10dlc\Brand\ExternalVetting\ExternalVettingListParams\VettingStatus;
 use Telnyx\Messaging10dlc\Brand\ExternalVetting\ExternalVettingOrderParams;
 use Telnyx\RequestOptions;
 use Telnyx\ServiceContracts\Messaging10dlc\Brand\ExternalVettingRawContract;
@@ -30,9 +33,12 @@ final class ExternalVettingRawService implements ExternalVettingRawContract
     /**
      * @api
      *
-     * Get list of valid external vetting record for a given brand
+     * Get list of external vetting records for a given brand. Only ACTIVE records are returned unless `vettingStatus` is set.
      *
      * @param string $brandID unique identifier of the brand
+     * @param array{
+     *   vettingStatus?: list<VettingStatus|value-of<VettingStatus>>
+     * }|ExternalVettingListParams $params
      * @param RequestOpts|null $requestOptions
      *
      * @return BaseResponse<list<ExternalVetting>>
@@ -41,13 +47,20 @@ final class ExternalVettingRawService implements ExternalVettingRawContract
      */
     public function list(
         string $brandID,
-        RequestOptions|array|null $requestOptions = null
+        array|ExternalVettingListParams $params,
+        RequestOptions|array|null $requestOptions = null,
     ): BaseResponse {
+        [$parsed, $options] = ExternalVettingListParams::parseRequest(
+            $params,
+            $requestOptions,
+        );
+
         // @phpstan-ignore-next-line return.type
         return $this->client->request(
             method: 'get',
             path: ['10dlc/brand/%1$s/externalVetting', $brandID],
-            options: $requestOptions,
+            query: $parsed,
+            options: $options,
             convert: new ListOf(ExternalVetting::class),
         );
     }
@@ -65,7 +78,7 @@ final class ExternalVettingRawService implements ExternalVettingRawContract
      * }|ExternalVettingImportsParams $params
      * @param RequestOpts|null $requestOptions
      *
-     * @return BaseResponse<ExternalVetting>
+     * @return BaseResponse<ExternalVetting10dlc>
      *
      * @throws APIException
      */
@@ -85,7 +98,7 @@ final class ExternalVettingRawService implements ExternalVettingRawContract
             path: ['10dlc/brand/%1$s/externalVetting', $brandID],
             body: (object) $parsed,
             options: $options,
-            convert: ExternalVetting::class,
+            convert: ExternalVetting10dlc::class,
         );
     }
 
@@ -102,7 +115,7 @@ final class ExternalVettingRawService implements ExternalVettingRawContract
      * }|ExternalVettingOrderParams $params
      * @param RequestOpts|null $requestOptions
      *
-     * @return BaseResponse<ExternalVetting>
+     * @return BaseResponse<ExternalVetting10dlc>
      *
      * @throws APIException
      */
@@ -122,7 +135,7 @@ final class ExternalVettingRawService implements ExternalVettingRawContract
             path: ['10dlc/brand/%1$s/externalVetting', $brandID],
             body: (object) $parsed,
             options: $options,
-            convert: ExternalVetting::class,
+            convert: ExternalVetting10dlc::class,
         );
     }
 }

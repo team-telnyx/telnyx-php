@@ -16,6 +16,7 @@ use Telnyx\CredentialConnections\ConnectionRtcpSettings;
 use Telnyx\CredentialConnections\CredentialConnection;
 use Telnyx\CredentialConnections\CredentialConnectionCreateParams;
 use Telnyx\CredentialConnections\CredentialConnectionCreateParams\SipUriCallingPreference;
+use Telnyx\CredentialConnections\CredentialConnectionCreateParams\TransferCallerID;
 use Telnyx\CredentialConnections\CredentialConnectionCreateParams\WebhookAPIVersion;
 use Telnyx\CredentialConnections\CredentialConnectionDeleteResponse;
 use Telnyx\CredentialConnections\CredentialConnectionGetResponse;
@@ -80,6 +81,7 @@ final class CredentialConnectionsRawService implements CredentialConnectionsRawC
      *   rtcpSettings?: ConnectionRtcpSettings|ConnectionRtcpSettingsShape,
      *   sipUriCallingPreference?: SipUriCallingPreference|value-of<SipUriCallingPreference>,
      *   tags?: list<string>,
+     *   transferCallerID?: TransferCallerID|value-of<TransferCallerID>,
      *   webhookAPIVersion?: WebhookAPIVersion|value-of<WebhookAPIVersion>,
      *   webhookEventFailoverURL?: string|null,
      *   webhookEventURL?: string,
@@ -164,6 +166,7 @@ final class CredentialConnectionsRawService implements CredentialConnectionsRawC
      *   rtcpSettings?: ConnectionRtcpSettings|ConnectionRtcpSettingsShape,
      *   sipUriCallingPreference?: CredentialConnectionUpdateParams\SipUriCallingPreference|value-of<CredentialConnectionUpdateParams\SipUriCallingPreference>,
      *   tags?: list<string>,
+     *   transferCallerID?: CredentialConnectionUpdateParams\TransferCallerID|value-of<CredentialConnectionUpdateParams\TransferCallerID>,
      *   userName?: string,
      *   webhookAPIVersion?: CredentialConnectionUpdateParams\WebhookAPIVersion|value-of<CredentialConnectionUpdateParams\WebhookAPIVersion>,
      *   webhookEventFailoverURL?: string|null,

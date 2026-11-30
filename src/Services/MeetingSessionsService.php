@@ -10,9 +10,15 @@ use Telnyx\Core\Omitted;
 use Telnyx\MeetingSessions\MeetingSessionCreateParams\Assistant;
 use Telnyx\MeetingSessions\MeetingSessionCreateParams\CameraImage\MeetingSessionCameraImageBase64Source;
 use Telnyx\MeetingSessions\MeetingSessionCreateParams\CameraImage\MeetingSessionCameraImageURLSource;
+use Telnyx\MeetingSessions\MeetingSessionCreateParams\RecordingRetention\Days;
+use Telnyx\MeetingSessions\MeetingSessionCreateParams\RecordingRetention\DeleteAt;
+use Telnyx\MeetingSessions\MeetingSessionCreateParams\RecordingRetention\Hours;
+use Telnyx\MeetingSessions\MeetingSessionCreateParams\RecordingScreenshareParticipants;
 use Telnyx\MeetingSessions\MeetingSessionCreateParams\RecordingView;
 use Telnyx\MeetingSessions\MeetingSessionDeleteRecordingMediaResponse;
+use Telnyx\MeetingSessions\MeetingSessionDeleteTranscriptResponse;
 use Telnyx\MeetingSessions\MeetingSessionGetEventsResponse;
+use Telnyx\MeetingSessions\MeetingSessionGetMeetingResponse;
 use Telnyx\MeetingSessions\MeetingSessionGetRecordingsResponse;
 use Telnyx\MeetingSessions\MeetingSessionGetTranscriptResponse;
 use Telnyx\MeetingSessions\MeetingSessionLeavePolicy;
@@ -30,6 +36,7 @@ use Telnyx\Services\MeetingSessions\ArtifactsService;
  * @phpstan-import-type CameraImageShape from \Telnyx\MeetingSessions\MeetingSessionCreateParams\CameraImage
  * @phpstan-import-type MeetingSessionLeavePolicyShape from \Telnyx\MeetingSessions\MeetingSessionLeavePolicy
  * @phpstan-import-type MeetingSessionRecordingDestinationShape from \Telnyx\MeetingSessions\MeetingSessionRecordingDestination
+ * @phpstan-import-type RecordingRetentionShape from \Telnyx\MeetingSessions\MeetingSessionCreateParams\RecordingRetention
  * @phpstan-import-type RequestOpts from \Telnyx\RequestOptions
  */
 final class MeetingSessionsService implements MeetingSessionsContract
@@ -67,16 +74,18 @@ final class MeetingSessionsService implements MeetingSessionsContract
      * @param string $meetingURL the meeting URL the bot should join
      * @param Assistant|AssistantShape $assistant Attach a Telnyx AI Assistant owned by the authenticated account. Supply its ID and optional conversation settings. Unknown fields are rejected.
      * @param bool $bargeIn When enabled, a human participant `speech_on` event interrupts and stops the current bot audio; it does not bypass admission or initiate speech. Assistant sessions reject `barge_in: true`.
-     * @param string $botName Display name for the bot in the meeting. Defaults to "Meeting Bot".
+     * @param string $botName Display name for the bot in the meeting. Defaults to "Meeting Bot". Must contain at least one non-whitespace character.
      * @param CameraImageShape $cameraImage Not supported for Google Meet and Teams joins (422 unsupported_capability). Write-only static camera-tile image for this session, not an account or participant profile photo. Supply exactly one JPEG source. When effective, the image is used as the bot's static camera/video output; presentation varies by meeting platform and recording configuration and is not guaranteed in recordings. An attached assistant or avatar takes precedence, so this input is ignored and a URL source is not fetched.
      * @param string $chatOnEnter A message the bot posts to the meeting's chat as soon as it becomes active — typically a recording disclosure. Delivered at most once. Independent of `speak_on_enter`: both may be set, and the chat message posts first because it does not wait for text-to-speech or avatar startup. Rejected with 422 `unsupported_capability` on platforms without meeting chat. For Google Meet and Teams, text must be nonblank, at most 4096 UTF-8 bytes, with no control characters except tabs and line breaks. Counts toward the 1000-chat-request session limit.
      * @param string $idempotencyKey Use a unique key per intended join and reuse the same key and request on retries. Reusing a key with a different join configuration or meeting URL can return 409 invalid_state. Always retry with the original request.
      * @param \DateTimeInterface $joinAt Future ISO-8601 join timestamp including timezone. Google Meet and Teams accept dates at most three years ahead. Omit for an immediate join. Assistant sessions created through this endpoint must join immediately.
      * @param MeetingSessionLeavePolicy|MeetingSessionLeavePolicyShape $leavePolicy Automatic departure settings for Google Meet and Teams. Omitted fields use the default behavior. Set at creation; cannot be changed later. Zoom ignores this policy.
      * @param array<string,mixed> $metadata Arbitrary key-value metadata attached to the session. The serialized JSON representation must not exceed 16384 characters at runtime.
-     * @param bool $recording Google Meet and Teams only. Defaults to true when recording_export is supplied and false otherwise. True requires recording_export.bucket; false cannot be combined with recording_export. Fixed at creation, with no pause/resume action. Zoom rejects recording, recording_view, and recording_export with 422 unsupported_capability; omit these fields for Zoom.
+     * @param bool $recording Google Meet and Teams: defaults to true when recording_export is supplied and false otherwise. True requires recording_export.bucket; false cannot be combined with recording_export. Zoom: defaults to true, and the recording is held by the Meeting service; false disables the saved recording, and recording_export is ignored. Fixed at creation, with no pause/resume action.
      * @param MeetingSessionRecordingDestination|MeetingSessionRecordingDestinationShape $recordingExport Customer-owned Telnyx Storage destination for recording exports. Uses the authenticated organization and user; do not supply credentials, region, organization ID or object key.
-     * @param RecordingView|value-of<RecordingView> $recordingView Recording layout for Google Meet and Teams. Defaults to speaker_view. Accepted at creation only; does not enable recording by itself.
+     * @param RecordingRetentionShape $recordingRetention Deletes the recording automatically. Supply exactly one of hours, days, or delete_at. Requires recording to be enabled: on Google Meet and Teams that means recording_export.bucket, and recording: false with a retention policy is rejected with 400. On Zoom the recording held by the Meeting service is deleted; that recording is removed after 167 hours at the latest, so a longer policy does not keep it longer. Fixed at creation. Only the recording is deleted; the session, transcript, events, and artifacts are kept. Returns 503 not_configured when automatic deletion is unavailable.
+     * @param RecordingScreenshareParticipants|value-of<RecordingScreenshareParticipants> $recordingScreenshareParticipants Where participant video goes in the recording while a screen is shared, on Google Meet, Teams, and Zoom. overlap (default) keeps the default layout, in which participant video can cover part of the shared screen. beside places participant video in a column next to the shared screen. hide records the shared screen alone. When nobody is sharing, the frame follows recording_view. Accepted at creation only; does not enable recording by itself.
+     * @param RecordingView|value-of<RecordingView> $recordingView Recording layout while nobody is sharing a screen. Defaults to speaker_view. gallery_view_v2 is a Zoom grid that also draws a named tile for participants whose camera is off; Google Meet and Teams treat it as gallery_view and return it as gallery_view. audio_only records a Zoom meeting without video; Google Meet and Teams reject it with 422 unsupported_capability. speaker_view_no_sidebar applies to Google Meet and Teams and is ignored for Zoom. Accepted at creation only; does not enable recording by itself.
      * @param string $speakOnEnter Text the bot speaks after joining. Available for sessions without a digital avatar. With an AI Assistant, the greeting waits until the assistant is connected. Rejected with 400 invalid_request when assistant.avatar is true.
      * @param bool $summarizeOnEnd if true, generate a summary artifact when the session ends
      * @param string $voice Session-default voice identifier used for `speak_on_enter` and ordinary speak actions. A voice supplied on an individual speak action overrides this default for that utterance. With an assistant attached, its conversational voice remains configured on the assistant.
@@ -98,6 +107,8 @@ final class MeetingSessionsService implements MeetingSessionsContract
         ?array $metadata = null,
         ?bool $recording = null,
         MeetingSessionRecordingDestination|array|null $recordingExport = null,
+        Hours|array|Days|DeleteAt|null $recordingRetention = null,
+        RecordingScreenshareParticipants|string $recordingScreenshareParticipants = 'overlap',
         RecordingView|string $recordingView = 'speaker_view',
         ?string $speakOnEnter = null,
         bool $summarizeOnEnd = false,
@@ -119,6 +130,8 @@ final class MeetingSessionsService implements MeetingSessionsContract
                 'metadata' => $metadata ?? Omitted::VALUE,
                 'recording' => $recording ?? Omitted::VALUE,
                 'recordingExport' => $recordingExport ?? Omitted::VALUE,
+                'recordingRetention' => $recordingRetention ?? Omitted::VALUE,
+                'recordingScreenshareParticipants' => $recordingScreenshareParticipants,
                 'recordingView' => $recordingView,
                 'speakOnEnter' => $speakOnEnter ?? Omitted::VALUE,
                 'summarizeOnEnd' => $summarizeOnEnd,
@@ -160,7 +173,7 @@ final class MeetingSessionsService implements MeetingSessionsContract
      * Updates mutable properties of a meeting session. Only sessions in the scheduled state can be updated; any other state returns 409 with the invalid_state error code. All request fields are optional, and an empty object is a valid no-op update. Calendar-controlled Google Meet and Teams sessions return 409 calendar_managed; change the event instead. A conflicting pending edit returns 409 edit_in_progress. On a timeout or 503, read the session and retry the same changes.
      *
      * @param string $id unique identifier for the meeting session
-     * @param string $botName updated display name for the bot
+     * @param string $botName Updated display name for the bot. Must contain at least one non-whitespace character.
      * @param \DateTimeInterface $joinAt ISO-8601 timestamp for the bot to join. May be updated to reschedule.
      * @param RequestOpts|null $requestOptions
      *
@@ -254,6 +267,26 @@ final class MeetingSessionsService implements MeetingSessionsContract
     /**
      * @api
      *
+     * Irreversibly deletes the transcript of a meeting session: every transcript segment, and the transcript.segment entries in the session's event history. The session must have reached a terminal status and its transcript must be finalized (transcript.completed emitted); otherwise the request returns 409 invalid_state. A session that ended before the bot joined returns 200 with nothing to delete. The call is idempotent: repeating it returns 200 with the original transcript_deleted_at and segments_deleted 0. Afterwards the session carries transcript_deleted_at, a transcript.deleted event is emitted, GET /meeting_sessions/{id}/transcript returns an empty list, and POST /meeting_sessions/{id}/artifacts returns 409 transcript_deleted. Artifacts generated before the deletion, webhook payloads already delivered, and recordings are not deleted. A missing or foreign session returns 404.
+     *
+     * @param string $id unique identifier for the meeting session
+     * @param RequestOpts|null $requestOptions
+     *
+     * @throws APIException
+     */
+    public function deleteTranscript(
+        string $id,
+        RequestOptions|array|null $requestOptions = null
+    ): MeetingSessionDeleteTranscriptResponse {
+        // @phpstan-ignore-next-line argument.type
+        $response = $this->raw->deleteTranscript($id, requestOptions: $requestOptions);
+
+        return $response->parse();
+    }
+
+    /**
+     * @api
+     *
      * Returns stored events ordered by ascending `seq`. To continue, pass the last returned item's `seq` as `after`. An empty page means no later stored events existed at read time; this operation returns no separate next-page cursor. Default `limit` is 100 and maximum is 1,000.
      *
      * @param string $id unique identifier for the meeting session
@@ -280,7 +313,27 @@ final class MeetingSessionsService implements MeetingSessionsContract
     /**
      * @api
      *
-     * Retrieve recording export status. Customer Storage exports include recording_export with the bucket, region, key and pending/exported/failed status, or null when no reference is available. The data array is empty for these exports. Download or share the object using the Storage API once its status is exported. Zoom recordings and existing Google Meet or Teams recordings held by the Meeting service continue returning temporary download links in data through this same endpoint and session ID. Those recordings do not require Storage setup or migration. Refresh this endpoint when a link expires. Select the download method from the returned fields, not the platform alone.
+     * Returns the meeting title and timing for a session, a participant list with one entry per participant ID, and the ordered join and leave events. Available while the meeting is live and after it has ended. The bot itself is not listed, and the transcript is not included. `participants[].id` matches `participant_id` on transcript segments.
+     *
+     * @param string $id unique identifier for the meeting session
+     * @param RequestOpts|null $requestOptions
+     *
+     * @throws APIException
+     */
+    public function retrieveMeeting(
+        string $id,
+        RequestOptions|array|null $requestOptions = null
+    ): MeetingSessionGetMeetingResponse {
+        // @phpstan-ignore-next-line argument.type
+        $response = $this->raw->retrieveMeeting($id, requestOptions: $requestOptions);
+
+        return $response->parse();
+    }
+
+    /**
+     * @api
+     *
+     * Retrieve recording export status. Customer Storage exports include recording_export with the bucket, region, key and pending/exported/failed status, or null when no reference is available. The data array is empty for these exports. Download or share the object using the Storage API once its status is exported. Zoom recordings and existing Google Meet or Teams recordings held by the Meeting service continue returning temporary download links in data through this same endpoint and session ID. Those recordings do not require Storage setup or migration. Refresh this endpoint when a link expires. Select the download method from the returned fields, not the platform alone. Sessions created with recording_retention also return a retention object with the automatic deletion state. recording_export keeps reporting exported after the recording has been deleted; read retention.status.
      *
      * @param string $id unique identifier for the meeting session
      * @param RequestOpts|null $requestOptions
@@ -300,7 +353,7 @@ final class MeetingSessionsService implements MeetingSessionsContract
     /**
      * @api
      *
-     * Returns transcript segments ordered by ascending seq. Default limit is 100, maximum 1000. Continue with after=meta.next_after. On an empty page, meta.next_after preserves a positive supplied after cursor, or is null when no positive cursor was supplied. wait_seconds holds an empty read for up to 25 seconds; a timeout still returns 200.
+     * Returns transcript segments ordered by ascending seq. Default limit is 100, maximum 1000. Continue with after=meta.next_after. On an empty page, meta.next_after preserves a positive supplied after cursor, or is null when no positive cursor was supplied. wait_seconds holds an empty read for up to 25 seconds; a timeout still returns 200. After the transcript has been deleted, this operation returns 200 with an empty list. Each segment carries `participant_id`, the ID of the participant who spoke.
      *
      * @param string $id unique identifier for the meeting session
      * @param int $after return results with a cursor position after this value

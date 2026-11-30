@@ -43,8 +43,10 @@ final class SpeechToTextRawService implements SpeechToTextRawContract
      *
      * Use this endpoint to discover which (provider, model) combinations are available for the surface you need, and which language codes each accepts. `auto` in a `languages` array indicates the provider performs language detection.
      *
+     * The list also includes the [community STT engines](/docs/voice/stt/community-engines) your organization can use: your own engines, including drafts, and every engine another organization has published. They are marked `community: true`, with one entry per model: `provider` is the engine's name and `model` is `<engine>/<model>`. Community engines are offered on `streaming`, `in_call` and `ai_assistant`, not `file_based`.
+     *
      * @param array{
-     *   provider?: value-of<Provider>,
+     *   provider?: string|Provider|value-of<Provider>,
      *   serviceType?: SttServiceType|value-of<SttServiceType>,
      * }|SpeechToTextListProvidersParams $params
      * @param RequestOpts|null $requestOptions

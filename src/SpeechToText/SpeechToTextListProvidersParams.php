@@ -21,10 +21,12 @@ use Telnyx\SpeechToText\SpeechToTextListProvidersParams\Provider;
  *
  * Use this endpoint to discover which (provider, model) combinations are available for the surface you need, and which language codes each accepts. `auto` in a `languages` array indicates the provider performs language detection.
  *
+ * The list also includes the [community STT engines](/docs/voice/stt/community-engines) your organization can use: your own engines, including drafts, and every engine another organization has published. They are marked `community: true`, with one entry per model: `provider` is the engine's name and `model` is `<engine>/<model>`. Community engines are offered on `streaming`, `in_call` and `ai_assistant`, not `file_based`.
+ *
  * @see Telnyx\Services\SpeechToTextService::listProviders()
  *
  * @phpstan-type SpeechToTextListProvidersParamsShape = array{
- *   provider?: null|Provider|value-of<Provider>,
+ *   provider?: string|null|Provider|value-of<Provider>,
  *   serviceType?: null|SttServiceType|value-of<SttServiceType>,
  * }
  */
@@ -35,9 +37,9 @@ final class SpeechToTextListProvidersParams implements BaseModel
     use SdkParams;
 
     /**
-     * Filter to entries for a specific STT provider. The enum mirrors the providers advertised across the speech-to-text spec (including `google` and `telnyx`, which are accepted as WebSocket transcription engines). A provider that has no models currently registered for any service type will return an empty `data` array rather than an error.
+     * Filter to entries for a specific STT provider: a built-in provider, or the name of a community STT engine your organization can use. The built-in values mirror the providers advertised across the speech-to-text spec (including `google` and `telnyx`, which are accepted as WebSocket transcription engines). A provider that has no models currently registered for any service type, or a name that matches no engine you can use, returns an empty `data` array rather than an error.
      *
-     * @var value-of<Provider>|null $provider
+     * @var string|value-of<Provider>|null $provider
      */
     #[Optional(enum: Provider::class)]
     public ?string $provider;
@@ -60,7 +62,7 @@ final class SpeechToTextListProvidersParams implements BaseModel
      *
      * You must use named parameters to construct any parameters with a default value.
      *
-     * @param Provider|value-of<Provider>|null $provider
+     * @param string|Provider|value-of<Provider>|null $provider
      * @param SttServiceType|value-of<SttServiceType>|null $serviceType
      */
     public static function with(
@@ -76,9 +78,9 @@ final class SpeechToTextListProvidersParams implements BaseModel
     }
 
     /**
-     * Filter to entries for a specific STT provider. The enum mirrors the providers advertised across the speech-to-text spec (including `google` and `telnyx`, which are accepted as WebSocket transcription engines). A provider that has no models currently registered for any service type will return an empty `data` array rather than an error.
+     * Filter to entries for a specific STT provider: a built-in provider, or the name of a community STT engine your organization can use. The built-in values mirror the providers advertised across the speech-to-text spec (including `google` and `telnyx`, which are accepted as WebSocket transcription engines). A provider that has no models currently registered for any service type, or a name that matches no engine you can use, returns an empty `data` array rather than an error.
      *
-     * @param Provider|value-of<Provider> $provider
+     * @param string|Provider|value-of<Provider> $provider
      */
     public function withProvider(Provider|string $provider): self
     {

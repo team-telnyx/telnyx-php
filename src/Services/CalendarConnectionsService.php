@@ -96,7 +96,7 @@ final class CalendarConnectionsService implements CalendarConnectionsContract
      *
      * @param string $id calendar connection ID
      * @param AutoJoinPolicy|value-of<AutoJoinPolicy> $autoJoinPolicy all_meetings joins eligible events; external_organizer_excluded requires the connected user to be the organizer; per_meeting requires an explicit opt-in
-     * @param string|Omitted|null $botName bot display name; null clears the override
+     * @param string|Omitted|null $botName Bot display name; null clears the override. Must contain at least one non-whitespace character.
      * @param Omitted|DefaultAssistant|DefaultAssistantShape|null $defaultAssistant Default assistant for future calendar-scheduled Google Meet and Teams sessions. The saved configuration must fit within 8 KiB. Use id, audio_gate, dynamic_variables, and leave_on_end; avatar is not accepted. audio_gate defaults to full_duplex.
      * @param bool|Omitted|null $defaultBargeIn Default manual speech interruption. Cannot be true with default_assistant.
      * @param bool|Omitted|null $defaultRecording Google Meet and Teams recording intent. When null, recording is enabled only if a destination is set. True requires default_recording_export; false cannot be combined with a destination.
