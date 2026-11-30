@@ -1196,6 +1196,7 @@ final class ActionsRawService implements ActionsRawContract
      *   conversationRelayURL?: string,
      *   customParameters?: array<string,mixed>,
      *   dtmfDetection?: bool,
+     *   events?: list<string>,
      *   greeting?: string,
      *   interruptible?: ConversationRelayInterruptible|value-of<ConversationRelayInterruptible>,
      *   interruptibleGreeting?: ConversationRelayInterruptible|value-of<ConversationRelayInterruptible>,

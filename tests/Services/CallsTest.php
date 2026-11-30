@@ -182,6 +182,7 @@ final class CallsTest extends TestCase
                 'url' => 'wss://example.com/conversation-relay',
                 'customParameters' => ['customer_id' => 'bar'],
                 'dtmfDetection' => true,
+                'events' => ['speaker-events', 'tokens-played'],
                 'greeting' => 'Hi! Ask me anything!',
                 'interruptible' => ConversationRelayInterruptible::SPEECH,
                 'interruptibleGreeting' => ConversationRelayInterruptible::DTMF,

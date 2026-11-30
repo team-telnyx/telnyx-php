@@ -892,6 +892,7 @@ interface ActionsContract
      * @param string $conversationRelayURL WebSocket URL for your Conversation Relay server. Must start with `ws://` or `wss://`.
      * @param array<string,mixed> $customParameters Custom key-value parameters forwarded to the relay session as `assistant.dynamic_variables`. If `assistant.dynamic_variables` is also present, these values are merged in.
      * @param bool $dtmfDetection Public alias for `conversation_relay_dtmf_detection`. If both are present, this value wins.
+     * @param list<string> $events An opt-in array of outbound WebSocket message streams to subscribe to. Recognized values are `speaker-events` (sends `agentSpeaking` and `clientSpeaking` messages) and `tokens-played` (sends `tokensPlayed` messages carrying the text just played over text-to-speech). When omitted, none of these messages are sent. Unrecognized values are accepted and ignored. (The TeXML `<ConversationRelay events="...">` attribute accepts the equivalent space-separated string, which is normalized to this array.)
      * @param string $greeting text played when the relay session starts
      * @param ConversationRelayInterruptible|value-of<ConversationRelayInterruptible> $interruptible Controls when caller input can interrupt assistant speech. `any` allows speech or DTMF interruptions; `none` disables interruptions; `speech` allows speech only; `dtmf` allows DTMF only.
      * @param ConversationRelayInterruptible|value-of<ConversationRelayInterruptible> $interruptibleGreeting Controls when caller input can interrupt assistant speech. `any` allows speech or DTMF interruptions; `none` disables interruptions; `speech` allows speech only; `dtmf` allows DTMF only.
@@ -932,6 +933,7 @@ interface ActionsContract
         ?string $conversationRelayURL = null,
         ?array $customParameters = null,
         bool $dtmfDetection = false,
+        ?array $events = null,
         ?string $greeting = null,
         ConversationRelayInterruptible|string $interruptible = 'any',
         ConversationRelayInterruptible|string $interruptibleGreeting = 'any',
