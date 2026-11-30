@@ -22,8 +22,6 @@ use Telnyx\ResembleVoiceSettings;
 use Telnyx\XaiVoiceSettings;
 
 /**
- * Language-specific TTS and transcription settings for Conversation Relay.
- *
  * @phpstan-import-type VoiceSettingsVariants from \Telnyx\Calls\ConversationRelayLanguage\VoiceSettings
  * @phpstan-import-type ConversationRelayTranscriptionEngineConfigShape from \Telnyx\Calls\Actions\ConversationRelayTranscriptionEngineConfig
  * @phpstan-import-type VoiceSettingsShape from \Telnyx\Calls\ConversationRelayLanguage\VoiceSettings
@@ -31,7 +29,7 @@ use Telnyx\XaiVoiceSettings;
  * @phpstan-type ConversationRelayLanguageShape = array{
  *   language: string,
  *   speechModel?: string|null,
- *   transcriptionEngine?: null|TranscriptionEngine|value-of<TranscriptionEngine>,
+ *   transcriptionEngine?: string|null|TranscriptionEngine|value-of<TranscriptionEngine>,
  *   transcriptionEngineConfig?: null|ConversationRelayTranscriptionEngineConfig|ConversationRelayTranscriptionEngineConfigShape,
  *   transcriptionProvider?: string|null,
  *   ttsProvider?: string|null,
@@ -57,9 +55,9 @@ final class ConversationRelayLanguage implements BaseModel
     public ?string $speechModel;
 
     /**
-     * Engine to use for speech recognition. Legacy values `A` - `Google`, `B` - `Telnyx` are supported for backward compatibility. When provided in a Conversation Relay language entry, Telnyx derives `transcription_provider` and `speech_model` for that language.
+     * Engine to use for speech recognition. Legacy values `A` - `Google`, `B` - `Telnyx` are supported for backward compatibility. When provided in a Conversation Relay language entry, Telnyx derives `transcription_provider` and `speech_model` for that language. Any other name is the unique name of a community-registered STT engine: its key goes in `transcription_engine_config.api_key_ref` and its model, if any, in `transcription_engine_config.transcription_model` — see [Community STT engines](/docs/voice/stt/community-engines).
      *
-     * @var value-of<TranscriptionEngine>|null $transcriptionEngine
+     * @var string|value-of<TranscriptionEngine>|null $transcriptionEngine
      */
     #[Optional('transcription_engine', enum: TranscriptionEngine::class)]
     public ?string $transcriptionEngine;
@@ -120,7 +118,7 @@ final class ConversationRelayLanguage implements BaseModel
      *
      * You must use named parameters to construct any parameters with a default value.
      *
-     * @param TranscriptionEngine|value-of<TranscriptionEngine>|null $transcriptionEngine
+     * @param string|TranscriptionEngine|value-of<TranscriptionEngine>|null $transcriptionEngine
      * @param ConversationRelayTranscriptionEngineConfig|ConversationRelayTranscriptionEngineConfigShape|null $transcriptionEngineConfig
      * @param VoiceSettingsShape|null $voiceSettings
      */
@@ -172,9 +170,9 @@ final class ConversationRelayLanguage implements BaseModel
     }
 
     /**
-     * Engine to use for speech recognition. Legacy values `A` - `Google`, `B` - `Telnyx` are supported for backward compatibility. When provided in a Conversation Relay language entry, Telnyx derives `transcription_provider` and `speech_model` for that language.
+     * Engine to use for speech recognition. Legacy values `A` - `Google`, `B` - `Telnyx` are supported for backward compatibility. When provided in a Conversation Relay language entry, Telnyx derives `transcription_provider` and `speech_model` for that language. Any other name is the unique name of a community-registered STT engine: its key goes in `transcription_engine_config.api_key_ref` and its model, if any, in `transcription_engine_config.transcription_model` — see [Community STT engines](/docs/voice/stt/community-engines).
      *
-     * @param TranscriptionEngine|value-of<TranscriptionEngine> $transcriptionEngine
+     * @param string|TranscriptionEngine|value-of<TranscriptionEngine> $transcriptionEngine
      */
     public function withTranscriptionEngine(
         TranscriptionEngine|string $transcriptionEngine

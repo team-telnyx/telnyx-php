@@ -25,7 +25,7 @@ final class MeetingSessionUpdateParams implements BaseModel
     use SdkParams;
 
     /**
-     * Updated display name for the bot.
+     * Updated display name for the bot. Must contain at least one non-whitespace character.
      */
     #[Optional('bot_name')]
     public ?string $botName;
@@ -59,7 +59,7 @@ final class MeetingSessionUpdateParams implements BaseModel
     }
 
     /**
-     * Updated display name for the bot.
+     * Updated display name for the bot. Must contain at least one non-whitespace character.
      */
     public function withBotName(string $botName): self
     {

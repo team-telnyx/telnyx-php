@@ -15,6 +15,7 @@ use Telnyx\CredentialConnections\DtmfType;
 use Telnyx\CredentialConnections\EncryptedMedia;
 use Telnyx\DefaultFlatPagination;
 use Telnyx\FqdnConnections\FqdnConnection;
+use Telnyx\FqdnConnections\FqdnConnectionCreateParams\TransferCallerID;
 use Telnyx\FqdnConnections\FqdnConnectionDeleteResponse;
 use Telnyx\FqdnConnections\FqdnConnectionGetResponse;
 use Telnyx\FqdnConnections\FqdnConnectionListParams\Filter;
@@ -61,6 +62,7 @@ interface FqdnConnectionsContract
      * @param OutboundFqdn|OutboundFqdnShape $outbound
      * @param ConnectionRtcpSettings|ConnectionRtcpSettingsShape $rtcpSettings
      * @param list<string> $tags tags associated with the connection
+     * @param TransferCallerID|value-of<TransferCallerID> $transferCallerID Selects the caller ID presented to the destination of a SIP REFER transfer: from-transferee uses the number of the party being transferred, from-transferor the number of the party initiating the transfer. Optional; defaults to from-transferee when omitted on creation. Only from-transferee and from-transferor are accepted; null and other values are rejected. This API provisions the preference; dialplan behavior is implemented separately.
      * @param TransportProtocol|value-of<TransportProtocol> $transportProtocol One of UDP, TLS, or TCP. Applies only to connections with IP authentication or FQDN authentication.
      * @param WebhookAPIVersion|value-of<WebhookAPIVersion> $webhookAPIVersion determines which webhook format will be used, Telnyx API v1 or v2
      * @param string|Omitted|null $webhookEventFailoverURL The failover URL where webhooks related to this connection will be sent if sending to the primary URL fails. Must include a scheme, such as 'https'.
@@ -91,6 +93,7 @@ interface FqdnConnectionsContract
         OutboundFqdn|array|null $outbound = null,
         ConnectionRtcpSettings|array|null $rtcpSettings = null,
         ?array $tags = null,
+        TransferCallerID|string $transferCallerID = 'from-transferee',
         TransportProtocol|string $transportProtocol = 'UDP',
         WebhookAPIVersion|string $webhookAPIVersion = '1',
         string|Omitted|null $webhookEventFailoverURL = Omitted::VALUE,
@@ -136,6 +139,7 @@ interface FqdnConnectionsContract
      * @param OutboundFqdn|OutboundFqdnShape $outbound
      * @param ConnectionRtcpSettings|ConnectionRtcpSettingsShape $rtcpSettings
      * @param list<string> $tags tags associated with the connection
+     * @param \Telnyx\FqdnConnections\FqdnConnectionUpdateParams\TransferCallerID|value-of<\Telnyx\FqdnConnections\FqdnConnectionUpdateParams\TransferCallerID> $transferCallerID Selects the caller ID presented to the destination of a SIP REFER transfer: from-transferee uses the number of the party being transferred, from-transferor the number of the party initiating the transfer. Optional; omitting this field preserves the saved value. Only from-transferee and from-transferor are accepted; null and other values are rejected. This API provisions the preference; dialplan behavior is implemented separately.
      * @param TransportProtocol|value-of<TransportProtocol> $transportProtocol One of UDP, TLS, or TCP. Applies only to connections with IP authentication or FQDN authentication.
      * @param WebhookAPIVersion|value-of<WebhookAPIVersion> $webhookAPIVersion determines which webhook format will be used, Telnyx API v1 or v2
      * @param string|Omitted|null $webhookEventFailoverURL The failover URL where webhooks related to this connection will be sent if sending to the primary URL fails. Must include a scheme, such as 'https'.
@@ -167,6 +171,7 @@ interface FqdnConnectionsContract
         OutboundFqdn|array|null $outbound = null,
         ConnectionRtcpSettings|array|null $rtcpSettings = null,
         ?array $tags = null,
+        \Telnyx\FqdnConnections\FqdnConnectionUpdateParams\TransferCallerID|string $transferCallerID = 'from-transferee',
         TransportProtocol|string $transportProtocol = 'UDP',
         WebhookAPIVersion|string $webhookAPIVersion = '1',
         string|Omitted|null $webhookEventFailoverURL = Omitted::VALUE,

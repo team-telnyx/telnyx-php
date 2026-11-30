@@ -123,6 +123,7 @@ final class CallsService implements CallsContract
      * @param DialogflowConfig|DialogflowConfigShape $dialogflowConfig
      * @param string $diversion The `to` number of an active inbound call, in +E164 format. Telnyx checks whether there is currently an active inbound call where `to` matches this `diversion` value and `from` matches the `from` number supplied for this request. If such a call exists, the `from` number is treated as verified (since it is already on an active inbound call to you) and can be used as the caller id for this outbound call.
      * @param bool $enableDialogflow Enables Dialogflow for the current call. The default value is false.
+     * @param bool $enableReconnect Whether Telnyx reconnects to `stream_url` when the WebSocket connection drops unexpectedly. A reconnect uses the same `stream_url`, including its query string, and the same authentication token. Telnyx currently makes up to 4 connection attempts per disconnect, over several seconds. If the connection can't be restored, Telnyx sends a `streaming.failed` webhook and the call continues. When `false`, a disconnect ends the stream; if streaming had already started, Telnyx sends `streaming.stopped` instead of `streaming.failed`. See [Reconnects](https://developers.telnyx.com/docs/voice/programmable-voice/media-streaming#reconnects).
      * @param string $fromDisplayName The `from_display_name` string to be used as the caller id name (SIP From Display Name) presented to the destination (`to` number). The string should have a maximum of 128 characters, containing only letters, numbers, spaces, and -_~!.+ special characters. If ommited, the display name will be the same as the number in the `from` field.
      * @param string $linkTo Use another call's control id for sharing the same call session id
      * @param MediaEncryption|value-of<MediaEncryption> $mediaEncryption Defines whether media should be encrypted on the call. For SIP URI destinations, media encryption can also be requested per endpoint with the `secure` URI parameter: `;secure=true` or `;secure=srtp` enables SRTP, and `;secure=dtls` enables DTLS. This parameter, when set to `SRTP` or `DTLS`, takes precedence over the per-endpoint `secure` value.
@@ -194,6 +195,7 @@ final class CallsService implements CallsContract
         DialogflowConfig|array|null $dialogflowConfig = null,
         ?string $diversion = null,
         bool $enableDialogflow = false,
+        bool $enableReconnect = true,
         ?string $fromDisplayName = null,
         ?string $linkTo = null,
         MediaEncryption|string $mediaEncryption = 'disabled',
@@ -264,6 +266,7 @@ final class CallsService implements CallsContract
                 'dialogflowConfig' => $dialogflowConfig ?? Omitted::VALUE,
                 'diversion' => $diversion ?? Omitted::VALUE,
                 'enableDialogflow' => $enableDialogflow,
+                'enableReconnect' => $enableReconnect,
                 'fromDisplayName' => $fromDisplayName ?? Omitted::VALUE,
                 'linkTo' => $linkTo ?? Omitted::VALUE,
                 'mediaEncryption' => $mediaEncryption,

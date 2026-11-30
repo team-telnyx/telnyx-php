@@ -70,6 +70,7 @@ use Telnyx\Core\Conversion\ListOf;
  *   conversationRelayConfig?: null|ConversationRelayEmbeddedConfig|ConversationRelayEmbeddedConfigShape,
  *   customHeaders?: list<CustomSipHeader|CustomSipHeaderShape>|null,
  *   deepfakeDetection?: null|DeepfakeDetection|DeepfakeDetectionShape,
+ *   enableReconnect?: bool|null,
  *   preferredCodecs?: null|PreferredCodecs|value-of<PreferredCodecs>,
  *   record?: null|Record|value-of<Record>,
  *   recordChannels?: null|RecordChannels|value-of<RecordChannels>,
@@ -147,6 +148,12 @@ final class ActionAnswerParams implements BaseModel
      */
     #[Optional('deepfake_detection')]
     public ?DeepfakeDetection $deepfakeDetection;
+
+    /**
+     * Whether Telnyx reconnects to `stream_url` when the WebSocket connection drops unexpectedly. A reconnect uses the same `stream_url`, including its query string, and the same authentication token. Telnyx currently makes up to 4 connection attempts per disconnect, over several seconds. If the connection can't be restored, Telnyx sends a `streaming.failed` webhook and the call continues. When `false`, a disconnect ends the stream; if streaming had already started, Telnyx sends `streaming.stopped` instead of `streaming.failed`. See [Reconnects](https://developers.telnyx.com/docs/voice/programmable-voice/media-streaming#reconnects).
+     */
+    #[Optional('enable_reconnect')]
+    public ?bool $enableReconnect;
 
     /**
      * The list of comma-separated codecs in a preferred order for the forked media to be received.
@@ -383,6 +390,7 @@ final class ActionAnswerParams implements BaseModel
         ConversationRelayEmbeddedConfig|array|null $conversationRelayConfig = null,
         ?array $customHeaders = null,
         DeepfakeDetection|array|null $deepfakeDetection = null,
+        ?bool $enableReconnect = null,
         PreferredCodecs|string|null $preferredCodecs = null,
         Record|string|null $record = null,
         RecordChannels|string|null $recordChannels = null,
@@ -419,6 +427,7 @@ final class ActionAnswerParams implements BaseModel
         null !== $conversationRelayConfig && $self['conversationRelayConfig'] = $conversationRelayConfig;
         null !== $customHeaders && $self['customHeaders'] = $customHeaders;
         null !== $deepfakeDetection && $self['deepfakeDetection'] = $deepfakeDetection;
+        null !== $enableReconnect && $self['enableReconnect'] = $enableReconnect;
         null !== $preferredCodecs && $self['preferredCodecs'] = $preferredCodecs;
         null !== $record && $self['record'] = $record;
         null !== $recordChannels && $self['recordChannels'] = $recordChannels;
@@ -532,6 +541,17 @@ final class ActionAnswerParams implements BaseModel
     ): self {
         $self = clone $this;
         $self['deepfakeDetection'] = $deepfakeDetection;
+
+        return $self;
+    }
+
+    /**
+     * Whether Telnyx reconnects to `stream_url` when the WebSocket connection drops unexpectedly. A reconnect uses the same `stream_url`, including its query string, and the same authentication token. Telnyx currently makes up to 4 connection attempts per disconnect, over several seconds. If the connection can't be restored, Telnyx sends a `streaming.failed` webhook and the call continues. When `false`, a disconnect ends the stream; if streaming had already started, Telnyx sends `streaming.stopped` instead of `streaming.failed`. See [Reconnects](https://developers.telnyx.com/docs/voice/programmable-voice/media-streaming#reconnects).
+     */
+    public function withEnableReconnect(bool $enableReconnect): self
+    {
+        $self = clone $this;
+        $self['enableReconnect'] = $enableReconnect;
 
         return $self;
     }

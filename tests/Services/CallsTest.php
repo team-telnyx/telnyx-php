@@ -133,7 +133,9 @@ final class CallsTest extends TestCase
                     ],
                 ],
                 'transcription' => [
-                    'language' => 'language', 'model' => 'distil-whisper/distil-large-v2',
+                    'apiKeyRef' => 'api_key_ref',
+                    'language' => 'language',
+                    'model' => 'distil-whisper/distil-large-v2',
                 ],
                 'voiceSettings' => [
                     'voice' => 'voice',
@@ -232,6 +234,7 @@ final class CallsTest extends TestCase
             ],
             diversion: '+18005550101',
             enableDialogflow: false,
+            enableReconnect: true,
             fromDisplayName: 'Company Name',
             linkTo: 'ilditnZK_eVysupV21KzmzN_sM29ygfauQojpm4BgFtfX5hXAcjotg==',
             mediaEncryption: 'SRTP',

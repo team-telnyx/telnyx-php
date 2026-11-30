@@ -13,13 +13,21 @@ use Telnyx\Core\Contracts\BaseModel;
  * The settings associated with speech to text for the voice assistant. This is only relevant if the assistant uses a text-to-text language model. Any assistant using a model with native audio support (e.g. `fixie-ai/ultravox-v0_4`) will ignore this field.
  *
  * @phpstan-type TranscriptionConfigShape = array{
- *   language?: string|null, model?: null|Model|value-of<Model>
+ *   apiKeyRef?: string|null,
+ *   language?: string|null,
+ *   model?: string|null|Model|value-of<Model>,
  * }
  */
 final class TranscriptionConfig implements BaseModel
 {
     /** @use SdkModel<TranscriptionConfigShape> */
     use SdkModel;
+
+    /**
+     * Integration secret identifier for the key the transcription provider is called with. Required with a community STT engine, whose key belongs to that engine. Also used for Azure transcription regions that require a customer-provided key.
+     */
+    #[Optional('api_key_ref')]
+    public ?string $apiKeyRef;
 
     /**
      * The language of the audio to be transcribed. If not set, or if set to `auto`, supported models will automatically detect the language. Supported and meaningful values depend on the selected transcription `model`. For `deepgram/flux`, supported values are: `auto` (Telnyx language detection controls the language hint), `multi` (no language hint), and language-specific hints `en`, `es`, `fr`, `de`, `hi`, `ru`, `pt`, `ja`, `it`, and `nl`. For `soniox/stt-rt-v4` and `soniox/stt-rt-v6`, `auto` omits the language hint and lets Soniox auto-detect; ISO 639-1 codes (e.g. `en`, `es`) bias detection toward that language. For `assemblyai/universal-3-6-pro` (and its legacy aliases `assemblyai/universal-3-5-pro` and `assemblyai/universal-streaming`), `auto` (or unset) enables native multilingual code-switching; language codes (`en`, `es`, `de`, `fr`, `pt`, `it`, `tr`, `nl`, `sv`, `no`, `da`, `fi`, `hi`, `vi`, `ar`, `he`, `ja`, `zh`, `ur`, `ru`, `ko`, `ca`, `gl`, `ro`, `et`, `fa`, `yue`, `af`, `mr`, `zu`, `xh`, `nn`) bias the session to that language. For `humain/realtime`, supported values are `ar`, `en`, `codeswitch` (Arabic/English code-switching), and `auto` (resolves server-side to code-switching). Unlike other models, `humain/realtime` does not fall back to `auto` when `language` is omitted — omitting it applies `en` instead. For `reson8/turns`, supported values are `auto` (or unset) for automatic language detection, and the language codes `nl`, `en`, `fr`, `fy`, `de`, `it`, `pl`, `pt`, `es`, and `sv` to fix the transcription language. For `cohere/ar-stt`, supported values are `ar` and `en`; unlike other models, this model does not auto-detect and defaults to `ar` when `language` is omitted. For `speechmatics/linden-1`, there is no auto-detect; set a code from Speechmatics' Realtime language list (see `SpeechmaticsTranscriptionLanguage`); unset defaults to `en`, while an explicit `auto`, `auto_beta`, or `multi` is rejected (unlike `speechmatics/standard`, which defaults to `en`).
@@ -46,8 +54,9 @@ final class TranscriptionConfig implements BaseModel
      * - `google/latest_long` for non-streaming multilingual transcription.
      * - `distil-whisper/distil-large-v2` for lower-latency English-only non-streaming transcription.
      * - `openai/whisper-large-v3-turbo` for multilingual non-streaming transcription with automatic language detection.
+     * - Any other `model` is the name of a community STT engine published by another organization or registered by you (its default model is used), or `<engine>/<model>` for one of that engine's own models, called with your own key (`api_key_ref`, required). See [Community STT engines](/docs/voice/stt/community-engines).
      *
-     * @var value-of<Model>|null $model
+     * @var string|value-of<Model>|null $model
      */
     #[Optional(enum: Model::class)]
     public ?string $model;
@@ -62,16 +71,29 @@ final class TranscriptionConfig implements BaseModel
      *
      * You must use named parameters to construct any parameters with a default value.
      *
-     * @param Model|value-of<Model>|null $model
+     * @param string|Model|value-of<Model>|null $model
      */
     public static function with(
+        ?string $apiKeyRef = null,
         ?string $language = null,
-        Model|string|null $model = null
+        Model|string|null $model = null,
     ): self {
         $self = new self;
 
+        null !== $apiKeyRef && $self['apiKeyRef'] = $apiKeyRef;
         null !== $language && $self['language'] = $language;
         null !== $model && $self['model'] = $model;
+
+        return $self;
+    }
+
+    /**
+     * Integration secret identifier for the key the transcription provider is called with. Required with a community STT engine, whose key belongs to that engine. Also used for Azure transcription regions that require a customer-provided key.
+     */
+    public function withAPIKeyRef(string $apiKeyRef): self
+    {
+        $self = clone $this;
+        $self['apiKeyRef'] = $apiKeyRef;
 
         return $self;
     }
@@ -106,8 +128,9 @@ final class TranscriptionConfig implements BaseModel
      * - `google/latest_long` for non-streaming multilingual transcription.
      * - `distil-whisper/distil-large-v2` for lower-latency English-only non-streaming transcription.
      * - `openai/whisper-large-v3-turbo` for multilingual non-streaming transcription with automatic language detection.
+     * - Any other `model` is the name of a community STT engine published by another organization or registered by you (its default model is used), or `<engine>/<model>` for one of that engine's own models, called with your own key (`api_key_ref`, required). See [Community STT engines](/docs/voice/stt/community-engines).
      *
-     * @param Model|value-of<Model> $model
+     * @param string|Model|value-of<Model> $model
      */
     public function withModel(Model|string $model): self
     {

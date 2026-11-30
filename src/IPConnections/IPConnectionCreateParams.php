@@ -17,6 +17,7 @@ use Telnyx\CredentialConnections\ConnectionRtcpSettings;
 use Telnyx\CredentialConnections\DtmfType;
 use Telnyx\CredentialConnections\EncryptedMedia;
 use Telnyx\IPConnections\IPConnectionCreateParams\Inbound;
+use Telnyx\IPConnections\IPConnectionCreateParams\TransferCallerID;
 use Telnyx\IPConnections\IPConnectionCreateParams\TransportProtocol;
 use Telnyx\IPConnections\IPConnectionCreateParams\WebhookAPIVersion;
 
@@ -51,6 +52,7 @@ use Telnyx\IPConnections\IPConnectionCreateParams\WebhookAPIVersion;
  *   outbound?: null|OutboundIP|OutboundIPShape,
  *   rtcpSettings?: null|ConnectionRtcpSettings|ConnectionRtcpSettingsShape,
  *   tags?: list<string>|null,
+ *   transferCallerID?: null|TransferCallerID|value-of<TransferCallerID>,
  *   transportProtocol?: null|TransportProtocol|value-of<TransportProtocol>,
  *   webhookAPIVersion?: null|WebhookAPIVersion|value-of<WebhookAPIVersion>,
  *   webhookEventFailoverURL?: string|null,
@@ -177,6 +179,14 @@ final class IPConnectionCreateParams implements BaseModel
     public ?array $tags;
 
     /**
+     * Selects the caller ID presented to the destination of a SIP REFER transfer: from-transferee uses the number of the party being transferred, from-transferor the number of the party initiating the transfer. Optional; defaults to from-transferee when omitted on creation. Only from-transferee and from-transferor are accepted; null and other values are rejected. This API provisions the preference; dialplan behavior is implemented separately.
+     *
+     * @var value-of<TransferCallerID>|null $transferCallerID
+     */
+    #[Optional('transfer_caller_id', enum: TransferCallerID::class)]
+    public ?string $transferCallerID;
+
+    /**
      * One of UDP, TLS, or TCP. Applies only to connections with IP authentication or FQDN authentication.
      *
      * @var value-of<TransportProtocol>|null $transportProtocol
@@ -230,6 +240,7 @@ final class IPConnectionCreateParams implements BaseModel
      * @param OutboundIP|OutboundIPShape|null $outbound
      * @param ConnectionRtcpSettings|ConnectionRtcpSettingsShape|null $rtcpSettings
      * @param list<string>|null $tags
+     * @param TransferCallerID|value-of<TransferCallerID>|null $transferCallerID
      * @param TransportProtocol|value-of<TransportProtocol>|null $transportProtocol
      * @param WebhookAPIVersion|value-of<WebhookAPIVersion>|null $webhookAPIVersion
      */
@@ -255,6 +266,7 @@ final class IPConnectionCreateParams implements BaseModel
         OutboundIP|array|null $outbound = null,
         ConnectionRtcpSettings|array|null $rtcpSettings = null,
         ?array $tags = null,
+        TransferCallerID|string|null $transferCallerID = null,
         TransportProtocol|string|null $transportProtocol = null,
         WebhookAPIVersion|string|null $webhookAPIVersion = null,
         ?string $webhookEventURL = null,
@@ -280,6 +292,7 @@ final class IPConnectionCreateParams implements BaseModel
         null !== $outbound && $self['outbound'] = $outbound;
         null !== $rtcpSettings && $self['rtcpSettings'] = $rtcpSettings;
         null !== $tags && $self['tags'] = $tags;
+        null !== $transferCallerID && $self['transferCallerID'] = $transferCallerID;
         null !== $transportProtocol && $self['transportProtocol'] = $transportProtocol;
         null !== $webhookAPIVersion && $self['webhookAPIVersion'] = $webhookAPIVersion;
         Omitted::VALUE !== $webhookEventFailoverURL && $self['webhookEventFailoverURL'] = $webhookEventFailoverURL;
@@ -516,6 +529,20 @@ final class IPConnectionCreateParams implements BaseModel
     {
         $self = clone $this;
         $self['tags'] = $tags;
+
+        return $self;
+    }
+
+    /**
+     * Selects the caller ID presented to the destination of a SIP REFER transfer: from-transferee uses the number of the party being transferred, from-transferor the number of the party initiating the transfer. Optional; defaults to from-transferee when omitted on creation. Only from-transferee and from-transferor are accepted; null and other values are rejected. This API provisions the preference; dialplan behavior is implemented separately.
+     *
+     * @param TransferCallerID|value-of<TransferCallerID> $transferCallerID
+     */
+    public function withTransferCallerID(
+        TransferCallerID|string $transferCallerID
+    ): self {
+        $self = clone $this;
+        $self['transferCallerID'] = $transferCallerID;
 
         return $self;
     }

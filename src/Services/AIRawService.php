@@ -5,8 +5,11 @@ declare(strict_types=1);
 namespace Telnyx\Services;
 
 use Telnyx\AI\AIGetConversationHistoriesResponse;
+use Telnyx\AI\AIGetSandboxAccessResponse;
+use Telnyx\AI\AIGetSandboxGPUTypesResponse;
 use Telnyx\AI\AIRetrieveConversationHistoriesParams;
 use Telnyx\AI\AIRetrieveConversationHistoriesParams\Region;
+use Telnyx\AI\AIRetrieveSandboxGPUTypesParams;
 use Telnyx\AI\AISummarizeParams;
 use Telnyx\AI\AISummarizeResponse;
 use Telnyx\Client;
@@ -117,6 +120,69 @@ final class AIRawService implements AIRawContract
             options: $options,
             convert: AIGetConversationHistoriesResponse::class,
             page: DefaultFlatPagination::class,
+        );
+    }
+
+    /**
+     * @api
+     *
+     * Tells you whether Sandboxes is enabled for your organization. During the invite-only preview, only enabled organizations can use the other Sandboxes endpoints; for any other organization they answer `403 sandboxes_not_whitelisted`. This endpoint answers `200` either way.
+     *
+     * `whitelisted: true` doesn't override the other checks: account verification, quotas, and `sandboxes_disabled` or `sandbox_creation_paused` still apply.
+     *
+     * @param RequestOpts|null $requestOptions
+     *
+     * @return BaseResponse<AIGetSandboxAccessResponse>
+     *
+     * @throws APIException
+     */
+    public function retrieveSandboxAccess(
+        RequestOptions|array|null $requestOptions = null
+    ): BaseResponse {
+        // @phpstan-ignore-next-line return.type
+        return $this->client->request(
+            method: 'get',
+            path: 'ai/sandbox-access',
+            options: $requestOptions,
+            convert: AIGetSandboxAccessResponse::class,
+        );
+    }
+
+    /**
+     * @api
+     *
+     * Lists the GPU types you can rent: each with its GPU count per node, the CPU, memory and disk a sandbox of that type gets per GPU, and prices.
+     *
+     * A sandbox's `gpu.count` must be one of the type's `allowed_counts`. Currently each type lists exactly one, its node's GPU count, so a sandbox rents the whole node; read the count from this list rather than hard-coding it. A sandbox's CPU, memory and disk are the type's per-GPU defaults × its GPU count. Requesting a type or count that isn't listed fails with `resources_not_allowed`.
+     *
+     * @param array{
+     *   pageNumber?: int, pageSize?: int
+     * }|AIRetrieveSandboxGPUTypesParams $params
+     * @param RequestOpts|null $requestOptions
+     *
+     * @return BaseResponse<AIGetSandboxGPUTypesResponse>
+     *
+     * @throws APIException
+     */
+    public function retrieveSandboxGPUTypes(
+        array|AIRetrieveSandboxGPUTypesParams $params,
+        RequestOptions|array|null $requestOptions = null,
+    ): BaseResponse {
+        [$parsed, $options] = AIRetrieveSandboxGPUTypesParams::parseRequest(
+            $params,
+            $requestOptions,
+        );
+
+        // @phpstan-ignore-next-line return.type
+        return $this->client->request(
+            method: 'get',
+            path: 'ai/sandbox-gpu-types',
+            query: Util::array_transform_keys(
+                $parsed,
+                ['pageNumber' => 'page[number]', 'pageSize' => 'page[size]']
+            ),
+            options: $options,
+            convert: AIGetSandboxGPUTypesResponse::class,
         );
     }
 

@@ -6,6 +6,8 @@ use PHPUnit\Framework\Attributes\CoversNothing;
 use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
 use Telnyx\AI\AIGetConversationHistoriesResponse;
+use Telnyx\AI\AIGetSandboxAccessResponse;
+use Telnyx\AI\AIGetSandboxGPUTypesResponse;
 use Telnyx\AI\AISummarizeResponse;
 use Telnyx\Client;
 use Telnyx\Core\Util;
@@ -80,6 +82,32 @@ final class AITest extends TestCase
             // @phpstan-ignore-next-line method.alreadyNarrowedType
             $this->assertInstanceOf(AIGetConversationHistoriesResponse::class, $item);
         }
+    }
+
+    #[Test]
+    public function testRetrieveSandboxAccess(): void
+    {
+        if (UnsupportedMockTests::$skip) {
+            $this->markTestSkipped('Mock server tests are disabled');
+        }
+
+        $result = $this->client->ai->retrieveSandboxAccess();
+
+        // @phpstan-ignore-next-line method.alreadyNarrowedType
+        $this->assertInstanceOf(AIGetSandboxAccessResponse::class, $result);
+    }
+
+    #[Test]
+    public function testRetrieveSandboxGPUTypes(): void
+    {
+        if (UnsupportedMockTests::$skip) {
+            $this->markTestSkipped('Mock server tests are disabled');
+        }
+
+        $result = $this->client->ai->retrieveSandboxGPUTypes();
+
+        // @phpstan-ignore-next-line method.alreadyNarrowedType
+        $this->assertInstanceOf(AIGetSandboxGPUTypesResponse::class, $result);
     }
 
     #[Test]

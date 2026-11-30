@@ -72,6 +72,7 @@ use Telnyx\Texml\Accounts\Calls\CallCallsParams\Body\ApplicationDefault\URLMetho
  *   recordingStatusCallbackMethod?: null|RecordingStatusCallbackMethod|value-of<RecordingStatusCallbackMethod>,
  *   recordingTimeout?: int|null,
  *   recordingTrack?: null|RecordingTrack|value-of<RecordingTrack>,
+ *   sendDigits?: string|null,
  *   sendRecordingURL?: bool|null,
  *   sipAuthPassword?: string|null,
  *   sipAuthUsername?: string|null,
@@ -366,6 +367,12 @@ final class ApplicationDefault implements BaseModel
     public ?string $recordingTrack;
 
     /**
+     * DTMF digits to send automatically after the called party answers, e.g. to reach an extension behind an IVR. Allowed characters: `0-9`, `A-D`, `w` (0.5s pause), `W` (1s pause), `*`, `#`. Maximum 64 characters.
+     */
+    #[Optional('SendDigits')]
+    public ?string $sendDigits;
+
+    /**
      * Whether to send RecordingUrl in webhooks.
      */
     #[Optional('SendRecordingUrl')]
@@ -599,6 +606,7 @@ final class ApplicationDefault implements BaseModel
         RecordingStatusCallbackMethod|string|null $recordingStatusCallbackMethod = null,
         ?int $recordingTimeout = null,
         RecordingTrack|string|null $recordingTrack = null,
+        ?string $sendDigits = null,
         ?bool $sendRecordingURL = null,
         ?string $sipAuthPassword = null,
         ?string $sipAuthUsername = null,
@@ -662,6 +670,7 @@ final class ApplicationDefault implements BaseModel
         null !== $recordingStatusCallbackMethod && $self['recordingStatusCallbackMethod'] = $recordingStatusCallbackMethod;
         null !== $recordingTimeout && $self['recordingTimeout'] = $recordingTimeout;
         null !== $recordingTrack && $self['recordingTrack'] = $recordingTrack;
+        null !== $sendDigits && $self['sendDigits'] = $sendDigits;
         null !== $sendRecordingURL && $self['sendRecordingURL'] = $sendRecordingURL;
         null !== $sipAuthPassword && $self['sipAuthPassword'] = $sipAuthPassword;
         null !== $sipAuthUsername && $self['sipAuthUsername'] = $sipAuthUsername;
@@ -1153,6 +1162,17 @@ final class ApplicationDefault implements BaseModel
     ): self {
         $self = clone $this;
         $self['recordingTrack'] = $recordingTrack;
+
+        return $self;
+    }
+
+    /**
+     * DTMF digits to send automatically after the called party answers, e.g. to reach an extension behind an IVR. Allowed characters: `0-9`, `A-D`, `w` (0.5s pause), `W` (1s pause), `*`, `#`. Maximum 64 characters.
+     */
+    public function withSendDigits(string $sendDigits): self
+    {
+        $self = clone $this;
+        $self['sendDigits'] = $sendDigits;
 
         return $self;
     }

@@ -111,6 +111,7 @@ final class CallsRawService implements CallsRawContract
      *   dialogflowConfig?: DialogflowConfig|DialogflowConfigShape,
      *   diversion?: string,
      *   enableDialogflow?: bool,
+     *   enableReconnect?: bool,
      *   fromDisplayName?: string,
      *   linkTo?: string,
      *   mediaEncryption?: MediaEncryption|value-of<MediaEncryption>,

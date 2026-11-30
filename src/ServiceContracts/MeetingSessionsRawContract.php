@@ -8,7 +8,9 @@ use Telnyx\Core\Contracts\BaseResponse;
 use Telnyx\Core\Exceptions\APIException;
 use Telnyx\MeetingSessions\MeetingSessionCreateParams;
 use Telnyx\MeetingSessions\MeetingSessionDeleteRecordingMediaResponse;
+use Telnyx\MeetingSessions\MeetingSessionDeleteTranscriptResponse;
 use Telnyx\MeetingSessions\MeetingSessionGetEventsResponse;
+use Telnyx\MeetingSessions\MeetingSessionGetMeetingResponse;
 use Telnyx\MeetingSessions\MeetingSessionGetRecordingsResponse;
 use Telnyx\MeetingSessions\MeetingSessionGetTranscriptResponse;
 use Telnyx\MeetingSessions\MeetingSessionListParams;
@@ -120,6 +122,21 @@ interface MeetingSessionsRawContract
      * @api
      *
      * @param string $id unique identifier for the meeting session
+     * @param RequestOpts|null $requestOptions
+     *
+     * @return BaseResponse<MeetingSessionDeleteTranscriptResponse>
+     *
+     * @throws APIException
+     */
+    public function deleteTranscript(
+        string $id,
+        RequestOptions|array|null $requestOptions = null
+    ): BaseResponse;
+
+    /**
+     * @api
+     *
+     * @param string $id unique identifier for the meeting session
      * @param array<string,mixed>|MeetingSessionRetrieveEventsParams $params
      * @param RequestOpts|null $requestOptions
      *
@@ -131,6 +148,21 @@ interface MeetingSessionsRawContract
         string $id,
         array|MeetingSessionRetrieveEventsParams $params,
         RequestOptions|array|null $requestOptions = null,
+    ): BaseResponse;
+
+    /**
+     * @api
+     *
+     * @param string $id unique identifier for the meeting session
+     * @param RequestOpts|null $requestOptions
+     *
+     * @return BaseResponse<MeetingSessionGetMeetingResponse>
+     *
+     * @throws APIException
+     */
+    public function retrieveMeeting(
+        string $id,
+        RequestOptions|array|null $requestOptions = null
     ): BaseResponse;
 
     /**

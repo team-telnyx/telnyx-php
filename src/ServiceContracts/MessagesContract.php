@@ -71,7 +71,7 @@ interface MessagesContract
      * @api
      *
      * @param string $to Receiving address (+E.164 formatted phone number or short code).
-     * @param bool $autoDetect automatically detect if an SMS message is unusually long and exceeds a recommended limit of message parts
+     * @param bool $autoDetect When `true`, rejects the request with error `40328` if `text` is longer than 765 characters and can be encoded as GSM-7, or longer than 670 characters otherwise. This is a character limit on `text` as submitted, before smart encoding is applied, not a count of the parts the message is sent in. Not applied to MMS or to messages sent from an alphanumeric sender ID.
      * @param string $from Sending address (+E.164 formatted phone number, alphanumeric sender ID, or short code).
      *
      * **Required if sending with a phone number, short code, or alphanumeric sender ID.**
@@ -114,7 +114,7 @@ interface MessagesContract
      * @api
      *
      * @param string $to Body param: Receiving address (+E.164 formatted phone number or short code).
-     * @param bool $autoDetect body param: Automatically detect if an SMS message is unusually long and exceeds a recommended limit of message parts
+     * @param bool $autoDetect Body param: When `true`, rejects the request with error `40328` if `text` is longer than 765 characters and can be encoded as GSM-7, or longer than 670 characters otherwise. This is a character limit on `text` as submitted, before `encoding` or smart encoding is applied, not a count of the parts the message is sent in. Not applied to MMS or to messages sent from an alphanumeric sender ID.
      * @param Encoding|value-of<Encoding> $encoding Body param: Encoding to use for the message. `auto` (default) uses smart encoding to automatically select the most efficient encoding. `gsm7` forces GSM-7 encoding (returns 400 if message contains characters that cannot be encoded). `ucs2` forces UCS-2 encoding and disables smart encoding. When set, this overrides the messaging profile's `smart_encoding` setting.
      * @param string $from Body param: Sending address (+E.164 formatted phone number, alphanumeric sender ID, or short code).
      *
@@ -191,7 +191,7 @@ interface MessagesContract
      *
      * @param string $from Body param: Phone number, in +E.164 format, used to send the message.
      * @param string $to Body param: Receiving address (+E.164 formatted phone number or short code).
-     * @param bool $autoDetect body param: Automatically detect if an SMS message is unusually long and exceeds a recommended limit of message parts
+     * @param bool $autoDetect Body param: When `true`, rejects the request with error `40328` if `text` is longer than 765 characters and can be encoded as GSM-7, or longer than 670 characters otherwise. This is a character limit on `text` as submitted, before `encoding` or smart encoding is applied, not a count of the parts the message is sent in. Not applied to MMS.
      * @param \Telnyx\Messages\MessageSendLongCodeParams\Encoding|value-of<\Telnyx\Messages\MessageSendLongCodeParams\Encoding> $encoding Body param: Encoding to use for the message. `auto` (default) uses smart encoding to automatically select the most efficient encoding. `gsm7` forces GSM-7 encoding (returns 400 if message contains characters that cannot be encoded). `ucs2` forces UCS-2 encoding and disables smart encoding. When set, this overrides the messaging profile's `smart_encoding` setting.
      * @param list<string> $mediaURLs Body param: A list of media URLs. The total media size must be less than 1 MB.
      *
@@ -230,7 +230,7 @@ interface MessagesContract
      *
      * @param string $messagingProfileID body param: Unique identifier for a messaging profile
      * @param string $to Body param: Receiving address (+E.164 formatted phone number or short code).
-     * @param bool $autoDetect body param: Automatically detect if an SMS message is unusually long and exceeds a recommended limit of message parts
+     * @param bool $autoDetect Body param: When `true`, rejects the request with error `40328` if `text` is longer than 765 characters and can be encoded as GSM-7, or longer than 670 characters otherwise. This is a character limit on `text` as submitted, before `encoding` or smart encoding is applied, not a count of the parts the message is sent in. Not applied to MMS.
      * @param \Telnyx\Messages\MessageSendNumberPoolParams\Encoding|value-of<\Telnyx\Messages\MessageSendNumberPoolParams\Encoding> $encoding Body param: Encoding to use for the message. `auto` (default) uses smart encoding to automatically select the most efficient encoding. `gsm7` forces GSM-7 encoding (returns 400 if message contains characters that cannot be encoded). `ucs2` forces UCS-2 encoding and disables smart encoding. When set, this overrides the messaging profile's `smart_encoding` setting.
      * @param list<string> $mediaURLs Body param: A list of media URLs. The total media size must be less than 1 MB.
      *
@@ -269,7 +269,7 @@ interface MessagesContract
      *
      * @param string $from Body param: Phone number, in +E.164 format, used to send the message.
      * @param string $to Body param: Receiving address (+E.164 formatted phone number or short code).
-     * @param bool $autoDetect body param: Automatically detect if an SMS message is unusually long and exceeds a recommended limit of message parts
+     * @param bool $autoDetect Body param: When `true`, rejects the request with error `40328` if `text` is longer than 765 characters and can be encoded as GSM-7, or longer than 670 characters otherwise. This is a character limit on `text` as submitted, before `encoding` or smart encoding is applied, not a count of the parts the message is sent in. Not applied to MMS.
      * @param \Telnyx\Messages\MessageSendShortCodeParams\Encoding|value-of<\Telnyx\Messages\MessageSendShortCodeParams\Encoding> $encoding Body param: Encoding to use for the message. `auto` (default) uses smart encoding to automatically select the most efficient encoding. `gsm7` forces GSM-7 encoding (returns 400 if message contains characters that cannot be encoded). `ucs2` forces UCS-2 encoding and disables smart encoding. When set, this overrides the messaging profile's `smart_encoding` setting.
      * @param list<string> $mediaURLs Body param: A list of media URLs. The total media size must be less than 1 MB.
      *

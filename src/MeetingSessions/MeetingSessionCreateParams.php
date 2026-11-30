@@ -12,6 +12,10 @@ use Telnyx\Core\Contracts\BaseModel;
 use Telnyx\MeetingSessions\MeetingSessionCreateParams\Assistant;
 use Telnyx\MeetingSessions\MeetingSessionCreateParams\CameraImage\MeetingSessionCameraImageBase64Source;
 use Telnyx\MeetingSessions\MeetingSessionCreateParams\CameraImage\MeetingSessionCameraImageURLSource;
+use Telnyx\MeetingSessions\MeetingSessionCreateParams\RecordingRetention\Days;
+use Telnyx\MeetingSessions\MeetingSessionCreateParams\RecordingRetention\DeleteAt;
+use Telnyx\MeetingSessions\MeetingSessionCreateParams\RecordingRetention\Hours;
+use Telnyx\MeetingSessions\MeetingSessionCreateParams\RecordingScreenshareParticipants;
 use Telnyx\MeetingSessions\MeetingSessionCreateParams\RecordingView;
 
 /**
@@ -20,10 +24,12 @@ use Telnyx\MeetingSessions\MeetingSessionCreateParams\RecordingView;
  * @see Telnyx\Services\MeetingSessionsService::create()
  *
  * @phpstan-import-type CameraImageVariants from \Telnyx\MeetingSessions\MeetingSessionCreateParams\CameraImage
+ * @phpstan-import-type RecordingRetentionVariants from \Telnyx\MeetingSessions\MeetingSessionCreateParams\RecordingRetention
  * @phpstan-import-type AssistantShape from \Telnyx\MeetingSessions\MeetingSessionCreateParams\Assistant
  * @phpstan-import-type CameraImageShape from \Telnyx\MeetingSessions\MeetingSessionCreateParams\CameraImage
  * @phpstan-import-type MeetingSessionLeavePolicyShape from \Telnyx\MeetingSessions\MeetingSessionLeavePolicy
  * @phpstan-import-type MeetingSessionRecordingDestinationShape from \Telnyx\MeetingSessions\MeetingSessionRecordingDestination
+ * @phpstan-import-type RecordingRetentionShape from \Telnyx\MeetingSessions\MeetingSessionCreateParams\RecordingRetention
  *
  * @phpstan-type MeetingSessionCreateParamsShape = array{
  *   meetingURL: string,
@@ -38,6 +44,8 @@ use Telnyx\MeetingSessions\MeetingSessionCreateParams\RecordingView;
  *   metadata?: array<string,mixed>|null,
  *   recording?: bool|null,
  *   recordingExport?: null|MeetingSessionRecordingDestination|MeetingSessionRecordingDestinationShape,
+ *   recordingRetention?: RecordingRetentionShape|null,
+ *   recordingScreenshareParticipants?: null|RecordingScreenshareParticipants|value-of<RecordingScreenshareParticipants>,
  *   recordingView?: null|RecordingView|value-of<RecordingView>,
  *   speakOnEnter?: string|null,
  *   summarizeOnEnd?: bool|null,
@@ -70,7 +78,7 @@ final class MeetingSessionCreateParams implements BaseModel
     public ?bool $bargeIn;
 
     /**
-     * Display name for the bot in the meeting. Defaults to "Meeting Bot".
+     * Display name for the bot in the meeting. Defaults to "Meeting Bot". Must contain at least one non-whitespace character.
      */
     #[Optional('bot_name')]
     public ?string $botName;
@@ -116,7 +124,7 @@ final class MeetingSessionCreateParams implements BaseModel
     public ?array $metadata;
 
     /**
-     * Google Meet and Teams only. Defaults to true when recording_export is supplied and false otherwise. True requires recording_export.bucket; false cannot be combined with recording_export. Fixed at creation, with no pause/resume action. Zoom rejects recording, recording_view, and recording_export with 422 unsupported_capability; omit these fields for Zoom.
+     * Google Meet and Teams: defaults to true when recording_export is supplied and false otherwise. True requires recording_export.bucket; false cannot be combined with recording_export. Zoom: defaults to true, and the recording is held by the Meeting service; false disables the saved recording, and recording_export is ignored. Fixed at creation, with no pause/resume action.
      */
     #[Optional]
     public ?bool $recording;
@@ -128,7 +136,26 @@ final class MeetingSessionCreateParams implements BaseModel
     public ?MeetingSessionRecordingDestination $recordingExport;
 
     /**
-     * Recording layout for Google Meet and Teams. Defaults to speaker_view. Accepted at creation only; does not enable recording by itself.
+     * Deletes the recording automatically. Supply exactly one of hours, days, or delete_at. Requires recording to be enabled: on Google Meet and Teams that means recording_export.bucket, and recording: false with a retention policy is rejected with 400. On Zoom the recording held by the Meeting service is deleted; that recording is removed after 167 hours at the latest, so a longer policy does not keep it longer. Fixed at creation. Only the recording is deleted; the session, transcript, events, and artifacts are kept. Returns 503 not_configured when automatic deletion is unavailable.
+     *
+     * @var RecordingRetentionVariants|null $recordingRetention
+     */
+    #[Optional('recording_retention')]
+    public Hours|Days|DeleteAt|null $recordingRetention;
+
+    /**
+     * Where participant video goes in the recording while a screen is shared, on Google Meet, Teams, and Zoom. overlap (default) keeps the default layout, in which participant video can cover part of the shared screen. beside places participant video in a column next to the shared screen. hide records the shared screen alone. When nobody is sharing, the frame follows recording_view. Accepted at creation only; does not enable recording by itself.
+     *
+     * @var value-of<RecordingScreenshareParticipants>|null $recordingScreenshareParticipants
+     */
+    #[Optional(
+        'recording_screenshare_participants',
+        enum: RecordingScreenshareParticipants::class,
+    )]
+    public ?string $recordingScreenshareParticipants;
+
+    /**
+     * Recording layout while nobody is sharing a screen. Defaults to speaker_view. gallery_view_v2 is a Zoom grid that also draws a named tile for participants whose camera is off; Google Meet and Teams treat it as gallery_view and return it as gallery_view. audio_only records a Zoom meeting without video; Google Meet and Teams reject it with 422 unsupported_capability. speaker_view_no_sidebar applies to Google Meet and Teams and is ignored for Zoom. Accepted at creation only; does not enable recording by itself.
      *
      * @var value-of<RecordingView>|null $recordingView
      */
@@ -188,6 +215,8 @@ final class MeetingSessionCreateParams implements BaseModel
      * @param MeetingSessionLeavePolicy|MeetingSessionLeavePolicyShape|null $leavePolicy
      * @param array<string,mixed>|null $metadata
      * @param MeetingSessionRecordingDestination|MeetingSessionRecordingDestinationShape|null $recordingExport
+     * @param RecordingRetentionShape|null $recordingRetention
+     * @param RecordingScreenshareParticipants|value-of<RecordingScreenshareParticipants>|null $recordingScreenshareParticipants
      * @param RecordingView|value-of<RecordingView>|null $recordingView
      */
     public static function with(
@@ -203,6 +232,8 @@ final class MeetingSessionCreateParams implements BaseModel
         ?array $metadata = null,
         ?bool $recording = null,
         MeetingSessionRecordingDestination|array|null $recordingExport = null,
+        Hours|array|Days|DeleteAt|null $recordingRetention = null,
+        RecordingScreenshareParticipants|string|null $recordingScreenshareParticipants = null,
         RecordingView|string|null $recordingView = null,
         ?string $speakOnEnter = null,
         ?bool $summarizeOnEnd = null,
@@ -224,6 +255,8 @@ final class MeetingSessionCreateParams implements BaseModel
         null !== $metadata && $self['metadata'] = $metadata;
         null !== $recording && $self['recording'] = $recording;
         null !== $recordingExport && $self['recordingExport'] = $recordingExport;
+        null !== $recordingRetention && $self['recordingRetention'] = $recordingRetention;
+        null !== $recordingScreenshareParticipants && $self['recordingScreenshareParticipants'] = $recordingScreenshareParticipants;
         null !== $recordingView && $self['recordingView'] = $recordingView;
         null !== $speakOnEnter && $self['speakOnEnter'] = $speakOnEnter;
         null !== $summarizeOnEnd && $self['summarizeOnEnd'] = $summarizeOnEnd;
@@ -269,7 +302,7 @@ final class MeetingSessionCreateParams implements BaseModel
     }
 
     /**
-     * Display name for the bot in the meeting. Defaults to "Meeting Bot".
+     * Display name for the bot in the meeting. Defaults to "Meeting Bot". Must contain at least one non-whitespace character.
      */
     public function withBotName(string $botName): self
     {
@@ -354,7 +387,7 @@ final class MeetingSessionCreateParams implements BaseModel
     }
 
     /**
-     * Google Meet and Teams only. Defaults to true when recording_export is supplied and false otherwise. True requires recording_export.bucket; false cannot be combined with recording_export. Fixed at creation, with no pause/resume action. Zoom rejects recording, recording_view, and recording_export with 422 unsupported_capability; omit these fields for Zoom.
+     * Google Meet and Teams: defaults to true when recording_export is supplied and false otherwise. True requires recording_export.bucket; false cannot be combined with recording_export. Zoom: defaults to true, and the recording is held by the Meeting service; false disables the saved recording, and recording_export is ignored. Fixed at creation, with no pause/resume action.
      */
     public function withRecording(bool $recording): self
     {
@@ -379,7 +412,35 @@ final class MeetingSessionCreateParams implements BaseModel
     }
 
     /**
-     * Recording layout for Google Meet and Teams. Defaults to speaker_view. Accepted at creation only; does not enable recording by itself.
+     * Deletes the recording automatically. Supply exactly one of hours, days, or delete_at. Requires recording to be enabled: on Google Meet and Teams that means recording_export.bucket, and recording: false with a retention policy is rejected with 400. On Zoom the recording held by the Meeting service is deleted; that recording is removed after 167 hours at the latest, so a longer policy does not keep it longer. Fixed at creation. Only the recording is deleted; the session, transcript, events, and artifacts are kept. Returns 503 not_configured when automatic deletion is unavailable.
+     *
+     * @param RecordingRetentionShape $recordingRetention
+     */
+    public function withRecordingRetention(
+        Hours|array|Days|DeleteAt $recordingRetention
+    ): self {
+        $self = clone $this;
+        $self['recordingRetention'] = $recordingRetention;
+
+        return $self;
+    }
+
+    /**
+     * Where participant video goes in the recording while a screen is shared, on Google Meet, Teams, and Zoom. overlap (default) keeps the default layout, in which participant video can cover part of the shared screen. beside places participant video in a column next to the shared screen. hide records the shared screen alone. When nobody is sharing, the frame follows recording_view. Accepted at creation only; does not enable recording by itself.
+     *
+     * @param RecordingScreenshareParticipants|value-of<RecordingScreenshareParticipants> $recordingScreenshareParticipants
+     */
+    public function withRecordingScreenshareParticipants(
+        RecordingScreenshareParticipants|string $recordingScreenshareParticipants
+    ): self {
+        $self = clone $this;
+        $self['recordingScreenshareParticipants'] = $recordingScreenshareParticipants;
+
+        return $self;
+    }
+
+    /**
+     * Recording layout while nobody is sharing a screen. Defaults to speaker_view. gallery_view_v2 is a Zoom grid that also draws a named tile for participants whose camera is off; Google Meet and Teams treat it as gallery_view and return it as gallery_view. audio_only records a Zoom meeting without video; Google Meet and Teams reject it with 422 unsupported_capability. speaker_view_no_sidebar applies to Google Meet and Teams and is ignored for Zoom. Accepted at creation only; does not enable recording by itself.
      *
      * @param RecordingView|value-of<RecordingView> $recordingView
      */

@@ -5,6 +5,8 @@ declare(strict_types=1);
 namespace Telnyx\Services;
 
 use Telnyx\AI\AIGetConversationHistoriesResponse;
+use Telnyx\AI\AIGetSandboxAccessResponse;
+use Telnyx\AI\AIGetSandboxGPUTypesResponse;
 use Telnyx\AI\AIRetrieveConversationHistoriesParams\Region;
 use Telnyx\AI\AISummarizeResponse;
 use Telnyx\Client;
@@ -28,6 +30,7 @@ use Telnyx\Services\AI\McpServersService;
 use Telnyx\Services\AI\MemoryService;
 use Telnyx\Services\AI\MissionsService;
 use Telnyx\Services\AI\OpenAIService;
+use Telnyx\Services\AI\SandboxesService;
 use Telnyx\Services\AI\TestsService;
 use Telnyx\Services\AI\ToolsService;
 use Telnyx\Services\AI\TypesafeService;
@@ -133,6 +136,11 @@ final class AIService implements AIContract
     public TestsService $tests;
 
     /**
+     * @api
+     */
+    public SandboxesService $sandboxes;
+
+    /**
      * @internal
      */
     public function __construct(private Client $client)
@@ -156,6 +164,7 @@ final class AIService implements AIContract
         $this->memory = new MemoryService($client);
         $this->avatars = new AvatarsService($client);
         $this->tests = new TestsService($client);
+        $this->sandboxes = new SandboxesService($client);
     }
 
     /**
@@ -250,6 +259,52 @@ final class AIService implements AIContract
 
         // @phpstan-ignore-next-line argument.type
         $response = $this->raw->retrieveConversationHistories(params: $params, requestOptions: $requestOptions);
+
+        return $response->parse();
+    }
+
+    /**
+     * @api
+     *
+     * Tells you whether Sandboxes is enabled for your organization. During the invite-only preview, only enabled organizations can use the other Sandboxes endpoints; for any other organization they answer `403 sandboxes_not_whitelisted`. This endpoint answers `200` either way.
+     *
+     * `whitelisted: true` doesn't override the other checks: account verification, quotas, and `sandboxes_disabled` or `sandbox_creation_paused` still apply.
+     *
+     * @param RequestOpts|null $requestOptions
+     *
+     * @throws APIException
+     */
+    public function retrieveSandboxAccess(
+        RequestOptions|array|null $requestOptions = null
+    ): AIGetSandboxAccessResponse {
+        // @phpstan-ignore-next-line argument.type
+        $response = $this->raw->retrieveSandboxAccess(requestOptions: $requestOptions);
+
+        return $response->parse();
+    }
+
+    /**
+     * @api
+     *
+     * Lists the GPU types you can rent: each with its GPU count per node, the CPU, memory and disk a sandbox of that type gets per GPU, and prices.
+     *
+     * A sandbox's `gpu.count` must be one of the type's `allowed_counts`. Currently each type lists exactly one, its node's GPU count, so a sandbox rents the whole node; read the count from this list rather than hard-coding it. A sandbox's CPU, memory and disk are the type's per-GPU defaults × its GPU count. Requesting a type or count that isn't listed fails with `resources_not_allowed`.
+     *
+     * @param int $pageNumber page number (1-based)
+     * @param int $pageSize number of items per page (max 100)
+     * @param RequestOpts|null $requestOptions
+     *
+     * @throws APIException
+     */
+    public function retrieveSandboxGPUTypes(
+        int $pageNumber = 1,
+        int $pageSize = 20,
+        RequestOptions|array|null $requestOptions = null,
+    ): AIGetSandboxGPUTypesResponse {
+        $params = ['pageNumber' => $pageNumber, 'pageSize' => $pageSize];
+
+        // @phpstan-ignore-next-line argument.type
+        $response = $this->raw->retrieveSandboxGPUTypes(params: $params, requestOptions: $requestOptions);
 
         return $response->parse();
     }

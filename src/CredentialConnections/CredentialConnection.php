@@ -11,6 +11,7 @@ use Telnyx\Core\Concerns\SdkModel;
 use Telnyx\Core\Contracts\BaseModel;
 use Telnyx\Core\Omitted;
 use Telnyx\CredentialConnections\CredentialConnection\SipUriCallingPreference;
+use Telnyx\CredentialConnections\CredentialConnection\TransferCallerID;
 use Telnyx\CredentialConnections\CredentialConnection\WebhookAPIVersion;
 
 /**
@@ -46,6 +47,7 @@ use Telnyx\CredentialConnections\CredentialConnection\WebhookAPIVersion;
  *   rtcpSettings?: null|ConnectionRtcpSettings|ConnectionRtcpSettingsShape,
  *   sipUriCallingPreference?: null|SipUriCallingPreference|value-of<SipUriCallingPreference>,
  *   tags?: list<string>|null,
+ *   transferCallerID?: null|TransferCallerID|value-of<TransferCallerID>,
  *   updatedAt?: string|null,
  *   userName?: string|null,
  *   webhookAPIVersion?: null|WebhookAPIVersion|value-of<WebhookAPIVersion>,
@@ -213,6 +215,14 @@ final class CredentialConnection implements BaseModel
     public ?array $tags;
 
     /**
+     * Selects the caller ID presented to the destination of a SIP REFER transfer: from-transferee uses the number of the party being transferred, from-transferor the number of the party initiating the transfer. Defaults to from-transferee and returns the saved value. Only from-transferee and from-transferor are accepted; null and other values are rejected. This API provisions the preference; dialplan behavior is implemented separately.
+     *
+     * @var value-of<TransferCallerID>|null $transferCallerID
+     */
+    #[Optional('transfer_caller_id', enum: TransferCallerID::class)]
+    public ?string $transferCallerID;
+
+    /**
      * ISO-8601 formatted date indicating when the resource was updated.
      */
     #[Optional('updated_at')]
@@ -271,6 +281,7 @@ final class CredentialConnection implements BaseModel
      * @param ConnectionRtcpSettings|ConnectionRtcpSettingsShape|null $rtcpSettings
      * @param SipUriCallingPreference|value-of<SipUriCallingPreference>|null $sipUriCallingPreference
      * @param list<string>|null $tags
+     * @param TransferCallerID|value-of<TransferCallerID>|null $transferCallerID
      * @param WebhookAPIVersion|value-of<WebhookAPIVersion>|null $webhookAPIVersion
      */
     public static function with(
@@ -301,6 +312,7 @@ final class CredentialConnection implements BaseModel
         ConnectionRtcpSettings|array|null $rtcpSettings = null,
         SipUriCallingPreference|string|null $sipUriCallingPreference = null,
         ?array $tags = null,
+        TransferCallerID|string|null $transferCallerID = null,
         ?string $updatedAt = null,
         ?string $userName = null,
         WebhookAPIVersion|string|null $webhookAPIVersion = null,
@@ -333,6 +345,7 @@ final class CredentialConnection implements BaseModel
         null !== $rtcpSettings && $self['rtcpSettings'] = $rtcpSettings;
         null !== $sipUriCallingPreference && $self['sipUriCallingPreference'] = $sipUriCallingPreference;
         null !== $tags && $self['tags'] = $tags;
+        null !== $transferCallerID && $self['transferCallerID'] = $transferCallerID;
         null !== $updatedAt && $self['updatedAt'] = $updatedAt;
         null !== $userName && $self['userName'] = $userName;
         null !== $webhookAPIVersion && $self['webhookAPIVersion'] = $webhookAPIVersion;
@@ -640,6 +653,20 @@ final class CredentialConnection implements BaseModel
     {
         $self = clone $this;
         $self['tags'] = $tags;
+
+        return $self;
+    }
+
+    /**
+     * Selects the caller ID presented to the destination of a SIP REFER transfer: from-transferee uses the number of the party being transferred, from-transferor the number of the party initiating the transfer. Defaults to from-transferee and returns the saved value. Only from-transferee and from-transferor are accepted; null and other values are rejected. This API provisions the preference; dialplan behavior is implemented separately.
+     *
+     * @param TransferCallerID|value-of<TransferCallerID> $transferCallerID
+     */
+    public function withTransferCallerID(
+        TransferCallerID|string $transferCallerID
+    ): self {
+        $self = clone $this;
+        $self['transferCallerID'] = $transferCallerID;
 
         return $self;
     }

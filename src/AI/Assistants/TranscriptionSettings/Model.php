@@ -22,6 +22,7 @@ namespace Telnyx\AI\Assistants\TranscriptionSettings;
  * - `reson8/turns` is a turn-based streaming model covering 10 European languages with automatic language detection.
  * - `cohere/ar-stt` is a non-streaming Arabic and English transcription model.
  * - `telnyx/basira` is a non-streaming Arabic transcription model.
+ * - Any other `model` is the name of a community STT engine published by another organization or registered by you (its default model is used), or `<engine>/<model>` for one of that engine's own models, called with your own key (`api_key_ref`, required). See [Community STT engines](/docs/voice/stt/community-engines) and the [Community STT Engines API](/api-reference/community-stt-engines/register-a-community-stt-engine).
  */
 enum Model: string
 {

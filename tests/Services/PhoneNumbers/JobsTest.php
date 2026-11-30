@@ -154,6 +154,7 @@ final class JobsTest extends TestCase
                     'inboundCallRecordingFormat' => 'wav',
                 ],
                 'callerIDNameEnabled' => true,
+                'callerIDNameLookupTier' => 'enhanced',
                 'cnamListing' => [
                     'cnamListingDetails' => 'example', 'cnamListingEnabled' => true,
                 ],

@@ -23,6 +23,7 @@ namespace Telnyx\Calls\Actions\TranscriptionConfig;
  * - `google/latest_long` for non-streaming multilingual transcription.
  * - `distil-whisper/distil-large-v2` for lower-latency English-only non-streaming transcription.
  * - `openai/whisper-large-v3-turbo` for multilingual non-streaming transcription with automatic language detection.
+ * - Any other `model` is the name of a community STT engine published by another organization or registered by you (its default model is used), or `<engine>/<model>` for one of that engine's own models, called with your own key (`api_key_ref`, required). See [Community STT engines](/docs/voice/stt/community-engines).
  */
 enum Model: string
 {

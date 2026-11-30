@@ -181,7 +181,7 @@ final class AssistantsTest extends TestCase
                                 ],
                             ],
                             'language' => 'language',
-                            'model' => 'deepgram/flux',
+                            'model' => 'my-whisper-engine/large-v3',
                             'region' => 'region',
                             'settings' => [
                                 'context' => 'context',
@@ -319,7 +319,7 @@ final class AssistantsTest extends TestCase
                                 ],
                             ],
                             'language' => 'language',
-                            'model' => 'deepgram/flux',
+                            'model' => 'my-whisper-engine/large-v3',
                             'region' => 'region',
                             'settings' => [
                                 'context' => 'context',
@@ -603,7 +603,7 @@ final class AssistantsTest extends TestCase
                     ],
                 ],
                 'language' => 'language',
-                'model' => 'deepgram/flux',
+                'model' => 'my-whisper-engine/large-v3',
                 'region' => 'region',
                 'settings' => [
                     'context' => 'context',

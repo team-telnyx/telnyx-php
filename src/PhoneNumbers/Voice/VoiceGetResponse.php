@@ -7,13 +7,13 @@ namespace Telnyx\PhoneNumbers\Voice;
 use Telnyx\Core\Attributes\Optional;
 use Telnyx\Core\Concerns\SdkModel;
 use Telnyx\Core\Contracts\BaseModel;
-use Telnyx\PhoneNumbers\Actions\PhoneNumberWithVoiceSettings;
+use Telnyx\PhoneNumbers\Actions\NumbersPhoneNumberWithVoiceSettings;
 
 /**
- * @phpstan-import-type PhoneNumberWithVoiceSettingsShape from \Telnyx\PhoneNumbers\Actions\PhoneNumberWithVoiceSettings
+ * @phpstan-import-type NumbersPhoneNumberWithVoiceSettingsShape from \Telnyx\PhoneNumbers\Actions\NumbersPhoneNumberWithVoiceSettings
  *
  * @phpstan-type VoiceGetResponseShape = array{
- *   data?: null|PhoneNumberWithVoiceSettings|PhoneNumberWithVoiceSettingsShape
+ *   data?: null|NumbersPhoneNumberWithVoiceSettings|NumbersPhoneNumberWithVoiceSettingsShape,
  * }
  */
 final class VoiceGetResponse implements BaseModel
@@ -22,7 +22,7 @@ final class VoiceGetResponse implements BaseModel
     use SdkModel;
 
     #[Optional]
-    public ?PhoneNumberWithVoiceSettings $data;
+    public ?NumbersPhoneNumberWithVoiceSettings $data;
 
     public function __construct()
     {
@@ -34,10 +34,10 @@ final class VoiceGetResponse implements BaseModel
      *
      * You must use named parameters to construct any parameters with a default value.
      *
-     * @param PhoneNumberWithVoiceSettings|PhoneNumberWithVoiceSettingsShape|null $data
+     * @param NumbersPhoneNumberWithVoiceSettings|NumbersPhoneNumberWithVoiceSettingsShape|null $data
      */
     public static function with(
-        PhoneNumberWithVoiceSettings|array|null $data = null
+        NumbersPhoneNumberWithVoiceSettings|array|null $data = null
     ): self {
         $self = new self;
 
@@ -47,10 +47,11 @@ final class VoiceGetResponse implements BaseModel
     }
 
     /**
-     * @param PhoneNumberWithVoiceSettings|PhoneNumberWithVoiceSettingsShape $data
+     * @param NumbersPhoneNumberWithVoiceSettings|NumbersPhoneNumberWithVoiceSettingsShape $data
      */
-    public function withData(PhoneNumberWithVoiceSettings|array $data): self
-    {
+    public function withData(
+        NumbersPhoneNumberWithVoiceSettings|array $data
+    ): self {
         $self = clone $this;
         $self['data'] = $data;
 

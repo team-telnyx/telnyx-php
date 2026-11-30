@@ -22,7 +22,7 @@ final class ServiceType implements BaseModel
     use SdkModel;
 
     /**
-     * Languages accepted on this service surface, in the provider's native code format. `auto` indicates the provider performs language detection.
+     * Languages accepted on this service surface, in the provider's native code format. `auto` indicates the provider performs language detection. For a community engine's model that lists no languages, the array is empty: the engine accepts any language code.
      *
      * @var list<string> $languages
      */
@@ -77,7 +77,7 @@ final class ServiceType implements BaseModel
     }
 
     /**
-     * Languages accepted on this service surface, in the provider's native code format. `auto` indicates the provider performs language detection.
+     * Languages accepted on this service surface, in the provider's native code format. `auto` indicates the provider performs language detection. For a community engine's model that lists no languages, the array is empty: the engine accepts any language code.
      *
      * @param list<string> $languages
      */

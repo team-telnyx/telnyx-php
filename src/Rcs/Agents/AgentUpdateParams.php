@@ -10,7 +10,7 @@ use Telnyx\Core\Concerns\SdkParams;
 use Telnyx\Core\Contracts\BaseModel;
 
 /**
- * Updates one or more fields on an agent while its status is `CREATED`. Submitted agents cannot be changed through this endpoint.
+ * Updates one or more fields on an agent while its status is `CREATED`. While Telnyx is still creating the agent with the provider, or any test device invitation is `PENDING`, the update returns `409`. Submitted agents cannot be changed through this endpoint.
  *
  * @see Telnyx\Services\Rcs\AgentsService::update()
  *

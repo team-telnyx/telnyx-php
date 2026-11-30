@@ -59,6 +59,13 @@ final class McpServersTest extends TestCase
             url: 'Url',
             allowedTools: ['string'],
             apiKeyRef: 'api_key_ref',
+            storeFieldsAsVariables: [
+                [
+                    'name' => 'customer_email',
+                    'toolName' => 'lookup_customer',
+                    'valuePath' => 'customer.email',
+                ],
+            ],
             idempotencyKey: '8e03978e-40d5-43e8-bc93-6894a57f9326',
         );
 

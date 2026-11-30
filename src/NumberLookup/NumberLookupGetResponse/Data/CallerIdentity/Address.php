@@ -15,6 +15,10 @@ use Telnyx\Core\Omitted;
  * @phpstan-type AddressShape = array{
  *   city?: string|null,
  *   countryCode?: string|null,
+ *   deliveryPoint?: string|null,
+ *   entityLinkedSince?: string|null,
+ *   isActive?: bool|null,
+ *   locationType?: string|null,
  *   postalCode?: string|null,
  *   stateCode?: string|null,
  *   streetLine1?: string|null,
@@ -38,6 +42,30 @@ final class Address implements BaseModel
      */
     #[Optional('country_code', nullable: true)]
     public ?string $countryCode;
+
+    /**
+     * Delivery-point classification of the address, for example `SingleUnit`, `MultiUnit`, `POBox`, or `PartialAddress`. Null when not available.
+     */
+    #[Optional('delivery_point', nullable: true)]
+    public ?string $deliveryPoint;
+
+    /**
+     * Approximate date the owner was first associated with this address, if available. Null when not available.
+     */
+    #[Optional('entity_linked_since', nullable: true)]
+    public ?string $entityLinkedSince;
+
+    /**
+     * Whether the address is currently active for the owner. Null when not available.
+     */
+    #[Optional('is_active', nullable: true)]
+    public ?bool $isActive;
+
+    /**
+     * Classification of the address, for example `Address` or `ZipPlus4`. Null when not available.
+     */
+    #[Optional('location_type', nullable: true)]
+    public ?string $locationType;
 
     /**
      * Postal or ZIP code.
@@ -82,6 +110,10 @@ final class Address implements BaseModel
     public static function with(
         string|Omitted|null $city = Omitted::VALUE,
         string|Omitted|null $countryCode = Omitted::VALUE,
+        string|Omitted|null $deliveryPoint = Omitted::VALUE,
+        string|Omitted|null $entityLinkedSince = Omitted::VALUE,
+        bool|Omitted|null $isActive = Omitted::VALUE,
+        string|Omitted|null $locationType = Omitted::VALUE,
         string|Omitted|null $postalCode = Omitted::VALUE,
         string|Omitted|null $stateCode = Omitted::VALUE,
         string|Omitted|null $streetLine1 = Omitted::VALUE,
@@ -92,6 +124,10 @@ final class Address implements BaseModel
 
         Omitted::VALUE !== $city && $self['city'] = $city;
         Omitted::VALUE !== $countryCode && $self['countryCode'] = $countryCode;
+        Omitted::VALUE !== $deliveryPoint && $self['deliveryPoint'] = $deliveryPoint;
+        Omitted::VALUE !== $entityLinkedSince && $self['entityLinkedSince'] = $entityLinkedSince;
+        Omitted::VALUE !== $isActive && $self['isActive'] = $isActive;
+        Omitted::VALUE !== $locationType && $self['locationType'] = $locationType;
         Omitted::VALUE !== $postalCode && $self['postalCode'] = $postalCode;
         Omitted::VALUE !== $stateCode && $self['stateCode'] = $stateCode;
         Omitted::VALUE !== $streetLine1 && $self['streetLine1'] = $streetLine1;
@@ -119,6 +155,50 @@ final class Address implements BaseModel
     {
         $self = clone $this;
         $self['countryCode'] = $countryCode;
+
+        return $self;
+    }
+
+    /**
+     * Delivery-point classification of the address, for example `SingleUnit`, `MultiUnit`, `POBox`, or `PartialAddress`. Null when not available.
+     */
+    public function withDeliveryPoint(?string $deliveryPoint): self
+    {
+        $self = clone $this;
+        $self['deliveryPoint'] = $deliveryPoint;
+
+        return $self;
+    }
+
+    /**
+     * Approximate date the owner was first associated with this address, if available. Null when not available.
+     */
+    public function withEntityLinkedSince(?string $entityLinkedSince): self
+    {
+        $self = clone $this;
+        $self['entityLinkedSince'] = $entityLinkedSince;
+
+        return $self;
+    }
+
+    /**
+     * Whether the address is currently active for the owner. Null when not available.
+     */
+    public function withIsActive(?bool $isActive): self
+    {
+        $self = clone $this;
+        $self['isActive'] = $isActive;
+
+        return $self;
+    }
+
+    /**
+     * Classification of the address, for example `Address` or `ZipPlus4`. Null when not available.
+     */
+    public function withLocationType(?string $locationType): self
+    {
+        $self = clone $this;
+        $self['locationType'] = $locationType;
 
         return $self;
     }

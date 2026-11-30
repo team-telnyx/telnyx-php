@@ -13,7 +13,7 @@ use Telnyx\Core\Concerns\SdkParams;
 use Telnyx\Core\Contracts\BaseModel;
 
 /**
- * Start noise suppression on an active call to reduce background noise. This feature is currently in beta.
+ * Start noise suppression on an active call to reduce background noise.
  *
  * @see Telnyx\Services\Calls\ActionsService::startNoiseSuppression()
  *

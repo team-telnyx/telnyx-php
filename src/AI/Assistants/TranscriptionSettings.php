@@ -20,7 +20,7 @@ use Telnyx\Core\Omitted;
  *   challenger?: null|TranscriptionChallenger|TranscriptionChallengerShape,
  *   fallbackModels?: list<TranscriptionFallbackModel|TranscriptionFallbackModelShape>|null,
  *   language?: string|null,
- *   model?: null|Model|value-of<Model>,
+ *   model?: string|null|Model|value-of<Model>,
  *   region?: string|null,
  *   settings?: null|TranscriptionSettingsConfig|TranscriptionSettingsConfigShape,
  * }
@@ -31,7 +31,7 @@ final class TranscriptionSettings implements BaseModel
     use SdkModel;
 
     /**
-     * Integration secret identifier for the transcription provider API key. Currently used for Azure transcription regions that require a customer-provided API key.
+     * Integration secret identifier for the key the transcription provider is called with. Required with a community STT engine, whose key belongs to that engine (switching engines needs the new engine's key). Also used for Azure transcription regions that require a customer-provided API key.
      */
     #[Optional('api_key_ref')]
     public ?string $apiKeyRef;
@@ -78,8 +78,9 @@ final class TranscriptionSettings implements BaseModel
      * - `reson8/turns` is a turn-based streaming model covering 10 European languages with automatic language detection.
      * - `cohere/ar-stt` is a non-streaming Arabic and English transcription model.
      * - `telnyx/basira` is a non-streaming Arabic transcription model.
+     * - Any other `model` is the name of a community STT engine published by another organization or registered by you (its default model is used), or `<engine>/<model>` for one of that engine's own models, called with your own key (`api_key_ref`, required). See [Community STT engines](/docs/voice/stt/community-engines) and the [Community STT Engines API](/api-reference/community-stt-engines/register-a-community-stt-engine).
      *
-     * @var value-of<Model>|null $model
+     * @var string|value-of<Model>|null $model
      */
     #[Optional(enum: Model::class)]
     public ?string $model;
@@ -105,7 +106,7 @@ final class TranscriptionSettings implements BaseModel
      *
      * @param Omitted|TranscriptionChallenger|TranscriptionChallengerShape|null $challenger
      * @param list<TranscriptionFallbackModel|TranscriptionFallbackModelShape>|Omitted|null $fallbackModels
-     * @param Model|value-of<Model>|null $model
+     * @param string|Model|value-of<Model>|null $model
      * @param TranscriptionSettingsConfig|TranscriptionSettingsConfigShape|null $settings
      */
     public static function with(
@@ -131,7 +132,7 @@ final class TranscriptionSettings implements BaseModel
     }
 
     /**
-     * Integration secret identifier for the transcription provider API key. Currently used for Azure transcription regions that require a customer-provided API key.
+     * Integration secret identifier for the key the transcription provider is called with. Required with a community STT engine, whose key belongs to that engine (switching engines needs the new engine's key). Also used for Azure transcription regions that require a customer-provided API key.
      */
     public function withAPIKeyRef(string $apiKeyRef): self
     {
@@ -197,8 +198,9 @@ final class TranscriptionSettings implements BaseModel
      * - `reson8/turns` is a turn-based streaming model covering 10 European languages with automatic language detection.
      * - `cohere/ar-stt` is a non-streaming Arabic and English transcription model.
      * - `telnyx/basira` is a non-streaming Arabic transcription model.
+     * - Any other `model` is the name of a community STT engine published by another organization or registered by you (its default model is used), or `<engine>/<model>` for one of that engine's own models, called with your own key (`api_key_ref`, required). See [Community STT engines](/docs/voice/stt/community-engines) and the [Community STT Engines API](/api-reference/community-stt-engines/register-a-community-stt-engine).
      *
-     * @param Model|value-of<Model> $model
+     * @param string|Model|value-of<Model> $model
      */
     public function withModel(Model|string $model): self
     {

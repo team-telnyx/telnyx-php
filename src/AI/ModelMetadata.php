@@ -110,7 +110,7 @@ final class ModelMetadata implements BaseModel
     public ?string $baseModel;
 
     /**
-     * Whether the model is in beta. New Telnyx-hosted models launch with `beta: true`; the label is removed once the model is established.
+     * Whether the model is in preview. New Telnyx-hosted models launch in preview; the label is removed once the model is established.
      */
     #[Optional]
     public ?bool $beta;
@@ -404,7 +404,7 @@ final class ModelMetadata implements BaseModel
     }
 
     /**
-     * Whether the model is in beta. New Telnyx-hosted models launch with `beta: true`; the label is removed once the model is established.
+     * Whether the model is in preview. New Telnyx-hosted models launch in preview; the label is removed once the model is established.
      */
     public function withBeta(bool $beta): self
     {

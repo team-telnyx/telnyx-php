@@ -257,7 +257,9 @@ final class ActionsTest extends TestCase
             sendMessageHistoryUpdates: true,
             sendPartialResults: true,
             transcription: [
-                'language' => 'language', 'model' => 'distil-whisper/distil-large-v2',
+                'apiKeyRef' => 'api_key_ref',
+                'language' => 'language',
+                'model' => 'distil-whisper/distil-large-v2',
             ],
             userResponseTimeoutMs: 5000,
             voice: 'Telnyx.KokoroTTS.af',

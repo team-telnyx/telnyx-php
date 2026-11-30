@@ -90,6 +90,7 @@ use Telnyx\Core\Conversion\ListOf;
  *   dialogflowConfig?: null|DialogflowConfig|DialogflowConfigShape,
  *   diversion?: string|null,
  *   enableDialogflow?: bool|null,
+ *   enableReconnect?: bool|null,
  *   fromDisplayName?: string|null,
  *   linkTo?: string|null,
  *   mediaEncryption?: null|MediaEncryption|value-of<MediaEncryption>,
@@ -264,6 +265,12 @@ final class CallDialParams implements BaseModel
      */
     #[Optional('enable_dialogflow')]
     public ?bool $enableDialogflow;
+
+    /**
+     * Whether Telnyx reconnects to `stream_url` when the WebSocket connection drops unexpectedly. A reconnect uses the same `stream_url`, including its query string, and the same authentication token. Telnyx currently makes up to 4 connection attempts per disconnect, over several seconds. If the connection can't be restored, Telnyx sends a `streaming.failed` webhook and the call continues. When `false`, a disconnect ends the stream; if streaming had already started, Telnyx sends `streaming.stopped` instead of `streaming.failed`. See [Reconnects](https://developers.telnyx.com/docs/voice/programmable-voice/media-streaming#reconnects).
+     */
+    #[Optional('enable_reconnect')]
+    public ?bool $enableReconnect;
 
     /**
      * The `from_display_name` string to be used as the caller id name (SIP From Display Name) presented to the destination (`to` number). The string should have a maximum of 128 characters, containing only letters, numbers, spaces, and -_~!.+ special characters. If ommited, the display name will be the same as the number in the `from` field.
@@ -675,6 +682,7 @@ final class CallDialParams implements BaseModel
         DialogflowConfig|array|null $dialogflowConfig = null,
         ?string $diversion = null,
         ?bool $enableDialogflow = null,
+        ?bool $enableReconnect = null,
         ?string $fromDisplayName = null,
         ?string $linkTo = null,
         MediaEncryption|string|null $mediaEncryption = null,
@@ -745,6 +753,7 @@ final class CallDialParams implements BaseModel
         null !== $dialogflowConfig && $self['dialogflowConfig'] = $dialogflowConfig;
         null !== $diversion && $self['diversion'] = $diversion;
         null !== $enableDialogflow && $self['enableDialogflow'] = $enableDialogflow;
+        null !== $enableReconnect && $self['enableReconnect'] = $enableReconnect;
         null !== $fromDisplayName && $self['fromDisplayName'] = $fromDisplayName;
         null !== $linkTo && $self['linkTo'] = $linkTo;
         null !== $mediaEncryption && $self['mediaEncryption'] = $mediaEncryption;
@@ -1023,6 +1032,17 @@ final class CallDialParams implements BaseModel
     {
         $self = clone $this;
         $self['enableDialogflow'] = $enableDialogflow;
+
+        return $self;
+    }
+
+    /**
+     * Whether Telnyx reconnects to `stream_url` when the WebSocket connection drops unexpectedly. A reconnect uses the same `stream_url`, including its query string, and the same authentication token. Telnyx currently makes up to 4 connection attempts per disconnect, over several seconds. If the connection can't be restored, Telnyx sends a `streaming.failed` webhook and the call continues. When `false`, a disconnect ends the stream; if streaming had already started, Telnyx sends `streaming.stopped` instead of `streaming.failed`. See [Reconnects](https://developers.telnyx.com/docs/voice/programmable-voice/media-streaming#reconnects).
+     */
+    public function withEnableReconnect(bool $enableReconnect): self
+    {
+        $self = clone $this;
+        $self['enableReconnect'] = $enableReconnect;
 
         return $self;
     }

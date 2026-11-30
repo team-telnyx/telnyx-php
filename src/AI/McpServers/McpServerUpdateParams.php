@@ -15,12 +15,15 @@ use Telnyx\Core\Omitted;
  *
  * @see Telnyx\Services\AI\McpServersService::update()
  *
+ * @phpstan-import-type McpStoreFieldMappingShape from \Telnyx\AI\McpServers\McpStoreFieldMapping
+ *
  * @phpstan-type McpServerUpdateParamsShape = array{
  *   id?: string|null,
  *   allowedTools?: list<string>|null,
  *   apiKeyRef?: string|null,
  *   createdAt?: \DateTimeInterface|null,
  *   name?: string|null,
+ *   storeFieldsAsVariables?: list<McpStoreFieldMapping|McpStoreFieldMappingShape>|null,
  *   type?: string|null,
  *   url?: string|null,
  * }
@@ -47,6 +50,18 @@ final class McpServerUpdateParams implements BaseModel
     #[Optional]
     public ?string $name;
 
+    /**
+     * Store fields of this server's tool results as dynamic variables, like a webhook tool's `store_fields_as_variables`. Each entry names the MCP tool, the dynamic variable, and a dot-separated path into the tool's JSON result (read from its text content). A missing path or a non-JSON result leaves the variable unset; the tool result the assistant receives is unchanged. Variable names starting with `telnyx_` are reserved. Applies to voice conversations.
+     *
+     * @var list<McpStoreFieldMapping>|null $storeFieldsAsVariables
+     */
+    #[Optional(
+        'store_fields_as_variables',
+        list: McpStoreFieldMapping::class,
+        nullable: true,
+    )]
+    public ?array $storeFieldsAsVariables;
+
     #[Optional]
     public ?string $type;
 
@@ -64,10 +79,12 @@ final class McpServerUpdateParams implements BaseModel
      * You must use named parameters to construct any parameters with a default value.
      *
      * @param list<string>|Omitted|null $allowedTools
+     * @param list<McpStoreFieldMapping|McpStoreFieldMappingShape>|Omitted|null $storeFieldsAsVariables
      */
     public static function with(
         array|Omitted|null $allowedTools = Omitted::VALUE,
         string|Omitted|null $apiKeyRef = Omitted::VALUE,
+        array|Omitted|null $storeFieldsAsVariables = Omitted::VALUE,
         ?string $id = null,
         ?\DateTimeInterface $createdAt = null,
         ?string $name = null,
@@ -81,6 +98,7 @@ final class McpServerUpdateParams implements BaseModel
         Omitted::VALUE !== $apiKeyRef && $self['apiKeyRef'] = $apiKeyRef;
         null !== $createdAt && $self['createdAt'] = $createdAt;
         null !== $name && $self['name'] = $name;
+        Omitted::VALUE !== $storeFieldsAsVariables && $self['storeFieldsAsVariables'] = $storeFieldsAsVariables;
         null !== $type && $self['type'] = $type;
         null !== $url && $self['url'] = $url;
 
@@ -126,6 +144,20 @@ final class McpServerUpdateParams implements BaseModel
     {
         $self = clone $this;
         $self['name'] = $name;
+
+        return $self;
+    }
+
+    /**
+     * Store fields of this server's tool results as dynamic variables, like a webhook tool's `store_fields_as_variables`. Each entry names the MCP tool, the dynamic variable, and a dot-separated path into the tool's JSON result (read from its text content). A missing path or a non-JSON result leaves the variable unset; the tool result the assistant receives is unchanged. Variable names starting with `telnyx_` are reserved. Applies to voice conversations.
+     *
+     * @param list<McpStoreFieldMapping|McpStoreFieldMappingShape>|null $storeFieldsAsVariables
+     */
+    public function withStoreFieldsAsVariables(
+        ?array $storeFieldsAsVariables
+    ): self {
+        $self = clone $this;
+        $self['storeFieldsAsVariables'] = $storeFieldsAsVariables;
 
         return $self;
     }

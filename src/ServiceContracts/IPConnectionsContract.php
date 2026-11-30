@@ -17,6 +17,7 @@ use Telnyx\DefaultFlatPagination;
 use Telnyx\IPConnections\InboundIP;
 use Telnyx\IPConnections\IPConnection;
 use Telnyx\IPConnections\IPConnectionCreateParams\Inbound;
+use Telnyx\IPConnections\IPConnectionCreateParams\TransferCallerID;
 use Telnyx\IPConnections\IPConnectionCreateParams\TransportProtocol;
 use Telnyx\IPConnections\IPConnectionCreateParams\WebhookAPIVersion;
 use Telnyx\IPConnections\IPConnectionDeleteResponse;
@@ -61,6 +62,7 @@ interface IPConnectionsContract
      * @param OutboundIP|OutboundIPShape $outbound
      * @param ConnectionRtcpSettings|ConnectionRtcpSettingsShape $rtcpSettings
      * @param list<string> $tags tags associated with the connection
+     * @param TransferCallerID|value-of<TransferCallerID> $transferCallerID Selects the caller ID presented to the destination of a SIP REFER transfer: from-transferee uses the number of the party being transferred, from-transferor the number of the party initiating the transfer. Optional; defaults to from-transferee when omitted on creation. Only from-transferee and from-transferor are accepted; null and other values are rejected. This API provisions the preference; dialplan behavior is implemented separately.
      * @param TransportProtocol|value-of<TransportProtocol> $transportProtocol One of UDP, TLS, or TCP. Applies only to connections with IP authentication or FQDN authentication.
      * @param WebhookAPIVersion|value-of<WebhookAPIVersion> $webhookAPIVersion determines which webhook format will be used, Telnyx API v1 or v2
      * @param string|Omitted|null $webhookEventFailoverURL The failover URL where webhooks related to this connection will be sent if sending to the primary URL fails. Must include a scheme, such as 'https'.
@@ -90,6 +92,7 @@ interface IPConnectionsContract
         OutboundIP|array|null $outbound = null,
         ConnectionRtcpSettings|array|null $rtcpSettings = null,
         ?array $tags = null,
+        TransferCallerID|string $transferCallerID = 'from-transferee',
         TransportProtocol|string $transportProtocol = 'UDP',
         WebhookAPIVersion|string $webhookAPIVersion = '1',
         string|Omitted|null $webhookEventFailoverURL = Omitted::VALUE,
@@ -134,6 +137,7 @@ interface IPConnectionsContract
      * @param OutboundIP|OutboundIPShape $outbound
      * @param ConnectionRtcpSettings|ConnectionRtcpSettingsShape $rtcpSettings
      * @param list<string> $tags tags associated with the connection
+     * @param \Telnyx\IPConnections\IPConnectionUpdateParams\TransferCallerID|value-of<\Telnyx\IPConnections\IPConnectionUpdateParams\TransferCallerID> $transferCallerID Selects the caller ID presented to the destination of a SIP REFER transfer: from-transferee uses the number of the party being transferred, from-transferor the number of the party initiating the transfer. Optional; omitting this field preserves the saved value. Only from-transferee and from-transferor are accepted; null and other values are rejected. This API provisions the preference; dialplan behavior is implemented separately.
      * @param \Telnyx\IPConnections\IPConnectionUpdateParams\TransportProtocol|value-of<\Telnyx\IPConnections\IPConnectionUpdateParams\TransportProtocol> $transportProtocol One of UDP, TLS, or TCP. Applies only to connections with IP authentication or FQDN authentication.
      * @param \Telnyx\IPConnections\IPConnectionUpdateParams\WebhookAPIVersion|value-of<\Telnyx\IPConnections\IPConnectionUpdateParams\WebhookAPIVersion> $webhookAPIVersion determines which webhook format will be used, Telnyx API v1 or v2
      * @param string|Omitted|null $webhookEventFailoverURL The failover URL where webhooks related to this connection will be sent if sending to the primary URL fails. Must include a scheme, such as 'https'.
@@ -165,6 +169,7 @@ interface IPConnectionsContract
         OutboundIP|array|null $outbound = null,
         ConnectionRtcpSettings|array|null $rtcpSettings = null,
         ?array $tags = null,
+        \Telnyx\IPConnections\IPConnectionUpdateParams\TransferCallerID|string $transferCallerID = 'from-transferee',
         \Telnyx\IPConnections\IPConnectionUpdateParams\TransportProtocol|string $transportProtocol = 'UDP',
         \Telnyx\IPConnections\IPConnectionUpdateParams\WebhookAPIVersion|string $webhookAPIVersion = '1',
         string|Omitted|null $webhookEventFailoverURL = Omitted::VALUE,

@@ -12,7 +12,7 @@ use Telnyx\Core\Contracts\BaseModel;
 use Telnyx\Core\Omitted;
 
 /**
- * Creates an editable RCS agent draft under a brand. The `Idempotency-Key` is scoped to the authenticated organization. Reusing the key with the same request returns the original agent, while reusing it with a different request returns a conflict.
+ * Creates an editable RCS agent draft under a brand. The brand does not need to be submitted. When the brand status is no longer `CREATED`, Telnyx also creates the agent with the provider so test devices can be added before the agent is submitted. The `Idempotency-Key` is scoped to the authenticated organization. Reusing the key with the same request returns the original agent, while reusing it with a different request returns a conflict.
  *
  * @see Telnyx\Services\Rcs\AgentsService::create()
  *

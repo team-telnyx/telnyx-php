@@ -171,6 +171,7 @@ final class CallsTest extends TestCase
                 'recordingStatusCallbackMethod' => 'GET',
                 'recordingTimeout' => 5,
                 'recordingTrack' => 'inbound',
+                'sendDigits' => 'wwww1234#',
                 'sendRecordingURL' => false,
                 'sipAuthPassword' => '1234',
                 'sipAuthUsername' => 'user',
