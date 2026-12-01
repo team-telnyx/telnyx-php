@@ -535,6 +535,7 @@ final class VersionsTest extends TestCase
                     'channels' => 'single',
                     'enabled' => true,
                     'format' => 'wav',
+                    'redaction' => ['pci', 'pii'],
                     'stopOnConversationEnd' => true,
                 ],
                 'sendMessageHistoryUpdates' => true,
