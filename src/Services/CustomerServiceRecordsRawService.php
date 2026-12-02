@@ -66,7 +66,7 @@ final class CustomerServiceRecordsRawService implements CustomerServiceRecordsRa
         // @phpstan-ignore-next-line return.type
         return $this->client->request(
             method: 'post',
-            path: 'customer_service_records',
+            path: 'porting/customer_service_records',
             body: (object) $parsed,
             options: $options,
             convert: CustomerServiceRecordNewResponse::class,
@@ -92,7 +92,7 @@ final class CustomerServiceRecordsRawService implements CustomerServiceRecordsRa
         // @phpstan-ignore-next-line return.type
         return $this->client->request(
             method: 'get',
-            path: ['customer_service_records/%1$s', $customerServiceRecordID],
+            path: ['porting/customer_service_records/%1$s', $customerServiceRecordID],
             options: $requestOptions,
             convert: CustomerServiceRecordGetResponse::class,
         );
@@ -127,7 +127,7 @@ final class CustomerServiceRecordsRawService implements CustomerServiceRecordsRa
         // @phpstan-ignore-next-line return.type
         return $this->client->request(
             method: 'get',
-            path: 'customer_service_records',
+            path: 'porting/customer_service_records',
             query: Util::array_transform_keys(
                 $parsed,
                 ['pageNumber' => 'page[number]', 'pageSize' => 'page[size]']
@@ -164,7 +164,7 @@ final class CustomerServiceRecordsRawService implements CustomerServiceRecordsRa
         // @phpstan-ignore-next-line return.type
         return $this->client->request(
             method: 'post',
-            path: 'customer_service_records/phone_number_coverages',
+            path: 'porting/customer_service_records/phone_number_coverages',
             body: (object) $parsed,
             options: $options,
             convert: CustomerServiceRecordVerifyPhoneNumberCoverageResponse::class,

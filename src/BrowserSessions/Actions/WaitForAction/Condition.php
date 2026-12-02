@@ -4,22 +4,22 @@ declare(strict_types=1);
 
 namespace Telnyx\BrowserSessions\Actions\WaitForAction;
 
-use Telnyx\BrowserSessions\Actions\WaitForAction\Condition\Kind;
-use Telnyx\BrowserSessions\Actions\WaitForAction\Condition\UnionMember0;
-use Telnyx\BrowserSessions\Actions\WaitForAction\Condition\UnionMember1;
-use Telnyx\BrowserSessions\Actions\WaitForAction\Condition\UnionMember2;
+use Telnyx\BrowserSessions\Actions\WaitForAction\Condition\DomStable;
+use Telnyx\BrowserSessions\Actions\WaitForAction\Condition\Ref;
+use Telnyx\BrowserSessions\Actions\WaitForAction\Condition\Text;
+use Telnyx\BrowserSessions\Actions\WaitForAction\Condition\URLPattern;
 use Telnyx\Core\Concerns\SdkUnion;
 use Telnyx\Core\Conversion\Contracts\Converter;
 use Telnyx\Core\Conversion\Contracts\ConverterSource;
 
 /**
- * @phpstan-import-type UnionMember0Shape from \Telnyx\BrowserSessions\Actions\WaitForAction\Condition\UnionMember0
- * @phpstan-import-type UnionMember1Shape from \Telnyx\BrowserSessions\Actions\WaitForAction\Condition\UnionMember1
- * @phpstan-import-type UnionMember2Shape from \Telnyx\BrowserSessions\Actions\WaitForAction\Condition\UnionMember2
- * @phpstan-import-type KindShape from \Telnyx\BrowserSessions\Actions\WaitForAction\Condition\Kind
+ * @phpstan-import-type URLPatternShape from \Telnyx\BrowserSessions\Actions\WaitForAction\Condition\URLPattern
+ * @phpstan-import-type RefShape from \Telnyx\BrowserSessions\Actions\WaitForAction\Condition\Ref
+ * @phpstan-import-type TextShape from \Telnyx\BrowserSessions\Actions\WaitForAction\Condition\Text
+ * @phpstan-import-type DomStableShape from \Telnyx\BrowserSessions\Actions\WaitForAction\Condition\DomStable
  *
- * @phpstan-type ConditionVariants = UnionMember0|UnionMember1|UnionMember2|Kind
- * @phpstan-type ConditionShape = ConditionVariants|UnionMember0Shape|UnionMember1Shape|UnionMember2Shape|KindShape
+ * @phpstan-type ConditionVariants = URLPattern|Ref|Text|DomStable
+ * @phpstan-type ConditionShape = ConditionVariants|URLPatternShape|RefShape|TextShape|DomStableShape
  */
 final class Condition implements ConverterSource
 {
@@ -30,8 +30,6 @@ final class Condition implements ConverterSource
      */
     public static function variants(): array
     {
-        return [
-            UnionMember0::class, UnionMember1::class, UnionMember2::class, Kind::class,
-        ];
+        return [URLPattern::class, Ref::class, Text::class, DomStable::class];
     }
 }

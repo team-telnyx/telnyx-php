@@ -7,7 +7,6 @@ namespace Telnyx\PhoneNumbers\Actions;
 use Telnyx\Core\Attributes\Optional;
 use Telnyx\Core\Concerns\SdkModel;
 use Telnyx\Core\Contracts\BaseModel;
-use Telnyx\PhoneNumbers\Actions\PhoneNumberWithVoiceSettings\Emergency;
 use Telnyx\PhoneNumbers\Actions\PhoneNumberWithVoiceSettings\InboundCallScreening;
 use Telnyx\PhoneNumbers\Actions\PhoneNumberWithVoiceSettings\UsagePaymentMethod;
 use Telnyx\PhoneNumbers\Voice\CallForwarding;
@@ -19,7 +18,7 @@ use Telnyx\PhoneNumbers\Voice\MediaFeatures;
  * @phpstan-import-type CallForwardingShape from \Telnyx\PhoneNumbers\Voice\CallForwarding
  * @phpstan-import-type CallRecordingShape from \Telnyx\PhoneNumbers\Voice\CallRecording
  * @phpstan-import-type CnamListingShape from \Telnyx\PhoneNumbers\Voice\CnamListing
- * @phpstan-import-type EmergencyShape from \Telnyx\PhoneNumbers\Actions\PhoneNumberWithVoiceSettings\Emergency
+ * @phpstan-import-type EmergencySettingsShape from \Telnyx\PhoneNumbers\Actions\EmergencySettings
  * @phpstan-import-type MediaFeaturesShape from \Telnyx\PhoneNumbers\Voice\MediaFeatures
  *
  * @phpstan-type PhoneNumberWithVoiceSettingsShape = array{
@@ -29,7 +28,7 @@ use Telnyx\PhoneNumbers\Voice\MediaFeatures;
  *   cnamListing?: null|CnamListing|CnamListingShape,
  *   connectionID?: string|null,
  *   customerReference?: string|null,
- *   emergency?: null|Emergency|EmergencyShape,
+ *   emergency?: null|EmergencySettings|EmergencySettingsShape,
  *   inboundCallScreening?: null|InboundCallScreening|value-of<InboundCallScreening>,
  *   mediaFeatures?: null|MediaFeatures|MediaFeaturesShape,
  *   phoneNumber?: string|null,
@@ -84,7 +83,7 @@ final class PhoneNumberWithVoiceSettings implements BaseModel
      * The emergency services settings for a phone number.
      */
     #[Optional]
-    public ?Emergency $emergency;
+    public ?EmergencySettings $emergency;
 
     /**
      * The inbound_call_screening setting is a phone number configuration option variable that allows users to configure their settings to block or flag fraudulent calls. It can be set to disabled, reject_calls, or flag_calls. This feature has an additional per-number monthly cost associated with it.
@@ -145,7 +144,7 @@ final class PhoneNumberWithVoiceSettings implements BaseModel
      * @param CallForwarding|CallForwardingShape|null $callForwarding
      * @param CallRecording|CallRecordingShape|null $callRecording
      * @param CnamListing|CnamListingShape|null $cnamListing
-     * @param Emergency|EmergencyShape|null $emergency
+     * @param EmergencySettings|EmergencySettingsShape|null $emergency
      * @param InboundCallScreening|value-of<InboundCallScreening>|null $inboundCallScreening
      * @param MediaFeatures|MediaFeaturesShape|null $mediaFeatures
      * @param UsagePaymentMethod|value-of<UsagePaymentMethod>|null $usagePaymentMethod
@@ -157,7 +156,7 @@ final class PhoneNumberWithVoiceSettings implements BaseModel
         CnamListing|array|null $cnamListing = null,
         ?string $connectionID = null,
         ?string $customerReference = null,
-        Emergency|array|null $emergency = null,
+        EmergencySettings|array|null $emergency = null,
         InboundCallScreening|string|null $inboundCallScreening = null,
         MediaFeatures|array|null $mediaFeatures = null,
         ?string $phoneNumber = null,
@@ -262,9 +261,9 @@ final class PhoneNumberWithVoiceSettings implements BaseModel
     /**
      * The emergency services settings for a phone number.
      *
-     * @param Emergency|EmergencyShape $emergency
+     * @param EmergencySettings|EmergencySettingsShape $emergency
      */
-    public function withEmergency(Emergency|array $emergency): self
+    public function withEmergency(EmergencySettings|array $emergency): self
     {
         $self = clone $this;
         $self['emergency'] = $emergency;

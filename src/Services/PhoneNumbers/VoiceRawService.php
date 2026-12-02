@@ -12,8 +12,8 @@ use Telnyx\DefaultFlatPagination;
 use Telnyx\PhoneNumbers\Actions\NumbersPhoneNumberWithVoiceSettings;
 use Telnyx\PhoneNumbers\Voice\CallForwarding;
 use Telnyx\PhoneNumbers\Voice\CallRecording;
-use Telnyx\PhoneNumbers\Voice\CnamListing;
 use Telnyx\PhoneNumbers\Voice\MediaFeatures;
+use Telnyx\PhoneNumbers\Voice\NumbersCnamListing;
 use Telnyx\PhoneNumbers\Voice\VoiceGetResponse;
 use Telnyx\PhoneNumbers\Voice\VoiceListParams;
 use Telnyx\PhoneNumbers\Voice\VoiceListParams\Filter;
@@ -31,7 +31,7 @@ use Telnyx\ServiceContracts\PhoneNumbers\VoiceRawContract;
  *
  * @phpstan-import-type CallForwardingShape from \Telnyx\PhoneNumbers\Voice\CallForwarding
  * @phpstan-import-type CallRecordingShape from \Telnyx\PhoneNumbers\Voice\CallRecording
- * @phpstan-import-type CnamListingShape from \Telnyx\PhoneNumbers\Voice\CnamListing
+ * @phpstan-import-type NumbersCnamListingShape from \Telnyx\PhoneNumbers\Voice\NumbersCnamListing
  * @phpstan-import-type MediaFeaturesShape from \Telnyx\PhoneNumbers\Voice\MediaFeatures
  * @phpstan-import-type FilterShape from \Telnyx\PhoneNumbers\Voice\VoiceListParams\Filter
  * @phpstan-import-type RequestOpts from \Telnyx\RequestOptions
@@ -80,7 +80,7 @@ final class VoiceRawService implements VoiceRawContract
      *   callRecording?: CallRecording|CallRecordingShape,
      *   callerIDNameEnabled?: bool,
      *   callerIDNameLookupTier?: CallerIDNameLookupTier|value-of<CallerIDNameLookupTier>,
-     *   cnamListing?: CnamListing|CnamListingShape,
+     *   cnamListing?: NumbersCnamListing|NumbersCnamListingShape,
      *   inboundCallScreening?: InboundCallScreening|value-of<InboundCallScreening>,
      *   mediaFeatures?: MediaFeatures|MediaFeaturesShape,
      *   techPrefixEnabled?: bool,

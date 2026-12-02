@@ -10,6 +10,7 @@ use Telnyx\Core\Exceptions\APIException;
 use Telnyx\Core\Util;
 use Telnyx\DefaultFlatPagination;
 use Telnyx\Iam\Roles\Statements\RoleStatement;
+use Telnyx\Iam\Roles\Statements\RoleStatementConditions;
 use Telnyx\Iam\Roles\Statements\RoleStatementResponse;
 use Telnyx\Iam\Roles\Statements\StatementCreateParams;
 use Telnyx\Iam\Roles\Statements\StatementCreateParams\Effect;
@@ -22,6 +23,7 @@ use Telnyx\ServiceContracts\Iam\Roles\StatementsRawContract;
 /**
  * The statements of a role, each allowing or denying a list of actions.
  *
+ * @phpstan-import-type RoleStatementConditionsShape from \Telnyx\Iam\Roles\Statements\RoleStatementConditions
  * @phpstan-import-type RequestOpts from \Telnyx\RequestOptions
  */
 final class StatementsRawService implements StatementsRawContract
@@ -35,13 +37,15 @@ final class StatementsRawService implements StatementsRawContract
     /**
      * @api
      *
-     * Adds one statement to a role. A statement has an effect, `allow` unless it says `deny`, and a list of actions: exact action IDs, wildcards such as `number_order.*`, or `*`. Every entry must match the catalog, and there is no upper limit on the number of entries. A role can hold both an allow and a deny, such as an allow of `number.*` and a deny of `number.delete`. A change applies to new requests within five seconds.
+     * Adds one statement to a role. A statement has an effect, `allow` unless it says `deny`, and a list of actions: exact action IDs, wildcards such as `number_order.*`, or `*`. Every entry must match the catalog, and there is no upper limit on the number of entries. A role can hold both an allow and a deny, such as an allow of `number.*` and a deny of `number.delete`. A statement can also carry `conditions.ip`, a list of IPv4 or IPv6 addresses or CIDR ranges, and then applies only to requests from those addresses. A change applies to new requests within five seconds.
      *
      * Only the organization owner can call this endpoint. Its action is `iam_roles.update`. Other users and service account tokens get `403`.
      *
      * @param string $roleID the role's ID
      * @param array{
-     *   actions: list<string>, effect?: Effect|value-of<Effect>
+     *   actions: list<string>,
+     *   conditions?: RoleStatementConditions|RoleStatementConditionsShape,
+     *   effect?: Effect|value-of<Effect>,
      * }|StatementCreateParams $params
      * @param RequestOpts|null $requestOptions
      *
@@ -72,7 +76,7 @@ final class StatementsRawService implements StatementsRawContract
     /**
      * @api
      *
-     * Replaces a statement's effect and actions. Both are required. A change applies to new requests within five seconds.
+     * Replaces a statement's effect, actions, and conditions. `effect` and `actions` are required, and leaving out `conditions` clears them. A change applies to new requests within five seconds.
      *
      * Only the organization owner can call this endpoint. Its action is `iam_roles.update`. Other users and service account tokens get `403`.
      *
@@ -81,6 +85,7 @@ final class StatementsRawService implements StatementsRawContract
      *   roleID: string,
      *   actions: list<string>,
      *   effect: StatementUpdateParams\Effect|value-of<StatementUpdateParams\Effect>,
+     *   conditions?: RoleStatementConditions|RoleStatementConditionsShape,
      * }|StatementUpdateParams $params
      * @param RequestOpts|null $requestOptions
      *

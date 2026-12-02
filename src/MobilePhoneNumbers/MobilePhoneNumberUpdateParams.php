@@ -47,6 +47,9 @@ final class MobilePhoneNumberUpdateParams implements BaseModel
     use SdkModel;
     use SdkParams;
 
+    /**
+     * The call forwarding settings for this mobile phone number. Call forwarding is the same feature as on SIP trunking phone numbers.
+     */
     #[Optional('call_forwarding')]
     public ?CallForwarding $callForwarding;
 
@@ -131,6 +134,8 @@ final class MobilePhoneNumberUpdateParams implements BaseModel
     }
 
     /**
+     * The call forwarding settings for this mobile phone number. Call forwarding is the same feature as on SIP trunking phone numbers.
+     *
      * @param CallForwarding|CallForwardingShape $callForwarding
      */
     public function withCallForwarding(

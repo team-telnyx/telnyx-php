@@ -7,7 +7,7 @@ namespace Telnyx\TexmlApplications\TexmlApplicationListParams;
 use Telnyx\Core\Attributes\Optional;
 use Telnyx\Core\Concerns\SdkModel;
 use Telnyx\Core\Contracts\BaseModel;
-use Telnyx\TexmlApplications\TexmlApplicationListParams\Filter\FriendlyName\UnionMember1;
+use Telnyx\TexmlApplications\TexmlApplicationListParams\Filter\FriendlyName\Operators;
 use Telnyx\TexmlApplications\TexmlApplicationListParams\Filter\OutboundVoiceProfileID\Eq;
 
 /**
@@ -34,7 +34,7 @@ final class Filter implements BaseModel
      * @var FriendlyNameVariants|null $friendlyName
      */
     #[Optional('friendly_name')]
-    public string|UnionMember1|null $friendlyName;
+    public string|Operators|null $friendlyName;
 
     /**
      * If present, only applications associated with the given outbound voice profile will be returned. Matching is exact.
@@ -58,7 +58,7 @@ final class Filter implements BaseModel
      * @param OutboundVoiceProfileIDShape|null $outboundVoiceProfileID
      */
     public static function with(
-        string|UnionMember1|array|null $friendlyName = null,
+        string|Operators|array|null $friendlyName = null,
         string|Eq|array|null $outboundVoiceProfileID = null,
     ): self {
         $self = new self;
@@ -74,9 +74,8 @@ final class Filter implements BaseModel
      *
      * @param FriendlyNameShape $friendlyName
      */
-    public function withFriendlyName(
-        string|UnionMember1|array $friendlyName
-    ): self {
+    public function withFriendlyName(string|Operators|array $friendlyName): self
+    {
         $self = clone $this;
         $self['friendlyName'] = $friendlyName;
 

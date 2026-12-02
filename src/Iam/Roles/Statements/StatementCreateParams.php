@@ -12,14 +12,18 @@ use Telnyx\Core\Contracts\BaseModel;
 use Telnyx\Iam\Roles\Statements\StatementCreateParams\Effect;
 
 /**
- * Adds one statement to a role. A statement has an effect, `allow` unless it says `deny`, and a list of actions: exact action IDs, wildcards such as `number_order.*`, or `*`. Every entry must match the catalog, and there is no upper limit on the number of entries. A role can hold both an allow and a deny, such as an allow of `number.*` and a deny of `number.delete`. A change applies to new requests within five seconds.
+ * Adds one statement to a role. A statement has an effect, `allow` unless it says `deny`, and a list of actions: exact action IDs, wildcards such as `number_order.*`, or `*`. Every entry must match the catalog, and there is no upper limit on the number of entries. A role can hold both an allow and a deny, such as an allow of `number.*` and a deny of `number.delete`. A statement can also carry `conditions.ip`, a list of IPv4 or IPv6 addresses or CIDR ranges, and then applies only to requests from those addresses. A change applies to new requests within five seconds.
  *
  * Only the organization owner can call this endpoint. Its action is `iam_roles.update`. Other users and service account tokens get `403`.
  *
  * @see Telnyx\Services\Iam\Roles\StatementsService::create()
  *
+ * @phpstan-import-type RoleStatementConditionsShape from \Telnyx\Iam\Roles\Statements\RoleStatementConditions
+ *
  * @phpstan-type StatementCreateParamsShape = array{
- *   actions: list<string>, effect?: null|Effect|value-of<Effect>
+ *   actions: list<string>,
+ *   conditions?: null|RoleStatementConditions|RoleStatementConditionsShape,
+ *   effect?: null|Effect|value-of<Effect>,
  * }
  */
 final class StatementCreateParams implements BaseModel
@@ -35,6 +39,12 @@ final class StatementCreateParams implements BaseModel
      */
     #[Required(list: 'string')]
     public array $actions;
+
+    /**
+     * Optional conditions. Without them, the statement applies to every request.
+     */
+    #[Optional]
+    public ?RoleStatementConditions $conditions;
 
     /**
      * Whether the statement allows or denies its actions.
@@ -69,16 +79,19 @@ final class StatementCreateParams implements BaseModel
      * You must use named parameters to construct any parameters with a default value.
      *
      * @param list<string> $actions
+     * @param RoleStatementConditions|RoleStatementConditionsShape|null $conditions
      * @param Effect|value-of<Effect>|null $effect
      */
     public static function with(
         array $actions,
-        Effect|string|null $effect = null
+        RoleStatementConditions|array|null $conditions = null,
+        Effect|string|null $effect = null,
     ): self {
         $self = new self;
 
         $self['actions'] = $actions;
 
+        null !== $conditions && $self['conditions'] = $conditions;
         null !== $effect && $self['effect'] = $effect;
 
         return $self;
@@ -93,6 +106,20 @@ final class StatementCreateParams implements BaseModel
     {
         $self = clone $this;
         $self['actions'] = $actions;
+
+        return $self;
+    }
+
+    /**
+     * Optional conditions. Without them, the statement applies to every request.
+     *
+     * @param RoleStatementConditions|RoleStatementConditionsShape $conditions
+     */
+    public function withConditions(
+        RoleStatementConditions|array $conditions
+    ): self {
+        $self = clone $this;
+        $self['conditions'] = $conditions;
 
         return $self;
     }

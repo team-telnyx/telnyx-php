@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 namespace Telnyx\AI\Assistants;
 
-use Telnyx\AI\Assistants\InferenceEmbeddingVoiceSettings\BackgroundAudio\UnionMember0;
-use Telnyx\AI\Assistants\InferenceEmbeddingVoiceSettings\BackgroundAudio\UnionMember1;
-use Telnyx\AI\Assistants\InferenceEmbeddingVoiceSettings\BackgroundAudio\UnionMember2;
+use Telnyx\AI\Assistants\InferenceEmbeddingVoiceSettings\BackgroundAudio\MediaName;
+use Telnyx\AI\Assistants\InferenceEmbeddingVoiceSettings\BackgroundAudio\MediaURL;
+use Telnyx\AI\Assistants\InferenceEmbeddingVoiceSettings\BackgroundAudio\PredefinedMedia;
 use Telnyx\AI\Assistants\InferenceEmbeddingVoiceSettings\LanguageBoost;
 use Telnyx\Core\Attributes\Optional;
 use Telnyx\Core\Attributes\Required;
@@ -28,7 +28,6 @@ use Telnyx\Core\Omitted;
  *   language?: string|null,
  *   languageBoost?: null|LanguageBoost|value-of<LanguageBoost>,
  *   similarityBoost?: float|null,
- *   speed?: float|null,
  *   style?: float|null,
  *   temperature?: float|null,
  *   toolCallAudio?: ToolCallAudioShape|null,
@@ -42,8 +41,8 @@ final class InferenceEmbeddingVoiceSettings implements BaseModel
     use SdkModel;
 
     /**
-     * The voice to be used by the voice assistant. Check the full list of [available voices](https://developers.telnyx.com/docs/tts-stt/tts-available-voices) via our voices API.
-     * To use ElevenLabs, you must reference your ElevenLabs API key as an integration secret under the `api_key_ref` field. See [integration secrets documentation](https://developers.telnyx.com/api-reference/integration-secrets/create-a-secret) for details. For Telnyx voices, use `Telnyx.<model_id>.<voice_id>` (e.g. Telnyx.KokoroTTS.af_heart). For Soniox voices, use `Soniox.tts-rt-v2.<voice_id>` (e.g. Soniox.tts-rt-v2.Emma); every Soniox voice speaks all supported languages.
+     * The voice to be used by the voice assistant. Check the full list of [available voices](https://developers.telnyx.com/docs/voice/tts/available-voices) via our voices API.
+     * To use ElevenLabs, you must reference your ElevenLabs API key as an integration secret under the `api_key_ref` field. See [integration secrets documentation](https://developers.telnyx.com/api-reference/integration-secrets/create-a-secret) for details. For Telnyx voices, use `Telnyx.<model_id>.<voice_id>` (e.g. Telnyx.KokoroTTS.af_heart). For Soniox voices, use `Soniox.tts-rt-v2.<voice_id>` (e.g. Soniox.tts-rt-v2.Emma); every Soniox voice speaks all supported languages. For ElevenLabs voices, use `ElevenLabs.<model_id>.<voice_id>` (e.g. `ElevenLabs.eleven_flash_v2_5.cgSgspJ2msm6clMCkdW9`), with the `ElevenLabs` prefix written exactly as shown. The voice must exist in the ElevenLabs account behind `api_key_ref`, and `<model_id>` must be a model that voice supports: list the exact identifiers with the [Voices API](https://developers.telnyx.com/api-reference/text-to-speech-commands/list-available-voices) by passing `provider=elevenlabs` and your ElevenLabs API key. Voices that list no models, such as instant clones and designed voices, also accept `ElevenLabs.<voice_id>`, which uses ElevenLabs' default model. With `eleven_v3` and `eleven_v4` models only `temperature` is applied; `similarity_boost`, `style`, `use_speaker_boost` and `voice_speed` have no effect.
      * The voice portion of the identifier supports [dynamic variables](https://developers.telnyx.com/docs/inference/ai-assistants/dynamic-variables) using mustache syntax (e.g. `Telnyx.Ultra.{{voice_id}}`). The variable is resolved at call time from your dynamic variables webhook, allowing you to select the voice dynamically per call.
      */
     #[Required]
@@ -61,7 +60,7 @@ final class InferenceEmbeddingVoiceSettings implements BaseModel
      * @var BackgroundAudioVariants|null $backgroundAudio
      */
     #[Optional('background_audio')]
-    public UnionMember0|UnionMember1|UnionMember2|null $backgroundAudio;
+    public PredefinedMedia|MediaURL|MediaName|null $backgroundAudio;
 
     /**
      * Enables emotionally expressive speech using SSML emotion tags. When enabled, the assistant uses audio tags like angry, excited, content, and sad to add emotional nuance. Only supported for Telnyx Ultra voices.
@@ -90,19 +89,13 @@ final class InferenceEmbeddingVoiceSettings implements BaseModel
     public ?float $similarityBoost;
 
     /**
-     * Adjusts speech velocity. 1.0 is default speed; values less than 1.0 slow speech; values greater than 1.0 accelerate it. Only applicable when using ElevenLabs.
-     */
-    #[Optional]
-    public ?float $speed;
-
-    /**
      * Determines the style exaggeration of the voice. Amplifies speaker style but consumes additional resources when set above 0. Only applicable when using ElevenLabs.
      */
     #[Optional]
     public ?float $style;
 
     /**
-     * Determines how stable the voice is and the randomness between each generation. Lower values create a broader emotional range; higher values produce more consistent, monotonous output. Only applicable when using ElevenLabs.
+     * Determines how stable the voice is and the randomness between each generation. Lower values create a broader emotional range; higher values produce more consistent, monotonous output. Only applicable when using ElevenLabs, where it sets the voice's stability. When unset, the stability saved on the voice in your ElevenLabs account applies.
      */
     #[Optional]
     public ?float $temperature;
@@ -113,7 +106,7 @@ final class InferenceEmbeddingVoiceSettings implements BaseModel
      * @var ToolCallAudioVariants|null $toolCallAudio
      */
     #[Optional('tool_call_audio', nullable: true)]
-    public \Telnyx\AI\Assistants\InferenceEmbeddingVoiceSettings\ToolCallAudio\UnionMember0|InferenceEmbeddingVoiceSettings\ToolCallAudio\UnionMember1|null $toolCallAudio;
+    public \Telnyx\AI\Assistants\InferenceEmbeddingVoiceSettings\ToolCallAudio\PredefinedMedia|InferenceEmbeddingVoiceSettings\ToolCallAudio\MediaURL|null $toolCallAudio;
 
     /**
      * Amplifies similarity to the original speaker voice. Increases computational load and latency slightly. Only applicable when using ElevenLabs.
@@ -122,7 +115,7 @@ final class InferenceEmbeddingVoiceSettings implements BaseModel
     public ?bool $useSpeakerBoost;
 
     /**
-     * The speed of the voice in the range [0.6, 1.5]. 1.0 is the default speed. Larger numbers make the voice faster, smaller numbers make it slower. Applies to Telnyx `Ultra` voices; values outside this range are rejected by the synthesis engine. Soniox voices support a speed range of 0.7 to 1.3.
+     * The speed of the voice in the range [0.6, 1.5]. 1.0 is the default speed. Larger numbers make the voice faster, smaller numbers make it slower. Applies to Telnyx `Ultra` voices; values outside this range are rejected by the synthesis engine. Soniox voices support a speed range of 0.7 to 1.3. For ElevenLabs voices this sets the ElevenLabs speed, limited to 0.7 to 1.2: values outside that range are clamped to the nearest bound.
      */
     #[Optional('voice_speed')]
     public ?float $voiceSpeed;
@@ -159,12 +152,11 @@ final class InferenceEmbeddingVoiceSettings implements BaseModel
         string $voice,
         string|Omitted|null $language = Omitted::VALUE,
         Omitted|LanguageBoost|string|null $languageBoost = Omitted::VALUE,
-        Omitted|InferenceEmbeddingVoiceSettings\ToolCallAudio\UnionMember0|array|InferenceEmbeddingVoiceSettings\ToolCallAudio\UnionMember1|null $toolCallAudio = Omitted::VALUE,
+        Omitted|InferenceEmbeddingVoiceSettings\ToolCallAudio\PredefinedMedia|array|InferenceEmbeddingVoiceSettings\ToolCallAudio\MediaURL|null $toolCallAudio = Omitted::VALUE,
         ?string $apiKeyRef = null,
-        UnionMember0|array|UnionMember1|UnionMember2|null $backgroundAudio = null,
+        PredefinedMedia|array|MediaURL|MediaName|null $backgroundAudio = null,
         ?bool $expressiveMode = null,
         ?float $similarityBoost = null,
-        ?float $speed = null,
         ?float $style = null,
         ?float $temperature = null,
         ?bool $useSpeakerBoost = null,
@@ -180,7 +172,6 @@ final class InferenceEmbeddingVoiceSettings implements BaseModel
         Omitted::VALUE !== $language && $self['language'] = $language;
         Omitted::VALUE !== $languageBoost && $self['languageBoost'] = $languageBoost;
         null !== $similarityBoost && $self['similarityBoost'] = $similarityBoost;
-        null !== $speed && $self['speed'] = $speed;
         null !== $style && $self['style'] = $style;
         null !== $temperature && $self['temperature'] = $temperature;
         Omitted::VALUE !== $toolCallAudio && $self['toolCallAudio'] = $toolCallAudio;
@@ -191,8 +182,8 @@ final class InferenceEmbeddingVoiceSettings implements BaseModel
     }
 
     /**
-     * The voice to be used by the voice assistant. Check the full list of [available voices](https://developers.telnyx.com/docs/tts-stt/tts-available-voices) via our voices API.
-     * To use ElevenLabs, you must reference your ElevenLabs API key as an integration secret under the `api_key_ref` field. See [integration secrets documentation](https://developers.telnyx.com/api-reference/integration-secrets/create-a-secret) for details. For Telnyx voices, use `Telnyx.<model_id>.<voice_id>` (e.g. Telnyx.KokoroTTS.af_heart). For Soniox voices, use `Soniox.tts-rt-v2.<voice_id>` (e.g. Soniox.tts-rt-v2.Emma); every Soniox voice speaks all supported languages.
+     * The voice to be used by the voice assistant. Check the full list of [available voices](https://developers.telnyx.com/docs/voice/tts/available-voices) via our voices API.
+     * To use ElevenLabs, you must reference your ElevenLabs API key as an integration secret under the `api_key_ref` field. See [integration secrets documentation](https://developers.telnyx.com/api-reference/integration-secrets/create-a-secret) for details. For Telnyx voices, use `Telnyx.<model_id>.<voice_id>` (e.g. Telnyx.KokoroTTS.af_heart). For Soniox voices, use `Soniox.tts-rt-v2.<voice_id>` (e.g. Soniox.tts-rt-v2.Emma); every Soniox voice speaks all supported languages. For ElevenLabs voices, use `ElevenLabs.<model_id>.<voice_id>` (e.g. `ElevenLabs.eleven_flash_v2_5.cgSgspJ2msm6clMCkdW9`), with the `ElevenLabs` prefix written exactly as shown. The voice must exist in the ElevenLabs account behind `api_key_ref`, and `<model_id>` must be a model that voice supports: list the exact identifiers with the [Voices API](https://developers.telnyx.com/api-reference/text-to-speech-commands/list-available-voices) by passing `provider=elevenlabs` and your ElevenLabs API key. Voices that list no models, such as instant clones and designed voices, also accept `ElevenLabs.<voice_id>`, which uses ElevenLabs' default model. With `eleven_v3` and `eleven_v4` models only `temperature` is applied; `similarity_boost`, `style`, `use_speaker_boost` and `voice_speed` have no effect.
      * The voice portion of the identifier supports [dynamic variables](https://developers.telnyx.com/docs/inference/ai-assistants/dynamic-variables) using mustache syntax (e.g. `Telnyx.Ultra.{{voice_id}}`). The variable is resolved at call time from your dynamic variables webhook, allowing you to select the voice dynamically per call.
      */
     public function withVoice(string $voice): self
@@ -220,7 +211,7 @@ final class InferenceEmbeddingVoiceSettings implements BaseModel
      * @param BackgroundAudioShape $backgroundAudio
      */
     public function withBackgroundAudio(
-        UnionMember0|array|UnionMember1|UnionMember2 $backgroundAudio
+        PredefinedMedia|array|MediaURL|MediaName $backgroundAudio
     ): self {
         $self = clone $this;
         $self['backgroundAudio'] = $backgroundAudio;
@@ -276,17 +267,6 @@ final class InferenceEmbeddingVoiceSettings implements BaseModel
     }
 
     /**
-     * Adjusts speech velocity. 1.0 is default speed; values less than 1.0 slow speech; values greater than 1.0 accelerate it. Only applicable when using ElevenLabs.
-     */
-    public function withSpeed(float $speed): self
-    {
-        $self = clone $this;
-        $self['speed'] = $speed;
-
-        return $self;
-    }
-
-    /**
      * Determines the style exaggeration of the voice. Amplifies speaker style but consumes additional resources when set above 0. Only applicable when using ElevenLabs.
      */
     public function withStyle(float $style): self
@@ -298,7 +278,7 @@ final class InferenceEmbeddingVoiceSettings implements BaseModel
     }
 
     /**
-     * Determines how stable the voice is and the randomness between each generation. Lower values create a broader emotional range; higher values produce more consistent, monotonous output. Only applicable when using ElevenLabs.
+     * Determines how stable the voice is and the randomness between each generation. Lower values create a broader emotional range; higher values produce more consistent, monotonous output. Only applicable when using ElevenLabs, where it sets the voice's stability. When unset, the stability saved on the voice in your ElevenLabs account applies.
      */
     public function withTemperature(float $temperature): self
     {
@@ -314,7 +294,7 @@ final class InferenceEmbeddingVoiceSettings implements BaseModel
      * @param ToolCallAudioShape|null $toolCallAudio
      */
     public function withToolCallAudio(
-        InferenceEmbeddingVoiceSettings\ToolCallAudio\UnionMember0|array|InferenceEmbeddingVoiceSettings\ToolCallAudio\UnionMember1|null $toolCallAudio,
+        InferenceEmbeddingVoiceSettings\ToolCallAudio\PredefinedMedia|array|InferenceEmbeddingVoiceSettings\ToolCallAudio\MediaURL|null $toolCallAudio,
     ): self {
         $self = clone $this;
         $self['toolCallAudio'] = $toolCallAudio;
@@ -334,7 +314,7 @@ final class InferenceEmbeddingVoiceSettings implements BaseModel
     }
 
     /**
-     * The speed of the voice in the range [0.6, 1.5]. 1.0 is the default speed. Larger numbers make the voice faster, smaller numbers make it slower. Applies to Telnyx `Ultra` voices; values outside this range are rejected by the synthesis engine. Soniox voices support a speed range of 0.7 to 1.3.
+     * The speed of the voice in the range [0.6, 1.5]. 1.0 is the default speed. Larger numbers make the voice faster, smaller numbers make it slower. Applies to Telnyx `Ultra` voices; values outside this range are rejected by the synthesis engine. Soniox voices support a speed range of 0.7 to 1.3. For ElevenLabs voices this sets the ElevenLabs speed, limited to 0.7 to 1.2: values outside that range are clamped to the nearest bound.
      */
     public function withVoiceSpeed(float $voiceSpeed): self
     {

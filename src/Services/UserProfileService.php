@@ -81,7 +81,6 @@ final class UserProfileService implements UserProfileContract
      * @param float|Omitted|null $lowBalanceThresholdAmount Low-balance notification threshold in the billing currency. The resulting profile must have both a threshold and notification frequency, or neither.
      * @param bool $notifyOnInvoiceAvailable whether to notify the user when an invoice is available
      * @param bool $notifyOnInvoicePayment whether to notify the user when an invoice is paid
-     * @param bool $npacUser whether the user is an NPAC user
      * @param list<string> $onboardingBuildMethod build methods reported during onboarding
      * @param list<string> $onboardingIndustries industries reported during onboarding
      * @param list<string> $onboardingMonthlyBudget monthly budget ranges reported during onboarding
@@ -123,7 +122,6 @@ final class UserProfileService implements UserProfileContract
         float|Omitted|null $lowBalanceThresholdAmount = Omitted::VALUE,
         ?bool $notifyOnInvoiceAvailable = null,
         ?bool $notifyOnInvoicePayment = null,
-        ?bool $npacUser = null,
         ?array $onboardingBuildMethod = null,
         ?array $onboardingIndustries = null,
         ?array $onboardingMonthlyBudget = null,
@@ -164,7 +162,6 @@ final class UserProfileService implements UserProfileContract
                 'lowBalanceThresholdAmount' => $lowBalanceThresholdAmount,
                 'notifyOnInvoiceAvailable' => $notifyOnInvoiceAvailable ?? Omitted::VALUE,
                 'notifyOnInvoicePayment' => $notifyOnInvoicePayment ?? Omitted::VALUE,
-                'npacUser' => $npacUser ?? Omitted::VALUE,
                 'onboardingBuildMethod' => $onboardingBuildMethod ?? Omitted::VALUE,
                 'onboardingIndustries' => $onboardingIndustries ?? Omitted::VALUE,
                 'onboardingMonthlyBudget' => $onboardingMonthlyBudget ?? Omitted::VALUE,

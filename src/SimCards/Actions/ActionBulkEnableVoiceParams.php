@@ -32,7 +32,7 @@ final class ActionBulkEnableVoiceParams implements BaseModel
     public string $simCardGroupID;
 
     /**
-     * The identifier of the Mobile Voice Connection to associate with the SIM cards. The connection must be owned by the same user and of type <code>mobile_voice</code>. If omitted, voice is enabled without a connection association.
+     * The identifier of the Mobile Voice Connection to associate with the SIM cards. The connection must be owned by the same user and of type <code>mobile_voice</code>. If omitted, a default Mobile Voice Connection is created and assigned automatically.
      */
     #[Optional('connection_id')]
     public ?string $connectionID;
@@ -83,7 +83,7 @@ final class ActionBulkEnableVoiceParams implements BaseModel
     }
 
     /**
-     * The identifier of the Mobile Voice Connection to associate with the SIM cards. The connection must be owned by the same user and of type <code>mobile_voice</code>. If omitted, voice is enabled without a connection association.
+     * The identifier of the Mobile Voice Connection to associate with the SIM cards. The connection must be owned by the same user and of type <code>mobile_voice</code>. If omitted, a default Mobile Voice Connection is created and assigned automatically.
      */
     public function withConnectionID(string $connectionID): self
     {

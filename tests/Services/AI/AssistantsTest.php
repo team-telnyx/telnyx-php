@@ -215,7 +215,6 @@ final class AssistantsTest extends TestCase
                             'language' => 'language',
                             'languageBoost' => 'auto',
                             'similarityBoost' => 0,
-                            'speed' => 0,
                             'style' => 0,
                             'temperature' => 0,
                             'toolCallAudio' => [
@@ -353,7 +352,6 @@ final class AssistantsTest extends TestCase
                             'language' => 'language',
                             'languageBoost' => 'auto',
                             'similarityBoost' => 0,
-                            'speed' => 0,
                             'style' => 0,
                             'temperature' => 0,
                             'toolCallAudio' => [
@@ -635,7 +633,6 @@ final class AssistantsTest extends TestCase
                 'language' => 'language',
                 'languageBoost' => 'auto',
                 'similarityBoost' => 0,
-                'speed' => 0,
                 'style' => 0,
                 'temperature' => 0,
                 'toolCallAudio' => [

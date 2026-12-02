@@ -9,7 +9,7 @@ use Telnyx\Core\Attributes\Required;
 use Telnyx\Core\Concerns\SdkModel;
 use Telnyx\Core\Contracts\BaseModel;
 use Telnyx\EmailEvents\EmailEventListResponse\Payload\Bcc;
-use Telnyx\EmailEvents\EmailEventListResponse\Payload\Bcc\UnionMember1;
+use Telnyx\EmailEvents\EmailEventListResponse\Payload\Bcc\Redacted;
 use Telnyx\EmailEvents\EmailEventListResponse\Payload\From;
 use Telnyx\EmailEvents\EmailEventListResponse\Payload\Status;
 use Telnyx\EmailEvents\EmailWebhookRecipient;
@@ -128,7 +128,7 @@ final class Payload implements BaseModel
         string $id,
         \DateTimeInterface $occurredAt,
         Status|string $status,
-        EmailWebhookRecipient|array|UnionMember1|string|null $bcc = null,
+        EmailWebhookRecipient|array|Redacted|string|null $bcc = null,
         string|EmailWebhookRecipient|array|null $cc = null,
         From|array|null $from = null,
         ?string $recipientID = null,
@@ -187,7 +187,7 @@ final class Payload implements BaseModel
      * @param BccShape $bcc
      */
     public function withBcc(
-        EmailWebhookRecipient|array|UnionMember1|string $bcc
+        EmailWebhookRecipient|array|Redacted|string $bcc
     ): self {
         $self = clone $this;
         $self['bcc'] = $bcc;
