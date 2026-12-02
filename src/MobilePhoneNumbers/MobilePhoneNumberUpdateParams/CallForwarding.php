@@ -11,6 +11,8 @@ use Telnyx\Core\Omitted;
 use Telnyx\MobilePhoneNumbers\MobilePhoneNumberUpdateParams\CallForwarding\ForwardingType;
 
 /**
+ * The call forwarding settings for this mobile phone number. Call forwarding is the same feature as on SIP trunking phone numbers.
+ *
  * @phpstan-type CallForwardingShape = array{
  *   callForwardingEnabled?: bool|null,
  *   forwardingType?: null|ForwardingType|value-of<ForwardingType>,
@@ -22,13 +24,23 @@ final class CallForwarding implements BaseModel
     /** @use SdkModel<CallForwardingShape> */
     use SdkModel;
 
+    /**
+     * Indicates whether call forwarding is enabled for this number. Call forwarding takes effect when forwards_to and forwarding_type are set.
+     */
     #[Optional('call_forwarding_enabled')]
     public ?bool $callForwardingEnabled;
 
-    /** @var value-of<ForwardingType>|null $forwardingType */
+    /**
+     * Call forwarding type. 'forwards_to' must be set for this to have an effect.
+     *
+     * @var value-of<ForwardingType>|null $forwardingType
+     */
     #[Optional('forwarding_type', enum: ForwardingType::class, nullable: true)]
     public ?string $forwardingType;
 
+    /**
+     * The phone number to which inbound calls to this number are forwarded. Inbound calls will not be forwarded if this field is left blank. If set, must be a +E.164-formatted phone number.
+     */
     #[Optional('forwards_to', nullable: true)]
     public ?string $forwardsTo;
 
@@ -58,6 +70,9 @@ final class CallForwarding implements BaseModel
         return $self;
     }
 
+    /**
+     * Indicates whether call forwarding is enabled for this number. Call forwarding takes effect when forwards_to and forwarding_type are set.
+     */
     public function withCallForwardingEnabled(bool $callForwardingEnabled): self
     {
         $self = clone $this;
@@ -67,6 +82,8 @@ final class CallForwarding implements BaseModel
     }
 
     /**
+     * Call forwarding type. 'forwards_to' must be set for this to have an effect.
+     *
      * @param ForwardingType|value-of<ForwardingType>|null $forwardingType
      */
     public function withForwardingType(
@@ -78,6 +95,9 @@ final class CallForwarding implements BaseModel
         return $self;
     }
 
+    /**
+     * The phone number to which inbound calls to this number are forwarded. Inbound calls will not be forwarded if this field is left blank. If set, must be a +E.164-formatted phone number.
+     */
     public function withForwardsTo(?string $forwardsTo): self
     {
         $self = clone $this;

@@ -78,7 +78,7 @@ final class MobilePhoneNumbersService implements MobilePhoneNumbersContract
      * Update the settings of a specific mobile phone number.
      *
      * @param string $id The ID of the mobile phone number
-     * @param CallForwarding|CallForwardingShape $callForwarding
+     * @param CallForwarding|CallForwardingShape $callForwarding The call forwarding settings for this mobile phone number. Call forwarding is the same feature as on SIP trunking phone numbers.
      * @param CallRecording|CallRecordingShape $callRecording
      * @param CnamListing|CnamListingShape $cnamListing
      * @param Inbound|InboundShape $inbound

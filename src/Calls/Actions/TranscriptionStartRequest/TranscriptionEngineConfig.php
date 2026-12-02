@@ -4,13 +4,18 @@ declare(strict_types=1);
 
 namespace Telnyx\Calls\Actions\TranscriptionStartRequest;
 
+use Telnyx\Calls\Actions\DeepgramFluxConfig;
+use Telnyx\Calls\Actions\DeepgramFluxMultiConfig;
 use Telnyx\Calls\Actions\DeepgramNova2Config;
+use Telnyx\Calls\Actions\DeepgramNova2SpecialtyConfig;
 use Telnyx\Calls\Actions\DeepgramNova3Config;
+use Telnyx\Calls\Actions\DeepgramNova3MedicalConfig;
 use Telnyx\Calls\Actions\TranscriptionEngineAConfig;
 use Telnyx\Calls\Actions\TranscriptionEngineAssemblyaiConfig;
 use Telnyx\Calls\Actions\TranscriptionEngineAzureConfig;
 use Telnyx\Calls\Actions\TranscriptionEngineBConfig;
 use Telnyx\Calls\Actions\TranscriptionEngineCohereConfig;
+use Telnyx\Calls\Actions\TranscriptionEngineCommunityConfig;
 use Telnyx\Calls\Actions\TranscriptionEngineGoogleConfig;
 use Telnyx\Calls\Actions\TranscriptionEngineHumainConfig;
 use Telnyx\Calls\Actions\TranscriptionEngineParakeetConfig;
@@ -19,11 +24,6 @@ use Telnyx\Calls\Actions\TranscriptionEngineSonioxConfig;
 use Telnyx\Calls\Actions\TranscriptionEngineSpeechmaticsConfig;
 use Telnyx\Calls\Actions\TranscriptionEngineTelnyxConfig;
 use Telnyx\Calls\Actions\TranscriptionEngineXaiConfig;
-use Telnyx\Calls\Actions\TranscriptionStartRequest\TranscriptionEngineConfig\DeepgramFluxConfig;
-use Telnyx\Calls\Actions\TranscriptionStartRequest\TranscriptionEngineConfig\DeepgramFluxMultiConfig;
-use Telnyx\Calls\Actions\TranscriptionStartRequest\TranscriptionEngineConfig\DeepgramNova2SpecialtyConfig;
-use Telnyx\Calls\Actions\TranscriptionStartRequest\TranscriptionEngineConfig\DeepgramNova3MedicalConfig;
-use Telnyx\Calls\Actions\TranscriptionStartRequest\TranscriptionEngineConfig\TranscriptionEngineCommunityConfig;
 use Telnyx\Core\Concerns\SdkUnion;
 use Telnyx\Core\Conversion\Contracts\Converter;
 use Telnyx\Core\Conversion\Contracts\ConverterSource;
@@ -34,11 +34,11 @@ use Telnyx\Core\Conversion\Contracts\ConverterSource;
  * @phpstan-import-type TranscriptionEngineGoogleConfigShape from \Telnyx\Calls\Actions\TranscriptionEngineGoogleConfig
  * @phpstan-import-type TranscriptionEngineTelnyxConfigShape from \Telnyx\Calls\Actions\TranscriptionEngineTelnyxConfig
  * @phpstan-import-type DeepgramNova2ConfigShape from \Telnyx\Calls\Actions\DeepgramNova2Config
- * @phpstan-import-type DeepgramNova2SpecialtyConfigShape from \Telnyx\Calls\Actions\TranscriptionStartRequest\TranscriptionEngineConfig\DeepgramNova2SpecialtyConfig
+ * @phpstan-import-type DeepgramNova2SpecialtyConfigShape from \Telnyx\Calls\Actions\DeepgramNova2SpecialtyConfig
  * @phpstan-import-type DeepgramNova3ConfigShape from \Telnyx\Calls\Actions\DeepgramNova3Config
- * @phpstan-import-type DeepgramNova3MedicalConfigShape from \Telnyx\Calls\Actions\TranscriptionStartRequest\TranscriptionEngineConfig\DeepgramNova3MedicalConfig
- * @phpstan-import-type DeepgramFluxConfigShape from \Telnyx\Calls\Actions\TranscriptionStartRequest\TranscriptionEngineConfig\DeepgramFluxConfig
- * @phpstan-import-type DeepgramFluxMultiConfigShape from \Telnyx\Calls\Actions\TranscriptionStartRequest\TranscriptionEngineConfig\DeepgramFluxMultiConfig
+ * @phpstan-import-type DeepgramNova3MedicalConfigShape from \Telnyx\Calls\Actions\DeepgramNova3MedicalConfig
+ * @phpstan-import-type DeepgramFluxConfigShape from \Telnyx\Calls\Actions\DeepgramFluxConfig
+ * @phpstan-import-type DeepgramFluxMultiConfigShape from \Telnyx\Calls\Actions\DeepgramFluxMultiConfig
  * @phpstan-import-type TranscriptionEngineAzureConfigShape from \Telnyx\Calls\Actions\TranscriptionEngineAzureConfig
  * @phpstan-import-type TranscriptionEngineXaiConfigShape from \Telnyx\Calls\Actions\TranscriptionEngineXaiConfig
  * @phpstan-import-type TranscriptionEngineAssemblyaiConfigShape from \Telnyx\Calls\Actions\TranscriptionEngineAssemblyaiConfig
@@ -50,7 +50,7 @@ use Telnyx\Core\Conversion\Contracts\ConverterSource;
  * @phpstan-import-type TranscriptionEngineCohereConfigShape from \Telnyx\Calls\Actions\TranscriptionEngineCohereConfig
  * @phpstan-import-type TranscriptionEngineAConfigShape from \Telnyx\Calls\Actions\TranscriptionEngineAConfig
  * @phpstan-import-type TranscriptionEngineBConfigShape from \Telnyx\Calls\Actions\TranscriptionEngineBConfig
- * @phpstan-import-type TranscriptionEngineCommunityConfigShape from \Telnyx\Calls\Actions\TranscriptionStartRequest\TranscriptionEngineConfig\TranscriptionEngineCommunityConfig
+ * @phpstan-import-type TranscriptionEngineCommunityConfigShape from \Telnyx\Calls\Actions\TranscriptionEngineCommunityConfig
  *
  * @phpstan-type TranscriptionEngineConfigVariants = TranscriptionEngineGoogleConfig|TranscriptionEngineTelnyxConfig|DeepgramNova2Config|DeepgramNova2SpecialtyConfig|DeepgramNova3Config|DeepgramNova3MedicalConfig|DeepgramFluxConfig|DeepgramFluxMultiConfig|TranscriptionEngineAzureConfig|TranscriptionEngineXaiConfig|TranscriptionEngineAssemblyaiConfig|TranscriptionEngineSpeechmaticsConfig|TranscriptionEngineSonioxConfig|TranscriptionEngineParakeetConfig|TranscriptionEngineHumainConfig|TranscriptionEngineReson8Config|TranscriptionEngineCohereConfig|TranscriptionEngineAConfig|TranscriptionEngineBConfig|TranscriptionEngineCommunityConfig
  * @phpstan-type TranscriptionEngineConfigShape = TranscriptionEngineConfigVariants|TranscriptionEngineGoogleConfigShape|TranscriptionEngineTelnyxConfigShape|DeepgramNova2ConfigShape|DeepgramNova2SpecialtyConfigShape|DeepgramNova3ConfigShape|DeepgramNova3MedicalConfigShape|DeepgramFluxConfigShape|DeepgramFluxMultiConfigShape|TranscriptionEngineAzureConfigShape|TranscriptionEngineXaiConfigShape|TranscriptionEngineAssemblyaiConfigShape|TranscriptionEngineSpeechmaticsConfigShape|TranscriptionEngineSonioxConfigShape|TranscriptionEngineParakeetConfigShape|TranscriptionEngineHumainConfigShape|TranscriptionEngineReson8ConfigShape|TranscriptionEngineCohereConfigShape|TranscriptionEngineAConfigShape|TranscriptionEngineBConfigShape|TranscriptionEngineCommunityConfigShape

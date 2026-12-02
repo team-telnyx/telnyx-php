@@ -244,7 +244,6 @@ final class VersionsTest extends TestCase
                             'language' => 'language',
                             'languageBoost' => 'auto',
                             'similarityBoost' => 0,
-                            'speed' => 0,
                             'style' => 0,
                             'temperature' => 0,
                             'toolCallAudio' => [
@@ -382,7 +381,6 @@ final class VersionsTest extends TestCase
                             'language' => 'language',
                             'languageBoost' => 'auto',
                             'similarityBoost' => 0,
-                            'speed' => 0,
                             'style' => 0,
                             'temperature' => 0,
                             'toolCallAudio' => [
@@ -535,6 +533,7 @@ final class VersionsTest extends TestCase
                     'channels' => 'single',
                     'enabled' => true,
                     'format' => 'wav',
+                    'redaction' => ['pci', 'pii'],
                     'stopOnConversationEnd' => true,
                 ],
                 'sendMessageHistoryUpdates' => true,
@@ -666,7 +665,6 @@ final class VersionsTest extends TestCase
                 'language' => 'language',
                 'languageBoost' => 'auto',
                 'similarityBoost' => 0,
-                'speed' => 0,
                 'style' => 0,
                 'temperature' => 0,
                 'toolCallAudio' => [

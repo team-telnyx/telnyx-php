@@ -24,7 +24,7 @@ final class ActionEnableVoiceParams implements BaseModel
     use SdkParams;
 
     /**
-     * The identifier of the Mobile Voice Connection to associate with this SIM card. The connection must be owned by the same user and of type <code>mobile_voice</code>. If omitted, voice is enabled without a connection association.
+     * The identifier of the Mobile Voice Connection to associate with this SIM card. The connection must be owned by the same user and of type <code>mobile_voice</code>. If omitted, a default Mobile Voice Connection is created and assigned automatically.
      */
     #[Optional('connection_id')]
     public ?string $connectionID;
@@ -49,7 +49,7 @@ final class ActionEnableVoiceParams implements BaseModel
     }
 
     /**
-     * The identifier of the Mobile Voice Connection to associate with this SIM card. The connection must be owned by the same user and of type <code>mobile_voice</code>. If omitted, voice is enabled without a connection association.
+     * The identifier of the Mobile Voice Connection to associate with this SIM card. The connection must be owned by the same user and of type <code>mobile_voice</code>. If omitted, a default Mobile Voice Connection is created and assigned automatically.
      */
     public function withConnectionID(string $connectionID): self
     {

@@ -4,10 +4,6 @@ declare(strict_types=1);
 
 namespace Telnyx\Calls\Actions;
 
-use Telnyx\Calls\Actions\TranscriptionEngineDeepgramConfig\DeepgramFluxConfig;
-use Telnyx\Calls\Actions\TranscriptionEngineDeepgramConfig\DeepgramFluxMultiConfig;
-use Telnyx\Calls\Actions\TranscriptionEngineDeepgramConfig\DeepgramNova2SpecialtyConfig;
-use Telnyx\Calls\Actions\TranscriptionEngineDeepgramConfig\DeepgramNova3MedicalConfig;
 use Telnyx\Core\Concerns\SdkUnion;
 use Telnyx\Core\Conversion\Contracts\Converter;
 use Telnyx\Core\Conversion\Contracts\ConverterSource;
@@ -16,11 +12,11 @@ use Telnyx\Core\Conversion\Contracts\ConverterSource;
  * Deepgram Nova-2 specialty models: `deepgram/nova-2-medical` (medical vocabulary) and `deepgram/nova-2-phonecall` (low-bandwidth phone audio). English only.
  *
  * @phpstan-import-type DeepgramNova2ConfigShape from \Telnyx\Calls\Actions\DeepgramNova2Config
- * @phpstan-import-type DeepgramNova2SpecialtyConfigShape from \Telnyx\Calls\Actions\TranscriptionEngineDeepgramConfig\DeepgramNova2SpecialtyConfig
+ * @phpstan-import-type DeepgramNova2SpecialtyConfigShape from \Telnyx\Calls\Actions\DeepgramNova2SpecialtyConfig
  * @phpstan-import-type DeepgramNova3ConfigShape from \Telnyx\Calls\Actions\DeepgramNova3Config
- * @phpstan-import-type DeepgramNova3MedicalConfigShape from \Telnyx\Calls\Actions\TranscriptionEngineDeepgramConfig\DeepgramNova3MedicalConfig
- * @phpstan-import-type DeepgramFluxConfigShape from \Telnyx\Calls\Actions\TranscriptionEngineDeepgramConfig\DeepgramFluxConfig
- * @phpstan-import-type DeepgramFluxMultiConfigShape from \Telnyx\Calls\Actions\TranscriptionEngineDeepgramConfig\DeepgramFluxMultiConfig
+ * @phpstan-import-type DeepgramNova3MedicalConfigShape from \Telnyx\Calls\Actions\DeepgramNova3MedicalConfig
+ * @phpstan-import-type DeepgramFluxConfigShape from \Telnyx\Calls\Actions\DeepgramFluxConfig
+ * @phpstan-import-type DeepgramFluxMultiConfigShape from \Telnyx\Calls\Actions\DeepgramFluxMultiConfig
  *
  * @phpstan-type TranscriptionEngineDeepgramConfigVariants = DeepgramNova2Config|DeepgramNova2SpecialtyConfig|DeepgramNova3Config|DeepgramNova3MedicalConfig|DeepgramFluxConfig|DeepgramFluxMultiConfig
  * @phpstan-type TranscriptionEngineDeepgramConfigShape = TranscriptionEngineDeepgramConfigVariants|DeepgramNova2ConfigShape|DeepgramNova2SpecialtyConfigShape|DeepgramNova3ConfigShape|DeepgramNova3MedicalConfigShape|DeepgramFluxConfigShape|DeepgramFluxMultiConfigShape

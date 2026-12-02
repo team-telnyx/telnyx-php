@@ -37,7 +37,7 @@ final class IamRawService implements IamRawContract
      *
      * Returns what IAM decides for one action and one user or service account of the organization, from the principal's current grants, with the roles behind the decision. Nothing is changed.
      *
-     * The action is an exact action ID, and a wildcard or an unknown action answers `422`. Explain decides for the principal, not for a credential, so it does not apply an API key's scope. For a user other than the owner and one of the seven actions a signed-in user always keeps, it answers `allow` whether or not IAM is enabled. Explain does not check that the principal exists, so an unknown ID is decided like a principal without grants.
+     * The action is an exact action ID, and a wildcard or an unknown action answers `422`. Explain decides for the principal, not for a credential, so it does not apply an API key's scope. While the organization has enabled IAM, explain applies the organization's guardrail, to the owner too. For a user other than the owner and one of the seven actions a signed-in user always keeps, it answers `allow` whether or not IAM is enabled. Explain does not check that the principal exists, so an unknown ID is decided like a principal without grants.
      *
      * Only the organization owner can call this endpoint. Its action is `iam.explain`. Other users and service account tokens get `403`.
      *
@@ -45,6 +45,7 @@ final class IamRawService implements IamRawContract
      *   action: string,
      *   principalID: string,
      *   principalType: PrincipalType|value-of<PrincipalType>,
+     *   ip?: string|null,
      * }|IamExplainParams $params
      * @param RequestOpts|null $requestOptions
      *
@@ -142,7 +143,7 @@ final class IamRawService implements IamRawContract
      *
      * Decides a list of requests for a user or a service account as if it held exactly the given roles instead of its current grants, whether or not the organization has enabled IAM. Nothing is changed, so this is how a role is tested before it is granted. One decision comes back per request, in the same order.
      *
-     * A simulate names 1 to 10 roles of the organization and 1 to 50 requests, each an exact action ID. A role of another organization, a wildcard, or an unknown action answers `422`. Simulate decides from the given roles only, so it applies neither an API key's scope nor the actions a signed-in user always keeps. The organization owner holds no roles, so the given roles do not change the owner's decisions.
+     * A simulate names 1 to 10 roles of the organization and 1 to 50 requests, each an exact action ID. A role of another organization, a wildcard, or an unknown action answers `422`. Simulate decides from the given roles only, so it applies neither an API key's scope nor the actions a signed-in user always keeps. It applies the organization's guardrail whether or not IAM is enabled, to the owner too. The organization owner holds no roles, so the given roles do not change the owner's decisions.
      *
      * Only the organization owner can call this endpoint. Its action is `iam.simulate`. Other users and service account tokens get `403`.
      *

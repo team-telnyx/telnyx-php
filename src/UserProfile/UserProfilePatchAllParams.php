@@ -40,7 +40,6 @@ use Telnyx\UserProfile\UserProfilePatchAllParams\UiTheme;
  *   lowBalanceThresholdAmount?: float|null,
  *   notifyOnInvoiceAvailable?: bool|null,
  *   notifyOnInvoicePayment?: bool|null,
- *   npacUser?: bool|null,
  *   onboardingBuildMethod?: list<string>|null,
  *   onboardingIndustries?: list<string>|null,
  *   onboardingMonthlyBudget?: list<string>|null,
@@ -187,12 +186,6 @@ final class UserProfilePatchAllParams implements BaseModel
      */
     #[Optional('notify_on_invoice_payment')]
     public ?bool $notifyOnInvoicePayment;
-
-    /**
-     * Whether the user is an NPAC user.
-     */
-    #[Optional('npac_user')]
-    public ?bool $npacUser;
 
     /**
      * Build methods reported during onboarding.
@@ -362,7 +355,6 @@ final class UserProfilePatchAllParams implements BaseModel
         ?bool $gotFreeNumberAtSignup = null,
         ?bool $notifyOnInvoiceAvailable = null,
         ?bool $notifyOnInvoicePayment = null,
-        ?bool $npacUser = null,
         ?array $onboardingBuildMethod = null,
         ?array $onboardingIndustries = null,
         ?array $onboardingMonthlyBudget = null,
@@ -399,7 +391,6 @@ final class UserProfilePatchAllParams implements BaseModel
         Omitted::VALUE !== $lowBalanceThresholdAmount && $self['lowBalanceThresholdAmount'] = $lowBalanceThresholdAmount;
         null !== $notifyOnInvoiceAvailable && $self['notifyOnInvoiceAvailable'] = $notifyOnInvoiceAvailable;
         null !== $notifyOnInvoicePayment && $self['notifyOnInvoicePayment'] = $notifyOnInvoicePayment;
-        null !== $npacUser && $self['npacUser'] = $npacUser;
         null !== $onboardingBuildMethod && $self['onboardingBuildMethod'] = $onboardingBuildMethod;
         null !== $onboardingIndustries && $self['onboardingIndustries'] = $onboardingIndustries;
         null !== $onboardingMonthlyBudget && $self['onboardingMonthlyBudget'] = $onboardingMonthlyBudget;
@@ -639,17 +630,6 @@ final class UserProfilePatchAllParams implements BaseModel
     ): self {
         $self = clone $this;
         $self['notifyOnInvoicePayment'] = $notifyOnInvoicePayment;
-
-        return $self;
-    }
-
-    /**
-     * Whether the user is an NPAC user.
-     */
-    public function withNpacUser(bool $npacUser): self
-    {
-        $self = clone $this;
-        $self['npacUser'] = $npacUser;
 
         return $self;
     }

@@ -6,6 +6,7 @@ namespace Telnyx\AI\Assistants\TelephonySettings;
 
 use Telnyx\AI\Assistants\TelephonySettings\RecordingSettings\Channels;
 use Telnyx\AI\Assistants\TelephonySettings\RecordingSettings\Format;
+use Telnyx\AI\Assistants\TelephonySettings\RecordingSettings\Redaction;
 use Telnyx\Core\Attributes\Optional;
 use Telnyx\Core\Concerns\SdkModel;
 use Telnyx\Core\Contracts\BaseModel;
@@ -17,6 +18,7 @@ use Telnyx\Core\Contracts\BaseModel;
  *   channels?: null|Channels|value-of<Channels>,
  *   enabled?: bool|null,
  *   format?: null|Format|value-of<Format>,
+ *   redaction?: list<Redaction|value-of<Redaction>>|null,
  *   stopOnConversationEnd?: bool|null,
  * }
  */
@@ -48,6 +50,14 @@ final class RecordingSettings implements BaseModel
     public ?string $format;
 
     /**
+     * Silences spoken details of the given kinds in the call recording: `pci` (card number, expiry date, security code), `pii` (personal details such as names, phone numbers, addresses and other identifying numbers) and `phi` (health details such as medications, doses and conditions). An empty list (the default) records without redaction. Redaction works on English speech only.
+     *
+     * @var list<value-of<Redaction>>|null $redaction
+     */
+    #[Optional(list: Redaction::class)]
+    public ?array $redaction;
+
+    /**
      * When enabled, the call recording will stop when the conversation ends (for example, when the assistant hangs up or the call is transferred). When disabled, recording continues until the call itself ends.
      */
     #[Optional('stop_on_conversation_end')]
@@ -65,11 +75,13 @@ final class RecordingSettings implements BaseModel
      *
      * @param Channels|value-of<Channels>|null $channels
      * @param Format|value-of<Format>|null $format
+     * @param list<Redaction|value-of<Redaction>>|null $redaction
      */
     public static function with(
         Channels|string|null $channels = null,
         ?bool $enabled = null,
         Format|string|null $format = null,
+        ?array $redaction = null,
         ?bool $stopOnConversationEnd = null,
     ): self {
         $self = new self;
@@ -77,6 +89,7 @@ final class RecordingSettings implements BaseModel
         null !== $channels && $self['channels'] = $channels;
         null !== $enabled && $self['enabled'] = $enabled;
         null !== $format && $self['format'] = $format;
+        null !== $redaction && $self['redaction'] = $redaction;
         null !== $stopOnConversationEnd && $self['stopOnConversationEnd'] = $stopOnConversationEnd;
 
         return $self;
@@ -115,6 +128,19 @@ final class RecordingSettings implements BaseModel
     {
         $self = clone $this;
         $self['format'] = $format;
+
+        return $self;
+    }
+
+    /**
+     * Silences spoken details of the given kinds in the call recording: `pci` (card number, expiry date, security code), `pii` (personal details such as names, phone numbers, addresses and other identifying numbers) and `phi` (health details such as medications, doses and conditions). An empty list (the default) records without redaction. Redaction works on English speech only.
+     *
+     * @param list<Redaction|value-of<Redaction>> $redaction
+     */
+    public function withRedaction(array $redaction): self
+    {
+        $self = clone $this;
+        $self['redaction'] = $redaction;
 
         return $self;
     }

@@ -11,9 +11,12 @@ use Telnyx\Iam\Roles\Statements\RoleStatement\Effect;
 use Telnyx\Iam\Roles\Statements\RoleStatement\RecordType;
 
 /**
+ * @phpstan-import-type RoleStatementConditionsShape from \Telnyx\Iam\Roles\Statements\RoleStatementConditions
+ *
  * @phpstan-type RoleStatementShape = array{
  *   id: string,
  *   actions: list<string>,
+ *   conditions: RoleStatementConditions|RoleStatementConditionsShape,
  *   createdAt: \DateTimeInterface,
  *   effect: Effect|value-of<Effect>,
  *   recordType: RecordType|value-of<RecordType>,
@@ -39,6 +42,12 @@ final class RoleStatement implements BaseModel
      */
     #[Required(list: 'string')]
     public array $actions;
+
+    /**
+     * The statement's conditions. `ip` is `null` when the statement has no IP condition.
+     */
+    #[Required]
+    public RoleStatementConditions $conditions;
 
     /**
      * When the statement was created.
@@ -82,6 +91,7 @@ final class RoleStatement implements BaseModel
      * RoleStatement::with(
      *   id: ...,
      *   actions: ...,
+     *   conditions: ...,
      *   createdAt: ...,
      *   effect: ...,
      *   recordType: ...,
@@ -96,6 +106,7 @@ final class RoleStatement implements BaseModel
      * (new RoleStatement)
      *   ->withID(...)
      *   ->withActions(...)
+     *   ->withConditions(...)
      *   ->withCreatedAt(...)
      *   ->withEffect(...)
      *   ->withRecordType(...)
@@ -114,12 +125,14 @@ final class RoleStatement implements BaseModel
      * You must use named parameters to construct any parameters with a default value.
      *
      * @param list<string> $actions
+     * @param RoleStatementConditions|RoleStatementConditionsShape $conditions
      * @param Effect|value-of<Effect> $effect
      * @param RecordType|value-of<RecordType> $recordType
      */
     public static function with(
         string $id,
         array $actions,
+        RoleStatementConditions|array $conditions,
         \DateTimeInterface $createdAt,
         Effect|string $effect,
         RecordType|string $recordType,
@@ -130,6 +143,7 @@ final class RoleStatement implements BaseModel
 
         $self['id'] = $id;
         $self['actions'] = $actions;
+        $self['conditions'] = $conditions;
         $self['createdAt'] = $createdAt;
         $self['effect'] = $effect;
         $self['recordType'] = $recordType;
@@ -159,6 +173,20 @@ final class RoleStatement implements BaseModel
     {
         $self = clone $this;
         $self['actions'] = $actions;
+
+        return $self;
+    }
+
+    /**
+     * The statement's conditions. `ip` is `null` when the statement has no IP condition.
+     *
+     * @param RoleStatementConditions|RoleStatementConditionsShape $conditions
+     */
+    public function withConditions(
+        RoleStatementConditions|array $conditions
+    ): self {
+        $self = clone $this;
+        $self['conditions'] = $conditions;
 
         return $self;
     }

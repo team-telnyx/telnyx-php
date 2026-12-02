@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Telnyx\ServiceContracts;
 
 use Telnyx\Core\Exceptions\APIException;
+use Telnyx\Core\Omitted;
 use Telnyx\Iam\IamExplainParams\PrincipalType;
 use Telnyx\Iam\IamExplainResponse;
 use Telnyx\Iam\IamGetAccessLogsResponse;
@@ -25,6 +26,7 @@ interface IamContract
      * @param string $action An exact action ID from the catalog. A wildcard is refused.
      * @param string $principalID the ID of the user or service account to decide for
      * @param PrincipalType|value-of<PrincipalType> $principalType whether the principal is a user or a service account
+     * @param string|Omitted|null $ip The client IPv4 or IPv6 address to decide for, without a CIDR prefix. Without it, a matching statement with an IP condition counts as a deny.
      * @param RequestOpts|null $requestOptions
      *
      * @throws APIException
@@ -33,6 +35,7 @@ interface IamContract
         string $action,
         string $principalID,
         PrincipalType|string $principalType,
+        string|Omitted|null $ip = Omitted::VALUE,
         RequestOptions|array|null $requestOptions = null,
     ): IamExplainResponse;
 

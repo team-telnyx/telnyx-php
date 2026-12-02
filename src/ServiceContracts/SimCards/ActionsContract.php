@@ -73,7 +73,7 @@ interface ActionsContract
     /**
      * @api
      *
-     * @param string $connectionID The identifier of the Mobile Voice Connection to associate with the SIM cards. The connection must be owned by the same user and of type <code>mobile_voice</code>. If omitted, voice is enabled without a connection association.
+     * @param string $connectionID The identifier of the Mobile Voice Connection to associate with the SIM cards. The connection must be owned by the same user and of type <code>mobile_voice</code>. If omitted, a default Mobile Voice Connection is created and assigned automatically.
      * @param RequestOpts|null $requestOptions
      *
      * @throws APIException
@@ -140,7 +140,7 @@ interface ActionsContract
      * @api
      *
      * @param string $id identifies the SIM
-     * @param string $connectionID The identifier of the Mobile Voice Connection to associate with this SIM card. The connection must be owned by the same user and of type <code>mobile_voice</code>. If omitted, voice is enabled without a connection association.
+     * @param string $connectionID The identifier of the Mobile Voice Connection to associate with this SIM card. The connection must be owned by the same user and of type <code>mobile_voice</code>. If omitted, a default Mobile Voice Connection is created and assigned automatically.
      * @param RequestOpts|null $requestOptions
      *
      * @throws APIException

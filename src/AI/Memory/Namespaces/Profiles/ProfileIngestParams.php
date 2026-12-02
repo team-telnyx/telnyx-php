@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace Telnyx\AI\Memory\Namespaces\Profiles;
 
-use Telnyx\AI\Memory\Namespaces\Profiles\ProfileIngestParams\Body;
 use Telnyx\Core\Attributes\Optional;
 use Telnyx\Core\Attributes\Required;
 use Telnyx\Core\Concerns\SdkModel;
@@ -17,11 +16,8 @@ use Telnyx\Core\Omitted;
  *
  * @see Telnyx\Services\AI\Memory\Namespaces\ProfilesService::ingest()
  *
- * @phpstan-import-type BodyVariants from \Telnyx\AI\Memory\Namespaces\Profiles\ProfileIngestParams\Body
- * @phpstan-import-type BodyShape from \Telnyx\AI\Memory\Namespaces\Profiles\ProfileIngestParams\Body
- *
  * @phpstan-type ProfileIngestParamsShape = array{
- *   namespace: string, body: BodyShape, sessionID?: string|null
+ *   namespace: string, body: bool, sessionID?: string|null
  * }
  */
 final class ProfileIngestParams implements BaseModel
@@ -33,9 +29,8 @@ final class ProfileIngestParams implements BaseModel
     #[Required]
     public string $namespace;
 
-    /** @var BodyVariants $body */
-    #[Required(union: Body::class)]
-    public string|float|bool|array $body;
+    #[Required]
+    public bool $body;
 
     /**
      * Names the session. Re-ingesting the same session replaces what it held and keeps its `source_id`. Omit it to have one derived from the content and returned. No whitespace, control characters, or any of / \ # ? %.
@@ -66,12 +61,10 @@ final class ProfileIngestParams implements BaseModel
      * Construct an instance from the required parameters.
      *
      * You must use named parameters to construct any parameters with a default value.
-     *
-     * @param BodyShape $body
      */
     public static function with(
         string $namespace,
-        string|float|bool|array $body,
+        bool $body,
         string|Omitted|null $sessionID = Omitted::VALUE,
     ): self {
         $self = new self;
@@ -92,10 +85,7 @@ final class ProfileIngestParams implements BaseModel
         return $self;
     }
 
-    /**
-     * @param BodyShape $body
-     */
-    public function withBody(string|float|bool|array $body): self
+    public function withBody(bool $body): self
     {
         $self = clone $this;
         $self['body'] = $body;

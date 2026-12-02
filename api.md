@@ -970,10 +970,10 @@ Methods:
 
 Methods:
 
-- <code title="post /customer_service_records">$client->customerServiceRecords-><a href="./src/Services/CustomerServiceRecordsService.php">create</a>(...$params)</code>
-- <code title="get /customer_service_records/{customer_service_record_id}">$client->customerServiceRecords-><a href="./src/Services/CustomerServiceRecordsService.php">retrieve</a>(...$params)</code>
-- <code title="get /customer_service_records">$client->customerServiceRecords-><a href="./src/Services/CustomerServiceRecordsService.php">list</a>(...$params)</code>
-- <code title="post /customer_service_records/phone_number_coverages">$client->customerServiceRecords-><a href="./src/Services/CustomerServiceRecordsService.php">verifyPhoneNumberCoverage</a>(...$params)</code>
+- <code title="post /porting/customer_service_records">$client->customerServiceRecords-><a href="./src/Services/CustomerServiceRecordsService.php">create</a>(...$params)</code>
+- <code title="get /porting/customer_service_records/{customer_service_record_id}">$client->customerServiceRecords-><a href="./src/Services/CustomerServiceRecordsService.php">retrieve</a>(...$params)</code>
+- <code title="get /porting/customer_service_records">$client->customerServiceRecords-><a href="./src/Services/CustomerServiceRecordsService.php">list</a>(...$params)</code>
+- <code title="post /porting/customer_service_records/phone_number_coverages">$client->customerServiceRecords-><a href="./src/Services/CustomerServiceRecordsService.php">verifyPhoneNumberCoverage</a>(...$params)</code>
 
 # DetailRecords
 
@@ -3803,6 +3803,21 @@ Methods:
 
 - <code title="get /iam/settings">$client->iam->settings-><a href="./src/Services/Iam/SettingsService.php">list</a>()</code>
 - <code title="patch /iam/settings">$client->iam->settings-><a href="./src/Services/Iam/SettingsService.php">patchAll</a>(...$params)</code>
+
+## Guardrail
+
+Methods:
+
+- <code title="delete /iam/guardrail">$client->iam->guardrail-><a href="./src/Services/Iam/GuardrailService.php">deleteAll</a>()</code>
+
+### Statements
+
+Methods:
+
+- <code title="post /iam/guardrail/statements">$client->iam->guardrail->statements-><a href="./src/Services/Iam/Guardrail/StatementsService.php">create</a>(...$params)</code>
+- <code title="put /iam/guardrail/statements/{statement_id}">$client->iam->guardrail->statements-><a href="./src/Services/Iam/Guardrail/StatementsService.php">update</a>(...$params)</code>
+- <code title="get /iam/guardrail/statements">$client->iam->guardrail->statements-><a href="./src/Services/Iam/Guardrail/StatementsService.php">list</a>(...$params)</code>
+- <code title="delete /iam/guardrail/statements/{statement_id}">$client->iam->guardrail->statements-><a href="./src/Services/Iam/Guardrail/StatementsService.php">delete</a>(...$params)</code>
 
 # SttIntegrations
 

@@ -1,5 +1,12 @@
 # Changelog
 
+## [7.111.0](https://github.com/team-telnyx/telnyx-php/compare/v7.110.0...v7.111.0) (2026-12-02)
+
+
+### Features
+
+* promote from staging 6d20344 ([108ffe7](https://github.com/team-telnyx/telnyx-php/commit/108ffe71a7d3bc2ed988e3957288d604935d2ea4))
+
 ## [7.110.0](https://github.com/team-telnyx/telnyx-php/compare/v7.109.0...v7.110.0) (2026-11-30)
 
 

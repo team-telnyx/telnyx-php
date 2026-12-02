@@ -63,7 +63,7 @@ final class IamDecision implements BaseModel
     public string $detail;
 
     /**
-     * Why, as a code. `action_allowed` when the action is allowed, `action_denied` when a role denies it, and `action_not_granted` when no role allows it. `iam_disabled` when the organization has not enabled IAM, and `organization_owner` when the principal is the organization owner, who holds no roles.
+     * Why, as a code. `action_allowed` when the action is allowed, `action_denied` when a role denies it, and `action_not_granted` when no role allows it. `guardrail_denied` when a statement of the organization's guardrail denies it, and `guardrail_not_allowed` when the guardrail has statements and none allows it. The guardrail applies to the organization owner too. `iam_disabled` when the organization has not enabled IAM, and `organization_owner` when the principal is the organization owner, who holds no roles.
      */
     #[Required]
     public string $reason;
@@ -204,7 +204,7 @@ final class IamDecision implements BaseModel
     }
 
     /**
-     * Why, as a code. `action_allowed` when the action is allowed, `action_denied` when a role denies it, and `action_not_granted` when no role allows it. `iam_disabled` when the organization has not enabled IAM, and `organization_owner` when the principal is the organization owner, who holds no roles.
+     * Why, as a code. `action_allowed` when the action is allowed, `action_denied` when a role denies it, and `action_not_granted` when no role allows it. `guardrail_denied` when a statement of the organization's guardrail denies it, and `guardrail_not_allowed` when the guardrail has statements and none allows it. The guardrail applies to the organization owner too. `iam_disabled` when the organization has not enabled IAM, and `organization_owner` when the principal is the organization owner, who holds no roles.
      */
     public function withReason(string $reason): self
     {
