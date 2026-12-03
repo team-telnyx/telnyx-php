@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Telnyx\AI;
 
 use Telnyx\AI\ModelMetadata\ServiceTier;
+use Telnyx\AI\ModelMetadata\SupportedReasoningEffort;
 use Telnyx\AI\ModelMetadata\Tier;
 use Telnyx\Core\Attributes\Optional;
 use Telnyx\Core\Attributes\Required;
@@ -37,6 +38,7 @@ use Telnyx\Core\Omitted;
  *   recommendedForAssistants?: bool|null,
  *   regions?: list<string>|null,
  *   serviceTiers?: list<ServiceTier|value-of<ServiceTier>>|null,
+ *   supportedReasoningEfforts?: list<SupportedReasoningEffort|value-of<SupportedReasoningEffort>>|null,
  *   task?: string|null,
  * }
  */
@@ -182,6 +184,17 @@ final class ModelMetadata implements BaseModel
     public ?array $serviceTiers;
 
     /**
+     * Reasoning-effort values this reasoning model accepts on Chat Completions and Responses (`reasoning.effort`). Use one of these values as `reasoning_effort`; any other value is rejected with a `400` error naming the value and the supported set. This field is omitted for models that do not reason.
+     *
+     * @var list<value-of<SupportedReasoningEffort>>|null $supportedReasoningEfforts
+     */
+    #[Optional(
+        'supported_reasoning_efforts',
+        list: SupportedReasoningEffort::class
+    )]
+    public ?array $supportedReasoningEfforts;
+
+    /**
      * Primary task the model is intended for, e.g. `text-generation`, `audio-text-to-text`, `feature-extraction` (embeddings).
      */
     #[Optional]
@@ -235,6 +248,7 @@ final class ModelMetadata implements BaseModel
      * @param array<string,string>|null $pricing
      * @param list<string>|null $regions
      * @param list<ServiceTier|value-of<ServiceTier>>|null $serviceTiers
+     * @param list<SupportedReasoningEffort|value-of<SupportedReasoningEffort>>|null $supportedReasoningEfforts
      */
     public static function with(
         string $id,
@@ -258,6 +272,7 @@ final class ModelMetadata implements BaseModel
         ?bool $recommendedForAssistants = null,
         ?array $regions = null,
         ?array $serviceTiers = null,
+        ?array $supportedReasoningEfforts = null,
         ?string $task = null,
     ): self {
         $self = new self;
@@ -284,6 +299,7 @@ final class ModelMetadata implements BaseModel
         null !== $recommendedForAssistants && $self['recommendedForAssistants'] = $recommendedForAssistants;
         null !== $regions && $self['regions'] = $regions;
         null !== $serviceTiers && $self['serviceTiers'] = $serviceTiers;
+        null !== $supportedReasoningEfforts && $self['supportedReasoningEfforts'] = $supportedReasoningEfforts;
         null !== $task && $self['task'] = $task;
 
         return $self;
@@ -527,6 +543,20 @@ final class ModelMetadata implements BaseModel
     {
         $self = clone $this;
         $self['serviceTiers'] = $serviceTiers;
+
+        return $self;
+    }
+
+    /**
+     * Reasoning-effort values this reasoning model accepts on Chat Completions and Responses (`reasoning.effort`). Use one of these values as `reasoning_effort`; any other value is rejected with a `400` error naming the value and the supported set. This field is omitted for models that do not reason.
+     *
+     * @param list<SupportedReasoningEffort|value-of<SupportedReasoningEffort>> $supportedReasoningEfforts
+     */
+    public function withSupportedReasoningEfforts(
+        array $supportedReasoningEfforts
+    ): self {
+        $self = clone $this;
+        $self['supportedReasoningEfforts'] = $supportedReasoningEfforts;
 
         return $self;
     }

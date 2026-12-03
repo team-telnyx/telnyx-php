@@ -4,10 +4,10 @@ declare(strict_types=1);
 
 namespace Telnyx\BrowserSessions\Actions;
 
-use Telnyx\BrowserSessions\Actions\WaitForAction\Condition\Kind;
-use Telnyx\BrowserSessions\Actions\WaitForAction\Condition\UnionMember0;
-use Telnyx\BrowserSessions\Actions\WaitForAction\Condition\UnionMember1;
-use Telnyx\BrowserSessions\Actions\WaitForAction\Condition\UnionMember2;
+use Telnyx\BrowserSessions\Actions\WaitForAction\Condition\DomStable;
+use Telnyx\BrowserSessions\Actions\WaitForAction\Condition\Ref;
+use Telnyx\BrowserSessions\Actions\WaitForAction\Condition\Text;
+use Telnyx\BrowserSessions\Actions\WaitForAction\Condition\URLPattern;
 use Telnyx\Core\Attributes\Optional;
 use Telnyx\Core\Attributes\Required;
 use Telnyx\Core\Concerns\SdkModel;
@@ -38,7 +38,7 @@ final class WaitForAction implements BaseModel
 
     /** @var ConditionVariants $condition */
     #[Required]
-    public UnionMember0|UnionMember1|UnionMember2|Kind $condition;
+    public URLPattern|Ref|Text|DomStable $condition;
 
     #[Optional('idempotency_key')]
     public ?string $idempotencyKey;
@@ -76,7 +76,7 @@ final class WaitForAction implements BaseModel
      * @param ConditionShape $condition
      */
     public static function with(
-        UnionMember0|array|UnionMember1|UnionMember2|Kind $condition,
+        URLPattern|array|Ref|Text|DomStable $condition,
         ?string $idempotencyKey = null,
         ?bool $includeObservation = null,
         ?int $timeoutMs = null,
@@ -96,7 +96,7 @@ final class WaitForAction implements BaseModel
      * @param ConditionShape $condition
      */
     public function withCondition(
-        UnionMember0|array|UnionMember1|UnionMember2|Kind $condition
+        URLPattern|array|Ref|Text|DomStable $condition
     ): self {
         $self = clone $this;
         $self['condition'] = $condition;

@@ -27,7 +27,6 @@ use Telnyx\RequestOptions;
 use Telnyx\ServiceContracts\AI\Memory\Namespaces\ProfilesRawContract;
 
 /**
- * @phpstan-import-type BodyShape from \Telnyx\AI\Memory\Namespaces\Profiles\ProfileIngestParams\Body
  * @phpstan-import-type RequestOpts from \Telnyx\RequestOptions
  */
 final class ProfilesRawService implements ProfilesRawContract
@@ -115,7 +114,7 @@ final class ProfilesRawService implements ProfilesRawContract
      *
      * @param string $profileID Path param
      * @param array{
-     *   namespace: string, body: BodyShape, sessionID?: string|null
+     *   namespace: string, body: bool, sessionID?: string|null
      * }|ProfileIngestParams $params
      * @param RequestOpts|null $requestOptions
      *

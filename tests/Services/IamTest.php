@@ -58,6 +58,7 @@ final class IamTest extends TestCase
             action: 'number_order.create',
             principalID: 'e6cd1ff6-6e3a-4ff3-88d5-2234142c1df2',
             principalType: 'service_account',
+            ip: 'ip',
         );
 
         // @phpstan-ignore-next-line method.alreadyNarrowedType
@@ -108,7 +109,8 @@ final class IamTest extends TestCase
             principalID: 'b1d7e2c4-9a3f-4e58-8c61-0f2a7d5e9b13',
             principalType: 'user',
             requests: [
-                ['action' => 'number_order.create'], ['action' => 'number.delete'],
+                ['action' => 'number_order.create', 'ip' => 'ip'],
+                ['action' => 'number.delete', 'ip' => 'ip'],
             ],
             withRoleIDs: ['8c4a9715-0246-4c6f-9eca-390e13bd8af0'],
         );

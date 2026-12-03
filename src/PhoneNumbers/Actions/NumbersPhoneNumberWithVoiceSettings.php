@@ -8,19 +8,18 @@ use Telnyx\Core\Attributes\Optional;
 use Telnyx\Core\Concerns\SdkModel;
 use Telnyx\Core\Contracts\BaseModel;
 use Telnyx\PhoneNumbers\Actions\NumbersPhoneNumberWithVoiceSettings\CallerIDNameLookupTier;
-use Telnyx\PhoneNumbers\Actions\NumbersPhoneNumberWithVoiceSettings\Emergency;
 use Telnyx\PhoneNumbers\Actions\NumbersPhoneNumberWithVoiceSettings\InboundCallScreening;
 use Telnyx\PhoneNumbers\Actions\NumbersPhoneNumberWithVoiceSettings\UsagePaymentMethod;
 use Telnyx\PhoneNumbers\Voice\CallForwarding;
 use Telnyx\PhoneNumbers\Voice\CallRecording;
-use Telnyx\PhoneNumbers\Voice\CnamListing;
 use Telnyx\PhoneNumbers\Voice\MediaFeatures;
+use Telnyx\PhoneNumbers\Voice\NumbersCnamListing;
 
 /**
  * @phpstan-import-type CallForwardingShape from \Telnyx\PhoneNumbers\Voice\CallForwarding
  * @phpstan-import-type CallRecordingShape from \Telnyx\PhoneNumbers\Voice\CallRecording
- * @phpstan-import-type CnamListingShape from \Telnyx\PhoneNumbers\Voice\CnamListing
- * @phpstan-import-type EmergencyShape from \Telnyx\PhoneNumbers\Actions\NumbersPhoneNumberWithVoiceSettings\Emergency
+ * @phpstan-import-type NumbersCnamListingShape from \Telnyx\PhoneNumbers\Voice\NumbersCnamListing
+ * @phpstan-import-type EmergencySettingsShape from \Telnyx\PhoneNumbers\Actions\EmergencySettings
  * @phpstan-import-type MediaFeaturesShape from \Telnyx\PhoneNumbers\Voice\MediaFeatures
  *
  * @phpstan-type NumbersPhoneNumberWithVoiceSettingsShape = array{
@@ -29,10 +28,10 @@ use Telnyx\PhoneNumbers\Voice\MediaFeatures;
  *   callRecording?: null|CallRecording|CallRecordingShape,
  *   callerIDNameEnabled?: bool|null,
  *   callerIDNameLookupTier?: null|CallerIDNameLookupTier|value-of<CallerIDNameLookupTier>,
- *   cnamListing?: null|CnamListing|CnamListingShape,
+ *   cnamListing?: null|NumbersCnamListing|NumbersCnamListingShape,
  *   connectionID?: string|null,
  *   customerReference?: string|null,
- *   emergency?: null|Emergency|EmergencyShape,
+ *   emergency?: null|EmergencySettings|EmergencySettingsShape,
  *   inboundCallScreening?: null|InboundCallScreening|value-of<InboundCallScreening>,
  *   mediaFeatures?: null|MediaFeatures|MediaFeaturesShape,
  *   phoneNumber?: string|null,
@@ -80,10 +79,10 @@ final class NumbersPhoneNumberWithVoiceSettings implements BaseModel
     public ?string $callerIDNameLookupTier;
 
     /**
-     * The CNAM listing settings for a phone number.
+     * The CNAM listing settings for a phone number. See the [Caller ID & CNAM guide](https://developers.telnyx.com/docs/numbers/phone-numbers/caller-id-cnam) for setup steps and coverage details.
      */
     #[Optional('cnam_listing')]
-    public ?CnamListing $cnamListing;
+    public ?NumbersCnamListing $cnamListing;
 
     /**
      * Identifies the connection associated with this phone number.
@@ -101,7 +100,7 @@ final class NumbersPhoneNumberWithVoiceSettings implements BaseModel
      * The emergency services settings for a phone number.
      */
     #[Optional]
-    public ?Emergency $emergency;
+    public ?EmergencySettings $emergency;
 
     /**
      * The inbound_call_screening setting is a phone number configuration option variable that allows users to configure their settings to block or flag fraudulent calls. It can be set to disabled, reject_calls, or flag_calls. This feature has an additional per-number monthly cost associated with it.
@@ -162,8 +161,8 @@ final class NumbersPhoneNumberWithVoiceSettings implements BaseModel
      * @param CallForwarding|CallForwardingShape|null $callForwarding
      * @param CallRecording|CallRecordingShape|null $callRecording
      * @param CallerIDNameLookupTier|value-of<CallerIDNameLookupTier>|null $callerIDNameLookupTier
-     * @param CnamListing|CnamListingShape|null $cnamListing
-     * @param Emergency|EmergencyShape|null $emergency
+     * @param NumbersCnamListing|NumbersCnamListingShape|null $cnamListing
+     * @param EmergencySettings|EmergencySettingsShape|null $emergency
      * @param InboundCallScreening|value-of<InboundCallScreening>|null $inboundCallScreening
      * @param MediaFeatures|MediaFeaturesShape|null $mediaFeatures
      * @param UsagePaymentMethod|value-of<UsagePaymentMethod>|null $usagePaymentMethod
@@ -174,10 +173,10 @@ final class NumbersPhoneNumberWithVoiceSettings implements BaseModel
         CallRecording|array|null $callRecording = null,
         ?bool $callerIDNameEnabled = null,
         CallerIDNameLookupTier|string|null $callerIDNameLookupTier = null,
-        CnamListing|array|null $cnamListing = null,
+        NumbersCnamListing|array|null $cnamListing = null,
         ?string $connectionID = null,
         ?string $customerReference = null,
-        Emergency|array|null $emergency = null,
+        EmergencySettings|array|null $emergency = null,
         InboundCallScreening|string|null $inboundCallScreening = null,
         MediaFeatures|array|null $mediaFeatures = null,
         ?string $phoneNumber = null,
@@ -272,11 +271,11 @@ final class NumbersPhoneNumberWithVoiceSettings implements BaseModel
     }
 
     /**
-     * The CNAM listing settings for a phone number.
+     * The CNAM listing settings for a phone number. See the [Caller ID & CNAM guide](https://developers.telnyx.com/docs/numbers/phone-numbers/caller-id-cnam) for setup steps and coverage details.
      *
-     * @param CnamListing|CnamListingShape $cnamListing
+     * @param NumbersCnamListing|NumbersCnamListingShape $cnamListing
      */
-    public function withCnamListing(CnamListing|array $cnamListing): self
+    public function withCnamListing(NumbersCnamListing|array $cnamListing): self
     {
         $self = clone $this;
         $self['cnamListing'] = $cnamListing;
@@ -309,9 +308,9 @@ final class NumbersPhoneNumberWithVoiceSettings implements BaseModel
     /**
      * The emergency services settings for a phone number.
      *
-     * @param Emergency|EmergencyShape $emergency
+     * @param EmergencySettings|EmergencySettingsShape $emergency
      */
-    public function withEmergency(Emergency|array $emergency): self
+    public function withEmergency(EmergencySettings|array $emergency): self
     {
         $self = clone $this;
         $self['emergency'] = $emergency;

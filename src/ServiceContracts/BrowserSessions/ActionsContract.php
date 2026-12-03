@@ -4,10 +4,10 @@ declare(strict_types=1);
 
 namespace Telnyx\ServiceContracts\BrowserSessions;
 
-use Telnyx\BrowserSessions\Actions\ActionCreateParams\Condition\Kind;
-use Telnyx\BrowserSessions\Actions\ActionCreateParams\Condition\UnionMember0;
-use Telnyx\BrowserSessions\Actions\ActionCreateParams\Condition\UnionMember1;
-use Telnyx\BrowserSessions\Actions\ActionCreateParams\Condition\UnionMember2;
+use Telnyx\BrowserSessions\Actions\ActionCreateParams\Condition\DomStable;
+use Telnyx\BrowserSessions\Actions\ActionCreateParams\Condition\Ref;
+use Telnyx\BrowserSessions\Actions\ActionCreateParams\Condition\Text;
+use Telnyx\BrowserSessions\Actions\ActionCreateParams\Condition\URLPattern;
 use Telnyx\BrowserSessions\Actions\ActionCreateParams\Key;
 use Telnyx\BrowserSessions\Actions\ActionCreateParams\Wait;
 use Telnyx\BrowserSessions\Actions\ActionCreateParams\WaitUntil;
@@ -54,7 +54,7 @@ interface ActionsContract
         string $ref,
         string $value,
         Key|string $key,
-        UnionMember0|array|UnionMember1|UnionMember2|Kind $condition,
+        URLPattern|array|Ref|Text|DomStable $condition,
         array $actions,
         string $type = 'batch',
         int $waitSeconds = 10,

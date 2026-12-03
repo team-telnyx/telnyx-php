@@ -4,16 +4,18 @@ declare(strict_types=1);
 
 namespace Telnyx\Iam;
 
+use Telnyx\Core\Attributes\Optional;
 use Telnyx\Core\Attributes\Required;
 use Telnyx\Core\Concerns\SdkModel;
 use Telnyx\Core\Concerns\SdkParams;
 use Telnyx\Core\Contracts\BaseModel;
+use Telnyx\Core\Omitted;
 use Telnyx\Iam\IamExplainParams\PrincipalType;
 
 /**
  * Returns what IAM decides for one action and one user or service account of the organization, from the principal's current grants, with the roles behind the decision. Nothing is changed.
  *
- * The action is an exact action ID, and a wildcard or an unknown action answers `422`. Explain decides for the principal, not for a credential, so it does not apply an API key's scope. For a user other than the owner and one of the seven actions a signed-in user always keeps, it answers `allow` whether or not IAM is enabled. Explain does not check that the principal exists, so an unknown ID is decided like a principal without grants.
+ * The action is an exact action ID, and a wildcard or an unknown action answers `422`. Explain decides for the principal, not for a credential, so it does not apply an API key's scope. While the organization has enabled IAM, explain applies the organization's guardrail, to the owner too. For a user other than the owner and one of the seven actions a signed-in user always keeps, it answers `allow` whether or not IAM is enabled. Explain does not check that the principal exists, so an unknown ID is decided like a principal without grants.
  *
  * Only the organization owner can call this endpoint. Its action is `iam.explain`. Other users and service account tokens get `403`.
  *
@@ -23,6 +25,7 @@ use Telnyx\Iam\IamExplainParams\PrincipalType;
  *   action: string,
  *   principalID: string,
  *   principalType: PrincipalType|value-of<PrincipalType>,
+ *   ip?: string|null,
  * }
  */
 final class IamExplainParams implements BaseModel
@@ -50,6 +53,12 @@ final class IamExplainParams implements BaseModel
      */
     #[Required('principal_type', enum: PrincipalType::class)]
     public string $principalType;
+
+    /**
+     * The client IPv4 or IPv6 address to decide for, without a CIDR prefix. Without it, a matching statement with an IP condition counts as a deny.
+     */
+    #[Optional(nullable: true)]
+    public ?string $ip;
 
     /**
      * `new IamExplainParams()` is missing required properties by the API.
@@ -83,13 +92,16 @@ final class IamExplainParams implements BaseModel
     public static function with(
         string $action,
         string $principalID,
-        PrincipalType|string $principalType
+        PrincipalType|string $principalType,
+        string|Omitted|null $ip = Omitted::VALUE,
     ): self {
         $self = new self;
 
         $self['action'] = $action;
         $self['principalID'] = $principalID;
         $self['principalType'] = $principalType;
+
+        Omitted::VALUE !== $ip && $self['ip'] = $ip;
 
         return $self;
     }
@@ -125,6 +137,17 @@ final class IamExplainParams implements BaseModel
     {
         $self = clone $this;
         $self['principalType'] = $principalType;
+
+        return $self;
+    }
+
+    /**
+     * The client IPv4 or IPv6 address to decide for, without a CIDR prefix. Without it, a matching statement with an IP condition counts as a deny.
+     */
+    public function withIP(?string $ip): self
+    {
+        $self = clone $this;
+        $self['ip'] = $ip;
 
         return $self;
     }

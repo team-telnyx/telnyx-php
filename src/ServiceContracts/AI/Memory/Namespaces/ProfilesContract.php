@@ -17,7 +17,6 @@ use Telnyx\DefaultFlatPagination;
 use Telnyx\RequestOptions;
 
 /**
- * @phpstan-import-type BodyShape from \Telnyx\AI\Memory\Namespaces\Profiles\ProfileIngestParams\Body
  * @phpstan-import-type RequestOpts from \Telnyx\RequestOptions
  */
 interface ProfilesContract
@@ -60,7 +59,7 @@ interface ProfilesContract
      *
      * @param string $profileID Path param
      * @param string $namespace Path param
-     * @param BodyShape $body Body param
+     * @param bool $body Body param
      * @param string|Omitted|null $sessionID Query param: Names the session. Re-ingesting the same session replaces what it held and keeps its `source_id`. Omit it to have one derived from the content and returned. No whitespace, control characters, or any of / \ # ? %.
      * @param RequestOpts|null $requestOptions
      *
@@ -69,7 +68,7 @@ interface ProfilesContract
     public function ingest(
         string $profileID,
         string $namespace,
-        string|float|bool|array $body,
+        bool $body,
         string|Omitted|null $sessionID = Omitted::VALUE,
         RequestOptions|array|null $requestOptions = null,
     ): ProfileIngestResponse;

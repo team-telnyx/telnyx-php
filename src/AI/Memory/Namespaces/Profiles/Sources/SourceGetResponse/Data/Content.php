@@ -4,10 +4,10 @@ declare(strict_types=1);
 
 namespace Telnyx\AI\Memory\Namespaces\Profiles\Sources\SourceGetResponse\Data;
 
-use Telnyx\AI\Memory\Namespaces\Profiles\Sources\SourceGetResponse\Data\Content\UnionMember1;
 use Telnyx\Core\Concerns\SdkUnion;
 use Telnyx\Core\Conversion\Contracts\Converter;
 use Telnyx\Core\Conversion\Contracts\ConverterSource;
+use Telnyx\Core\Conversion\ListOf;
 use Telnyx\Core\Conversion\MapOf;
 
 /**
@@ -25,6 +25,6 @@ final class Content implements ConverterSource
      */
     public static function variants(): array
     {
-        return [new MapOf('mixed'), UnionMember1::class];
+        return [new MapOf('mixed'), new ListOf('mixed'), 'string', 'float', 'bool'];
     }
 }

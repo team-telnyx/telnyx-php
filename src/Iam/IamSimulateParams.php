@@ -14,7 +14,7 @@ use Telnyx\Iam\IamSimulateParams\Request;
 /**
  * Decides a list of requests for a user or a service account as if it held exactly the given roles instead of its current grants, whether or not the organization has enabled IAM. Nothing is changed, so this is how a role is tested before it is granted. One decision comes back per request, in the same order.
  *
- * A simulate names 1 to 10 roles of the organization and 1 to 50 requests, each an exact action ID. A role of another organization, a wildcard, or an unknown action answers `422`. Simulate decides from the given roles only, so it applies neither an API key's scope nor the actions a signed-in user always keeps. The organization owner holds no roles, so the given roles do not change the owner's decisions.
+ * A simulate names 1 to 10 roles of the organization and 1 to 50 requests, each an exact action ID. A role of another organization, a wildcard, or an unknown action answers `422`. Simulate decides from the given roles only, so it applies neither an API key's scope nor the actions a signed-in user always keeps. It applies the organization's guardrail whether or not IAM is enabled, to the owner too. The organization owner holds no roles, so the given roles do not change the owner's decisions.
  *
  * Only the organization owner can call this endpoint. Its action is `iam.simulate`. Other users and service account tokens get `403`.
  *

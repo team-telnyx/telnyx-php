@@ -95,7 +95,7 @@ final class ProfilesTest extends TestCase
         $result = $this->client->ai->memory->namespaces->profiles->ingest(
             'profile_id',
             namespace: 'namespace',
-            body: [(object) []]
+            body: true
         );
 
         // @phpstan-ignore-next-line method.alreadyNarrowedType
@@ -112,8 +112,8 @@ final class ProfilesTest extends TestCase
         $result = $this->client->ai->memory->namespaces->profiles->ingest(
             'profile_id',
             namespace: 'namespace',
-            body: [(object) []],
-            sessionID: 'session_id',
+            body: true,
+            sessionID: 'session_id'
         );
 
         // @phpstan-ignore-next-line method.alreadyNarrowedType

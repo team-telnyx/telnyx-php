@@ -7,12 +7,13 @@ namespace Telnyx\Iam\Settings;
 use Telnyx\Core\Attributes\Required;
 use Telnyx\Core\Concerns\SdkModel;
 use Telnyx\Core\Contracts\BaseModel;
-use Telnyx\Iam\Settings\IamSettingsResponse\Data;
 
 /**
- * @phpstan-import-type DataShape from \Telnyx\Iam\Settings\IamSettingsResponse\Data
+ * @phpstan-import-type IamSettingsShape from \Telnyx\Iam\Settings\IamSettings
  *
- * @phpstan-type IamSettingsResponseShape = array{data: Data|DataShape}
+ * @phpstan-type IamSettingsResponseShape = array{
+ *   data: IamSettings|IamSettingsShape
+ * }
  */
 final class IamSettingsResponse implements BaseModel
 {
@@ -20,7 +21,7 @@ final class IamSettingsResponse implements BaseModel
     use SdkModel;
 
     #[Required]
-    public Data $data;
+    public IamSettings $data;
 
     /**
      * `new IamSettingsResponse()` is missing required properties by the API.
@@ -46,9 +47,9 @@ final class IamSettingsResponse implements BaseModel
      *
      * You must use named parameters to construct any parameters with a default value.
      *
-     * @param Data|DataShape $data
+     * @param IamSettings|IamSettingsShape $data
      */
-    public static function with(Data|array $data): self
+    public static function with(IamSettings|array $data): self
     {
         $self = new self;
 
@@ -58,9 +59,9 @@ final class IamSettingsResponse implements BaseModel
     }
 
     /**
-     * @param Data|DataShape $data
+     * @param IamSettings|IamSettingsShape $data
      */
-    public function withData(Data|array $data): self
+    public function withData(IamSettings|array $data): self
     {
         $self = clone $this;
         $self['data'] = $data;

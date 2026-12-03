@@ -19,7 +19,7 @@ use Telnyx\PhoneNumbers\Voice\VoiceUpdateParams\UsagePaymentMethod;
  *
  * @phpstan-import-type CallForwardingShape from \Telnyx\PhoneNumbers\Voice\CallForwarding
  * @phpstan-import-type CallRecordingShape from \Telnyx\PhoneNumbers\Voice\CallRecording
- * @phpstan-import-type CnamListingShape from \Telnyx\PhoneNumbers\Voice\CnamListing
+ * @phpstan-import-type NumbersCnamListingShape from \Telnyx\PhoneNumbers\Voice\NumbersCnamListing
  * @phpstan-import-type MediaFeaturesShape from \Telnyx\PhoneNumbers\Voice\MediaFeatures
  *
  * @phpstan-type VoiceUpdateParamsShape = array{
@@ -27,7 +27,7 @@ use Telnyx\PhoneNumbers\Voice\VoiceUpdateParams\UsagePaymentMethod;
  *   callRecording?: null|CallRecording|CallRecordingShape,
  *   callerIDNameEnabled?: bool|null,
  *   callerIDNameLookupTier?: null|CallerIDNameLookupTier|value-of<CallerIDNameLookupTier>,
- *   cnamListing?: null|CnamListing|CnamListingShape,
+ *   cnamListing?: null|NumbersCnamListing|NumbersCnamListingShape,
  *   inboundCallScreening?: null|InboundCallScreening|value-of<InboundCallScreening>,
  *   mediaFeatures?: null|MediaFeatures|MediaFeaturesShape,
  *   techPrefixEnabled?: bool|null,
@@ -68,10 +68,10 @@ final class VoiceUpdateParams implements BaseModel
     public ?string $callerIDNameLookupTier;
 
     /**
-     * The CNAM listing settings for a phone number.
+     * The CNAM listing settings for a phone number. See the [Caller ID & CNAM guide](https://developers.telnyx.com/docs/numbers/phone-numbers/caller-id-cnam) for setup steps and coverage details.
      */
     #[Optional('cnam_listing')]
-    public ?CnamListing $cnamListing;
+    public ?NumbersCnamListing $cnamListing;
 
     /**
      * The inbound_call_screening setting is a phone number configuration option variable that allows users to configure their settings to block or flag fraudulent calls. It can be set to disabled, reject_calls, or flag_calls. This feature has an additional per-number monthly cost associated with it.
@@ -120,7 +120,7 @@ final class VoiceUpdateParams implements BaseModel
      * @param CallForwarding|CallForwardingShape|null $callForwarding
      * @param CallRecording|CallRecordingShape|null $callRecording
      * @param CallerIDNameLookupTier|value-of<CallerIDNameLookupTier>|null $callerIDNameLookupTier
-     * @param CnamListing|CnamListingShape|null $cnamListing
+     * @param NumbersCnamListing|NumbersCnamListingShape|null $cnamListing
      * @param InboundCallScreening|value-of<InboundCallScreening>|null $inboundCallScreening
      * @param MediaFeatures|MediaFeaturesShape|null $mediaFeatures
      * @param UsagePaymentMethod|value-of<UsagePaymentMethod>|null $usagePaymentMethod
@@ -130,7 +130,7 @@ final class VoiceUpdateParams implements BaseModel
         CallRecording|array|null $callRecording = null,
         ?bool $callerIDNameEnabled = null,
         CallerIDNameLookupTier|string|null $callerIDNameLookupTier = null,
-        CnamListing|array|null $cnamListing = null,
+        NumbersCnamListing|array|null $cnamListing = null,
         InboundCallScreening|string|null $inboundCallScreening = null,
         MediaFeatures|array|null $mediaFeatures = null,
         ?bool $techPrefixEnabled = null,
@@ -206,11 +206,11 @@ final class VoiceUpdateParams implements BaseModel
     }
 
     /**
-     * The CNAM listing settings for a phone number.
+     * The CNAM listing settings for a phone number. See the [Caller ID & CNAM guide](https://developers.telnyx.com/docs/numbers/phone-numbers/caller-id-cnam) for setup steps and coverage details.
      *
-     * @param CnamListing|CnamListingShape $cnamListing
+     * @param NumbersCnamListing|NumbersCnamListingShape $cnamListing
      */
-    public function withCnamListing(CnamListing|array $cnamListing): self
+    public function withCnamListing(NumbersCnamListing|array $cnamListing): self
     {
         $self = clone $this;
         $self['cnamListing'] = $cnamListing;

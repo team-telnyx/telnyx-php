@@ -59,6 +59,9 @@ final class MobilePhoneNumber implements BaseModel
     #[Optional]
     public ?string $id;
 
+    /**
+     * The call forwarding settings for this mobile phone number. Call forwarding is the same feature as on SIP trunking phone numbers.
+     */
     #[Optional('call_forwarding')]
     public ?CallForwarding $callForwarding;
 
@@ -263,6 +266,8 @@ final class MobilePhoneNumber implements BaseModel
     }
 
     /**
+     * The call forwarding settings for this mobile phone number. Call forwarding is the same feature as on SIP trunking phone numbers.
+     *
      * @param CallForwarding|CallForwardingShape $callForwarding
      */
     public function withCallForwarding(

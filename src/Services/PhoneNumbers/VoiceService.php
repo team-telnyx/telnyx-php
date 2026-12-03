@@ -11,8 +11,8 @@ use Telnyx\DefaultFlatPagination;
 use Telnyx\PhoneNumbers\Actions\NumbersPhoneNumberWithVoiceSettings;
 use Telnyx\PhoneNumbers\Voice\CallForwarding;
 use Telnyx\PhoneNumbers\Voice\CallRecording;
-use Telnyx\PhoneNumbers\Voice\CnamListing;
 use Telnyx\PhoneNumbers\Voice\MediaFeatures;
+use Telnyx\PhoneNumbers\Voice\NumbersCnamListing;
 use Telnyx\PhoneNumbers\Voice\VoiceGetResponse;
 use Telnyx\PhoneNumbers\Voice\VoiceListParams\Filter;
 use Telnyx\PhoneNumbers\Voice\VoiceListParams\Sort;
@@ -28,7 +28,7 @@ use Telnyx\ServiceContracts\PhoneNumbers\VoiceContract;
  *
  * @phpstan-import-type CallForwardingShape from \Telnyx\PhoneNumbers\Voice\CallForwarding
  * @phpstan-import-type CallRecordingShape from \Telnyx\PhoneNumbers\Voice\CallRecording
- * @phpstan-import-type CnamListingShape from \Telnyx\PhoneNumbers\Voice\CnamListing
+ * @phpstan-import-type NumbersCnamListingShape from \Telnyx\PhoneNumbers\Voice\NumbersCnamListing
  * @phpstan-import-type MediaFeaturesShape from \Telnyx\PhoneNumbers\Voice\MediaFeatures
  * @phpstan-import-type FilterShape from \Telnyx\PhoneNumbers\Voice\VoiceListParams\Filter
  * @phpstan-import-type RequestOpts from \Telnyx\RequestOptions
@@ -78,7 +78,7 @@ final class VoiceService implements VoiceContract
      * @param CallRecording|CallRecordingShape $callRecording the call recording settings for a phone number
      * @param bool $callerIDNameEnabled Enables inbound caller name lookup for calls to this phone number. Turning lookup off retains the saved lookup tier.
      * @param CallerIDNameLookupTier|value-of<CallerIDNameLookupTier> $callerIDNameLookupTier The inbound caller name lookup tier. The initial tier is `standard`. This setting applies when `caller_id_name_enabled` is true. Omit this field to keep the saved tier.
-     * @param CnamListing|CnamListingShape $cnamListing the CNAM listing settings for a phone number
+     * @param NumbersCnamListing|NumbersCnamListingShape $cnamListing The CNAM listing settings for a phone number. See the [Caller ID & CNAM guide](https://developers.telnyx.com/docs/numbers/phone-numbers/caller-id-cnam) for setup steps and coverage details.
      * @param InboundCallScreening|value-of<InboundCallScreening> $inboundCallScreening The inbound_call_screening setting is a phone number configuration option variable that allows users to configure their settings to block or flag fraudulent calls. It can be set to disabled, reject_calls, or flag_calls. This feature has an additional per-number monthly cost associated with it.
      * @param MediaFeatures|MediaFeaturesShape $mediaFeatures the media features settings for a phone number
      * @param bool $techPrefixEnabled controls whether a tech prefix is enabled for this phone number
@@ -94,7 +94,7 @@ final class VoiceService implements VoiceContract
         CallRecording|array|null $callRecording = null,
         bool $callerIDNameEnabled = false,
         CallerIDNameLookupTier|string|null $callerIDNameLookupTier = null,
-        CnamListing|array|null $cnamListing = null,
+        NumbersCnamListing|array|null $cnamListing = null,
         InboundCallScreening|string $inboundCallScreening = 'disabled',
         MediaFeatures|array|null $mediaFeatures = null,
         bool $techPrefixEnabled = false,

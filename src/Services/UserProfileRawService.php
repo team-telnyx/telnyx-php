@@ -81,7 +81,6 @@ final class UserProfileRawService implements UserProfileRawContract
      *   lowBalanceThresholdAmount?: float|null,
      *   notifyOnInvoiceAvailable?: bool,
      *   notifyOnInvoicePayment?: bool,
-     *   npacUser?: bool,
      *   onboardingBuildMethod?: list<string>,
      *   onboardingIndustries?: list<string>,
      *   onboardingMonthlyBudget?: list<string>,

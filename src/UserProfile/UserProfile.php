@@ -27,6 +27,7 @@ use Telnyx\UserProfile\UserProfile\RecordType;
  *   dataLocalityUpdatedAt?: \DateTimeInterface|null,
  *   firstName?: string|null,
  *   lastName?: string|null,
+ *   npacUser?: bool|null,
  *   phoneNumber?: string|null,
  *   recordType?: null|RecordType|value-of<RecordType>,
  *   state?: string|null,
@@ -115,6 +116,12 @@ final class UserProfile implements BaseModel
     public ?string $lastName;
 
     /**
+     * Whether the user is an NPAC user.
+     */
+    #[Optional('npac_user')]
+    public ?bool $npacUser;
+
+    /**
      * Contact phone number associated with the profile.
      */
     #[Optional('phone_number', nullable: true)]
@@ -181,6 +188,7 @@ final class UserProfile implements BaseModel
         string|Omitted|null $state = Omitted::VALUE,
         string|Omitted|null $zip = Omitted::VALUE,
         ?int $id = null,
+        ?bool $npacUser = null,
         RecordType|string|null $recordType = null,
         ?\DateTimeInterface $updatedAt = null,
         ?string $userID = null,
@@ -198,6 +206,7 @@ final class UserProfile implements BaseModel
         Omitted::VALUE !== $dataLocalityUpdatedAt && $self['dataLocalityUpdatedAt'] = $dataLocalityUpdatedAt;
         Omitted::VALUE !== $firstName && $self['firstName'] = $firstName;
         Omitted::VALUE !== $lastName && $self['lastName'] = $lastName;
+        null !== $npacUser && $self['npacUser'] = $npacUser;
         Omitted::VALUE !== $phoneNumber && $self['phoneNumber'] = $phoneNumber;
         null !== $recordType && $self['recordType'] = $recordType;
         Omitted::VALUE !== $state && $self['state'] = $state;
@@ -332,6 +341,17 @@ final class UserProfile implements BaseModel
     {
         $self = clone $this;
         $self['lastName'] = $lastName;
+
+        return $self;
+    }
+
+    /**
+     * Whether the user is an NPAC user.
+     */
+    public function withNpacUser(bool $npacUser): self
+    {
+        $self = clone $this;
+        $self['npacUser'] = $npacUser;
 
         return $self;
     }

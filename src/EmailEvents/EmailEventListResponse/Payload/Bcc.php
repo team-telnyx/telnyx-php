@@ -7,13 +7,13 @@ namespace Telnyx\EmailEvents\EmailEventListResponse\Payload;
 use Telnyx\Core\Concerns\SdkUnion;
 use Telnyx\Core\Conversion\Contracts\Converter;
 use Telnyx\Core\Conversion\Contracts\ConverterSource;
-use Telnyx\EmailEvents\EmailEventListResponse\Payload\Bcc\UnionMember1;
+use Telnyx\EmailEvents\EmailEventListResponse\Payload\Bcc\Redacted;
 use Telnyx\EmailEvents\EmailWebhookRecipient;
 
 /**
  * @phpstan-import-type EmailWebhookRecipientShape from \Telnyx\EmailEvents\EmailWebhookRecipient
  *
- * @phpstan-type BccVariants = EmailWebhookRecipient|value-of<UnionMember1>
+ * @phpstan-type BccVariants = EmailWebhookRecipient|value-of<Redacted>
  * @phpstan-type BccShape = BccVariants|EmailWebhookRecipientShape
  */
 final class Bcc implements ConverterSource
@@ -25,6 +25,6 @@ final class Bcc implements ConverterSource
      */
     public static function variants(): array
     {
-        return [EmailWebhookRecipient::class, UnionMember1::class];
+        return [EmailWebhookRecipient::class, Redacted::class];
     }
 }

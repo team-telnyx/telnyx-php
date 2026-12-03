@@ -76,7 +76,7 @@ final class Data implements BaseModel
     public string $decision;
 
     /**
-     * Why, as a code, such as `action_allowed`, `action_denied`, `action_not_granted`, `credential_scope_denied`, or `credential_scope_not_allowed`.
+     * Why, as a code, such as `action_allowed`, `action_denied`, `action_not_granted`, `credential_scope_denied`, `credential_scope_not_allowed`, `guardrail_denied`, or `guardrail_not_allowed`.
      */
     #[Required('decision_reason')]
     public string $decisionReason;
@@ -312,7 +312,7 @@ final class Data implements BaseModel
     }
 
     /**
-     * Why, as a code, such as `action_allowed`, `action_denied`, `action_not_granted`, `credential_scope_denied`, or `credential_scope_not_allowed`.
+     * Why, as a code, such as `action_allowed`, `action_denied`, `action_not_granted`, `credential_scope_denied`, `credential_scope_not_allowed`, `guardrail_denied`, or `guardrail_not_allowed`.
      */
     public function withDecisionReason(string $decisionReason): self
     {

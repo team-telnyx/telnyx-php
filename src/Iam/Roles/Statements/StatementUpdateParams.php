@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Telnyx\Iam\Roles\Statements;
 
+use Telnyx\Core\Attributes\Optional;
 use Telnyx\Core\Attributes\Required;
 use Telnyx\Core\Concerns\SdkModel;
 use Telnyx\Core\Concerns\SdkParams;
@@ -11,14 +12,19 @@ use Telnyx\Core\Contracts\BaseModel;
 use Telnyx\Iam\Roles\Statements\StatementUpdateParams\Effect;
 
 /**
- * Replaces a statement's effect and actions. Both are required. A change applies to new requests within five seconds.
+ * Replaces a statement's effect, actions, and conditions. `effect` and `actions` are required, and leaving out `conditions` clears them. A change applies to new requests within five seconds.
  *
  * Only the organization owner can call this endpoint. Its action is `iam_roles.update`. Other users and service account tokens get `403`.
  *
  * @see Telnyx\Services\Iam\Roles\StatementsService::update()
  *
+ * @phpstan-import-type RoleStatementConditionsShape from \Telnyx\Iam\Roles\Statements\RoleStatementConditions
+ *
  * @phpstan-type StatementUpdateParamsShape = array{
- *   roleID: string, actions: list<string>, effect: Effect|value-of<Effect>
+ *   roleID: string,
+ *   actions: list<string>,
+ *   effect: Effect|value-of<Effect>,
+ *   conditions?: null|RoleStatementConditions|RoleStatementConditionsShape,
  * }
  */
 final class StatementUpdateParams implements BaseModel
@@ -47,6 +53,12 @@ final class StatementUpdateParams implements BaseModel
     public string $effect;
 
     /**
+     * Optional conditions. Leaving them out clears the statement's conditions.
+     */
+    #[Optional]
+    public ?RoleStatementConditions $conditions;
+
+    /**
      * `new StatementUpdateParams()` is missing required properties by the API.
      *
      * To enforce required parameters use
@@ -72,17 +84,21 @@ final class StatementUpdateParams implements BaseModel
      *
      * @param list<string> $actions
      * @param Effect|value-of<Effect> $effect
+     * @param RoleStatementConditions|RoleStatementConditionsShape|null $conditions
      */
     public static function with(
         string $roleID,
         array $actions,
-        Effect|string $effect
+        Effect|string $effect,
+        RoleStatementConditions|array|null $conditions = null,
     ): self {
         $self = new self;
 
         $self['roleID'] = $roleID;
         $self['actions'] = $actions;
         $self['effect'] = $effect;
+
+        null !== $conditions && $self['conditions'] = $conditions;
 
         return $self;
     }
@@ -117,6 +133,20 @@ final class StatementUpdateParams implements BaseModel
     {
         $self = clone $this;
         $self['effect'] = $effect;
+
+        return $self;
+    }
+
+    /**
+     * Optional conditions. Leaving them out clears the statement's conditions.
+     *
+     * @param RoleStatementConditions|RoleStatementConditionsShape $conditions
+     */
+    public function withConditions(
+        RoleStatementConditions|array $conditions
+    ): self {
+        $self = clone $this;
+        $self['conditions'] = $conditions;
 
         return $self;
     }
