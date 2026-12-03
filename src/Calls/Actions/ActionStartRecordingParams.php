@@ -90,7 +90,7 @@ final class ActionStartRecordingParams implements BaseModel
     public ?string $customFileName;
 
     /**
-     * Defines the maximum length for the recording in seconds. The minimum value is 0. The maximum value is 14400. The default value is 0 (infinite).
+     * Defines the maximum length for the recording in seconds. The minimum value is 0. The maximum value is 43,200. The default value is 0 (infinite).
      */
     #[Optional('max_length')]
     public ?int $maxLength;
@@ -111,6 +111,8 @@ final class ActionStartRecordingParams implements BaseModel
 
     /**
      * Silences spoken details of the given kinds in the recording: `pci` (card number, expiry date, security code), `pii` (personal details such as names, phone numbers, addresses and other identifying numbers) and `phi` (health details such as medications, doses and conditions). Redaction works on English speech only. Redacted recordings are charged at the Deepgram speech-to-text rate.
+     *
+     * Note: when redaction is enabled, transcription is forced on and requires a Deepgram transcription engine with an English transcription language.
      *
      * @var list<value-of<Redaction>>|null $redaction
      */
@@ -314,7 +316,7 @@ final class ActionStartRecordingParams implements BaseModel
     }
 
     /**
-     * Defines the maximum length for the recording in seconds. The minimum value is 0. The maximum value is 14400. The default value is 0 (infinite).
+     * Defines the maximum length for the recording in seconds. The minimum value is 0. The maximum value is 43,200. The default value is 0 (infinite).
      */
     public function withMaxLength(int $maxLength): self
     {
@@ -351,6 +353,8 @@ final class ActionStartRecordingParams implements BaseModel
 
     /**
      * Silences spoken details of the given kinds in the recording: `pci` (card number, expiry date, security code), `pii` (personal details such as names, phone numbers, addresses and other identifying numbers) and `phi` (health details such as medications, doses and conditions). Redaction works on English speech only. Redacted recordings are charged at the Deepgram speech-to-text rate.
+     *
+     * Note: when redaction is enabled, transcription is forced on and requires a Deepgram transcription engine with an English transcription language.
      *
      * @param list<Redaction|value-of<Redaction>> $redaction
      */

@@ -7,8 +7,17 @@ namespace Telnyx\PhoneNumbers\PhoneNumberSlimListParams;
 use Telnyx\Core\Attributes\Optional;
 use Telnyx\Core\Concerns\SdkModel;
 use Telnyx\Core\Contracts\BaseModel;
+use Telnyx\PhoneNumbers\PhoneNumberSlimListParams\Filter\AllNumbers;
 use Telnyx\PhoneNumbers\PhoneNumberSlimListParams\Filter\CountryISOAlpha2;
+use Telnyx\PhoneNumbers\PhoneNumberSlimListParams\Filter\EmergencyStatus;
+use Telnyx\PhoneNumbers\PhoneNumberSlimListParams\Filter\EmergencyStatus\EmergencyStatusValue;
+use Telnyx\PhoneNumbers\PhoneNumberSlimListParams\Filter\EmergencyStatus\Operators;
+use Telnyx\PhoneNumbers\PhoneNumberSlimListParams\Filter\HasBundle;
+use Telnyx\PhoneNumbers\PhoneNumberSlimListParams\Filter\InboundCallInterceptionEnabled;
+use Telnyx\PhoneNumbers\PhoneNumberSlimListParams\Filter\MobileVoiceEnabled;
+use Telnyx\PhoneNumbers\PhoneNumberSlimListParams\Filter\NoConnectionOrForwardOnly;
 use Telnyx\PhoneNumbers\PhoneNumberSlimListParams\Filter\NumberType;
+use Telnyx\PhoneNumbers\PhoneNumberSlimListParams\Filter\OutboundCallInterceptionEnabled;
 use Telnyx\PhoneNumbers\PhoneNumberSlimListParams\Filter\Source;
 use Telnyx\PhoneNumbers\PhoneNumberSlimListParams\Filter\Status;
 use Telnyx\PhoneNumbers\PhoneNumberSlimListParams\Filter\VoiceConnectionName;
@@ -18,23 +27,38 @@ use Telnyx\PhoneNumbers\PhoneNumberSlimListParams\Filter\VoiceUsagePaymentMethod
  * Consolidated filter parameter (deepObject style). Originally: filter[tag], filter[phone_number], filter[status], filter[country_iso_alpha2], filter[connection_id], filter[voice.connection_name], filter[voice.usage_payment_method], filter[billing_group_id], filter[emergency_address_id], filter[customer_reference], filter[number_type], filter[source].
  *
  * @phpstan-import-type CountryISOAlpha2Variants from \Telnyx\PhoneNumbers\PhoneNumberSlimListParams\Filter\CountryISOAlpha2
+ * @phpstan-import-type EmergencyStatusVariants from \Telnyx\PhoneNumbers\PhoneNumberSlimListParams\Filter\EmergencyStatus
  * @phpstan-import-type CountryISOAlpha2Shape from \Telnyx\PhoneNumbers\PhoneNumberSlimListParams\Filter\CountryISOAlpha2
+ * @phpstan-import-type EmergencyStatusShape from \Telnyx\PhoneNumbers\PhoneNumberSlimListParams\Filter\EmergencyStatus
  * @phpstan-import-type NumberTypeShape from \Telnyx\PhoneNumbers\PhoneNumberSlimListParams\Filter\NumberType
  * @phpstan-import-type VoiceConnectionNameShape from \Telnyx\PhoneNumbers\PhoneNumberSlimListParams\Filter\VoiceConnectionName
  *
  * @phpstan-type FilterShape = array{
+ *   allNumbers?: null|AllNumbers|value-of<AllNumbers>,
  *   billingGroupID?: string|null,
+ *   bundleID?: string|null,
  *   connectionID?: string|null,
  *   countryISOAlpha2?: CountryISOAlpha2Shape|null,
  *   customerReference?: string|null,
  *   emergencyAddressID?: string|null,
+ *   emergencyStatus?: EmergencyStatusShape|null,
+ *   hasBundle?: null|HasBundle|value-of<HasBundle>,
+ *   inboundCallInterceptionEnabled?: null|InboundCallInterceptionEnabled|value-of<InboundCallInterceptionEnabled>,
+ *   inboundInterceptionAppID?: string|null,
+ *   inboundInterceptionAppName?: string|null,
+ *   mobileVoiceEnabled?: null|MobileVoiceEnabled|value-of<MobileVoiceEnabled>,
+ *   noConnectionOrForwardOnly?: null|NoConnectionOrForwardOnly|value-of<NoConnectionOrForwardOnly>,
  *   numberType?: null|NumberType|NumberTypeShape,
+ *   outboundCallInterceptionEnabled?: null|OutboundCallInterceptionEnabled|value-of<OutboundCallInterceptionEnabled>,
+ *   outboundInterceptionAppID?: string|null,
+ *   outboundInterceptionAppName?: string|null,
  *   phoneNumber?: string|null,
  *   source?: null|Source|value-of<Source>,
  *   status?: null|Status|value-of<Status>,
  *   tag?: string|null,
  *   voiceConnectionName?: null|VoiceConnectionName|VoiceConnectionNameShape,
  *   voiceUsagePaymentMethod?: null|VoiceUsagePaymentMethod|value-of<VoiceUsagePaymentMethod>,
+ *   withoutTags?: string|null,
  * }
  */
 final class Filter implements BaseModel
@@ -43,10 +67,24 @@ final class Filter implements BaseModel
     use SdkModel;
 
     /**
+     * This parameter has no effect. It does not include deleted or ported-out numbers.
+     *
+     * @var value-of<AllNumbers>|null $allNumbers
+     */
+    #[Optional('all_numbers', enum: AllNumbers::class)]
+    public ?string $allNumbers;
+
+    /**
      * Filter by the billing_group_id associated with phone numbers. To filter to only phone numbers that have no billing group associated them, set the value of this filter to the string 'null'.
      */
     #[Optional('billing_group_id')]
     public ?string $billingGroupID;
+
+    /**
+     * Filter by the bundle the phone number is assigned to.
+     */
+    #[Optional('bundle_id')]
+    public ?string $bundleID;
 
     /**
      * Filter by connection_id.
@@ -75,10 +113,91 @@ final class Filter implements BaseModel
     public ?string $emergencyAddressID;
 
     /**
+     * Filter by emergency status using a scalar value (filter[emergency_status]) or nested equality (filter[emergency_status][eq]).
+     *
+     * @var EmergencyStatusVariants|null $emergencyStatus
+     */
+    #[Optional('emergency_status', union: EmergencyStatus::class)]
+    public Operators|string|null $emergencyStatus;
+
+    /**
+     * If "true", return only numbers assigned to a bundle. If "false", only numbers without a bundle.
+     *
+     * @var value-of<HasBundle>|null $hasBundle
+     */
+    #[Optional('has_bundle', enum: HasBundle::class)]
+    public ?string $hasBundle;
+
+    /**
+     * If "true", return only numbers with inbound call interception configured. If "false", only numbers without.
+     *
+     * @var value-of<InboundCallInterceptionEnabled>|null $inboundCallInterceptionEnabled
+     */
+    #[Optional(
+        'inbound.call_interception_enabled',
+        enum: InboundCallInterceptionEnabled::class,
+    )]
+    public ?string $inboundCallInterceptionEnabled;
+
+    /**
+     * Filter by the ID of the inbound interception application.
+     */
+    #[Optional('inbound.interception_app_id')]
+    public ?string $inboundInterceptionAppID;
+
+    /**
+     * Filter by the name of the inbound interception application.
+     */
+    #[Optional('inbound.interception_app_name')]
+    public ?string $inboundInterceptionAppName;
+
+    /**
+     * If "true", return only numbers with mobile voice enabled.
+     *
+     * @var value-of<MobileVoiceEnabled>|null $mobileVoiceEnabled
+     */
+    #[Optional('mobile_voice_enabled', enum: MobileVoiceEnabled::class)]
+    public ?string $mobileVoiceEnabled;
+
+    /**
+     * If "true", return only numbers with no connection set or a connection that only forwards. Cannot be used with connection filters.
+     *
+     * @var value-of<NoConnectionOrForwardOnly>|null $noConnectionOrForwardOnly
+     */
+    #[Optional(
+        'no_connection_or_forward_only',
+        enum: NoConnectionOrForwardOnly::class
+    )]
+    public ?string $noConnectionOrForwardOnly;
+
+    /**
      * Filter phone numbers by phone number type.
      */
     #[Optional('number_type')]
     public ?NumberType $numberType;
+
+    /**
+     * If "true", return only numbers with outbound call interception configured. If "false", only numbers without.
+     *
+     * @var value-of<OutboundCallInterceptionEnabled>|null $outboundCallInterceptionEnabled
+     */
+    #[Optional(
+        'outbound.call_interception_enabled',
+        enum: OutboundCallInterceptionEnabled::class,
+    )]
+    public ?string $outboundCallInterceptionEnabled;
+
+    /**
+     * Filter by the ID of the outbound interception application.
+     */
+    #[Optional('outbound.interception_app_id')]
+    public ?string $outboundInterceptionAppID;
+
+    /**
+     * Filter by the name of the outbound interception application.
+     */
+    #[Optional('outbound.interception_app_name')]
+    public ?string $outboundInterceptionAppName;
 
     /**
      * Filter by phone number. Requires at least three digits.
@@ -126,6 +245,12 @@ final class Filter implements BaseModel
     )]
     public ?string $voiceUsagePaymentMethod;
 
+    /**
+     * When true, returns numbers with no tags. When false, no tag filtering is applied.
+     */
+    #[Optional('without_tags')]
+    public ?string $withoutTags;
+
     public function __construct()
     {
         $this->initialize();
@@ -136,41 +261,87 @@ final class Filter implements BaseModel
      *
      * You must use named parameters to construct any parameters with a default value.
      *
+     * @param AllNumbers|value-of<AllNumbers>|null $allNumbers
      * @param CountryISOAlpha2Shape|null $countryISOAlpha2
+     * @param EmergencyStatusShape|null $emergencyStatus
+     * @param HasBundle|value-of<HasBundle>|null $hasBundle
+     * @param InboundCallInterceptionEnabled|value-of<InboundCallInterceptionEnabled>|null $inboundCallInterceptionEnabled
+     * @param MobileVoiceEnabled|value-of<MobileVoiceEnabled>|null $mobileVoiceEnabled
+     * @param NoConnectionOrForwardOnly|value-of<NoConnectionOrForwardOnly>|null $noConnectionOrForwardOnly
      * @param NumberType|NumberTypeShape|null $numberType
+     * @param OutboundCallInterceptionEnabled|value-of<OutboundCallInterceptionEnabled>|null $outboundCallInterceptionEnabled
      * @param Source|value-of<Source>|null $source
      * @param Status|value-of<Status>|null $status
      * @param VoiceConnectionName|VoiceConnectionNameShape|null $voiceConnectionName
      * @param VoiceUsagePaymentMethod|value-of<VoiceUsagePaymentMethod>|null $voiceUsagePaymentMethod
      */
     public static function with(
+        AllNumbers|string|null $allNumbers = null,
         ?string $billingGroupID = null,
+        ?string $bundleID = null,
         ?string $connectionID = null,
         string|array|null $countryISOAlpha2 = null,
         ?string $customerReference = null,
         ?string $emergencyAddressID = null,
+        EmergencyStatusValue|Operators|array|string|null $emergencyStatus = null,
+        HasBundle|string|null $hasBundle = null,
+        InboundCallInterceptionEnabled|string|null $inboundCallInterceptionEnabled = null,
+        ?string $inboundInterceptionAppID = null,
+        ?string $inboundInterceptionAppName = null,
+        MobileVoiceEnabled|string|null $mobileVoiceEnabled = null,
+        NoConnectionOrForwardOnly|string|null $noConnectionOrForwardOnly = null,
         NumberType|array|null $numberType = null,
+        OutboundCallInterceptionEnabled|string|null $outboundCallInterceptionEnabled = null,
+        ?string $outboundInterceptionAppID = null,
+        ?string $outboundInterceptionAppName = null,
         ?string $phoneNumber = null,
         Source|string|null $source = null,
         Status|string|null $status = null,
         ?string $tag = null,
         VoiceConnectionName|array|null $voiceConnectionName = null,
         VoiceUsagePaymentMethod|string|null $voiceUsagePaymentMethod = null,
+        ?string $withoutTags = null,
     ): self {
         $self = new self;
 
+        null !== $allNumbers && $self['allNumbers'] = $allNumbers;
         null !== $billingGroupID && $self['billingGroupID'] = $billingGroupID;
+        null !== $bundleID && $self['bundleID'] = $bundleID;
         null !== $connectionID && $self['connectionID'] = $connectionID;
         null !== $countryISOAlpha2 && $self['countryISOAlpha2'] = $countryISOAlpha2;
         null !== $customerReference && $self['customerReference'] = $customerReference;
         null !== $emergencyAddressID && $self['emergencyAddressID'] = $emergencyAddressID;
+        null !== $emergencyStatus && $self['emergencyStatus'] = $emergencyStatus;
+        null !== $hasBundle && $self['hasBundle'] = $hasBundle;
+        null !== $inboundCallInterceptionEnabled && $self['inboundCallInterceptionEnabled'] = $inboundCallInterceptionEnabled;
+        null !== $inboundInterceptionAppID && $self['inboundInterceptionAppID'] = $inboundInterceptionAppID;
+        null !== $inboundInterceptionAppName && $self['inboundInterceptionAppName'] = $inboundInterceptionAppName;
+        null !== $mobileVoiceEnabled && $self['mobileVoiceEnabled'] = $mobileVoiceEnabled;
+        null !== $noConnectionOrForwardOnly && $self['noConnectionOrForwardOnly'] = $noConnectionOrForwardOnly;
         null !== $numberType && $self['numberType'] = $numberType;
+        null !== $outboundCallInterceptionEnabled && $self['outboundCallInterceptionEnabled'] = $outboundCallInterceptionEnabled;
+        null !== $outboundInterceptionAppID && $self['outboundInterceptionAppID'] = $outboundInterceptionAppID;
+        null !== $outboundInterceptionAppName && $self['outboundInterceptionAppName'] = $outboundInterceptionAppName;
         null !== $phoneNumber && $self['phoneNumber'] = $phoneNumber;
         null !== $source && $self['source'] = $source;
         null !== $status && $self['status'] = $status;
         null !== $tag && $self['tag'] = $tag;
         null !== $voiceConnectionName && $self['voiceConnectionName'] = $voiceConnectionName;
         null !== $voiceUsagePaymentMethod && $self['voiceUsagePaymentMethod'] = $voiceUsagePaymentMethod;
+        null !== $withoutTags && $self['withoutTags'] = $withoutTags;
+
+        return $self;
+    }
+
+    /**
+     * This parameter has no effect. It does not include deleted or ported-out numbers.
+     *
+     * @param AllNumbers|value-of<AllNumbers> $allNumbers
+     */
+    public function withAllNumbers(AllNumbers|string $allNumbers): self
+    {
+        $self = clone $this;
+        $self['allNumbers'] = $allNumbers;
 
         return $self;
     }
@@ -182,6 +353,17 @@ final class Filter implements BaseModel
     {
         $self = clone $this;
         $self['billingGroupID'] = $billingGroupID;
+
+        return $self;
+    }
+
+    /**
+     * Filter by the bundle the phone number is assigned to.
+     */
+    public function withBundleID(string $bundleID): self
+    {
+        $self = clone $this;
+        $self['bundleID'] = $bundleID;
 
         return $self;
     }
@@ -233,6 +415,99 @@ final class Filter implements BaseModel
     }
 
     /**
+     * Filter by emergency status using a scalar value (filter[emergency_status]) or nested equality (filter[emergency_status][eq]).
+     *
+     * @param EmergencyStatusShape $emergencyStatus
+     */
+    public function withEmergencyStatus(
+        EmergencyStatusValue|Operators|array|string $emergencyStatus
+    ): self {
+        $self = clone $this;
+        $self['emergencyStatus'] = $emergencyStatus;
+
+        return $self;
+    }
+
+    /**
+     * If "true", return only numbers assigned to a bundle. If "false", only numbers without a bundle.
+     *
+     * @param HasBundle|value-of<HasBundle> $hasBundle
+     */
+    public function withHasBundle(HasBundle|string $hasBundle): self
+    {
+        $self = clone $this;
+        $self['hasBundle'] = $hasBundle;
+
+        return $self;
+    }
+
+    /**
+     * If "true", return only numbers with inbound call interception configured. If "false", only numbers without.
+     *
+     * @param InboundCallInterceptionEnabled|value-of<InboundCallInterceptionEnabled> $inboundCallInterceptionEnabled
+     */
+    public function withInboundCallInterceptionEnabled(
+        InboundCallInterceptionEnabled|string $inboundCallInterceptionEnabled
+    ): self {
+        $self = clone $this;
+        $self['inboundCallInterceptionEnabled'] = $inboundCallInterceptionEnabled;
+
+        return $self;
+    }
+
+    /**
+     * Filter by the ID of the inbound interception application.
+     */
+    public function withInboundInterceptionAppID(
+        string $inboundInterceptionAppID
+    ): self {
+        $self = clone $this;
+        $self['inboundInterceptionAppID'] = $inboundInterceptionAppID;
+
+        return $self;
+    }
+
+    /**
+     * Filter by the name of the inbound interception application.
+     */
+    public function withInboundInterceptionAppName(
+        string $inboundInterceptionAppName
+    ): self {
+        $self = clone $this;
+        $self['inboundInterceptionAppName'] = $inboundInterceptionAppName;
+
+        return $self;
+    }
+
+    /**
+     * If "true", return only numbers with mobile voice enabled.
+     *
+     * @param MobileVoiceEnabled|value-of<MobileVoiceEnabled> $mobileVoiceEnabled
+     */
+    public function withMobileVoiceEnabled(
+        MobileVoiceEnabled|string $mobileVoiceEnabled
+    ): self {
+        $self = clone $this;
+        $self['mobileVoiceEnabled'] = $mobileVoiceEnabled;
+
+        return $self;
+    }
+
+    /**
+     * If "true", return only numbers with no connection set or a connection that only forwards. Cannot be used with connection filters.
+     *
+     * @param NoConnectionOrForwardOnly|value-of<NoConnectionOrForwardOnly> $noConnectionOrForwardOnly
+     */
+    public function withNoConnectionOrForwardOnly(
+        NoConnectionOrForwardOnly|string $noConnectionOrForwardOnly
+    ): self {
+        $self = clone $this;
+        $self['noConnectionOrForwardOnly'] = $noConnectionOrForwardOnly;
+
+        return $self;
+    }
+
+    /**
      * Filter phone numbers by phone number type.
      *
      * @param NumberType|NumberTypeShape $numberType
@@ -241,6 +516,44 @@ final class Filter implements BaseModel
     {
         $self = clone $this;
         $self['numberType'] = $numberType;
+
+        return $self;
+    }
+
+    /**
+     * If "true", return only numbers with outbound call interception configured. If "false", only numbers without.
+     *
+     * @param OutboundCallInterceptionEnabled|value-of<OutboundCallInterceptionEnabled> $outboundCallInterceptionEnabled
+     */
+    public function withOutboundCallInterceptionEnabled(
+        OutboundCallInterceptionEnabled|string $outboundCallInterceptionEnabled
+    ): self {
+        $self = clone $this;
+        $self['outboundCallInterceptionEnabled'] = $outboundCallInterceptionEnabled;
+
+        return $self;
+    }
+
+    /**
+     * Filter by the ID of the outbound interception application.
+     */
+    public function withOutboundInterceptionAppID(
+        string $outboundInterceptionAppID
+    ): self {
+        $self = clone $this;
+        $self['outboundInterceptionAppID'] = $outboundInterceptionAppID;
+
+        return $self;
+    }
+
+    /**
+     * Filter by the name of the outbound interception application.
+     */
+    public function withOutboundInterceptionAppName(
+        string $outboundInterceptionAppName
+    ): self {
+        $self = clone $this;
+        $self['outboundInterceptionAppName'] = $outboundInterceptionAppName;
 
         return $self;
     }
@@ -318,6 +631,17 @@ final class Filter implements BaseModel
     ): self {
         $self = clone $this;
         $self['voiceUsagePaymentMethod'] = $voiceUsagePaymentMethod;
+
+        return $self;
+    }
+
+    /**
+     * When true, returns numbers with no tags. When false, no tag filtering is applied.
+     */
+    public function withWithoutTags(string $withoutTags): self
+    {
+        $self = clone $this;
+        $self['withoutTags'] = $withoutTags;
 
         return $self;
     }

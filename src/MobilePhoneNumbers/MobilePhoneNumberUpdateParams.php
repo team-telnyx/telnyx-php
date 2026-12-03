@@ -34,6 +34,7 @@ use Telnyx\MobilePhoneNumbers\MobilePhoneNumberUpdateParams\Outbound;
  *   cnamListing?: null|CnamListing|CnamListingShape,
  *   connectionID?: string|null,
  *   customerReference?: string|null,
+ *   hdVoiceEnabled?: bool|null,
  *   inbound?: null|Inbound|InboundShape,
  *   inboundCallScreening?: null|InboundCallScreening|value-of<InboundCallScreening>,
  *   noiseSuppression?: bool|null,
@@ -67,6 +68,12 @@ final class MobilePhoneNumberUpdateParams implements BaseModel
 
     #[Optional('customer_reference', nullable: true)]
     public ?string $customerReference;
+
+    /**
+     * Enable or disable HD voice for the phone number.
+     */
+    #[Optional('hd_voice_enabled')]
+    public ?bool $hdVoiceEnabled;
 
     #[Optional]
     public ?Inbound $inbound;
@@ -110,6 +117,7 @@ final class MobilePhoneNumberUpdateParams implements BaseModel
         CallRecording|array|null $callRecording = null,
         ?bool $callerIDNameEnabled = null,
         CnamListing|array|null $cnamListing = null,
+        ?bool $hdVoiceEnabled = null,
         Inbound|array|null $inbound = null,
         InboundCallScreening|string|null $inboundCallScreening = null,
         ?bool $noiseSuppression = null,
@@ -124,6 +132,7 @@ final class MobilePhoneNumberUpdateParams implements BaseModel
         null !== $cnamListing && $self['cnamListing'] = $cnamListing;
         Omitted::VALUE !== $connectionID && $self['connectionID'] = $connectionID;
         Omitted::VALUE !== $customerReference && $self['customerReference'] = $customerReference;
+        null !== $hdVoiceEnabled && $self['hdVoiceEnabled'] = $hdVoiceEnabled;
         null !== $inbound && $self['inbound'] = $inbound;
         null !== $inboundCallScreening && $self['inboundCallScreening'] = $inboundCallScreening;
         null !== $noiseSuppression && $self['noiseSuppression'] = $noiseSuppression;
@@ -189,6 +198,17 @@ final class MobilePhoneNumberUpdateParams implements BaseModel
     {
         $self = clone $this;
         $self['customerReference'] = $customerReference;
+
+        return $self;
+    }
+
+    /**
+     * Enable or disable HD voice for the phone number.
+     */
+    public function withHDVoiceEnabled(bool $hdVoiceEnabled): self
+    {
+        $self = clone $this;
+        $self['hdVoiceEnabled'] = $hdVoiceEnabled;
 
         return $self;
     }

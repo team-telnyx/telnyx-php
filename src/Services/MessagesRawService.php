@@ -26,13 +26,13 @@ use Telnyx\Messages\MessageSendShortCodeResponse;
 use Telnyx\Messages\MessageSendWithAlphanumericSenderParams;
 use Telnyx\Messages\MessageSendWithAlphanumericSenderResponse;
 use Telnyx\Messages\MessageWhatsappParams;
-use Telnyx\Messages\MessageWhatsappParams\WhatsappMessage;
 use Telnyx\Messages\MessageWhatsappResponse;
+use Telnyx\Messages\WhatsappMessageContent;
 use Telnyx\RequestOptions;
 use Telnyx\ServiceContracts\MessagesRawContract;
 
 /**
- * @phpstan-import-type WhatsappMessageShape from \Telnyx\Messages\MessageWhatsappParams\WhatsappMessage
+ * @phpstan-import-type WhatsappMessageContentShape from \Telnyx\Messages\WhatsappMessageContent
  * @phpstan-import-type RequestOpts from \Telnyx\RequestOptions
  */
 final class MessagesRawService implements MessagesRawContract
@@ -136,9 +136,11 @@ final class MessagesRawService implements MessagesRawContract
      *   messagingProfileID?: string,
      *   sendAt?: \DateTimeInterface|null,
      *   subject?: string,
+     *   tags?: list<string>,
      *   text?: string,
      *   type?: Type|value-of<Type>,
      *   useProfileWebhooks?: bool,
+     *   validityPeriodSecs?: float,
      *   webhookFailoverURL?: string,
      *   webhookURL?: string,
      *   idempotencyKey?: string,
@@ -186,8 +188,10 @@ final class MessagesRawService implements MessagesRawContract
      *   to: list<string>,
      *   mediaURLs?: list<string>,
      *   subject?: string,
+     *   tags?: list<string>,
      *   text?: string,
      *   useProfileWebhooks?: bool,
+     *   validityPeriodSecs?: float,
      *   webhookFailoverURL?: string,
      *   webhookURL?: string,
      *   idempotencyKey?: string,
@@ -237,9 +241,11 @@ final class MessagesRawService implements MessagesRawContract
      *   encoding?: MessageSendLongCodeParams\Encoding|value-of<MessageSendLongCodeParams\Encoding>,
      *   mediaURLs?: list<string>,
      *   subject?: string,
+     *   tags?: list<string>,
      *   text?: string,
      *   type?: MessageSendLongCodeParams\Type|value-of<MessageSendLongCodeParams\Type>,
      *   useProfileWebhooks?: bool,
+     *   validityPeriodSecs?: float,
      *   webhookFailoverURL?: string,
      *   webhookURL?: string,
      *   idempotencyKey?: string,
@@ -289,9 +295,11 @@ final class MessagesRawService implements MessagesRawContract
      *   encoding?: MessageSendNumberPoolParams\Encoding|value-of<MessageSendNumberPoolParams\Encoding>,
      *   mediaURLs?: list<string>,
      *   subject?: string,
+     *   tags?: list<string>,
      *   text?: string,
      *   type?: MessageSendNumberPoolParams\Type|value-of<MessageSendNumberPoolParams\Type>,
      *   useProfileWebhooks?: bool,
+     *   validityPeriodSecs?: float,
      *   webhookFailoverURL?: string,
      *   webhookURL?: string,
      *   idempotencyKey?: string,
@@ -341,9 +349,11 @@ final class MessagesRawService implements MessagesRawContract
      *   encoding?: MessageSendShortCodeParams\Encoding|value-of<MessageSendShortCodeParams\Encoding>,
      *   mediaURLs?: list<string>,
      *   subject?: string,
+     *   tags?: list<string>,
      *   text?: string,
      *   type?: MessageSendShortCodeParams\Type|value-of<MessageSendShortCodeParams\Type>,
      *   useProfileWebhooks?: bool,
+     *   validityPeriodSecs?: float,
      *   webhookFailoverURL?: string,
      *   webhookURL?: string,
      *   idempotencyKey?: string,
@@ -391,7 +401,9 @@ final class MessagesRawService implements MessagesRawContract
      *   messagingProfileID: string,
      *   text: string,
      *   to: string,
+     *   tags?: list<string>,
      *   useProfileWebhooks?: bool,
+     *   validityPeriodSecs?: float,
      *   webhookFailoverURL?: string|null,
      *   webhookURL?: string|null,
      *   idempotencyKey?: string,
@@ -437,9 +449,10 @@ final class MessagesRawService implements MessagesRawContract
      * @param array{
      *   from: string,
      *   to: string,
-     *   whatsappMessage: WhatsappMessage|WhatsappMessageShape,
+     *   whatsappMessage: WhatsappMessageContent|WhatsappMessageContentShape,
      *   messagingProfileID?: string,
      *   type?: MessageWhatsappParams\Type|value-of<MessageWhatsappParams\Type>,
+     *   webhookFailoverURL?: string,
      *   webhookURL?: string,
      *   idempotencyKey?: string,
      * }|MessageWhatsappParams $params

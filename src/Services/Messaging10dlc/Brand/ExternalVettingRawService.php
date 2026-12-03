@@ -9,7 +9,6 @@ use Telnyx\Core\Contracts\BaseResponse;
 use Telnyx\Core\Conversion\ListOf;
 use Telnyx\Core\Exceptions\APIException;
 use Telnyx\Messaging10dlc\Brand\ExternalVetting\ExternalVetting;
-use Telnyx\Messaging10dlc\Brand\ExternalVetting\ExternalVetting10dlc;
 use Telnyx\Messaging10dlc\Brand\ExternalVetting\ExternalVettingImportsParams;
 use Telnyx\Messaging10dlc\Brand\ExternalVetting\ExternalVettingListParams;
 use Telnyx\Messaging10dlc\Brand\ExternalVetting\ExternalVettingListParams\VettingStatus;
@@ -78,7 +77,7 @@ final class ExternalVettingRawService implements ExternalVettingRawContract
      * }|ExternalVettingImportsParams $params
      * @param RequestOpts|null $requestOptions
      *
-     * @return BaseResponse<ExternalVetting10dlc>
+     * @return BaseResponse<ExternalVetting>
      *
      * @throws APIException
      */
@@ -98,7 +97,7 @@ final class ExternalVettingRawService implements ExternalVettingRawContract
             path: ['10dlc/brand/%1$s/externalVetting', $brandID],
             body: (object) $parsed,
             options: $options,
-            convert: ExternalVetting10dlc::class,
+            convert: ExternalVetting::class,
         );
     }
 
@@ -115,7 +114,7 @@ final class ExternalVettingRawService implements ExternalVettingRawContract
      * }|ExternalVettingOrderParams $params
      * @param RequestOpts|null $requestOptions
      *
-     * @return BaseResponse<ExternalVetting10dlc>
+     * @return BaseResponse<ExternalVetting>
      *
      * @throws APIException
      */
@@ -135,7 +134,7 @@ final class ExternalVettingRawService implements ExternalVettingRawContract
             path: ['10dlc/brand/%1$s/externalVetting', $brandID],
             body: (object) $parsed,
             options: $options,
-            convert: ExternalVetting10dlc::class,
+            convert: ExternalVetting::class,
         );
     }
 }

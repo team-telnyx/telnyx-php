@@ -7,12 +7,14 @@ namespace Telnyx\SimCards\SimCardListParams;
 use Telnyx\Core\Attributes\Optional;
 use Telnyx\Core\Concerns\SdkModel;
 use Telnyx\Core\Contracts\BaseModel;
+use Telnyx\SimCards\SimCardListParams\Filter\Enterprise;
 use Telnyx\SimCards\SimCardListParams\Filter\Status;
 
 /**
  * Consolidated filter parameter for SIM cards (deepObject style). Originally: filter[iccid], filter[msisdn], filter[status], filter[tags].
  *
  * @phpstan-type FilterShape = array{
+ *   enterprise?: null|Enterprise|value-of<Enterprise>,
  *   iccid?: string|null,
  *   msisdn?: string|null,
  *   status?: list<Status|value-of<Status>>|null,
@@ -23,6 +25,14 @@ final class Filter implements BaseModel
 {
     /** @use SdkModel<FilterShape> */
     use SdkModel;
+
+    /**
+     * When true, returns only SIM cards on the enterprise organization EID whitelist. When false or omitted, applies no enterprise filtering.
+     *
+     * @var value-of<Enterprise>|null $enterprise
+     */
+    #[Optional(enum: Enterprise::class)]
+    public ?string $enterprise;
 
     /**
      * A search string to partially match for the SIM card's ICCID.
@@ -69,10 +79,12 @@ final class Filter implements BaseModel
      *
      * You must use named parameters to construct any parameters with a default value.
      *
+     * @param Enterprise|value-of<Enterprise>|null $enterprise
      * @param list<Status|value-of<Status>>|null $status
      * @param list<string>|null $tags
      */
     public static function with(
+        Enterprise|string|null $enterprise = null,
         ?string $iccid = null,
         ?string $msisdn = null,
         ?array $status = null,
@@ -80,10 +92,24 @@ final class Filter implements BaseModel
     ): self {
         $self = new self;
 
+        null !== $enterprise && $self['enterprise'] = $enterprise;
         null !== $iccid && $self['iccid'] = $iccid;
         null !== $msisdn && $self['msisdn'] = $msisdn;
         null !== $status && $self['status'] = $status;
         null !== $tags && $self['tags'] = $tags;
+
+        return $self;
+    }
+
+    /**
+     * When true, returns only SIM cards on the enterprise organization EID whitelist. When false or omitted, applies no enterprise filtering.
+     *
+     * @param Enterprise|value-of<Enterprise> $enterprise
+     */
+    public function withEnterprise(Enterprise|string $enterprise): self
+    {
+        $self = clone $this;
+        $self['enterprise'] = $enterprise;
 
         return $self;
     }

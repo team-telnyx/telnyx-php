@@ -13,6 +13,7 @@ use Telnyx\PhoneNumbers\PhoneNumberListParams\Filter;
 use Telnyx\PhoneNumbers\PhoneNumberListParams\HandleMessagingProfileError;
 use Telnyx\PhoneNumbers\PhoneNumberListParams\Sort;
 use Telnyx\PhoneNumbers\PhoneNumberSlimListResponse;
+use Telnyx\PhoneNumbers\PhoneNumberUpdateParams\NoiseSuppression;
 use Telnyx\PhoneNumbers\PhoneNumberUpdateResponse;
 use Telnyx\RequestOptions;
 
@@ -40,12 +41,13 @@ interface PhoneNumbersContract
      * @api
      *
      * @param string $phoneNumberID identifies the resource
-     * @param string $addressID identifies the address associated with the phone number
      * @param string $billingGroupID identifies the billing group associated with the phone number
      * @param string $connectionID identifies the connection associated with the phone number
      * @param string $customerReference a customer reference string for customer look ups
+     * @param bool $deletionLockEnabled Enables deletion lock for the phone number. The lock can be disabled by setting this field to false through PATCH /phone_numbers/{id}.
      * @param string $externalPin If someone attempts to port your phone number away from Telnyx and your phone number has an external PIN set, we will attempt to verify that you provided the correct external PIN to the winning carrier. Note that not all carriers cooperate with this security mechanism.
      * @param bool $hdVoiceEnabled indicates whether HD voice is enabled for this number
+     * @param NoiseSuppression|value-of<NoiseSuppression> $noiseSuppression direction in which noise suppression is applied, or disabled
      * @param list<string> $tags a list of user-assigned tags to help organize phone numbers
      * @param RequestOpts|null $requestOptions
      *
@@ -53,12 +55,13 @@ interface PhoneNumbersContract
      */
     public function update(
         string $phoneNumberID,
-        ?string $addressID = null,
         ?string $billingGroupID = null,
         ?string $connectionID = null,
         ?string $customerReference = null,
+        bool $deletionLockEnabled = false,
         ?string $externalPin = null,
         ?bool $hdVoiceEnabled = null,
+        NoiseSuppression|string $noiseSuppression = 'disabled',
         ?array $tags = null,
         RequestOptions|array|null $requestOptions = null,
     ): PhoneNumberUpdateResponse;

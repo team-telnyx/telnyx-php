@@ -9,10 +9,10 @@ use Telnyx\Core\Concerns\SdkModel;
 use Telnyx\Core\Contracts\BaseModel;
 
 /**
- * @phpstan-import-type WirelessWirelessBlocklistShape from \Telnyx\WirelessBlocklists\WirelessWirelessBlocklist
+ * @phpstan-import-type WirelessBlocklistShape from \Telnyx\WirelessBlocklists\WirelessBlocklist
  *
  * @phpstan-type WirelessBlocklistUpdateResponseShape = array{
- *   data?: null|WirelessWirelessBlocklist|WirelessWirelessBlocklistShape
+ *   data?: null|WirelessBlocklist|WirelessBlocklistShape
  * }
  */
 final class WirelessBlocklistUpdateResponse implements BaseModel
@@ -21,7 +21,7 @@ final class WirelessBlocklistUpdateResponse implements BaseModel
     use SdkModel;
 
     #[Optional]
-    public ?WirelessWirelessBlocklist $data;
+    public ?WirelessBlocklist $data;
 
     public function __construct()
     {
@@ -33,11 +33,10 @@ final class WirelessBlocklistUpdateResponse implements BaseModel
      *
      * You must use named parameters to construct any parameters with a default value.
      *
-     * @param WirelessWirelessBlocklist|WirelessWirelessBlocklistShape|null $data
+     * @param WirelessBlocklist|WirelessBlocklistShape|null $data
      */
-    public static function with(
-        WirelessWirelessBlocklist|array|null $data = null
-    ): self {
+    public static function with(WirelessBlocklist|array|null $data = null): self
+    {
         $self = new self;
 
         null !== $data && $self['data'] = $data;
@@ -46,9 +45,9 @@ final class WirelessBlocklistUpdateResponse implements BaseModel
     }
 
     /**
-     * @param WirelessWirelessBlocklist|WirelessWirelessBlocklistShape $data
+     * @param WirelessBlocklist|WirelessBlocklistShape $data
      */
-    public function withData(WirelessWirelessBlocklist|array $data): self
+    public function withData(WirelessBlocklist|array $data): self
     {
         $self = clone $this;
         $self['data'] = $data;

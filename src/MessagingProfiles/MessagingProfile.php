@@ -12,6 +12,8 @@ use Telnyx\MessagingProfiles\MessagingProfile\RecordType;
 use Telnyx\MessagingProfiles\MessagingProfile\WebhookAPIVersion;
 
 /**
+ * @phpstan-import-type MessagingProfileFeaturesShape from \Telnyx\MessagingProfiles\MessagingProfileFeatures
+ * @phpstan-import-type Mm7MetadataShape from \Telnyx\MessagingProfiles\Mm7Metadata
  * @phpstan-import-type NumberPoolSettingsShape from \Telnyx\MessagingProfiles\NumberPoolSettings
  * @phpstan-import-type URLShortenerSettingsShape from \Telnyx\MessagingProfiles\URLShortenerSettings
  *
@@ -23,7 +25,9 @@ use Telnyx\MessagingProfiles\MessagingProfile\WebhookAPIVersion;
  *   dailySpendLimit?: string|null,
  *   dailySpendLimitEnabled?: bool|null,
  *   enabled?: bool|null,
+ *   features?: null|MessagingProfileFeatures|MessagingProfileFeaturesShape,
  *   healthWebhookURL?: string|null,
+ *   mm7Metadata?: null|Mm7Metadata|Mm7MetadataShape,
  *   mmsFallBackToSMS?: bool|null,
  *   mmsTranscoding?: bool|null,
  *   mobileOnly?: bool|null,
@@ -92,10 +96,22 @@ final class MessagingProfile implements BaseModel
     public ?bool $enabled;
 
     /**
+     * Telnyx product features the messaging customer can enable on the messaging profile. Keys map to individual feature flags; unknown keys are accepted and preserved for forward compatibility with rolling deployments.
+     */
+    #[Optional(nullable: true)]
+    public ?MessagingProfileFeatures $features;
+
+    /**
      * DEPRECATED: health check url service checking.
      */
     #[Optional('health_webhook_url', nullable: true)]
     public ?string $healthWebhookURL;
+
+    /**
+     * MM7 settings for inbound messages.
+     */
+    #[Optional('mm7_metadata', nullable: true)]
+    public ?Mm7Metadata $mm7Metadata;
 
     /**
      * enables SMS fallback for MMS messages.
@@ -146,13 +162,13 @@ final class MessagingProfile implements BaseModel
     public ?string $recordType;
 
     /**
-     * Indicates whether message content redaction is enabled for this profile.
+     * Indicates whether message content redaction is enabled for this profile. When enabled, message text, MMS media, and the counterparty phone number are redacted in message records and reporting. Requires organization activation — contact support to enable. The field is only present in responses for organizations with redaction access.
      */
     #[Optional('redaction_enabled')]
     public ?bool $redactionEnabled;
 
     /**
-     * Determines how much information is redacted in messages for privacy or compliance purposes.
+     * Determines how much information is redacted for privacy or compliance purposes. Level 1: message records and reporting are redacted, but inbound webhook payloads are not. Level 2 (default): message records, reporting, and inbound webhook payloads are all redacted.
      */
     #[Optional('redaction_level')]
     public ?int $redactionLevel;
@@ -231,6 +247,8 @@ final class MessagingProfile implements BaseModel
      *
      * You must use named parameters to construct any parameters with a default value.
      *
+     * @param Omitted|MessagingProfileFeatures|MessagingProfileFeaturesShape|null $features
+     * @param Omitted|Mm7Metadata|Mm7MetadataShape|null $mm7Metadata
      * @param Omitted|NumberPoolSettings|NumberPoolSettingsShape|null $numberPoolSettings
      * @param Omitted|URLShortenerSettings|URLShortenerSettingsShape|null $urlShortenerSettings
      * @param RecordType|value-of<RecordType>|null $recordType
@@ -240,7 +258,9 @@ final class MessagingProfile implements BaseModel
     public static function with(
         string|Omitted|null $aiAssistantID = Omitted::VALUE,
         string|Omitted|null $alphaSender = Omitted::VALUE,
+        Omitted|MessagingProfileFeatures|array|null $features = Omitted::VALUE,
         string|Omitted|null $healthWebhookURL = Omitted::VALUE,
+        Omitted|Mm7Metadata|array|null $mm7Metadata = Omitted::VALUE,
         Omitted|NumberPoolSettings|array|null $numberPoolSettings = Omitted::VALUE,
         string|Omitted|null $resourceGroupID = Omitted::VALUE,
         Omitted|URLShortenerSettings|array|null $urlShortenerSettings = Omitted::VALUE,
@@ -274,7 +294,9 @@ final class MessagingProfile implements BaseModel
         null !== $dailySpendLimit && $self['dailySpendLimit'] = $dailySpendLimit;
         null !== $dailySpendLimitEnabled && $self['dailySpendLimitEnabled'] = $dailySpendLimitEnabled;
         null !== $enabled && $self['enabled'] = $enabled;
+        Omitted::VALUE !== $features && $self['features'] = $features;
         Omitted::VALUE !== $healthWebhookURL && $self['healthWebhookURL'] = $healthWebhookURL;
+        Omitted::VALUE !== $mm7Metadata && $self['mm7Metadata'] = $mm7Metadata;
         null !== $mmsFallBackToSMS && $self['mmsFallBackToSMS'] = $mmsFallBackToSMS;
         null !== $mmsTranscoding && $self['mmsTranscoding'] = $mmsTranscoding;
         null !== $mobileOnly && $self['mobileOnly'] = $mobileOnly;
@@ -376,12 +398,39 @@ final class MessagingProfile implements BaseModel
     }
 
     /**
+     * Telnyx product features the messaging customer can enable on the messaging profile. Keys map to individual feature flags; unknown keys are accepted and preserved for forward compatibility with rolling deployments.
+     *
+     * @param MessagingProfileFeatures|MessagingProfileFeaturesShape|null $features
+     */
+    public function withFeatures(
+        MessagingProfileFeatures|array|null $features
+    ): self {
+        $self = clone $this;
+        $self['features'] = $features;
+
+        return $self;
+    }
+
+    /**
      * DEPRECATED: health check url service checking.
      */
     public function withHealthWebhookURL(?string $healthWebhookURL): self
     {
         $self = clone $this;
         $self['healthWebhookURL'] = $healthWebhookURL;
+
+        return $self;
+    }
+
+    /**
+     * MM7 settings for inbound messages.
+     *
+     * @param Mm7Metadata|Mm7MetadataShape|null $mm7Metadata
+     */
+    public function withMm7Metadata(Mm7Metadata|array|null $mm7Metadata): self
+    {
+        $self = clone $this;
+        $self['mm7Metadata'] = $mm7Metadata;
 
         return $self;
     }
@@ -473,7 +522,7 @@ final class MessagingProfile implements BaseModel
     }
 
     /**
-     * Indicates whether message content redaction is enabled for this profile.
+     * Indicates whether message content redaction is enabled for this profile. When enabled, message text, MMS media, and the counterparty phone number are redacted in message records and reporting. Requires organization activation — contact support to enable. The field is only present in responses for organizations with redaction access.
      */
     public function withRedactionEnabled(bool $redactionEnabled): self
     {
@@ -484,7 +533,7 @@ final class MessagingProfile implements BaseModel
     }
 
     /**
-     * Determines how much information is redacted in messages for privacy or compliance purposes.
+     * Determines how much information is redacted for privacy or compliance purposes. Level 1: message records and reporting are redacted, but inbound webhook payloads are not. Level 2 (default): message records, reporting, and inbound webhook payloads are all redacted.
      */
     public function withRedactionLevel(int $redactionLevel): self
     {

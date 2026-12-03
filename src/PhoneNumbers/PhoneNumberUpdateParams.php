@@ -8,6 +8,7 @@ use Telnyx\Core\Attributes\Optional;
 use Telnyx\Core\Concerns\SdkModel;
 use Telnyx\Core\Concerns\SdkParams;
 use Telnyx\Core\Contracts\BaseModel;
+use Telnyx\PhoneNumbers\PhoneNumberUpdateParams\NoiseSuppression;
 
 /**
  * Updates the configurable settings of the specified phone number. The response contains the complete updated phone-number representation.
@@ -15,12 +16,13 @@ use Telnyx\Core\Contracts\BaseModel;
  * @see Telnyx\Services\PhoneNumbersService::update()
  *
  * @phpstan-type PhoneNumberUpdateParamsShape = array{
- *   addressID?: string|null,
  *   billingGroupID?: string|null,
  *   connectionID?: string|null,
  *   customerReference?: string|null,
+ *   deletionLockEnabled?: bool|null,
  *   externalPin?: string|null,
  *   hdVoiceEnabled?: bool|null,
+ *   noiseSuppression?: null|NoiseSuppression|value-of<NoiseSuppression>,
  *   tags?: list<string>|null,
  * }
  */
@@ -29,12 +31,6 @@ final class PhoneNumberUpdateParams implements BaseModel
     /** @use SdkModel<PhoneNumberUpdateParamsShape> */
     use SdkModel;
     use SdkParams;
-
-    /**
-     * Identifies the address associated with the phone number.
-     */
-    #[Optional('address_id')]
-    public ?string $addressID;
 
     /**
      * Identifies the billing group associated with the phone number.
@@ -55,6 +51,12 @@ final class PhoneNumberUpdateParams implements BaseModel
     public ?string $customerReference;
 
     /**
+     * Enables deletion lock for the phone number. The lock can be disabled by setting this field to false through PATCH /phone_numbers/{id}.
+     */
+    #[Optional('deletion_lock_enabled')]
+    public ?bool $deletionLockEnabled;
+
+    /**
      * If someone attempts to port your phone number away from Telnyx and your phone number has an external PIN set, we will attempt to verify that you provided the correct external PIN to the winning carrier. Note that not all carriers cooperate with this security mechanism.
      */
     #[Optional('external_pin')]
@@ -65,6 +67,14 @@ final class PhoneNumberUpdateParams implements BaseModel
      */
     #[Optional('hd_voice_enabled')]
     public ?bool $hdVoiceEnabled;
+
+    /**
+     * Direction in which noise suppression is applied, or disabled.
+     *
+     * @var value-of<NoiseSuppression>|null $noiseSuppression
+     */
+    #[Optional('noise_suppression', enum: NoiseSuppression::class)]
+    public ?string $noiseSuppression;
 
     /**
      * A list of user-assigned tags to help organize phone numbers.
@@ -84,37 +94,29 @@ final class PhoneNumberUpdateParams implements BaseModel
      *
      * You must use named parameters to construct any parameters with a default value.
      *
+     * @param NoiseSuppression|value-of<NoiseSuppression>|null $noiseSuppression
      * @param list<string>|null $tags
      */
     public static function with(
-        ?string $addressID = null,
         ?string $billingGroupID = null,
         ?string $connectionID = null,
         ?string $customerReference = null,
+        ?bool $deletionLockEnabled = null,
         ?string $externalPin = null,
         ?bool $hdVoiceEnabled = null,
+        NoiseSuppression|string|null $noiseSuppression = null,
         ?array $tags = null,
     ): self {
         $self = new self;
 
-        null !== $addressID && $self['addressID'] = $addressID;
         null !== $billingGroupID && $self['billingGroupID'] = $billingGroupID;
         null !== $connectionID && $self['connectionID'] = $connectionID;
         null !== $customerReference && $self['customerReference'] = $customerReference;
+        null !== $deletionLockEnabled && $self['deletionLockEnabled'] = $deletionLockEnabled;
         null !== $externalPin && $self['externalPin'] = $externalPin;
         null !== $hdVoiceEnabled && $self['hdVoiceEnabled'] = $hdVoiceEnabled;
+        null !== $noiseSuppression && $self['noiseSuppression'] = $noiseSuppression;
         null !== $tags && $self['tags'] = $tags;
-
-        return $self;
-    }
-
-    /**
-     * Identifies the address associated with the phone number.
-     */
-    public function withAddressID(string $addressID): self
-    {
-        $self = clone $this;
-        $self['addressID'] = $addressID;
 
         return $self;
     }
@@ -153,6 +155,17 @@ final class PhoneNumberUpdateParams implements BaseModel
     }
 
     /**
+     * Enables deletion lock for the phone number. The lock can be disabled by setting this field to false through PATCH /phone_numbers/{id}.
+     */
+    public function withDeletionLockEnabled(bool $deletionLockEnabled): self
+    {
+        $self = clone $this;
+        $self['deletionLockEnabled'] = $deletionLockEnabled;
+
+        return $self;
+    }
+
+    /**
      * If someone attempts to port your phone number away from Telnyx and your phone number has an external PIN set, we will attempt to verify that you provided the correct external PIN to the winning carrier. Note that not all carriers cooperate with this security mechanism.
      */
     public function withExternalPin(string $externalPin): self
@@ -170,6 +183,20 @@ final class PhoneNumberUpdateParams implements BaseModel
     {
         $self = clone $this;
         $self['hdVoiceEnabled'] = $hdVoiceEnabled;
+
+        return $self;
+    }
+
+    /**
+     * Direction in which noise suppression is applied, or disabled.
+     *
+     * @param NoiseSuppression|value-of<NoiseSuppression> $noiseSuppression
+     */
+    public function withNoiseSuppression(
+        NoiseSuppression|string $noiseSuppression
+    ): self {
+        $self = clone $this;
+        $self['noiseSuppression'] = $noiseSuppression;
 
         return $self;
     }

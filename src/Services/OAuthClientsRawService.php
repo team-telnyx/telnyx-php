@@ -134,7 +134,7 @@ final class OAuthClientsRawService implements OAuthClientsRawContract
 
         // @phpstan-ignore-next-line return.type
         return $this->client->request(
-            method: 'put',
+            method: 'patch',
             path: ['oauth_clients/%1$s', $id],
             body: (object) $parsed,
             options: $options,

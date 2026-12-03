@@ -18,6 +18,7 @@ namespace Telnyx\Calls\Actions\TranscriptionConfig;
  * - `omi-health/omi-med-stt-v1` for English-only medical transcription (Parakeet-based).
  * - `humain/realtime` for live streaming transcription with native Arabic and Arabic/English code-switching support.
  * - `reson8/turns` for live streaming turn-based transcription of 10 European languages with automatic language detection.
+ * - `fish/transcribe-stream-2` for live streaming turn-based transcription with automatic language detection across 29 languages.
  * - `cohere/ar-stt` for non-streaming Arabic and English transcription.
  * - `azure/fast` and `azure/realtime`; Azure models require `region`, and unsupported regions require `api_key_ref`.
  * - `google/latest_long` for non-streaming multilingual transcription.
@@ -60,6 +61,8 @@ enum Model: string
     case HUMAIN_REALTIME = 'humain/realtime';
 
     case RESON8_TURNS = 'reson8/turns';
+
+    case FISH_TRANSCRIBE_STREAM_2 = 'fish/transcribe-stream-2';
 
     case COHERE_AR_STT = 'cohere/ar-stt';
 

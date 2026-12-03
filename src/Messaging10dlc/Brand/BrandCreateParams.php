@@ -16,13 +16,17 @@ use Telnyx\Core\Contracts\BaseModel;
  * @see Telnyx\Services\Messaging10dlc\BrandService::create()
  *
  * @phpstan-type BrandCreateParamsShape = array{
+ *   city: string,
  *   country: string,
  *   displayName: string,
  *   email: string,
  *   entityType: EntityType|value-of<EntityType>,
+ *   phone: string,
+ *   postalCode: string,
+ *   state: string,
+ *   street: string,
  *   vertical: Vertical|value-of<Vertical>,
  *   businessContactEmail?: string|null,
- *   city?: string|null,
  *   companyName?: string|null,
  *   ein?: string|null,
  *   firstName?: string|null,
@@ -31,12 +35,8 @@ use Telnyx\Core\Contracts\BaseModel;
  *   lastName?: string|null,
  *   mobilePhone?: string|null,
  *   mock?: bool|null,
- *   phone?: string|null,
- *   postalCode?: string|null,
- *   state?: string|null,
  *   stockExchange?: null|StockExchange|value-of<StockExchange>,
  *   stockSymbol?: string|null,
- *   street?: string|null,
  *   webhookFailoverURL?: string|null,
  *   webhookURL?: string|null,
  *   website?: string|null,
@@ -47,6 +47,12 @@ final class BrandCreateParams implements BaseModel
     /** @use SdkModel<BrandCreateParamsShape> */
     use SdkModel;
     use SdkParams;
+
+    /**
+     * City name.
+     */
+    #[Required]
+    public string $city;
 
     /**
      * ISO2 2 characters country code. Example: US - United States.
@@ -75,6 +81,30 @@ final class BrandCreateParams implements BaseModel
     public string $entityType;
 
     /**
+     * Valid phone number in e.164 international format.
+     */
+    #[Required]
+    public string $phone;
+
+    /**
+     * Postal codes. Use 5 digit zipcode for United States.
+     */
+    #[Required]
+    public string $postalCode;
+
+    /**
+     * State. Must be 2 letters code for United States.
+     */
+    #[Required]
+    public string $state;
+
+    /**
+     * Street number and name.
+     */
+    #[Required]
+    public string $street;
+
+    /**
      * Vertical or industry segment of the brand or campaign.
      *
      * @var value-of<Vertical> $vertical
@@ -89,12 +119,6 @@ final class BrandCreateParams implements BaseModel
      */
     #[Optional]
     public ?string $businessContactEmail;
-
-    /**
-     * City name.
-     */
-    #[Optional]
-    public ?string $city;
 
     /**
      * (Required for Non-profit/private/public) Legal company name.
@@ -142,24 +166,6 @@ final class BrandCreateParams implements BaseModel
     public ?bool $mock;
 
     /**
-     * Valid phone number in e.164 international format.
-     */
-    #[Optional]
-    public ?string $phone;
-
-    /**
-     * Postal codes. Use 5 digit zipcode for United States.
-     */
-    #[Optional]
-    public ?string $postalCode;
-
-    /**
-     * State. Must be 2 letters code for United States.
-     */
-    #[Optional]
-    public ?string $state;
-
-    /**
      * (Required for public company) stock exchange.
      *
      * @var value-of<StockExchange>|null $stockExchange
@@ -174,12 +180,6 @@ final class BrandCreateParams implements BaseModel
     public ?string $stockSymbol;
 
     /**
-     * Street number and name.
-     */
-    #[Optional]
-    public ?string $street;
-
-    /**
      * Webhook failover URL for brand status updates.
      */
     #[Optional]
@@ -192,7 +192,7 @@ final class BrandCreateParams implements BaseModel
     public ?string $webhookURL;
 
     /**
-     * Brand website URL.
+     * Brand website HTTP(S) URL.
      */
     #[Optional]
     public ?string $website;
@@ -203,7 +203,16 @@ final class BrandCreateParams implements BaseModel
      * To enforce required parameters use
      * ```
      * BrandCreateParams::with(
-     *   country: ..., displayName: ..., email: ..., entityType: ..., vertical: ...
+     *   city: ...,
+     *   country: ...,
+     *   displayName: ...,
+     *   email: ...,
+     *   entityType: ...,
+     *   phone: ...,
+     *   postalCode: ...,
+     *   state: ...,
+     *   street: ...,
+     *   vertical: ...,
      * )
      * ```
      *
@@ -211,10 +220,15 @@ final class BrandCreateParams implements BaseModel
      *
      * ```
      * (new BrandCreateParams)
+     *   ->withCity(...)
      *   ->withCountry(...)
      *   ->withDisplayName(...)
      *   ->withEmail(...)
      *   ->withEntityType(...)
+     *   ->withPhone(...)
+     *   ->withPostalCode(...)
+     *   ->withState(...)
+     *   ->withStreet(...)
      *   ->withVertical(...)
      * ```
      */
@@ -233,13 +247,17 @@ final class BrandCreateParams implements BaseModel
      * @param StockExchange|value-of<StockExchange>|null $stockExchange
      */
     public static function with(
+        string $city,
         string $country,
         string $displayName,
         string $email,
         EntityType|string $entityType,
+        string $phone,
+        string $postalCode,
+        string $state,
+        string $street,
         Vertical|string $vertical,
         ?string $businessContactEmail = null,
-        ?string $city = null,
         ?string $companyName = null,
         ?string $ein = null,
         ?string $firstName = null,
@@ -248,26 +266,26 @@ final class BrandCreateParams implements BaseModel
         ?string $lastName = null,
         ?string $mobilePhone = null,
         ?bool $mock = null,
-        ?string $phone = null,
-        ?string $postalCode = null,
-        ?string $state = null,
         StockExchange|string|null $stockExchange = null,
         ?string $stockSymbol = null,
-        ?string $street = null,
         ?string $webhookFailoverURL = null,
         ?string $webhookURL = null,
         ?string $website = null,
     ): self {
         $self = new self;
 
+        $self['city'] = $city;
         $self['country'] = $country;
         $self['displayName'] = $displayName;
         $self['email'] = $email;
         $self['entityType'] = $entityType;
+        $self['phone'] = $phone;
+        $self['postalCode'] = $postalCode;
+        $self['state'] = $state;
+        $self['street'] = $street;
         $self['vertical'] = $vertical;
 
         null !== $businessContactEmail && $self['businessContactEmail'] = $businessContactEmail;
-        null !== $city && $self['city'] = $city;
         null !== $companyName && $self['companyName'] = $companyName;
         null !== $ein && $self['ein'] = $ein;
         null !== $firstName && $self['firstName'] = $firstName;
@@ -276,15 +294,22 @@ final class BrandCreateParams implements BaseModel
         null !== $lastName && $self['lastName'] = $lastName;
         null !== $mobilePhone && $self['mobilePhone'] = $mobilePhone;
         null !== $mock && $self['mock'] = $mock;
-        null !== $phone && $self['phone'] = $phone;
-        null !== $postalCode && $self['postalCode'] = $postalCode;
-        null !== $state && $self['state'] = $state;
         null !== $stockExchange && $self['stockExchange'] = $stockExchange;
         null !== $stockSymbol && $self['stockSymbol'] = $stockSymbol;
-        null !== $street && $self['street'] = $street;
         null !== $webhookFailoverURL && $self['webhookFailoverURL'] = $webhookFailoverURL;
         null !== $webhookURL && $self['webhookURL'] = $webhookURL;
         null !== $website && $self['website'] = $website;
+
+        return $self;
+    }
+
+    /**
+     * City name.
+     */
+    public function withCity(string $city): self
+    {
+        $self = clone $this;
+        $self['city'] = $city;
 
         return $self;
     }
@@ -336,6 +361,50 @@ final class BrandCreateParams implements BaseModel
     }
 
     /**
+     * Valid phone number in e.164 international format.
+     */
+    public function withPhone(string $phone): self
+    {
+        $self = clone $this;
+        $self['phone'] = $phone;
+
+        return $self;
+    }
+
+    /**
+     * Postal codes. Use 5 digit zipcode for United States.
+     */
+    public function withPostalCode(string $postalCode): self
+    {
+        $self = clone $this;
+        $self['postalCode'] = $postalCode;
+
+        return $self;
+    }
+
+    /**
+     * State. Must be 2 letters code for United States.
+     */
+    public function withState(string $state): self
+    {
+        $self = clone $this;
+        $self['state'] = $state;
+
+        return $self;
+    }
+
+    /**
+     * Street number and name.
+     */
+    public function withStreet(string $street): self
+    {
+        $self = clone $this;
+        $self['street'] = $street;
+
+        return $self;
+    }
+
+    /**
      * Vertical or industry segment of the brand or campaign.
      *
      * @param Vertical|value-of<Vertical> $vertical
@@ -357,17 +426,6 @@ final class BrandCreateParams implements BaseModel
     {
         $self = clone $this;
         $self['businessContactEmail'] = $businessContactEmail;
-
-        return $self;
-    }
-
-    /**
-     * City name.
-     */
-    public function withCity(string $city): self
-    {
-        $self = clone $this;
-        $self['city'] = $city;
 
         return $self;
     }
@@ -458,39 +516,6 @@ final class BrandCreateParams implements BaseModel
     }
 
     /**
-     * Valid phone number in e.164 international format.
-     */
-    public function withPhone(string $phone): self
-    {
-        $self = clone $this;
-        $self['phone'] = $phone;
-
-        return $self;
-    }
-
-    /**
-     * Postal codes. Use 5 digit zipcode for United States.
-     */
-    public function withPostalCode(string $postalCode): self
-    {
-        $self = clone $this;
-        $self['postalCode'] = $postalCode;
-
-        return $self;
-    }
-
-    /**
-     * State. Must be 2 letters code for United States.
-     */
-    public function withState(string $state): self
-    {
-        $self = clone $this;
-        $self['state'] = $state;
-
-        return $self;
-    }
-
-    /**
      * (Required for public company) stock exchange.
      *
      * @param StockExchange|value-of<StockExchange> $stockExchange
@@ -510,17 +535,6 @@ final class BrandCreateParams implements BaseModel
     {
         $self = clone $this;
         $self['stockSymbol'] = $stockSymbol;
-
-        return $self;
-    }
-
-    /**
-     * Street number and name.
-     */
-    public function withStreet(string $street): self
-    {
-        $self = clone $this;
-        $self['street'] = $street;
 
         return $self;
     }
@@ -548,7 +562,7 @@ final class BrandCreateParams implements BaseModel
     }
 
     /**
-     * Brand website URL.
+     * Brand website HTTP(S) URL.
      */
     public function withWebsite(string $website): self
     {

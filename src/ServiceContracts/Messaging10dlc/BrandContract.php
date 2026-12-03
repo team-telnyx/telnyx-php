@@ -28,15 +28,19 @@ interface BrandContract
     /**
      * @api
      *
+     * @param string $city City name
      * @param string $country ISO2 2 characters country code. Example: US - United States
      * @param string $displayName display name, marketing name, or DBA name of the brand
      * @param string $email valid email address of brand support contact
      * @param EntityType|value-of<EntityType> $entityType Entity type behind the brand. This is the form of business establishment.
+     * @param string $phone Valid phone number in e.164 international format.
+     * @param string $postalCode Postal codes. Use 5 digit zipcode for United States
+     * @param string $state State. Must be 2 letters code for United States.
+     * @param string $street street number and name
      * @param Vertical|value-of<Vertical> $vertical vertical or industry segment of the brand or campaign
      * @param string $businessContactEmail Business contact email.
      *
      * Required if `entityType` is `PUBLIC_PROFIT`. Otherwise, it is recommended to either omit this field or set it to `null`.
-     * @param string $city City name
      * @param string $companyName (Required for Non-profit/private/public) Legal company name
      * @param string $ein (Required for Non-profit) Government assigned corporate tax ID. EIN is 9-digits in U.S.
      * @param string $firstName first name of business contact
@@ -44,27 +48,27 @@ interface BrandContract
      * @param string $lastName last name of business contact
      * @param string $mobilePhone Valid mobile phone number in e.164 international format.
      * @param bool $mock Mock brand for testing purposes. Defaults to false.
-     * @param string $phone Valid phone number in e.164 international format.
-     * @param string $postalCode Postal codes. Use 5 digit zipcode for United States
-     * @param string $state State. Must be 2 letters code for United States.
      * @param StockExchange|value-of<StockExchange> $stockExchange (Required for public company) stock exchange
      * @param string $stockSymbol (Required for public company) stock symbol
-     * @param string $street street number and name
      * @param string $webhookFailoverURL webhook failover URL for brand status updates
      * @param string $webhookURL webhook URL for brand status updates
-     * @param string $website brand website URL
+     * @param string $website brand website HTTP(S) URL
      * @param RequestOpts|null $requestOptions
      *
      * @throws APIException
      */
     public function create(
+        string $city,
         string $country,
         string $displayName,
         string $email,
         EntityType|string $entityType,
+        string $phone,
+        string $postalCode,
+        string $state,
+        string $street,
         Vertical|string $vertical,
         ?string $businessContactEmail = null,
-        ?string $city = null,
         ?string $companyName = null,
         ?string $ein = null,
         ?string $firstName = null,
@@ -73,12 +77,8 @@ interface BrandContract
         ?string $lastName = null,
         ?string $mobilePhone = null,
         bool $mock = false,
-        ?string $phone = null,
-        ?string $postalCode = null,
-        ?string $state = null,
         StockExchange|string|null $stockExchange = null,
         ?string $stockSymbol = null,
-        ?string $street = null,
         ?string $webhookFailoverURL = null,
         ?string $webhookURL = null,
         ?string $website = null,
@@ -102,11 +102,6 @@ interface BrandContract
      * @api
      *
      * @param string $brandID unique identifier of the brand
-     * @param string $country ISO2 2 characters country code. Example: US - United States
-     * @param string $displayName display or marketing name of the brand
-     * @param string $email valid email address of brand support contact
-     * @param EntityType|value-of<EntityType> $entityType Entity type behind the brand. This is the form of business establishment.
-     * @param Vertical|value-of<Vertical> $vertical vertical or industry segment of the brand or campaign
      * @param string $altBusinessID Alternate business identifier such as DUNS, LEI, or GIIN
      * @param AltBusinessIDType|value-of<AltBusinessIDType> $altBusinessIDType an enumeration
      * @param string $businessContactEmail Business contact email.
@@ -114,7 +109,11 @@ interface BrandContract
      * Required if `entityType` will be changed to `PUBLIC_PROFIT`. Otherwise, it is recommended to either omit this field or set it to `null`.
      * @param string $city City name
      * @param string $companyName (Required for Non-profit/private/public) Legal company name
+     * @param string $country ISO2 2 characters country code. Example: US - United States
+     * @param string $displayName display or marketing name of the brand
      * @param string $ein (Required for Non-profit) Government assigned corporate tax ID. EIN is 9-digits in U.S.
+     * @param string $email valid email address of brand support contact
+     * @param EntityType|value-of<EntityType> $entityType Entity type behind the brand. This is the form of business establishment.
      * @param string $firstName first name of business contact
      * @param BrandIdentityStatus|value-of<BrandIdentityStatus> $identityStatus The verification status of an active brand
      * @param string $ipAddress IP address of the browser requesting to create brand identity
@@ -125,6 +124,7 @@ interface BrandContract
      * @param StockExchange|value-of<StockExchange> $stockExchange (Required for public company) stock exchange
      * @param string $stockSymbol (Required for public company) stock symbol
      * @param string $street street number and name
+     * @param Vertical|value-of<Vertical> $vertical vertical or industry segment of the brand or campaign
      * @param string $webhookFailoverURL webhook failover URL for brand status updates
      * @param string $webhookURL webhook URL for brand status updates
      * @param string $website brand website URL
@@ -134,17 +134,16 @@ interface BrandContract
      */
     public function update(
         string $brandID,
-        string $country,
-        string $displayName,
-        string $email,
-        EntityType|string $entityType,
-        Vertical|string $vertical,
         ?string $altBusinessID = null,
         AltBusinessIDType|string|null $altBusinessIDType = null,
         ?string $businessContactEmail = null,
         ?string $city = null,
         ?string $companyName = null,
+        ?string $country = null,
+        ?string $displayName = null,
         ?string $ein = null,
+        ?string $email = null,
+        EntityType|string|null $entityType = null,
         ?string $firstName = null,
         BrandIdentityStatus|string|null $identityStatus = null,
         ?string $ipAddress = null,
@@ -156,6 +155,7 @@ interface BrandContract
         StockExchange|string|null $stockExchange = null,
         ?string $stockSymbol = null,
         ?string $street = null,
+        Vertical|string|null $vertical = null,
         ?string $webhookFailoverURL = null,
         ?string $webhookURL = null,
         ?string $website = null,

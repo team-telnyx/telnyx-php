@@ -10,21 +10,21 @@ use Telnyx\Core\Concerns\SdkModel;
 use Telnyx\Core\Concerns\SdkParams;
 use Telnyx\Core\Contracts\BaseModel;
 use Telnyx\Messages\MessageWhatsappParams\Type;
-use Telnyx\Messages\MessageWhatsappParams\WhatsappMessage;
 
 /**
  * Sends a WhatsApp message using a Telnyx WhatsApp-enabled number. The message body, interactive elements, media, location, and reaction content are specified in the `whatsapp_message` field. Delivery progress and final disposition are reported asynchronously through messaging webhooks.
  *
  * @see Telnyx\Services\MessagesService::whatsapp()
  *
- * @phpstan-import-type WhatsappMessageShape from \Telnyx\Messages\MessageWhatsappParams\WhatsappMessage
+ * @phpstan-import-type WhatsappMessageContentShape from \Telnyx\Messages\WhatsappMessageContent
  *
  * @phpstan-type MessageWhatsappParamsShape = array{
  *   from: string,
  *   to: string,
- *   whatsappMessage: WhatsappMessage|WhatsappMessageShape,
+ *   whatsappMessage: WhatsappMessageContent|WhatsappMessageContentShape,
  *   messagingProfileID?: string|null,
  *   type?: null|Type|value-of<Type>,
+ *   webhookFailoverURL?: string|null,
  *   webhookURL?: string|null,
  *   idempotencyKey?: string|null,
  * }
@@ -48,7 +48,7 @@ final class MessageWhatsappParams implements BaseModel
     public string $to;
 
     #[Required('whatsapp_message')]
-    public WhatsappMessage $whatsappMessage;
+    public WhatsappMessageContent $whatsappMessage;
 
     /**
      * Messaging profile ID - required if the 'from' number is not SMS-enabled.
@@ -63,6 +63,12 @@ final class MessageWhatsappParams implements BaseModel
      */
     #[Optional(enum: Type::class)]
     public ?string $type;
+
+    /**
+     * The failover URL where webhooks related to this message will be sent if the primary `webhook_url` is unreachable.
+     */
+    #[Optional('webhook_failover_url')]
+    public ?string $webhookFailoverURL;
 
     /**
      * The URL where webhooks related to this message will be sent.
@@ -100,15 +106,16 @@ final class MessageWhatsappParams implements BaseModel
      *
      * You must use named parameters to construct any parameters with a default value.
      *
-     * @param WhatsappMessage|WhatsappMessageShape $whatsappMessage
+     * @param WhatsappMessageContent|WhatsappMessageContentShape $whatsappMessage
      * @param Type|value-of<Type>|null $type
      */
     public static function with(
         string $from,
         string $to,
-        WhatsappMessage|array $whatsappMessage,
+        WhatsappMessageContent|array $whatsappMessage,
         ?string $messagingProfileID = null,
         Type|string|null $type = null,
+        ?string $webhookFailoverURL = null,
         ?string $webhookURL = null,
         ?string $idempotencyKey = null,
     ): self {
@@ -120,6 +127,7 @@ final class MessageWhatsappParams implements BaseModel
 
         null !== $messagingProfileID && $self['messagingProfileID'] = $messagingProfileID;
         null !== $type && $self['type'] = $type;
+        null !== $webhookFailoverURL && $self['webhookFailoverURL'] = $webhookFailoverURL;
         null !== $webhookURL && $self['webhookURL'] = $webhookURL;
         null !== $idempotencyKey && $self['idempotencyKey'] = $idempotencyKey;
 
@@ -149,10 +157,10 @@ final class MessageWhatsappParams implements BaseModel
     }
 
     /**
-     * @param WhatsappMessage|WhatsappMessageShape $whatsappMessage
+     * @param WhatsappMessageContent|WhatsappMessageContentShape $whatsappMessage
      */
     public function withWhatsappMessage(
-        WhatsappMessage|array $whatsappMessage
+        WhatsappMessageContent|array $whatsappMessage
     ): self {
         $self = clone $this;
         $self['whatsappMessage'] = $whatsappMessage;
@@ -180,6 +188,17 @@ final class MessageWhatsappParams implements BaseModel
     {
         $self = clone $this;
         $self['type'] = $type;
+
+        return $self;
+    }
+
+    /**
+     * The failover URL where webhooks related to this message will be sent if the primary `webhook_url` is unreachable.
+     */
+    public function withWebhookFailoverURL(string $webhookFailoverURL): self
+    {
+        $self = clone $this;
+        $self['webhookFailoverURL'] = $webhookFailoverURL;
 
         return $self;
     }

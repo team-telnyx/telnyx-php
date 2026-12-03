@@ -21,7 +21,9 @@ use Telnyx\Core\Omitted;
  *   messagingProfileID: string,
  *   text: string,
  *   to: string,
+ *   tags?: list<string>|null,
  *   useProfileWebhooks?: bool|null,
+ *   validityPeriodSecs?: float|null,
  *   webhookFailoverURL?: string|null,
  *   webhookURL?: string|null,
  *   idempotencyKey?: string|null,
@@ -58,10 +60,24 @@ final class MessageSendWithAlphanumericSenderParams implements BaseModel
     public string $to;
 
     /**
+     * A list of user-defined tags to help organize and report on messages.
+     *
+     * @var list<string>|null $tags
+     */
+    #[Optional(list: 'string')]
+    public ?array $tags;
+
+    /**
      * If true, use the messaging profile's webhook settings.
      */
     #[Optional('use_profile_webhooks')]
     public ?bool $useProfileWebhooks;
+
+    /**
+     * The number of milliseconds for which the message is valid for delivery. Note: despite the field name, the value is in **milliseconds**. Defaults to 3600000 (1 hour).
+     */
+    #[Optional('validity_period_secs')]
+    public ?float $validityPeriodSecs;
 
     /**
      * Failover callback URL for delivery status updates.
@@ -107,6 +123,8 @@ final class MessageSendWithAlphanumericSenderParams implements BaseModel
      * Construct an instance from the required parameters.
      *
      * You must use named parameters to construct any parameters with a default value.
+     *
+     * @param list<string>|null $tags
      */
     public static function with(
         string $from,
@@ -115,7 +133,9 @@ final class MessageSendWithAlphanumericSenderParams implements BaseModel
         string $to,
         string|Omitted|null $webhookFailoverURL = Omitted::VALUE,
         string|Omitted|null $webhookURL = Omitted::VALUE,
+        ?array $tags = null,
         ?bool $useProfileWebhooks = null,
+        ?float $validityPeriodSecs = null,
         ?string $idempotencyKey = null,
     ): self {
         $self = new self;
@@ -125,7 +145,9 @@ final class MessageSendWithAlphanumericSenderParams implements BaseModel
         $self['text'] = $text;
         $self['to'] = $to;
 
+        null !== $tags && $self['tags'] = $tags;
         null !== $useProfileWebhooks && $self['useProfileWebhooks'] = $useProfileWebhooks;
+        null !== $validityPeriodSecs && $self['validityPeriodSecs'] = $validityPeriodSecs;
         Omitted::VALUE !== $webhookFailoverURL && $self['webhookFailoverURL'] = $webhookFailoverURL;
         Omitted::VALUE !== $webhookURL && $self['webhookURL'] = $webhookURL;
         null !== $idempotencyKey && $self['idempotencyKey'] = $idempotencyKey;
@@ -178,12 +200,36 @@ final class MessageSendWithAlphanumericSenderParams implements BaseModel
     }
 
     /**
+     * A list of user-defined tags to help organize and report on messages.
+     *
+     * @param list<string> $tags
+     */
+    public function withTags(array $tags): self
+    {
+        $self = clone $this;
+        $self['tags'] = $tags;
+
+        return $self;
+    }
+
+    /**
      * If true, use the messaging profile's webhook settings.
      */
     public function withUseProfileWebhooks(bool $useProfileWebhooks): self
     {
         $self = clone $this;
         $self['useProfileWebhooks'] = $useProfileWebhooks;
+
+        return $self;
+    }
+
+    /**
+     * The number of milliseconds for which the message is valid for delivery. Note: despite the field name, the value is in **milliseconds**. Defaults to 3600000 (1 hour).
+     */
+    public function withValidityPeriodSecs(float $validityPeriodSecs): self
+    {
+        $self = clone $this;
+        $self['validityPeriodSecs'] = $validityPeriodSecs;
 
         return $self;
     }

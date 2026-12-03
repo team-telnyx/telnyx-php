@@ -20,6 +20,7 @@ namespace Telnyx\AI\Assistants\TranscriptionSettings;
  * - `omi-health/omi-med-stt-v1` is an English-only medical transcription model (Parakeet-based).
  * - `humain/realtime` is a streaming model with native Arabic and Arabic/English code-switching support.
  * - `reson8/turns` is a turn-based streaming model covering 10 European languages with automatic language detection.
+ * - `fish/transcribe-stream-2` is a vendor-hosted turn-based streaming model that detects the language of each turn across 29 languages.
  * - `cohere/ar-stt` is a non-streaming Arabic and English transcription model.
  * - `telnyx/basira` is a non-streaming Arabic transcription model.
  * - Any other `model` is the name of a community STT engine published by another organization or registered by you (its default model is used), or `<engine>/<model>` for one of that engine's own models, called with your own key (`api_key_ref`, required). See [Community STT engines](/docs/voice/stt/community-engines) and the [Community STT Engines API](/api-reference/community-stt-engines/register-a-community-stt-engine).
@@ -59,6 +60,8 @@ enum Model: string
     case HUMAIN_REALTIME = 'humain/realtime';
 
     case RESON8_TURNS = 'reson8/turns';
+
+    case FISH_TRANSCRIBE_STREAM_2 = 'fish/transcribe-stream-2';
 
     case COHERE_AR_STT = 'cohere/ar-stt';
 

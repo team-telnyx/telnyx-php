@@ -21,4 +21,8 @@ enum Feature: string
     case INTERNATIONAL_SMS = 'international_sms';
 
     case LOCAL_CALLING = 'local_calling';
+
+    case SMS_IN = 'sms_in';
+
+    case SMS_OUT = 'sms_out';
 }

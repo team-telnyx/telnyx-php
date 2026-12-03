@@ -10,7 +10,7 @@ use Telnyx\Core\Omitted;
 use Telnyx\DefaultFlatPagination;
 use Telnyx\RequestOptions;
 use Telnyx\ServiceContracts\UserAddressesContract;
-use Telnyx\UserAddresses\UserAddressesUserAddress;
+use Telnyx\UserAddresses\UserAddress;
 use Telnyx\UserAddresses\UserAddressGetResponse;
 use Telnyx\UserAddresses\UserAddressListParams\Filter;
 use Telnyx\UserAddresses\UserAddressListParams\Sort;
@@ -143,7 +143,7 @@ final class UserAddressesService implements UserAddressesContract
      * </ul> <br/> If not given, results are sorted by <code>created_at</code> in descending order.
      * @param RequestOpts|null $requestOptions
      *
-     * @return DefaultFlatPagination<UserAddressesUserAddress>
+     * @return DefaultFlatPagination<UserAddress>
      *
      * @throws APIException
      */

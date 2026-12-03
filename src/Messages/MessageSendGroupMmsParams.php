@@ -20,8 +20,10 @@ use Telnyx\Core\Contracts\BaseModel;
  *   to: list<string>,
  *   mediaURLs?: list<string>|null,
  *   subject?: string|null,
+ *   tags?: list<string>|null,
  *   text?: string|null,
  *   useProfileWebhooks?: bool|null,
+ *   validityPeriodSecs?: float|null,
  *   webhookFailoverURL?: string|null,
  *   webhookURL?: string|null,
  *   idempotencyKey?: string|null,
@@ -48,7 +50,7 @@ final class MessageSendGroupMmsParams implements BaseModel
     public array $to;
 
     /**
-     * A list of media URLs. The total media size must be less than 1 MB.
+     * A list of media URLs. The sum of the sizes of all `media_url`s must be no more than 5 MiB.
      *
      * @var list<string>|null $mediaURLs
      */
@@ -62,6 +64,14 @@ final class MessageSendGroupMmsParams implements BaseModel
     public ?string $subject;
 
     /**
+     * A list of user-defined tags to help organize and report on messages.
+     *
+     * @var list<string>|null $tags
+     */
+    #[Optional(list: 'string')]
+    public ?array $tags;
+
+    /**
      * Message body (i.e., content) as a non-empty string.
      */
     #[Optional]
@@ -72,6 +82,12 @@ final class MessageSendGroupMmsParams implements BaseModel
      */
     #[Optional('use_profile_webhooks')]
     public ?bool $useProfileWebhooks;
+
+    /**
+     * The number of milliseconds for which the message is valid for delivery. Note: despite the field name, the value is in **milliseconds**. Defaults to 3600000 (1 hour).
+     */
+    #[Optional('validity_period_secs')]
+    public ?float $validityPeriodSecs;
 
     /**
      * The failover URL where webhooks related to this message will be sent if sending to the primary URL fails.
@@ -114,14 +130,17 @@ final class MessageSendGroupMmsParams implements BaseModel
      *
      * @param list<string> $to
      * @param list<string>|null $mediaURLs
+     * @param list<string>|null $tags
      */
     public static function with(
         string $from,
         array $to,
         ?array $mediaURLs = null,
         ?string $subject = null,
+        ?array $tags = null,
         ?string $text = null,
         ?bool $useProfileWebhooks = null,
+        ?float $validityPeriodSecs = null,
         ?string $webhookFailoverURL = null,
         ?string $webhookURL = null,
         ?string $idempotencyKey = null,
@@ -133,8 +152,10 @@ final class MessageSendGroupMmsParams implements BaseModel
 
         null !== $mediaURLs && $self['mediaURLs'] = $mediaURLs;
         null !== $subject && $self['subject'] = $subject;
+        null !== $tags && $self['tags'] = $tags;
         null !== $text && $self['text'] = $text;
         null !== $useProfileWebhooks && $self['useProfileWebhooks'] = $useProfileWebhooks;
+        null !== $validityPeriodSecs && $self['validityPeriodSecs'] = $validityPeriodSecs;
         null !== $webhookFailoverURL && $self['webhookFailoverURL'] = $webhookFailoverURL;
         null !== $webhookURL && $self['webhookURL'] = $webhookURL;
         null !== $idempotencyKey && $self['idempotencyKey'] = $idempotencyKey;
@@ -167,7 +188,7 @@ final class MessageSendGroupMmsParams implements BaseModel
     }
 
     /**
-     * A list of media URLs. The total media size must be less than 1 MB.
+     * A list of media URLs. The sum of the sizes of all `media_url`s must be no more than 5 MiB.
      *
      * @param list<string> $mediaURLs
      */
@@ -191,6 +212,19 @@ final class MessageSendGroupMmsParams implements BaseModel
     }
 
     /**
+     * A list of user-defined tags to help organize and report on messages.
+     *
+     * @param list<string> $tags
+     */
+    public function withTags(array $tags): self
+    {
+        $self = clone $this;
+        $self['tags'] = $tags;
+
+        return $self;
+    }
+
+    /**
      * Message body (i.e., content) as a non-empty string.
      */
     public function withText(string $text): self
@@ -208,6 +242,17 @@ final class MessageSendGroupMmsParams implements BaseModel
     {
         $self = clone $this;
         $self['useProfileWebhooks'] = $useProfileWebhooks;
+
+        return $self;
+    }
+
+    /**
+     * The number of milliseconds for which the message is valid for delivery. Note: despite the field name, the value is in **milliseconds**. Defaults to 3600000 (1 hour).
+     */
+    public function withValidityPeriodSecs(float $validityPeriodSecs): self
+    {
+        $self = clone $this;
+        $self['validityPeriodSecs'] = $validityPeriodSecs;
 
         return $self;
     }

@@ -21,6 +21,7 @@ use Telnyx\Core\Contracts\BaseModel;
  * @phpstan-type URLShortenerSettingsShape = array{
  *   domain: string,
  *   prefix?: string|null,
+ *   preventAdditionalSegments?: bool|null,
  *   replaceBlacklistOnly?: bool|null,
  *   sendWebhooks?: bool|null,
  * }
@@ -41,6 +42,12 @@ final class URLShortenerSettings implements BaseModel
      */
     #[Optional]
     public ?string $prefix;
+
+    /**
+     * When true, preserves the original message body if URL replacement would increase the number of SMS message parts (segments).
+     */
+    #[Optional('prevent_additional_segments')]
+    public ?bool $preventAdditionalSegments;
 
     /**
      * Use the link replacement tool only for links that are specifically blacklisted by Telnyx.
@@ -81,6 +88,7 @@ final class URLShortenerSettings implements BaseModel
     public static function with(
         string $domain,
         ?string $prefix = null,
+        ?bool $preventAdditionalSegments = null,
         ?bool $replaceBlacklistOnly = null,
         ?bool $sendWebhooks = null,
     ): self {
@@ -89,6 +97,7 @@ final class URLShortenerSettings implements BaseModel
         $self['domain'] = $domain;
 
         null !== $prefix && $self['prefix'] = $prefix;
+        null !== $preventAdditionalSegments && $self['preventAdditionalSegments'] = $preventAdditionalSegments;
         null !== $replaceBlacklistOnly && $self['replaceBlacklistOnly'] = $replaceBlacklistOnly;
         null !== $sendWebhooks && $self['sendWebhooks'] = $sendWebhooks;
 
@@ -113,6 +122,18 @@ final class URLShortenerSettings implements BaseModel
     {
         $self = clone $this;
         $self['prefix'] = $prefix;
+
+        return $self;
+    }
+
+    /**
+     * When true, preserves the original message body if URL replacement would increase the number of SMS message parts (segments).
+     */
+    public function withPreventAdditionalSegments(
+        bool $preventAdditionalSegments
+    ): self {
+        $self = clone $this;
+        $self['preventAdditionalSegments'] = $preventAdditionalSegments;
 
         return $self;
     }
