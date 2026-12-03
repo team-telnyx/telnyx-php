@@ -73,7 +73,6 @@ use Telnyx\Services\FaxesService;
 use Telnyx\Services\FqdnConnectionsService;
 use Telnyx\Services\FqdnsService;
 use Telnyx\Services\GlobalIPAllowedPortsService;
-use Telnyx\Services\GlobalIPAssignmentHealthService;
 use Telnyx\Services\GlobalIPAssignmentsService;
 use Telnyx\Services\GlobalIPAssignmentsUsageService;
 use Telnyx\Services\GlobalIPHealthChecksService;
@@ -81,7 +80,6 @@ use Telnyx\Services\GlobalIPHealthCheckTypesService;
 use Telnyx\Services\GlobalIPLatencyService;
 use Telnyx\Services\GlobalIPProtocolsService;
 use Telnyx\Services\GlobalIPsService;
-use Telnyx\Services\GlobalIPUsageService;
 use Telnyx\Services\IamService;
 use Telnyx\Services\InboundChannelsService;
 use Telnyx\Services\InexplicitNumberOrdersService;
@@ -460,11 +458,6 @@ class Client extends BaseClient
     /**
      * @api
      */
-    public GlobalIPAssignmentHealthService $globalIPAssignmentHealth;
-
-    /**
-     * @api
-     */
     public GlobalIPAssignmentsService $globalIPAssignments;
 
     /**
@@ -491,11 +484,6 @@ class Client extends BaseClient
      * @api
      */
     public GlobalIPProtocolsService $globalIPProtocols;
-
-    /**
-     * @api
-     */
-    public GlobalIPUsageService $globalIPUsage;
 
     /**
      * @api
@@ -1379,14 +1367,12 @@ class Client extends BaseClient
         $this->fqdnConnections = new FqdnConnectionsService($this);
         $this->fqdns = new FqdnsService($this);
         $this->globalIPAllowedPorts = new GlobalIPAllowedPortsService($this);
-        $this->globalIPAssignmentHealth = new GlobalIPAssignmentHealthService($this);
         $this->globalIPAssignments = new GlobalIPAssignmentsService($this);
         $this->globalIPAssignmentsUsage = new GlobalIPAssignmentsUsageService($this);
         $this->globalIPHealthCheckTypes = new GlobalIPHealthCheckTypesService($this);
         $this->globalIPHealthChecks = new GlobalIPHealthChecksService($this);
         $this->globalIPLatency = new GlobalIPLatencyService($this);
         $this->globalIPProtocols = new GlobalIPProtocolsService($this);
-        $this->globalIPUsage = new GlobalIPUsageService($this);
         $this->globalIPs = new GlobalIPsService($this);
         $this->inboundChannels = new InboundChannelsService($this);
         $this->integrationSecrets = new IntegrationSecretsService($this);

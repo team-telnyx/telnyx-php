@@ -237,19 +237,6 @@ interface BrandContract
     /**
      * @api
      *
-     * @param string $brandID unique identifier of the brand
-     * @param RequestOpts|null $requestOptions
-     *
-     * @throws APIException
-     */
-    public function resend2faEmail(
-        string $brandID,
-        RequestOptions|array|null $requestOptions = null
-    ): mixed;
-
-    /**
-     * @api
-     *
      * @param string $brandID The Brand ID for which to query OTP status
      * @param RequestOpts|null $requestOptions
      *

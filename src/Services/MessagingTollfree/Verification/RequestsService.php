@@ -11,7 +11,6 @@ use Telnyx\DefaultPaginationForMessagingTollfree;
 use Telnyx\MessagingTollfree\Verification\Requests\MessagingTollFreeVerificationEntityType;
 use Telnyx\MessagingTollfree\Verification\Requests\MessagingTollFreeVerificationVerificationRequestEgress;
 use Telnyx\MessagingTollfree\Verification\Requests\RequestGetResponse;
-use Telnyx\MessagingTollfree\Verification\Requests\RequestGetStatusHistoryResponse;
 use Telnyx\MessagingTollfree\Verification\Requests\TfPhoneNumber;
 use Telnyx\MessagingTollfree\Verification\Requests\TfVerificationStatus;
 use Telnyx\MessagingTollfree\Verification\Requests\URL;
@@ -383,34 +382,6 @@ final class RequestsService implements RequestsContract
     ): mixed {
         // @phpstan-ignore-next-line argument.type
         $response = $this->raw->delete($id, requestOptions: $requestOptions);
-
-        return $response->parse();
-    }
-
-    /**
-     * @api
-     *
-     * Get the history of status changes for a verification request.
-     *
-     * Returns a paginated list of historical status changes including the reason for each change and when it occurred.
-     *
-     * @param string $id unique identifier of the resource
-     * @param int $pageNumber page number to retrieve (1-based)
-     * @param int $pageSize number of items to return per page
-     * @param RequestOpts|null $requestOptions
-     *
-     * @throws APIException
-     */
-    public function retrieveStatusHistory(
-        string $id,
-        int $pageNumber,
-        int $pageSize,
-        RequestOptions|array|null $requestOptions = null,
-    ): RequestGetStatusHistoryResponse {
-        $params = ['pageNumber' => $pageNumber, 'pageSize' => $pageSize];
-
-        // @phpstan-ignore-next-line argument.type
-        $response = $this->raw->retrieveStatusHistory($id, params: $params, requestOptions: $requestOptions);
 
         return $response->parse();
     }

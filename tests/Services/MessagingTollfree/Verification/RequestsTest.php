@@ -11,7 +11,6 @@ use Telnyx\DefaultPaginationForMessagingTollfree;
 use Telnyx\MessagingTollfree\Verification\Requests\MessagingTollFreeVerificationEntityType;
 use Telnyx\MessagingTollfree\Verification\Requests\MessagingTollFreeVerificationVerificationRequestEgress;
 use Telnyx\MessagingTollfree\Verification\Requests\RequestGetResponse;
-use Telnyx\MessagingTollfree\Verification\Requests\RequestGetStatusHistoryResponse;
 use Telnyx\MessagingTollfree\Verification\Requests\TfVerificationStatus;
 use Telnyx\MessagingTollfree\Verification\Requests\UseCaseCategories;
 use Telnyx\MessagingTollfree\Verification\Requests\VerificationRequestStatus;
@@ -313,51 +312,5 @@ final class RequestsTest extends TestCase
 
         // @phpstan-ignore-next-line method.alreadyNarrowedType
         $this->assertNull($result);
-    }
-
-    #[Test]
-    public function testRetrieveStatusHistory(): void
-    {
-        if (UnsupportedMockTests::$skip) {
-            $this->markTestSkipped('Mock server tests are disabled');
-        }
-
-        $result = $this
-            ->client
-            ->messagingTollfree
-            ->verification
-            ->requests
-            ->retrieveStatusHistory(
-                '182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e',
-                pageNumber: 1,
-                pageSize: 1
-            )
-        ;
-
-        // @phpstan-ignore-next-line method.alreadyNarrowedType
-        $this->assertInstanceOf(RequestGetStatusHistoryResponse::class, $result);
-    }
-
-    #[Test]
-    public function testRetrieveStatusHistoryWithOptionalParams(): void
-    {
-        if (UnsupportedMockTests::$skip) {
-            $this->markTestSkipped('Mock server tests are disabled');
-        }
-
-        $result = $this
-            ->client
-            ->messagingTollfree
-            ->verification
-            ->requests
-            ->retrieveStatusHistory(
-                '182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e',
-                pageNumber: 1,
-                pageSize: 1
-            )
-        ;
-
-        // @phpstan-ignore-next-line method.alreadyNarrowedType
-        $this->assertInstanceOf(RequestGetStatusHistoryResponse::class, $result);
     }
 }

@@ -11,9 +11,6 @@ use Telnyx\Core\Util;
 use Telnyx\Messages\MessageCancelScheduledResponse;
 use Telnyx\Messages\MessageGetGroupMessagesResponse;
 use Telnyx\Messages\MessageGetResponse;
-use Telnyx\Messages\MessageScheduleParams;
-use Telnyx\Messages\MessageScheduleParams\Type;
-use Telnyx\Messages\MessageScheduleResponse;
 use Telnyx\Messages\MessageSendGroupMmsParams;
 use Telnyx\Messages\MessageSendGroupMmsResponse;
 use Telnyx\Messages\MessageSendLongCodeParams;
@@ -22,6 +19,7 @@ use Telnyx\Messages\MessageSendNumberPoolParams;
 use Telnyx\Messages\MessageSendNumberPoolResponse;
 use Telnyx\Messages\MessageSendParams;
 use Telnyx\Messages\MessageSendParams\Encoding;
+use Telnyx\Messages\MessageSendParams\Type;
 use Telnyx\Messages\MessageSendResponse;
 use Telnyx\Messages\MessageSendShortCodeParams;
 use Telnyx\Messages\MessageSendShortCodeResponse;
@@ -123,54 +121,6 @@ final class MessagesRawService implements MessagesRawContract
     /**
      * @api
      *
-     * Schedule a message with a Phone Number, Alphanumeric Sender ID, Short Code or Number Pool.
-     *
-     * This endpoint allows you to schedule a message with any messaging resource.
-     * Current messaging resources include: long-code, short-code, number-pool, and
-     * alphanumeric-sender-id.
-     *
-     * @param array{
-     *   to: string,
-     *   autoDetect?: bool,
-     *   from?: string,
-     *   mediaURLs?: list<string>,
-     *   messagingProfileID?: string,
-     *   sendAt?: \DateTimeInterface,
-     *   subject?: string,
-     *   text?: string,
-     *   type?: Type|value-of<Type>,
-     *   useProfileWebhooks?: bool,
-     *   webhookFailoverURL?: string,
-     *   webhookURL?: string,
-     * }|MessageScheduleParams $params
-     * @param RequestOpts|null $requestOptions
-     *
-     * @return BaseResponse<MessageScheduleResponse>
-     *
-     * @throws APIException
-     */
-    public function schedule(
-        array|MessageScheduleParams $params,
-        RequestOptions|array|null $requestOptions = null,
-    ): BaseResponse {
-        [$parsed, $options] = MessageScheduleParams::parseRequest(
-            $params,
-            $requestOptions,
-        );
-
-        // @phpstan-ignore-next-line return.type
-        return $this->client->request(
-            method: 'post',
-            path: 'messages/schedule',
-            body: (object) $parsed,
-            options: $options,
-            convert: MessageScheduleResponse::class,
-        );
-    }
-
-    /**
-     * @api
-     *
      * Send a message with a Phone Number, Alphanumeric Sender ID, Short Code or Number Pool.
      *
      * This endpoint allows you to send a message with any messaging resource.
@@ -187,7 +137,7 @@ final class MessagesRawService implements MessagesRawContract
      *   sendAt?: \DateTimeInterface|null,
      *   subject?: string,
      *   text?: string,
-     *   type?: MessageSendParams\Type|value-of<MessageSendParams\Type>,
+     *   type?: Type|value-of<Type>,
      *   useProfileWebhooks?: bool,
      *   webhookFailoverURL?: string,
      *   webhookURL?: string,

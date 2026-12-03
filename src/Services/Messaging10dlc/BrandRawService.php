@@ -333,31 +333,6 @@ final class BrandRawService implements BrandRawContract
     /**
      * @api
      *
-     * Requests a new two-factor authentication email for the specified 10DLC brand. Complete verification through the link delivered to the brand contact before continuing registration.
-     *
-     * @param string $brandID unique identifier of the brand
-     * @param RequestOpts|null $requestOptions
-     *
-     * @return BaseResponse<mixed>
-     *
-     * @throws APIException
-     */
-    public function resend2faEmail(
-        string $brandID,
-        RequestOptions|array|null $requestOptions = null
-    ): BaseResponse {
-        // @phpstan-ignore-next-line return.type
-        return $this->client->request(
-            method: 'post',
-            path: ['10dlc/brand/%1$s/2faEmail', $brandID],
-            options: $requestOptions,
-            convert: null,
-        );
-    }
-
-    /**
-     * @api
-     *
      * Query the status of an SMS OTP (One-Time Password) for Sole Proprietor brand verification using the Brand ID.
      *
      * This endpoint allows you to check the delivery and verification status of an OTP sent during the Sole Proprietor brand verification process by looking it up with the brand ID.

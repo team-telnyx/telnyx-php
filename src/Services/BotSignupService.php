@@ -78,26 +78,4 @@ final class BotSignupService implements BotSignupContract
 
         return $response->parse();
     }
-
-    /**
-     * @api
-     *
-     * Resends the one-time sign-in (magic) link for an eligible bot signup account. Eligibility (account exists, was registered through bot signup, is active, and has not exceeded the resend limit or rate window) is evaluated server-side; the response is intentionally uniform and does not reveal whether the account exists or whether a link was actually sent. This endpoint is public and unauthenticated, gated by the freemium feature flags and per-country availability.
-     *
-     * @param string $email email address of the bot signup account to resend the magic link to
-     * @param RequestOpts|null $requestOptions
-     *
-     * @throws APIException
-     */
-    public function resendMagicLink(
-        string $email,
-        RequestOptions|array|null $requestOptions = null
-    ): SuccessResponse {
-        $params = ['email' => $email];
-
-        // @phpstan-ignore-next-line argument.type
-        $response = $this->raw->resendMagicLink(params: $params, requestOptions: $requestOptions);
-
-        return $response->parse();
-    }
 }

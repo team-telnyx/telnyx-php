@@ -13,8 +13,6 @@ use Telnyx\NotificationChannels\NotificationChannelDeleteResponse;
 use Telnyx\NotificationChannels\NotificationChannelGetResponse;
 use Telnyx\NotificationChannels\NotificationChannelListParams;
 use Telnyx\NotificationChannels\NotificationChannelNewResponse;
-use Telnyx\NotificationChannels\NotificationChannelUpdateParams;
-use Telnyx\NotificationChannels\NotificationChannelUpdateResponse;
 use Telnyx\RequestOptions;
 
 /**
@@ -50,23 +48,6 @@ interface NotificationChannelsRawContract
     public function retrieve(
         string $id,
         RequestOptions|array|null $requestOptions = null
-    ): BaseResponse;
-
-    /**
-     * @api
-     *
-     * @param string $notificationChannelID the id of the resource
-     * @param array<string,mixed>|NotificationChannelUpdateParams $params
-     * @param RequestOpts|null $requestOptions
-     *
-     * @return BaseResponse<NotificationChannelUpdateResponse>
-     *
-     * @throws APIException
-     */
-    public function update(
-        string $notificationChannelID,
-        array|NotificationChannelUpdateParams $params,
-        RequestOptions|array|null $requestOptions = null,
     ): BaseResponse;
 
     /**

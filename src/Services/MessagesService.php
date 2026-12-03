@@ -10,12 +10,11 @@ use Telnyx\Core\Omitted;
 use Telnyx\Messages\MessageCancelScheduledResponse;
 use Telnyx\Messages\MessageGetGroupMessagesResponse;
 use Telnyx\Messages\MessageGetResponse;
-use Telnyx\Messages\MessageScheduleParams\Type;
-use Telnyx\Messages\MessageScheduleResponse;
 use Telnyx\Messages\MessageSendGroupMmsResponse;
 use Telnyx\Messages\MessageSendLongCodeResponse;
 use Telnyx\Messages\MessageSendNumberPoolResponse;
 use Telnyx\Messages\MessageSendParams\Encoding;
+use Telnyx\Messages\MessageSendParams\Type;
 use Telnyx\Messages\MessageSendResponse;
 use Telnyx\Messages\MessageSendShortCodeResponse;
 use Telnyx\Messages\MessageSendWithAlphanumericSenderResponse;
@@ -113,78 +112,6 @@ final class MessagesService implements MessagesContract
     /**
      * @api
      *
-     * Schedule a message with a Phone Number, Alphanumeric Sender ID, Short Code or Number Pool.
-     *
-     * This endpoint allows you to schedule a message with any messaging resource.
-     * Current messaging resources include: long-code, short-code, number-pool, and
-     * alphanumeric-sender-id.
-     *
-     * @param string $to Receiving address (+E.164 formatted phone number or short code).
-     * @param bool $autoDetect When `true`, rejects the request with error `40328` if `text` is longer than 765 characters and can be encoded as GSM-7, or longer than 670 characters otherwise. This is a character limit on `text` as submitted, before smart encoding is applied, not a count of the parts the message is sent in. Not applied to MMS or to messages sent from an alphanumeric sender ID.
-     * @param string $from Sending address (+E.164 formatted phone number, alphanumeric sender ID, or short code).
-     *
-     * **Required if sending with a phone number, short code, or alphanumeric sender ID.**
-     * @param list<string> $mediaURLs A list of media URLs. The total media size must be less than 1 MB.
-     *
-     * **Required for MMS**
-     * @param string $messagingProfileID Unique identifier for a messaging profile.
-     *
-     * **Required if sending via number pool or with an alphanumeric sender ID.**
-     * @param \DateTimeInterface $sendAt ISO 8601 formatted date indicating when to send the message - accurate up till a minute
-     * @param string $subject Subject of multimedia message
-     * @param string $text Message body (i.e., content) as a non-empty string.
-     *
-     * **Required for SMS**
-     * @param Type|value-of<Type> $type the protocol for sending the message, either SMS or MMS
-     * @param bool $useProfileWebhooks If the profile this number is associated with has webhooks, use them for delivery notifications. If webhooks are also specified on the message itself, they will be attempted first, then those on the profile.
-     * @param string $webhookFailoverURL the failover URL where webhooks related to this message will be sent if sending to the primary URL fails
-     * @param string $webhookURL the URL where webhooks related to this message will be sent
-     * @param RequestOpts|null $requestOptions
-     *
-     * @throws APIException
-     */
-    public function schedule(
-        string $to,
-        bool $autoDetect = false,
-        ?string $from = null,
-        ?array $mediaURLs = null,
-        ?string $messagingProfileID = null,
-        ?\DateTimeInterface $sendAt = null,
-        ?string $subject = null,
-        ?string $text = null,
-        Type|string|null $type = null,
-        bool $useProfileWebhooks = true,
-        ?string $webhookFailoverURL = null,
-        ?string $webhookURL = null,
-        RequestOptions|array|null $requestOptions = null,
-    ): MessageScheduleResponse {
-        $params = array_filter(
-            [
-                'to' => $to,
-                'autoDetect' => $autoDetect,
-                'from' => $from ?? Omitted::VALUE,
-                'mediaURLs' => $mediaURLs ?? Omitted::VALUE,
-                'messagingProfileID' => $messagingProfileID ?? Omitted::VALUE,
-                'sendAt' => $sendAt ?? Omitted::VALUE,
-                'subject' => $subject ?? Omitted::VALUE,
-                'text' => $text ?? Omitted::VALUE,
-                'type' => $type ?? Omitted::VALUE,
-                'useProfileWebhooks' => $useProfileWebhooks,
-                'webhookFailoverURL' => $webhookFailoverURL ?? Omitted::VALUE,
-                'webhookURL' => $webhookURL ?? Omitted::VALUE,
-            ],
-            static fn ($value) => Omitted::VALUE !== $value,
-        );
-
-        // @phpstan-ignore-next-line argument.type
-        $response = $this->raw->schedule(params: $params, requestOptions: $requestOptions);
-
-        return $response->parse();
-    }
-
-    /**
-     * @api
-     *
      * Send a message with a Phone Number, Alphanumeric Sender ID, Short Code or Number Pool.
      *
      * This endpoint allows you to send a message with any messaging resource.
@@ -208,7 +135,7 @@ final class MessagesService implements MessagesContract
      * @param string $text Body param: Message body (i.e., content) as a non-empty string.
      *
      * **Required for SMS**
-     * @param \Telnyx\Messages\MessageSendParams\Type|value-of<\Telnyx\Messages\MessageSendParams\Type> $type body param: The protocol for sending the message, either SMS or MMS
+     * @param Type|value-of<Type> $type body param: The protocol for sending the message, either SMS or MMS
      * @param bool $useProfileWebhooks Body param: If the profile this number is associated with has webhooks, use them for delivery notifications. If webhooks are also specified on the message itself, they will be attempted first, then those on the profile.
      * @param string $webhookFailoverURL body param: The failover URL where webhooks related to this message will be sent if sending to the primary URL fails
      * @param string $webhookURL body param: The URL where webhooks related to this message will be sent
@@ -227,7 +154,7 @@ final class MessagesService implements MessagesContract
         \DateTimeInterface|Omitted|null $sendAt = Omitted::VALUE,
         ?string $subject = null,
         ?string $text = null,
-        \Telnyx\Messages\MessageSendParams\Type|string|null $type = null,
+        Type|string|null $type = null,
         bool $useProfileWebhooks = true,
         ?string $webhookFailoverURL = null,
         ?string $webhookURL = null,

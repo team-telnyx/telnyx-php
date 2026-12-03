@@ -229,19 +229,6 @@ final class BrandTest extends TestCase
     }
 
     #[Test]
-    public function testResend2faEmail(): void
-    {
-        if (UnsupportedMockTests::$skip) {
-            $this->markTestSkipped('Mock server tests are disabled');
-        }
-
-        $result = $this->client->messaging10dlc->brand->resend2faEmail('brandId');
-
-        // @phpstan-ignore-next-line method.alreadyNarrowedType
-        $this->assertNull($result);
-    }
-
-    #[Test]
     public function testRetrieveSMSOtpStatus(): void
     {
         if (UnsupportedMockTests::$skip) {

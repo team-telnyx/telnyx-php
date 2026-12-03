@@ -411,26 +411,6 @@ final class BrandService implements BrandContract
     /**
      * @api
      *
-     * Requests a new two-factor authentication email for the specified 10DLC brand. Complete verification through the link delivered to the brand contact before continuing registration.
-     *
-     * @param string $brandID unique identifier of the brand
-     * @param RequestOpts|null $requestOptions
-     *
-     * @throws APIException
-     */
-    public function resend2faEmail(
-        string $brandID,
-        RequestOptions|array|null $requestOptions = null
-    ): mixed {
-        // @phpstan-ignore-next-line argument.type
-        $response = $this->raw->resend2faEmail($brandID, requestOptions: $requestOptions);
-
-        return $response->parse();
-    }
-
-    /**
-     * @api
-     *
      * Query the status of an SMS OTP (One-Time Password) for Sole Proprietor brand verification using the Brand ID.
      *
      * This endpoint allows you to check the delivery and verification status of an OTP sent during the Sole Proprietor brand verification process by looking it up with the brand ID.

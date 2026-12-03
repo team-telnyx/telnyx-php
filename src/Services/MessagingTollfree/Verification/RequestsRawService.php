@@ -13,9 +13,7 @@ use Telnyx\MessagingTollfree\Verification\Requests\MessagingTollFreeVerification
 use Telnyx\MessagingTollfree\Verification\Requests\MessagingTollFreeVerificationVerificationRequestEgress;
 use Telnyx\MessagingTollfree\Verification\Requests\RequestCreateParams;
 use Telnyx\MessagingTollfree\Verification\Requests\RequestGetResponse;
-use Telnyx\MessagingTollfree\Verification\Requests\RequestGetStatusHistoryResponse;
 use Telnyx\MessagingTollfree\Verification\Requests\RequestListParams;
-use Telnyx\MessagingTollfree\Verification\Requests\RequestRetrieveStatusHistoryParams;
 use Telnyx\MessagingTollfree\Verification\Requests\RequestUpdateParams;
 use Telnyx\MessagingTollfree\Verification\Requests\TfPhoneNumber;
 use Telnyx\MessagingTollfree\Verification\Requests\TfVerificationStatus;
@@ -275,48 +273,6 @@ final class RequestsRawService implements RequestsRawContract
             path: ['messaging_tollfree/verification/requests/%1$s', $id],
             options: $requestOptions,
             convert: null,
-        );
-    }
-
-    /**
-     * @api
-     *
-     * Get the history of status changes for a verification request.
-     *
-     * Returns a paginated list of historical status changes including the reason for each change and when it occurred.
-     *
-     * @param string $id unique identifier of the resource
-     * @param array{
-     *   pageNumber: int, pageSize: int
-     * }|RequestRetrieveStatusHistoryParams $params
-     * @param RequestOpts|null $requestOptions
-     *
-     * @return BaseResponse<RequestGetStatusHistoryResponse>
-     *
-     * @throws APIException
-     */
-    public function retrieveStatusHistory(
-        string $id,
-        array|RequestRetrieveStatusHistoryParams $params,
-        RequestOptions|array|null $requestOptions = null,
-    ): BaseResponse {
-        [$parsed, $options] = RequestRetrieveStatusHistoryParams::parseRequest(
-            $params,
-            $requestOptions,
-        );
-
-        // @phpstan-ignore-next-line return.type
-        return $this->client->request(
-            method: 'get',
-            path: [
-                'messaging_tollfree/verification/requests/%1$s/status_history', $id,
-            ],
-            query: Util::array_transform_keys(
-                $parsed,
-                ['pageNumber' => 'page[number]', 'pageSize' => 'page[size]']
-            ),
-            options: $options,
-            convert: RequestGetStatusHistoryResponse::class,
         );
     }
 }

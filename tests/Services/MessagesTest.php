@@ -10,7 +10,6 @@ use Telnyx\Core\Util;
 use Telnyx\Messages\MessageCancelScheduledResponse;
 use Telnyx\Messages\MessageGetGroupMessagesResponse;
 use Telnyx\Messages\MessageGetResponse;
-use Telnyx\Messages\MessageScheduleResponse;
 use Telnyx\Messages\MessageSendGroupMmsResponse;
 use Telnyx\Messages\MessageSendLongCodeResponse;
 use Telnyx\Messages\MessageSendNumberPoolResponse;
@@ -81,45 +80,6 @@ final class MessagesTest extends TestCase
 
         // @phpstan-ignore-next-line method.alreadyNarrowedType
         $this->assertInstanceOf(MessageGetGroupMessagesResponse::class, $result);
-    }
-
-    #[Test]
-    public function testSchedule(): void
-    {
-        if (UnsupportedMockTests::$skip) {
-            $this->markTestSkipped('Mock server tests are disabled');
-        }
-
-        $result = $this->client->messages->schedule(to: '+18445550001');
-
-        // @phpstan-ignore-next-line method.alreadyNarrowedType
-        $this->assertInstanceOf(MessageScheduleResponse::class, $result);
-    }
-
-    #[Test]
-    public function testScheduleWithOptionalParams(): void
-    {
-        if (UnsupportedMockTests::$skip) {
-            $this->markTestSkipped('Mock server tests are disabled');
-        }
-
-        $result = $this->client->messages->schedule(
-            to: '+18445550001',
-            autoDetect: true,
-            from: '+18445550001',
-            mediaURLs: ['string'],
-            messagingProfileID: 'abc85f64-5717-4562-b3fc-2c9600000000',
-            sendAt: new \DateTimeImmutable('2019-01-23T18:30:00Z'),
-            subject: 'From Telnyx!',
-            text: 'Hello, World!',
-            type: 'SMS',
-            useProfileWebhooks: true,
-            webhookFailoverURL: 'https://backup.example.com/hooks',
-            webhookURL: 'http://example.com/webhooks',
-        );
-
-        // @phpstan-ignore-next-line method.alreadyNarrowedType
-        $this->assertInstanceOf(MessageScheduleResponse::class, $result);
     }
 
     #[Test]

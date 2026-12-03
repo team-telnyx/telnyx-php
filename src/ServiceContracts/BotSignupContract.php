@@ -39,17 +39,4 @@ interface BotSignupContract
         ?bool $termsOfServiceEu = null,
         RequestOptions|array|null $requestOptions = null,
     ): SuccessResponse;
-
-    /**
-     * @api
-     *
-     * @param string $email email address of the bot signup account to resend the magic link to
-     * @param RequestOpts|null $requestOptions
-     *
-     * @throws APIException
-     */
-    public function resendMagicLink(
-        string $email,
-        RequestOptions|array|null $requestOptions = null
-    ): SuccessResponse;
 }

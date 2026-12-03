@@ -10,7 +10,6 @@ use Telnyx\DefaultPaginationForMessagingTollfree;
 use Telnyx\MessagingTollfree\Verification\Requests\MessagingTollFreeVerificationEntityType;
 use Telnyx\MessagingTollfree\Verification\Requests\MessagingTollFreeVerificationVerificationRequestEgress;
 use Telnyx\MessagingTollfree\Verification\Requests\RequestGetResponse;
-use Telnyx\MessagingTollfree\Verification\Requests\RequestGetStatusHistoryResponse;
 use Telnyx\MessagingTollfree\Verification\Requests\TfPhoneNumber;
 use Telnyx\MessagingTollfree\Verification\Requests\TfVerificationStatus;
 use Telnyx\MessagingTollfree\Verification\Requests\URL;
@@ -237,21 +236,4 @@ interface RequestsContract
         string $id,
         RequestOptions|array|null $requestOptions = null
     ): mixed;
-
-    /**
-     * @api
-     *
-     * @param string $id unique identifier of the resource
-     * @param int $pageNumber page number to retrieve (1-based)
-     * @param int $pageSize number of items to return per page
-     * @param RequestOpts|null $requestOptions
-     *
-     * @throws APIException
-     */
-    public function retrieveStatusHistory(
-        string $id,
-        int $pageNumber,
-        int $pageSize,
-        RequestOptions|array|null $requestOptions = null,
-    ): RequestGetStatusHistoryResponse;
 }
