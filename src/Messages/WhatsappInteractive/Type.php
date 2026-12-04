@@ -15,4 +15,6 @@ enum Type: string
     case BUTTON = 'button';
 
     case LOCATION_REQUEST_MESSAGE = 'location_request_message';
+
+    case FLOW = 'flow';
 }

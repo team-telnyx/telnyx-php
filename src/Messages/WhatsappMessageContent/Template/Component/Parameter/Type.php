@@ -17,4 +17,6 @@ enum Type: string
     case CURRENCY = 'currency';
 
     case DATE_TIME = 'date_time';
+
+    case ACTION = 'action';
 }

@@ -138,21 +138,6 @@ interface BrandRawContract
     /**
      * @api
      *
-     * @param string $brandID unique identifier of the brand
-     * @param RequestOpts|null $requestOptions
-     *
-     * @return BaseResponse<mixed>
-     *
-     * @throws APIException
-     */
-    public function resend2faEmail(
-        string $brandID,
-        RequestOptions|array|null $requestOptions = null
-    ): BaseResponse;
-
-    /**
-     * @api
-     *
      * @param string $brandID The Brand ID for which to query OTP status
      * @param RequestOpts|null $requestOptions
      *

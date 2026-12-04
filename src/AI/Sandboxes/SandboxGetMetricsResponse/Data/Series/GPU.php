@@ -12,7 +12,11 @@ use Telnyx\Core\Contracts\BaseModel;
  * One GPU in a per-minute sample.
  *
  * @phpstan-type GPUShape = array{
- *   index: int, memBytes: int|null, utilAvg: float|null, utilMax: float|null
+ *   index: int,
+ *   memBytes: int|null,
+ *   memBytesMax: int|null,
+ *   utilAvg: float|null,
+ *   utilMax: float|null,
  * }
  */
 final class GPU implements BaseModel
@@ -21,25 +25,31 @@ final class GPU implements BaseModel
     use SdkModel;
 
     /**
-     * GPU index inside the sandbox.
+     * The GPU's number as `nvidia-smi` shows it inside the sandbox.
      */
     #[Required]
     public int $index;
 
     /**
-     * Guest-reported, display only. GPU memory used, bytes. `null` when not reported for this period.
+     * Guest-reported, display only. GPU memory in use, as `nvidia-smi` reports it (the driver's own allocations included), measured in MiB. Average of the minute's readings, bytes. `null` when not reported for this period.
      */
     #[Required('mem_bytes')]
     public ?int $memBytes;
 
     /**
-     * Guest-reported, display only. Average utilization, percent. `null` when not reported for this period.
+     * Guest-reported, display only. GPU memory in use, as `nvidia-smi` reports it (the driver's own allocations included), measured in MiB. Highest of the minute's readings, bytes. `null` when not reported for this period.
+     */
+    #[Required('mem_bytes_max')]
+    public ?int $memBytesMax;
+
+    /**
+     * Guest-reported, display only. Share of time a kernel was running on the GPU, percent, averaged over the GPU driver's recent samples before each reading; not how many of the GPU's cores were busy. Average of the minute's readings (about every 15 s), percent. `null` when not reported for this period.
      */
     #[Required('util_avg')]
     public ?float $utilAvg;
 
     /**
-     * Guest-reported, display only. Peak utilization, percent. `null` when not reported for this period.
+     * Guest-reported, display only. Share of time a kernel was running on the GPU, percent, averaged over the GPU driver's recent samples before each reading; not how many of the GPU's cores were busy. The minute's busiest reading, percent. `null` when not reported for this period.
      */
     #[Required('util_max')]
     public ?float $utilMax;
@@ -49,13 +59,20 @@ final class GPU implements BaseModel
      *
      * To enforce required parameters use
      * ```
-     * GPU::with(index: ..., memBytes: ..., utilAvg: ..., utilMax: ...)
+     * GPU::with(
+     *   index: ..., memBytes: ..., memBytesMax: ..., utilAvg: ..., utilMax: ...
+     * )
      * ```
      *
      * Otherwise ensure the following setters are called
      *
      * ```
-     * (new GPU)->withIndex(...)->withMemBytes(...)->withUtilAvg(...)->withUtilMax(...)
+     * (new GPU)
+     *   ->withIndex(...)
+     *   ->withMemBytes(...)
+     *   ->withMemBytesMax(...)
+     *   ->withUtilAvg(...)
+     *   ->withUtilMax(...)
      * ```
      */
     public function __construct()
@@ -71,13 +88,15 @@ final class GPU implements BaseModel
     public static function with(
         int $index,
         ?int $memBytes,
+        ?int $memBytesMax,
         ?float $utilAvg,
-        ?float $utilMax
+        ?float $utilMax,
     ): self {
         $self = new self;
 
         $self['index'] = $index;
         $self['memBytes'] = $memBytes;
+        $self['memBytesMax'] = $memBytesMax;
         $self['utilAvg'] = $utilAvg;
         $self['utilMax'] = $utilMax;
 
@@ -85,7 +104,7 @@ final class GPU implements BaseModel
     }
 
     /**
-     * GPU index inside the sandbox.
+     * The GPU's number as `nvidia-smi` shows it inside the sandbox.
      */
     public function withIndex(int $index): self
     {
@@ -96,7 +115,7 @@ final class GPU implements BaseModel
     }
 
     /**
-     * Guest-reported, display only. GPU memory used, bytes. `null` when not reported for this period.
+     * Guest-reported, display only. GPU memory in use, as `nvidia-smi` reports it (the driver's own allocations included), measured in MiB. Average of the minute's readings, bytes. `null` when not reported for this period.
      */
     public function withMemBytes(?int $memBytes): self
     {
@@ -107,7 +126,18 @@ final class GPU implements BaseModel
     }
 
     /**
-     * Guest-reported, display only. Average utilization, percent. `null` when not reported for this period.
+     * Guest-reported, display only. GPU memory in use, as `nvidia-smi` reports it (the driver's own allocations included), measured in MiB. Highest of the minute's readings, bytes. `null` when not reported for this period.
+     */
+    public function withMemBytesMax(?int $memBytesMax): self
+    {
+        $self = clone $this;
+        $self['memBytesMax'] = $memBytesMax;
+
+        return $self;
+    }
+
+    /**
+     * Guest-reported, display only. Share of time a kernel was running on the GPU, percent, averaged over the GPU driver's recent samples before each reading; not how many of the GPU's cores were busy. Average of the minute's readings (about every 15 s), percent. `null` when not reported for this period.
      */
     public function withUtilAvg(?float $utilAvg): self
     {
@@ -118,7 +148,7 @@ final class GPU implements BaseModel
     }
 
     /**
-     * Guest-reported, display only. Peak utilization, percent. `null` when not reported for this period.
+     * Guest-reported, display only. Share of time a kernel was running on the GPU, percent, averaged over the GPU driver's recent samples before each reading; not how many of the GPU's cores were busy. The minute's busiest reading, percent. `null` when not reported for this period.
      */
     public function withUtilMax(?float $utilMax): self
     {

@@ -27,7 +27,7 @@ use Telnyx\SimCards\Actions\ActionSetPublicIPResponse;
 use Telnyx\SimCards\Actions\ActionSetStandbyResponse;
 use Telnyx\SimCards\Actions\ActionValidateRegistrationCodesParams;
 use Telnyx\SimCards\Actions\ActionValidateRegistrationCodesResponse;
-use Telnyx\SimCards\Actions\WirelessSimCardAction;
+use Telnyx\SimCards\Actions\SimCardAction;
 
 /**
  * @phpstan-import-type RequestOpts from \Telnyx\RequestOptions
@@ -55,7 +55,7 @@ interface ActionsRawContract
      * @param array<string,mixed>|ActionListParams $params
      * @param RequestOpts|null $requestOptions
      *
-     * @return BaseResponse<DefaultFlatPagination<WirelessSimCardAction>>
+     * @return BaseResponse<DefaultFlatPagination<SimCardAction>>
      *
      * @throws APIException
      */

@@ -19,7 +19,7 @@ interface PronunciationDictsContract
     /**
      * @api
      *
-     * @param list<PronunciationDictItemShape> $items List of pronunciation items (alias or phoneme type). At least one item is required.
+     * @param list<PronunciationDictItemShape> $items List of pronunciation items (alias or phoneme type). 1-2,000 items. Each `text` must be unique, ignoring case.
      * @param string $name Human-readable name. Must be unique within the organization.
      * @param RequestOpts|null $requestOptions
      *
@@ -48,7 +48,7 @@ interface PronunciationDictsContract
      * @api
      *
      * @param string $id the UUID of the pronunciation dictionary
-     * @param list<PronunciationDictItemShape> $items updated list of pronunciation items (alias or phoneme type)
+     * @param list<PronunciationDictItemShape> $items Updated list of pronunciation items (alias or phoneme type). 1-2,000 items. Each `text` must be unique, ignoring case.
      * @param string $name updated dictionary name
      * @param RequestOpts|null $requestOptions
      *

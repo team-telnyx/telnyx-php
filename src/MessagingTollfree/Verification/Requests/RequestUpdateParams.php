@@ -45,7 +45,7 @@ use Telnyx\Core\Omitted;
  *   businessRegistrationType?: string|null,
  *   campaignVerifyAuthorizationToken?: string|null,
  *   doingBusinessAs?: string|null,
- *   entityType?: null|MessagingTollFreeVerificationEntityType|value-of<MessagingTollFreeVerificationEntityType>,
+ *   entityType?: null|TollFreeVerificationEntityType|value-of<TollFreeVerificationEntityType>,
  *   helpMessageResponse?: string|null,
  *   isvReseller?: string|null,
  *   optInConfirmationResponse?: string|null,
@@ -222,12 +222,9 @@ final class RequestUpdateParams implements BaseModel
     /**
      * Business entity classification.
      *
-     * @var value-of<MessagingTollFreeVerificationEntityType>|null $entityType
+     * @var value-of<TollFreeVerificationEntityType>|null $entityType
      */
-    #[Optional(
-        enum: MessagingTollFreeVerificationEntityType::class,
-        nullable: true
-    )]
+    #[Optional(enum: TollFreeVerificationEntityType::class, nullable: true)]
     public ?string $entityType;
 
     /**
@@ -337,7 +334,7 @@ final class RequestUpdateParams implements BaseModel
      * @param list<URL|URLShape> $optInWorkflowImageURLs
      * @param list<TfPhoneNumber|TfPhoneNumberShape> $phoneNumbers
      * @param UseCaseCategories|value-of<UseCaseCategories> $useCase
-     * @param Omitted|MessagingTollFreeVerificationEntityType|value-of<MessagingTollFreeVerificationEntityType>|null $entityType
+     * @param Omitted|TollFreeVerificationEntityType|value-of<TollFreeVerificationEntityType>|null $entityType
      */
     public static function with(
         string $additionalInformation,
@@ -363,7 +360,7 @@ final class RequestUpdateParams implements BaseModel
         string|Omitted|null $businessRegistrationType = Omitted::VALUE,
         string|Omitted|null $campaignVerifyAuthorizationToken = Omitted::VALUE,
         string|Omitted|null $doingBusinessAs = Omitted::VALUE,
-        Omitted|MessagingTollFreeVerificationEntityType|string|null $entityType = Omitted::VALUE,
+        Omitted|TollFreeVerificationEntityType|string|null $entityType = Omitted::VALUE,
         string|Omitted|null $helpMessageResponse = Omitted::VALUE,
         string|Omitted|null $isvReseller = Omitted::VALUE,
         string|Omitted|null $optInConfirmationResponse = Omitted::VALUE,
@@ -709,10 +706,10 @@ final class RequestUpdateParams implements BaseModel
     /**
      * Business entity classification.
      *
-     * @param MessagingTollFreeVerificationEntityType|value-of<MessagingTollFreeVerificationEntityType>|null $entityType
+     * @param TollFreeVerificationEntityType|value-of<TollFreeVerificationEntityType>|null $entityType
      */
     public function withEntityType(
-        MessagingTollFreeVerificationEntityType|string|null $entityType
+        TollFreeVerificationEntityType|string|null $entityType
     ): self {
         $self = clone $this;
         $self['entityType'] = $entityType;

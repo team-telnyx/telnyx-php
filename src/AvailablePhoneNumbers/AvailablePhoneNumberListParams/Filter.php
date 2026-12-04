@@ -18,18 +18,24 @@ use Telnyx\Core\Contracts\BaseModel;
  *
  * @phpstan-type FilterShape = array{
  *   administrativeArea?: string|null,
+ *   agedNumbers?: bool|null,
  *   bestEffort?: bool|null,
+ *   consecutive?: int|null,
  *   countryCode?: string|null,
  *   excludeHeldNumbers?: bool|null,
+ *   excludePrevOwnedNumbers?: bool|null,
  *   features?: list<Feature|value-of<Feature>>|null,
+ *   internationalSMSCapable?: bool|null,
  *   limit?: int|null,
  *   locality?: string|null,
- *   nationalDestinationCode?: string|null,
+ *   nationalDestinationCode?: list<string>|null,
+ *   onlyReservedNumbers?: bool|null,
  *   phoneNumber?: null|PhoneNumber|PhoneNumberShape,
  *   phoneNumberType?: null|PhoneNumberType|value-of<PhoneNumberType>,
  *   quickship?: bool|null,
  *   rateCenter?: string|null,
  *   reservable?: bool|null,
+ *   telnyxBundle?: bool|null,
  * }
  */
 final class Filter implements BaseModel
@@ -44,10 +50,22 @@ final class Filter implements BaseModel
     public ?string $administrativeArea;
 
     /**
+     * When true, filters available warehouse inventory to numbers whose modified_on timestamp is at least 120 days old. Reserved or held numbers are not subject to this age condition; behavior for other inventory providers may differ.
+     */
+    #[Optional('aged_numbers')]
+    public ?bool $agedNumbers;
+
+    /**
      * Filter to determine if best effort results should be included. Only available in USA/CANADA.
      */
     #[Optional('best_effort')]
     public ?bool $bestEffort;
+
+    /**
+     * Return consecutive blocks of available numbers. Determines the block size for consecutive number search.
+     */
+    #[Optional]
+    public ?int $consecutive;
 
     /**
      * Filter phone numbers by country.
@@ -62,6 +80,12 @@ final class Filter implements BaseModel
     public ?bool $excludeHeldNumbers;
 
     /**
+     * When true, excludes numbers previously owned by the account.
+     */
+    #[Optional('exclude_prev_owned_numbers')]
+    public ?bool $excludePrevOwnedNumbers;
+
+    /**
      * Filter phone numbers with specific features.
      *
      * @var list<value-of<Feature>>|null $features
@@ -70,7 +94,13 @@ final class Filter implements BaseModel
     public ?array $features;
 
     /**
-     * Limits the number of results.
+     * Filter to numbers that support international SMS.
+     */
+    #[Optional('international_sms_capable')]
+    public ?bool $internationalSMSCapable;
+
+    /**
+     * Limits the number of results. Defaults to 50. Values above the normal limit of 500 are clamped; account-specific limits may differ.
      */
     #[Optional]
     public ?int $limit;
@@ -82,10 +112,18 @@ final class Filter implements BaseModel
     public ?string $locality;
 
     /**
-     * Filter by the national destination code of the number.
+     * Filter by the national destination code (area code) of the number. Accepts a single value, a comma-separated list, or repeated parameters.
+     *
+     * @var list<string>|null $nationalDestinationCode
      */
-    #[Optional('national_destination_code')]
-    public ?string $nationalDestinationCode;
+    #[Optional('national_destination_code', list: 'string')]
+    public ?array $nationalDestinationCode;
+
+    /**
+     * When true, returns only numbers currently reserved for the account.
+     */
+    #[Optional('only_reserved_numbers')]
+    public ?bool $onlyReservedNumbers;
 
     /**
      * Filter phone numbers by pattern matching.
@@ -119,6 +157,12 @@ final class Filter implements BaseModel
     #[Optional]
     public ?bool $reservable;
 
+    /**
+     * When true, filters for numbers eligible for a Telnyx bundle, not numbers already assigned to a bundle.
+     */
+    #[Optional('telnyx_bundle')]
+    public ?bool $telnyxBundle;
+
     public function __construct()
     {
         $this->initialize();
@@ -130,39 +174,52 @@ final class Filter implements BaseModel
      * You must use named parameters to construct any parameters with a default value.
      *
      * @param list<Feature|value-of<Feature>>|null $features
+     * @param list<string>|null $nationalDestinationCode
      * @param PhoneNumber|PhoneNumberShape|null $phoneNumber
      * @param PhoneNumberType|value-of<PhoneNumberType>|null $phoneNumberType
      */
     public static function with(
         ?string $administrativeArea = null,
+        ?bool $agedNumbers = null,
         ?bool $bestEffort = null,
+        ?int $consecutive = null,
         ?string $countryCode = null,
         ?bool $excludeHeldNumbers = null,
+        ?bool $excludePrevOwnedNumbers = null,
         ?array $features = null,
+        ?bool $internationalSMSCapable = null,
         ?int $limit = null,
         ?string $locality = null,
-        ?string $nationalDestinationCode = null,
+        ?array $nationalDestinationCode = null,
+        ?bool $onlyReservedNumbers = null,
         PhoneNumber|array|null $phoneNumber = null,
         PhoneNumberType|string|null $phoneNumberType = null,
         ?bool $quickship = null,
         ?string $rateCenter = null,
         ?bool $reservable = null,
+        ?bool $telnyxBundle = null,
     ): self {
         $self = new self;
 
         null !== $administrativeArea && $self['administrativeArea'] = $administrativeArea;
+        null !== $agedNumbers && $self['agedNumbers'] = $agedNumbers;
         null !== $bestEffort && $self['bestEffort'] = $bestEffort;
+        null !== $consecutive && $self['consecutive'] = $consecutive;
         null !== $countryCode && $self['countryCode'] = $countryCode;
         null !== $excludeHeldNumbers && $self['excludeHeldNumbers'] = $excludeHeldNumbers;
+        null !== $excludePrevOwnedNumbers && $self['excludePrevOwnedNumbers'] = $excludePrevOwnedNumbers;
         null !== $features && $self['features'] = $features;
+        null !== $internationalSMSCapable && $self['internationalSMSCapable'] = $internationalSMSCapable;
         null !== $limit && $self['limit'] = $limit;
         null !== $locality && $self['locality'] = $locality;
         null !== $nationalDestinationCode && $self['nationalDestinationCode'] = $nationalDestinationCode;
+        null !== $onlyReservedNumbers && $self['onlyReservedNumbers'] = $onlyReservedNumbers;
         null !== $phoneNumber && $self['phoneNumber'] = $phoneNumber;
         null !== $phoneNumberType && $self['phoneNumberType'] = $phoneNumberType;
         null !== $quickship && $self['quickship'] = $quickship;
         null !== $rateCenter && $self['rateCenter'] = $rateCenter;
         null !== $reservable && $self['reservable'] = $reservable;
+        null !== $telnyxBundle && $self['telnyxBundle'] = $telnyxBundle;
 
         return $self;
     }
@@ -179,12 +236,34 @@ final class Filter implements BaseModel
     }
 
     /**
+     * When true, filters available warehouse inventory to numbers whose modified_on timestamp is at least 120 days old. Reserved or held numbers are not subject to this age condition; behavior for other inventory providers may differ.
+     */
+    public function withAgedNumbers(bool $agedNumbers): self
+    {
+        $self = clone $this;
+        $self['agedNumbers'] = $agedNumbers;
+
+        return $self;
+    }
+
+    /**
      * Filter to determine if best effort results should be included. Only available in USA/CANADA.
      */
     public function withBestEffort(bool $bestEffort): self
     {
         $self = clone $this;
         $self['bestEffort'] = $bestEffort;
+
+        return $self;
+    }
+
+    /**
+     * Return consecutive blocks of available numbers. Determines the block size for consecutive number search.
+     */
+    public function withConsecutive(int $consecutive): self
+    {
+        $self = clone $this;
+        $self['consecutive'] = $consecutive;
 
         return $self;
     }
@@ -212,6 +291,18 @@ final class Filter implements BaseModel
     }
 
     /**
+     * When true, excludes numbers previously owned by the account.
+     */
+    public function withExcludePrevOwnedNumbers(
+        bool $excludePrevOwnedNumbers
+    ): self {
+        $self = clone $this;
+        $self['excludePrevOwnedNumbers'] = $excludePrevOwnedNumbers;
+
+        return $self;
+    }
+
+    /**
      * Filter phone numbers with specific features.
      *
      * @param list<Feature|value-of<Feature>> $features
@@ -225,7 +316,19 @@ final class Filter implements BaseModel
     }
 
     /**
-     * Limits the number of results.
+     * Filter to numbers that support international SMS.
+     */
+    public function withInternationalSMSCapable(
+        bool $internationalSMSCapable
+    ): self {
+        $self = clone $this;
+        $self['internationalSMSCapable'] = $internationalSMSCapable;
+
+        return $self;
+    }
+
+    /**
+     * Limits the number of results. Defaults to 50. Values above the normal limit of 500 are clamped; account-specific limits may differ.
      */
     public function withLimit(int $limit): self
     {
@@ -247,13 +350,26 @@ final class Filter implements BaseModel
     }
 
     /**
-     * Filter by the national destination code of the number.
+     * Filter by the national destination code (area code) of the number. Accepts a single value, a comma-separated list, or repeated parameters.
+     *
+     * @param list<string> $nationalDestinationCode
      */
     public function withNationalDestinationCode(
-        string $nationalDestinationCode
+        array $nationalDestinationCode
     ): self {
         $self = clone $this;
         $self['nationalDestinationCode'] = $nationalDestinationCode;
+
+        return $self;
+    }
+
+    /**
+     * When true, returns only numbers currently reserved for the account.
+     */
+    public function withOnlyReservedNumbers(bool $onlyReservedNumbers): self
+    {
+        $self = clone $this;
+        $self['onlyReservedNumbers'] = $onlyReservedNumbers;
 
         return $self;
     }
@@ -314,6 +430,17 @@ final class Filter implements BaseModel
     {
         $self = clone $this;
         $self['reservable'] = $reservable;
+
+        return $self;
+    }
+
+    /**
+     * When true, filters for numbers eligible for a Telnyx bundle, not numbers already assigned to a bundle.
+     */
+    public function withTelnyxBundle(bool $telnyxBundle): self
+    {
+        $self = clone $this;
+        $self['telnyxBundle'] = $telnyxBundle;
 
         return $self;
     }

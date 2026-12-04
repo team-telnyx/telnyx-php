@@ -9,4 +9,6 @@ enum SubType: string
     case QUICK_REPLY = 'quick_reply';
 
     case URL = 'url';
+
+    case FLOW = 'flow';
 }

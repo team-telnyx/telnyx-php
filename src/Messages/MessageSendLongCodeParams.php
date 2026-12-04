@@ -24,9 +24,11 @@ use Telnyx\Messages\MessageSendLongCodeParams\Type;
  *   encoding?: null|Encoding|value-of<Encoding>,
  *   mediaURLs?: list<string>|null,
  *   subject?: string|null,
+ *   tags?: list<string>|null,
  *   text?: string|null,
  *   type?: null|Type|value-of<Type>,
  *   useProfileWebhooks?: bool|null,
+ *   validityPeriodSecs?: float|null,
  *   webhookFailoverURL?: string|null,
  *   webhookURL?: string|null,
  *   idempotencyKey?: string|null,
@@ -65,7 +67,7 @@ final class MessageSendLongCodeParams implements BaseModel
     public ?string $encoding;
 
     /**
-     * A list of media URLs. The total media size must be less than 1 MB.
+     * A list of media URLs. The sum of the sizes of all `media_url`s must be no more than 5 MiB.
      *
      * **Required for MMS**
      *
@@ -79,6 +81,14 @@ final class MessageSendLongCodeParams implements BaseModel
      */
     #[Optional]
     public ?string $subject;
+
+    /**
+     * A list of user-defined tags to help organize and report on messages.
+     *
+     * @var list<string>|null $tags
+     */
+    #[Optional(list: 'string')]
+    public ?array $tags;
 
     /**
      * Message body (i.e., content) as a non-empty string.
@@ -101,6 +111,12 @@ final class MessageSendLongCodeParams implements BaseModel
      */
     #[Optional('use_profile_webhooks')]
     public ?bool $useProfileWebhooks;
+
+    /**
+     * The number of milliseconds for which the message is valid for delivery. Note: despite the field name, the value is in **milliseconds**. Defaults to 3600000 (1 hour).
+     */
+    #[Optional('validity_period_secs')]
+    public ?float $validityPeriodSecs;
 
     /**
      * The failover URL where webhooks related to this message will be sent if sending to the primary URL fails.
@@ -143,6 +159,7 @@ final class MessageSendLongCodeParams implements BaseModel
      *
      * @param Encoding|value-of<Encoding>|null $encoding
      * @param list<string>|null $mediaURLs
+     * @param list<string>|null $tags
      * @param Type|value-of<Type>|null $type
      */
     public static function with(
@@ -152,9 +169,11 @@ final class MessageSendLongCodeParams implements BaseModel
         Encoding|string|null $encoding = null,
         ?array $mediaURLs = null,
         ?string $subject = null,
+        ?array $tags = null,
         ?string $text = null,
         Type|string|null $type = null,
         ?bool $useProfileWebhooks = null,
+        ?float $validityPeriodSecs = null,
         ?string $webhookFailoverURL = null,
         ?string $webhookURL = null,
         ?string $idempotencyKey = null,
@@ -168,9 +187,11 @@ final class MessageSendLongCodeParams implements BaseModel
         null !== $encoding && $self['encoding'] = $encoding;
         null !== $mediaURLs && $self['mediaURLs'] = $mediaURLs;
         null !== $subject && $self['subject'] = $subject;
+        null !== $tags && $self['tags'] = $tags;
         null !== $text && $self['text'] = $text;
         null !== $type && $self['type'] = $type;
         null !== $useProfileWebhooks && $self['useProfileWebhooks'] = $useProfileWebhooks;
+        null !== $validityPeriodSecs && $self['validityPeriodSecs'] = $validityPeriodSecs;
         null !== $webhookFailoverURL && $self['webhookFailoverURL'] = $webhookFailoverURL;
         null !== $webhookURL && $self['webhookURL'] = $webhookURL;
         null !== $idempotencyKey && $self['idempotencyKey'] = $idempotencyKey;
@@ -225,7 +246,7 @@ final class MessageSendLongCodeParams implements BaseModel
     }
 
     /**
-     * A list of media URLs. The total media size must be less than 1 MB.
+     * A list of media URLs. The sum of the sizes of all `media_url`s must be no more than 5 MiB.
      *
      * **Required for MMS**
      *
@@ -246,6 +267,19 @@ final class MessageSendLongCodeParams implements BaseModel
     {
         $self = clone $this;
         $self['subject'] = $subject;
+
+        return $self;
+    }
+
+    /**
+     * A list of user-defined tags to help organize and report on messages.
+     *
+     * @param list<string> $tags
+     */
+    public function withTags(array $tags): self
+    {
+        $self = clone $this;
+        $self['tags'] = $tags;
 
         return $self;
     }
@@ -283,6 +317,17 @@ final class MessageSendLongCodeParams implements BaseModel
     {
         $self = clone $this;
         $self['useProfileWebhooks'] = $useProfileWebhooks;
+
+        return $self;
+    }
+
+    /**
+     * The number of milliseconds for which the message is valid for delivery. Note: despite the field name, the value is in **milliseconds**. Defaults to 3600000 (1 hour).
+     */
+    public function withValidityPeriodSecs(float $validityPeriodSecs): self
+    {
+        $self = clone $this;
+        $self['validityPeriodSecs'] = $validityPeriodSecs;
 
         return $self;
     }

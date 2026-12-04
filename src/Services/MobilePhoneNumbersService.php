@@ -81,6 +81,7 @@ final class MobilePhoneNumbersService implements MobilePhoneNumbersContract
      * @param CallForwarding|CallForwardingShape $callForwarding The call forwarding settings for this mobile phone number. Call forwarding is the same feature as on SIP trunking phone numbers.
      * @param CallRecording|CallRecordingShape $callRecording
      * @param CnamListing|CnamListingShape $cnamListing
+     * @param bool $hdVoiceEnabled enable or disable HD voice for the phone number
      * @param Inbound|InboundShape $inbound
      * @param InboundCallScreening|value-of<InboundCallScreening> $inboundCallScreening
      * @param Outbound|OutboundShape $outbound
@@ -97,6 +98,7 @@ final class MobilePhoneNumbersService implements MobilePhoneNumbersContract
         CnamListing|array|null $cnamListing = null,
         string|Omitted|null $connectionID = Omitted::VALUE,
         string|Omitted|null $customerReference = Omitted::VALUE,
+        ?bool $hdVoiceEnabled = null,
         Inbound|array|null $inbound = null,
         InboundCallScreening|string|null $inboundCallScreening = null,
         ?bool $noiseSuppression = null,
@@ -112,6 +114,7 @@ final class MobilePhoneNumbersService implements MobilePhoneNumbersContract
                 'cnamListing' => $cnamListing ?? Omitted::VALUE,
                 'connectionID' => $connectionID,
                 'customerReference' => $customerReference,
+                'hdVoiceEnabled' => $hdVoiceEnabled ?? Omitted::VALUE,
                 'inbound' => $inbound ?? Omitted::VALUE,
                 'inboundCallScreening' => $inboundCallScreening ?? Omitted::VALUE,
                 'noiseSuppression' => $noiseSuppression ?? Omitted::VALUE,

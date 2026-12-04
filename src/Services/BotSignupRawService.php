@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace Telnyx\Services;
 
 use Telnyx\BotSignup\BotSignupCreateParams;
-use Telnyx\BotSignup\BotSignupResendMagicLinkParams;
 use Telnyx\BotSignup\SuccessResponse;
 use Telnyx\Client;
 use Telnyx\Core\Contracts\BaseResponse;
@@ -60,37 +59,6 @@ final class BotSignupRawService implements BotSignupRawContract
         return $this->client->request(
             method: 'post',
             path: 'bot_signup',
-            body: (object) $parsed,
-            options: $options,
-            convert: SuccessResponse::class,
-        );
-    }
-
-    /**
-     * @api
-     *
-     * Resends the one-time sign-in (magic) link for an eligible bot signup account. Eligibility (account exists, was registered through bot signup, is active, and has not exceeded the resend limit or rate window) is evaluated server-side; the response is intentionally uniform and does not reveal whether the account exists or whether a link was actually sent. This endpoint is public and unauthenticated, gated by the freemium feature flags and per-country availability.
-     *
-     * @param array{email: string}|BotSignupResendMagicLinkParams $params
-     * @param RequestOpts|null $requestOptions
-     *
-     * @return BaseResponse<SuccessResponse>
-     *
-     * @throws APIException
-     */
-    public function resendMagicLink(
-        array|BotSignupResendMagicLinkParams $params,
-        RequestOptions|array|null $requestOptions = null,
-    ): BaseResponse {
-        [$parsed, $options] = BotSignupResendMagicLinkParams::parseRequest(
-            $params,
-            $requestOptions,
-        );
-
-        // @phpstan-ignore-next-line return.type
-        return $this->client->request(
-            method: 'post',
-            path: 'bot_signup/resend_magic_link',
             body: (object) $parsed,
             options: $options,
             convert: SuccessResponse::class,

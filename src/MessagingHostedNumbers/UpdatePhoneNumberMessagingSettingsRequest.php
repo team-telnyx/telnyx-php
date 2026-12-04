@@ -13,6 +13,7 @@ use Telnyx\Core\Contracts\BaseModel;
  *   messagingProduct?: string|null,
  *   messagingProfileID?: string|null,
  *   tags?: list<string>|null,
+ *   testMode?: bool|null,
  * }
  */
 final class UpdatePhoneNumberMessagingSettingsRequest implements BaseModel
@@ -47,6 +48,12 @@ final class UpdatePhoneNumberMessagingSettingsRequest implements BaseModel
     #[Optional(list: 'string')]
     public ?array $tags;
 
+    /**
+     * If true, one can send test messages from this number to the verified phone number.
+     */
+    #[Optional('test_mode')]
+    public ?bool $testMode;
+
     public function __construct()
     {
         $this->initialize();
@@ -63,12 +70,14 @@ final class UpdatePhoneNumberMessagingSettingsRequest implements BaseModel
         ?string $messagingProduct = null,
         ?string $messagingProfileID = null,
         ?array $tags = null,
+        ?bool $testMode = null,
     ): self {
         $self = new self;
 
         null !== $messagingProduct && $self['messagingProduct'] = $messagingProduct;
         null !== $messagingProfileID && $self['messagingProfileID'] = $messagingProfileID;
         null !== $tags && $self['tags'] = $tags;
+        null !== $testMode && $self['testMode'] = $testMode;
 
         return $self;
     }
@@ -111,6 +120,17 @@ final class UpdatePhoneNumberMessagingSettingsRequest implements BaseModel
     {
         $self = clone $this;
         $self['tags'] = $tags;
+
+        return $self;
+    }
+
+    /**
+     * If true, one can send test messages from this number to the verified phone number.
+     */
+    public function withTestMode(bool $testMode): self
+    {
+        $self = clone $this;
+        $self['testMode'] = $testMode;
 
         return $self;
     }

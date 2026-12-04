@@ -23,6 +23,7 @@ use Telnyx\Calls\Actions\ActionAnswerParams\WebhookURLsMethod;
 use Telnyx\Calls\Actions\ActionAnswerResponse;
 use Telnyx\Calls\Actions\ActionBridgeParams;
 use Telnyx\Calls\Actions\ActionBridgeParams\MuteDtmf;
+use Telnyx\Calls\Actions\ActionBridgeParams\ParkAfterUnbridge;
 use Telnyx\Calls\Actions\ActionBridgeParams\Ringtone;
 use Telnyx\Calls\Actions\ActionBridgeResponse;
 use Telnyx\Calls\Actions\ActionEnqueueParams;
@@ -72,7 +73,6 @@ use Telnyx\Calls\Actions\ActionStartAIAssistantParams;
 use Telnyx\Calls\Actions\ActionStartAIAssistantResponse;
 use Telnyx\Calls\Actions\ActionStartConversationRelayParams;
 use Telnyx\Calls\Actions\ActionStartConversationRelayParams\ConversationRelaySettings;
-use Telnyx\Calls\Actions\ActionStartConversationRelayParams\TranscriptionEngine;
 use Telnyx\Calls\Actions\ActionStartConversationRelayResponse;
 use Telnyx\Calls\Actions\ActionStartForkingParams;
 use Telnyx\Calls\Actions\ActionStartForkingParams\StreamType;
@@ -90,6 +90,7 @@ use Telnyx\Calls\Actions\ActionStartRecordingParams\Channels;
 use Telnyx\Calls\Actions\ActionStartRecordingParams\Format;
 use Telnyx\Calls\Actions\ActionStartRecordingParams\RecordingTrack;
 use Telnyx\Calls\Actions\ActionStartRecordingParams\Redaction;
+use Telnyx\Calls\Actions\ActionStartRecordingParams\TranscriptionEngine;
 use Telnyx\Calls\Actions\ActionStartRecordingParams\TranscriptionLanguage;
 use Telnyx\Calls\Actions\ActionStartRecordingParams\Trim;
 use Telnyx\Calls\Actions\ActionStartRecordingResponse;
@@ -343,12 +344,12 @@ final class ActionsRawService implements ActionsRawContract
      *
      * @param string $callControlIDToBridge Unique identifier and token for controlling the call
      * @param array{
-     *   callControlIDToBridgeWith: string,
+     *   callControlIDToBridgeWith?: string,
      *   clientState?: string,
      *   commandID?: string,
      *   holdAfterUnbridge?: bool,
      *   muteDtmf?: MuteDtmf|value-of<MuteDtmf>,
-     *   parkAfterUnbridge?: string,
+     *   parkAfterUnbridge?: ParkAfterUnbridge|value-of<ParkAfterUnbridge>,
      *   playRingtone?: bool,
      *   preventDoubleBridge?: bool,
      *   queue?: string,
@@ -508,8 +509,10 @@ final class ActionsRawService implements ActionsRawContract
      *   interruptionSettings?: InterruptionSettings|InterruptionSettingsShape,
      *   language?: value-of<GoogleTranscriptionLanguage>,
      *   messageHistory?: list<MessageHistory|MessageHistoryShape>,
+     *   pronunciationDictID?: string,
      *   sendMessageHistoryUpdates?: bool,
      *   sendPartialResults?: bool,
+     *   timeoutMillis?: int,
      *   transcription?: TranscriptionConfig|TranscriptionConfigShape,
      *   userResponseTimeoutMs?: int,
      *   voice?: string,
@@ -1206,7 +1209,7 @@ final class ActionsRawService implements ActionsRawContract
      *   provider?: string,
      *   structuredProvider?: array<string,mixed>,
      *   transcription?: array<string,mixed>,
-     *   transcriptionEngine?: string|TranscriptionEngine|value-of<TranscriptionEngine>,
+     *   transcriptionEngine?: string|ActionStartConversationRelayParams\TranscriptionEngine|value-of<ActionStartConversationRelayParams\TranscriptionEngine>,
      *   transcriptionEngineConfig?: ConversationRelayTranscriptionEngineConfig|ConversationRelayTranscriptionEngineConfigShape,
      *   ttsProvider?: string,
      *   url?: string,
@@ -1405,7 +1408,7 @@ final class ActionsRawService implements ActionsRawContract
      *   redaction?: list<Redaction|value-of<Redaction>>,
      *   timeoutSecs?: int,
      *   transcription?: bool,
-     *   transcriptionEngine?: ActionStartRecordingParams\TranscriptionEngine|value-of<ActionStartRecordingParams\TranscriptionEngine>,
+     *   transcriptionEngine?: value-of<TranscriptionEngine>,
      *   transcriptionLanguage?: value-of<TranscriptionLanguage>,
      *   transcriptionMaxSpeakerCount?: int,
      *   transcriptionMinSpeakerCount?: int,
@@ -2026,7 +2029,7 @@ final class ActionsRawService implements ActionsRawContract
      *   mediaEncryption?: MediaEncryption|value-of<MediaEncryption>,
      *   mediaName?: string,
      *   muteDtmf?: ActionTransferParams\MuteDtmf|value-of<ActionTransferParams\MuteDtmf>,
-     *   parkAfterUnbridge?: string,
+     *   parkAfterUnbridge?: ActionTransferParams\ParkAfterUnbridge|value-of<ActionTransferParams\ParkAfterUnbridge>,
      *   preferredCodecs?: string,
      *   privacy?: Privacy|value-of<Privacy>,
      *   record?: ActionTransferParams\Record|value-of<ActionTransferParams\Record>,
@@ -2038,7 +2041,6 @@ final class ActionsRawService implements ActionsRawContract
      *   recordTimeoutSecs?: int,
      *   recordTrack?: ActionTransferParams\RecordTrack|value-of<ActionTransferParams\RecordTrack>,
      *   recordTrim?: ActionTransferParams\RecordTrim|value-of<ActionTransferParams\RecordTrim>,
-     *   routeToMobile?: bool,
      *   sendDigitsOnAnswer?: string,
      *   sipAuthPassword?: string,
      *   sipAuthUsername?: string,

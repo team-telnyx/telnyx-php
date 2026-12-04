@@ -94,4 +94,8 @@ enum UseCaseCategories: string
     case WEBINAR_REMINDERS = 'Webinar Reminders';
 
     case WORKSHOP_ALERTS = 'Workshop Alerts';
+
+    case EMPLOYEE_ALERTS = 'Employee Alerts';
+
+    case NOTIFICATIONS = 'Notifications';
 }

@@ -48,8 +48,10 @@ use Telnyx\XaiVoiceSettings;
  *   interruptionSettings?: null|InterruptionSettings|InterruptionSettingsShape,
  *   language?: null|GoogleTranscriptionLanguage|value-of<GoogleTranscriptionLanguage>,
  *   messageHistory?: list<MessageHistory|MessageHistoryShape>|null,
+ *   pronunciationDictID?: string|null,
  *   sendMessageHistoryUpdates?: bool|null,
  *   sendPartialResults?: bool|null,
+ *   timeoutMillis?: int|null,
  *   transcription?: null|TranscriptionConfig|TranscriptionConfigShape,
  *   userResponseTimeoutMs?: int|null,
  *   voice?: string|null,
@@ -123,6 +125,12 @@ final class ActionGatherUsingAIParams implements BaseModel
     public ?array $messageHistory;
 
     /**
+     * The ID of a pronunciation dictionary to use for this gather.
+     */
+    #[Optional('pronunciation_dict_id')]
+    public ?string $pronunciationDictID;
+
+    /**
      * Default is `false`. If set to `true`, the voice assistant will send updates to the message history via the `call.ai_gather.message_history_updated` callback in real time as the message history is updated.
      */
     #[Optional('send_message_history_updates')]
@@ -133,6 +141,12 @@ final class ActionGatherUsingAIParams implements BaseModel
      */
     #[Optional('send_partial_results')]
     public ?bool $sendPartialResults;
+
+    /**
+     * Override the time to wait for the user response (in milliseconds).
+     */
+    #[Optional('timeout_millis')]
+    public ?int $timeoutMillis;
 
     /**
      * The settings associated with speech to text for the voice assistant. This is only relevant if the assistant uses a text-to-text language model. Any assistant using a model with native audio support (e.g. `fixie-ai/ultravox-v0_4`) will ignore this field.
@@ -155,7 +169,7 @@ final class ActionGatherUsingAIParams implements BaseModel
      * - **ElevenLabs:** Use `ElevenLabs.<ModelId>.<VoiceId>` (e.g., `ElevenLabs.BaseModel.John`). The `ModelId` part is optional. To use ElevenLabs, you must provide your ElevenLabs API key as an integration secret under `"voice_settings": {"api_key_ref": "<secret_id>"}`. See [integration secrets documentation](https://developers.telnyx.com/api/secrets-manager/integration-secrets/create-integration-secret) for details. Check [available voices](https://elevenlabs.io/docs/api-reference/get-voices).
      *  - **Telnyx:** Use `Telnyx.<model_id>.<voice_id>`
      * - **Inworld:** Use `Inworld.<ModelId>.<VoiceId>` (e.g., `Inworld.Mini.Loretta`, `Inworld.Max.Oliver`, `Inworld.TTS2.Loretta`). Supported models: `Mini`, `Max`, `TTS2`.
-     * - **Fish Audio:** Use `FishAudio.<ModelId>.<VoiceId>` (e.g., `FishAudio.s2.1-pro.<reference_id>`). Supported models: `s2.1-pro`, `s2-pro`. `VoiceId` is a Fish Voice-Library reference ID.
+     * - **Fish Audio:** Use `FishAudio.<ModelId>.<VoiceId>` (e.g., `FishAudio.s2.1-pro.<reference_id>`). Supported models: `s3-pro`, `s2.1-pro`, `s2-pro`. `VoiceId` is a Fish Voice-Library reference ID.
      * - **Soniox:** Use `Soniox.<ModelId>.<VoiceId>` (e.g., `Soniox.tts-rt-v2.Emma`). Supported model: `tts-rt-v2`. Browse the catalog via the [Voices API](https://developers.telnyx.com/api-reference/text-to-speech-commands/list-available-voices). Every voice speaks all supported languages; set `language` to the two-letter ISO 639-1 code of the text, for example `it`. SSML is not supported. Use `voice_settings` to configure `speed` (0.7 to 1.3) and `reduce_silence`.
      * - **xAI:** Use `xAI.<VoiceId>` (e.g., `xAI.eve`). Available voices: `eve`, `ara`, `rex`, `sal`, `leo`.
      * - **Humain:** Use `Humain.<VoiceId>` (e.g., `Humain.sara-ar`). Available voices: `sara-en`, `abdulaziz-en`, `sara-ar`, `abdulaziz-ar`, `nourah-ar`, `abdullah-ar`. Native Arabic (Saudi dialect) and English voices only — no `ModelId` segment.
@@ -213,8 +227,10 @@ final class ActionGatherUsingAIParams implements BaseModel
         InterruptionSettings|array|null $interruptionSettings = null,
         GoogleTranscriptionLanguage|string|null $language = null,
         ?array $messageHistory = null,
+        ?string $pronunciationDictID = null,
         ?bool $sendMessageHistoryUpdates = null,
         ?bool $sendPartialResults = null,
+        ?int $timeoutMillis = null,
         TranscriptionConfig|array|null $transcription = null,
         ?int $userResponseTimeoutMs = null,
         ?string $voice = null,
@@ -232,8 +248,10 @@ final class ActionGatherUsingAIParams implements BaseModel
         null !== $interruptionSettings && $self['interruptionSettings'] = $interruptionSettings;
         null !== $language && $self['language'] = $language;
         null !== $messageHistory && $self['messageHistory'] = $messageHistory;
+        null !== $pronunciationDictID && $self['pronunciationDictID'] = $pronunciationDictID;
         null !== $sendMessageHistoryUpdates && $self['sendMessageHistoryUpdates'] = $sendMessageHistoryUpdates;
         null !== $sendPartialResults && $self['sendPartialResults'] = $sendPartialResults;
+        null !== $timeoutMillis && $self['timeoutMillis'] = $timeoutMillis;
         null !== $transcription && $self['transcription'] = $transcription;
         null !== $userResponseTimeoutMs && $self['userResponseTimeoutMs'] = $userResponseTimeoutMs;
         null !== $voice && $self['voice'] = $voice;
@@ -354,6 +372,17 @@ final class ActionGatherUsingAIParams implements BaseModel
     }
 
     /**
+     * The ID of a pronunciation dictionary to use for this gather.
+     */
+    public function withPronunciationDictID(string $pronunciationDictID): self
+    {
+        $self = clone $this;
+        $self['pronunciationDictID'] = $pronunciationDictID;
+
+        return $self;
+    }
+
+    /**
      * Default is `false`. If set to `true`, the voice assistant will send updates to the message history via the `call.ai_gather.message_history_updated` callback in real time as the message history is updated.
      */
     public function withSendMessageHistoryUpdates(
@@ -372,6 +401,17 @@ final class ActionGatherUsingAIParams implements BaseModel
     {
         $self = clone $this;
         $self['sendPartialResults'] = $sendPartialResults;
+
+        return $self;
+    }
+
+    /**
+     * Override the time to wait for the user response (in milliseconds).
+     */
+    public function withTimeoutMillis(int $timeoutMillis): self
+    {
+        $self = clone $this;
+        $self['timeoutMillis'] = $timeoutMillis;
 
         return $self;
     }
@@ -410,7 +450,7 @@ final class ActionGatherUsingAIParams implements BaseModel
      * - **ElevenLabs:** Use `ElevenLabs.<ModelId>.<VoiceId>` (e.g., `ElevenLabs.BaseModel.John`). The `ModelId` part is optional. To use ElevenLabs, you must provide your ElevenLabs API key as an integration secret under `"voice_settings": {"api_key_ref": "<secret_id>"}`. See [integration secrets documentation](https://developers.telnyx.com/api/secrets-manager/integration-secrets/create-integration-secret) for details. Check [available voices](https://elevenlabs.io/docs/api-reference/get-voices).
      *  - **Telnyx:** Use `Telnyx.<model_id>.<voice_id>`
      * - **Inworld:** Use `Inworld.<ModelId>.<VoiceId>` (e.g., `Inworld.Mini.Loretta`, `Inworld.Max.Oliver`, `Inworld.TTS2.Loretta`). Supported models: `Mini`, `Max`, `TTS2`.
-     * - **Fish Audio:** Use `FishAudio.<ModelId>.<VoiceId>` (e.g., `FishAudio.s2.1-pro.<reference_id>`). Supported models: `s2.1-pro`, `s2-pro`. `VoiceId` is a Fish Voice-Library reference ID.
+     * - **Fish Audio:** Use `FishAudio.<ModelId>.<VoiceId>` (e.g., `FishAudio.s2.1-pro.<reference_id>`). Supported models: `s3-pro`, `s2.1-pro`, `s2-pro`. `VoiceId` is a Fish Voice-Library reference ID.
      * - **Soniox:** Use `Soniox.<ModelId>.<VoiceId>` (e.g., `Soniox.tts-rt-v2.Emma`). Supported model: `tts-rt-v2`. Browse the catalog via the [Voices API](https://developers.telnyx.com/api-reference/text-to-speech-commands/list-available-voices). Every voice speaks all supported languages; set `language` to the two-letter ISO 639-1 code of the text, for example `it`. SSML is not supported. Use `voice_settings` to configure `speed` (0.7 to 1.3) and `reduce_silence`.
      * - **xAI:** Use `xAI.<VoiceId>` (e.g., `xAI.eve`). Available voices: `eve`, `ara`, `rex`, `sal`, `leo`.
      * - **Humain:** Use `Humain.<VoiceId>` (e.g., `Humain.sara-ar`). Available voices: `sara-en`, `abdulaziz-en`, `sara-ar`, `abdulaziz-ar`, `nourah-ar`, `abdullah-ar`. Native Arabic (Saudi dialect) and English voices only — no `ModelId` segment.

@@ -9,8 +9,6 @@ use Telnyx\Core\Exceptions\APIException;
 use Telnyx\Messages\MessageCancelScheduledResponse;
 use Telnyx\Messages\MessageGetGroupMessagesResponse;
 use Telnyx\Messages\MessageGetResponse;
-use Telnyx\Messages\MessageScheduleParams;
-use Telnyx\Messages\MessageScheduleResponse;
 use Telnyx\Messages\MessageSendGroupMmsParams;
 use Telnyx\Messages\MessageSendGroupMmsResponse;
 use Telnyx\Messages\MessageSendLongCodeParams;
@@ -75,21 +73,6 @@ interface MessagesRawContract
     public function retrieveGroupMessages(
         string $messageID,
         RequestOptions|array|null $requestOptions = null
-    ): BaseResponse;
-
-    /**
-     * @api
-     *
-     * @param array<string,mixed>|MessageScheduleParams $params
-     * @param RequestOpts|null $requestOptions
-     *
-     * @return BaseResponse<MessageScheduleResponse>
-     *
-     * @throws APIException
-     */
-    public function schedule(
-        array|MessageScheduleParams $params,
-        RequestOptions|array|null $requestOptions = null,
     ): BaseResponse;
 
     /**

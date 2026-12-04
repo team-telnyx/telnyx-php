@@ -10,6 +10,7 @@ use Telnyx\Calls\CallDialParams\AnsweringMachineDetectionConfig;
 use Telnyx\Calls\CallDialParams\ConferenceConfig;
 use Telnyx\Calls\CallDialParams\DeepfakeDetection;
 use Telnyx\Calls\CallDialParams\MediaEncryption;
+use Telnyx\Calls\CallDialParams\ParkAfterUnbridge;
 use Telnyx\Calls\CallDialParams\Privacy;
 use Telnyx\Calls\CallDialParams\Record;
 use Telnyx\Calls\CallDialParams\RecordChannels;
@@ -34,6 +35,8 @@ use Telnyx\Core\Conversion\ListOf;
 
 /**
  * Dial a number or SIP URI from a given connection. A successful response will include a `call_leg_id` which can be used to correlate the command with subsequent webhooks.
+ *
+ * Emergency calls are not supported.
  *
  * To place the call with an AI assistant from the start, include `assistant.id` and any per-call overrides in the `assistant` object; Telnyx attempts to warm up the assistant before placing the call and starts it automatically when the called party answers.
  *
@@ -95,7 +98,7 @@ use Telnyx\Core\Conversion\ListOf;
  *   linkTo?: string|null,
  *   mediaEncryption?: null|MediaEncryption|value-of<MediaEncryption>,
  *   mediaName?: string|null,
- *   parkAfterUnbridge?: string|null,
+ *   parkAfterUnbridge?: null|ParkAfterUnbridge|value-of<ParkAfterUnbridge>,
  *   preferredCodecs?: string|null,
  *   preventDoubleBridge?: bool|null,
  *   privacy?: null|Privacy|value-of<Privacy>,
@@ -300,8 +303,10 @@ final class CallDialParams implements BaseModel
 
     /**
      * If supplied with the value `self`, the current leg will be parked after unbridge. If not set, the default behavior is to hang up the leg. When park_after_unbridge is set, link_to becomes required.
+     *
+     * @var value-of<ParkAfterUnbridge>|null $parkAfterUnbridge
      */
-    #[Optional('park_after_unbridge')]
+    #[Optional('park_after_unbridge', enum: ParkAfterUnbridge::class)]
     public ?string $parkAfterUnbridge;
 
     /**
@@ -546,7 +551,7 @@ final class CallDialParams implements BaseModel
     public ?string $supervisorRole;
 
     /**
-     * Sets the maximum duration of a Call Control Leg in seconds. If the time limit is reached, the call will hangup and a `call.hangup` webhook with a `hangup_cause` of `time_limit` will be sent. For example, by setting a time limit of 120 seconds, a Call Leg will be automatically terminated two minutes after being answered. The default time limit is 14400 seconds or 4 hours and this is also the maximum allowed call length.
+     * Sets the maximum duration of a Call Control Leg in seconds. If the time limit is reached, the call will hangup and a `call.hangup` webhook with a `hangup_cause` of `time_limit` will be sent. For example, by setting a time limit of 120 seconds, a Call Leg will be automatically terminated two minutes after being answered. The default time limit is 14,400 seconds (4 hours). The maximum allowed call length is 43,200 seconds (12 hours).
      */
     #[Optional('time_limit_secs')]
     public ?int $timeLimitSecs;
@@ -638,6 +643,7 @@ final class CallDialParams implements BaseModel
      * @param DeepfakeDetection|DeepfakeDetectionShape|null $deepfakeDetection
      * @param DialogflowConfig|DialogflowConfigShape|null $dialogflowConfig
      * @param MediaEncryption|value-of<MediaEncryption>|null $mediaEncryption
+     * @param ParkAfterUnbridge|value-of<ParkAfterUnbridge>|null $parkAfterUnbridge
      * @param Privacy|value-of<Privacy>|null $privacy
      * @param Record|value-of<Record>|null $record
      * @param RecordChannels|value-of<RecordChannels>|null $recordChannels
@@ -687,7 +693,7 @@ final class CallDialParams implements BaseModel
         ?string $linkTo = null,
         MediaEncryption|string|null $mediaEncryption = null,
         ?string $mediaName = null,
-        ?string $parkAfterUnbridge = null,
+        ParkAfterUnbridge|string|null $parkAfterUnbridge = null,
         ?string $preferredCodecs = null,
         ?bool $preventDoubleBridge = null,
         Privacy|string|null $privacy = null,
@@ -1096,9 +1102,12 @@ final class CallDialParams implements BaseModel
 
     /**
      * If supplied with the value `self`, the current leg will be parked after unbridge. If not set, the default behavior is to hang up the leg. When park_after_unbridge is set, link_to becomes required.
+     *
+     * @param ParkAfterUnbridge|value-of<ParkAfterUnbridge> $parkAfterUnbridge
      */
-    public function withParkAfterUnbridge(string $parkAfterUnbridge): self
-    {
+    public function withParkAfterUnbridge(
+        ParkAfterUnbridge|string $parkAfterUnbridge
+    ): self {
         $self = clone $this;
         $self['parkAfterUnbridge'] = $parkAfterUnbridge;
 
@@ -1515,7 +1524,7 @@ final class CallDialParams implements BaseModel
     }
 
     /**
-     * Sets the maximum duration of a Call Control Leg in seconds. If the time limit is reached, the call will hangup and a `call.hangup` webhook with a `hangup_cause` of `time_limit` will be sent. For example, by setting a time limit of 120 seconds, a Call Leg will be automatically terminated two minutes after being answered. The default time limit is 14400 seconds or 4 hours and this is also the maximum allowed call length.
+     * Sets the maximum duration of a Call Control Leg in seconds. If the time limit is reached, the call will hangup and a `call.hangup` webhook with a `hangup_cause` of `time_limit` will be sent. For example, by setting a time limit of 120 seconds, a Call Leg will be automatically terminated two minutes after being answered. The default time limit is 14,400 seconds (4 hours). The maximum allowed call length is 43,200 seconds (12 hours).
      */
     public function withTimeLimitSecs(int $timeLimitSecs): self
     {

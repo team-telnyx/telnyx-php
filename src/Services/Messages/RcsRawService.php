@@ -86,6 +86,7 @@ final class RcsRawService implements RcsRawContract
      *   mmsFallback?: MmsFallback|MmsFallbackShape,
      *   smsFallback?: SMSFallback|SMSFallbackShape,
      *   type?: Type|value-of<Type>,
+     *   webhookFailoverURL?: string,
      *   webhookURL?: string,
      *   idempotencyKey?: string,
      * }|RcSendParams $params

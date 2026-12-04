@@ -498,4 +498,6 @@ enum TranscriptionLanguage: string
     case ZH_TW = 'zh-TW';
 
     case ZU_ZA = 'zu-ZA';
+
+    case MULTI = 'multi';
 }

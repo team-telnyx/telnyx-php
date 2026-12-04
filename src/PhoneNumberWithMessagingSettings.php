@@ -29,6 +29,7 @@ use Telnyx\PhoneNumberWithMessagingSettings\Type;
  *   phoneNumber?: string|null,
  *   recordType?: null|RecordType|value-of<RecordType>,
  *   tags?: list<string>|null,
+ *   testMode?: bool|null,
  *   trafficType?: string|null,
  *   type?: null|Type|value-of<Type>,
  *   updatedAt?: \DateTimeInterface|null,
@@ -115,6 +116,12 @@ final class PhoneNumberWithMessagingSettings implements BaseModel
     public ?array $tags;
 
     /**
+     * If true, one can send test messages from this number to the verified phone number without campaign registration.
+     */
+    #[Optional('test_mode')]
+    public ?bool $testMode;
+
+    /**
      * The messaging traffic or use case for which the number is currently configured.
      */
     #[Optional('traffic_type')]
@@ -164,6 +171,7 @@ final class PhoneNumberWithMessagingSettings implements BaseModel
         ?string $phoneNumber = null,
         RecordType|string|null $recordType = null,
         ?array $tags = null,
+        ?bool $testMode = null,
         ?string $trafficType = null,
         Type|string|null $type = null,
         ?\DateTimeInterface $updatedAt = null,
@@ -182,6 +190,7 @@ final class PhoneNumberWithMessagingSettings implements BaseModel
         null !== $phoneNumber && $self['phoneNumber'] = $phoneNumber;
         null !== $recordType && $self['recordType'] = $recordType;
         null !== $tags && $self['tags'] = $tags;
+        null !== $testMode && $self['testMode'] = $testMode;
         null !== $trafficType && $self['trafficType'] = $trafficType;
         null !== $type && $self['type'] = $type;
         null !== $updatedAt && $self['updatedAt'] = $updatedAt;
@@ -326,6 +335,17 @@ final class PhoneNumberWithMessagingSettings implements BaseModel
     {
         $self = clone $this;
         $self['tags'] = $tags;
+
+        return $self;
+    }
+
+    /**
+     * If true, one can send test messages from this number to the verified phone number without campaign registration.
+     */
+    public function withTestMode(bool $testMode): self
+    {
+        $self = clone $this;
+        $self['testMode'] = $testMode;
 
         return $self;
     }

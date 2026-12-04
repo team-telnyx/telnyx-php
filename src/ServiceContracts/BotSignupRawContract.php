@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace Telnyx\ServiceContracts;
 
 use Telnyx\BotSignup\BotSignupCreateParams;
-use Telnyx\BotSignup\BotSignupResendMagicLinkParams;
 use Telnyx\BotSignup\SuccessResponse;
 use Telnyx\Core\Contracts\BaseResponse;
 use Telnyx\Core\Exceptions\APIException;
@@ -28,21 +27,6 @@ interface BotSignupRawContract
      */
     public function create(
         array|BotSignupCreateParams $params,
-        RequestOptions|array|null $requestOptions = null,
-    ): BaseResponse;
-
-    /**
-     * @api
-     *
-     * @param array<string,mixed>|BotSignupResendMagicLinkParams $params
-     * @param RequestOpts|null $requestOptions
-     *
-     * @return BaseResponse<SuccessResponse>
-     *
-     * @throws APIException
-     */
-    public function resendMagicLink(
-        array|BotSignupResendMagicLinkParams $params,
         RequestOptions|array|null $requestOptions = null,
     ): BaseResponse;
 }

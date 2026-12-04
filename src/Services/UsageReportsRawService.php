@@ -14,8 +14,10 @@ use Telnyx\RequestOptions;
 use Telnyx\ServiceContracts\UsageReportsRawContract;
 use Telnyx\UsageReports\UsageReportGetOptionsParams;
 use Telnyx\UsageReports\UsageReportGetOptionsResponse;
+use Telnyx\UsageReports\UsageReportGetSummaryResponse;
 use Telnyx\UsageReports\UsageReportListParams;
 use Telnyx\UsageReports\UsageReportListParams\Format;
+use Telnyx\UsageReports\UsageReportRetrieveSummaryParams;
 
 /**
  * Usage data reporting across Telnyx products.
@@ -147,6 +149,59 @@ final class UsageReportsRawService implements UsageReportsRawContract
             ),
             options: $options,
             convert: UsageReportGetOptionsResponse::class,
+        );
+    }
+
+    /**
+     * @api
+     *
+     * List the products the account has usage on in the time range, with the record count and the total cost in each currency. Products with no usage are omitted. Use it to find which products to request from the usage reports endpoint.
+     *
+     * Provide either `date_range` or both `start_date` and `end_date`. The time range can span at most 31 days. Usage is counted by the hour, so the range is widened to whole UTC hours, and `meta` returns the range that was counted.
+     *
+     * @param array{
+     *   dateRange?: string,
+     *   endDate?: string,
+     *   startDate?: string,
+     *   authorizationBearer?: string,
+     * }|UsageReportRetrieveSummaryParams $params
+     * @param RequestOpts|null $requestOptions
+     *
+     * @return BaseResponse<UsageReportGetSummaryResponse>
+     *
+     * @throws APIException
+     */
+    public function retrieveSummary(
+        array|UsageReportRetrieveSummaryParams $params,
+        RequestOptions|array|null $requestOptions = null,
+    ): BaseResponse {
+        [$parsed, $options] = UsageReportRetrieveSummaryParams::parseRequest(
+            $params,
+            $requestOptions,
+        );
+        $query_params = array_flip(['dateRange', 'endDate', 'startDate']);
+
+        /** @var array<string,string> */
+        $header_params = array_diff_key($parsed, $query_params);
+
+        // @phpstan-ignore-next-line return.type
+        return $this->client->request(
+            method: 'get',
+            path: 'usage_reports/summary',
+            query: Util::array_transform_keys(
+                array_intersect_key($parsed, $query_params),
+                [
+                    'dateRange' => 'date_range',
+                    'endDate' => 'end_date',
+                    'startDate' => 'start_date',
+                ],
+            ),
+            headers: Util::array_transform_keys(
+                $header_params,
+                ['authorizationBearer' => 'authorization_bearer']
+            ),
+            options: $options,
+            convert: UsageReportGetSummaryResponse::class,
         );
     }
 }

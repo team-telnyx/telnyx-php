@@ -100,7 +100,7 @@ Methods:
 
 - <code title="post /oauth_clients">$client->oauthClients-><a href="./src/Services/OAuthClientsService.php">create</a>(...$params)</code>
 - <code title="get /oauth_clients/{id}">$client->oauthClients-><a href="./src/Services/OAuthClientsService.php">retrieve</a>(...$params)</code>
-- <code title="put /oauth_clients/{id}">$client->oauthClients-><a href="./src/Services/OAuthClientsService.php">update</a>(...$params)</code>
+- <code title="patch /oauth_clients/{id}">$client->oauthClients-><a href="./src/Services/OAuthClientsService.php">update</a>(...$params)</code>
 - <code title="get /oauth_clients">$client->oauthClients-><a href="./src/Services/OAuthClientsService.php">list</a>(...$params)</code>
 - <code title="delete /oauth_clients/{id}">$client->oauthClients-><a href="./src/Services/OAuthClientsService.php">delete</a>(...$params)</code>
 
@@ -378,6 +378,13 @@ Methods:
 
 - <code title="get /ai/conversations/conversation-insights/aggregates">$client->ai->conversations->conversationInsights-><a href="./src/Services/AI/Conversations/ConversationInsightsService.php">retrieveAggregates</a>(...$params)</code>
 
+### Quality
+
+Methods:
+
+- <code title="get /ai/conversations/quality">$client->ai->conversations->quality-><a href="./src/Services/AI/Conversations/QualityService.php">list</a>(...$params)</code>
+- <code title="get /ai/conversations/{conversation_id}/quality">$client->ai->conversations->quality-><a href="./src/Services/AI/Conversations/QualityService.php">get</a>(...$params)</code>
+
 ## Embeddings
 
 Methods:
@@ -574,7 +581,6 @@ Methods:
 - <code title="get /ai/memory/namespaces/{namespace}/profiles">$client->ai->memory->namespaces->profiles-><a href="./src/Services/AI/Memory/Namespaces/ProfilesService.php">list</a>(...$params)</code>
 - <code title="delete /ai/memory/namespaces/{namespace}/profiles/{profile_id}">$client->ai->memory->namespaces->profiles-><a href="./src/Services/AI/Memory/Namespaces/ProfilesService.php">delete</a>(...$params)</code>
 - <code title="post /ai/memory/namespaces/{namespace}/profiles/{profile_id}/ingest">$client->ai->memory->namespaces->profiles-><a href="./src/Services/AI/Memory/Namespaces/ProfilesService.php">ingest</a>(...$params)</code>
-- <code title="post /ai/memory/namespaces/{namespace}/profiles/{profile_id}/summary/preview">$client->ai->memory->namespaces->profiles-><a href="./src/Services/AI/Memory/Namespaces/ProfilesService.php">preview</a>(...$params)</code>
 - <code title="post /ai/memory/namespaces/{namespace}/profiles/{profile_id}/recall">$client->ai->memory->namespaces->profiles-><a href="./src/Services/AI/Memory/Namespaces/ProfilesService.php">recall</a>(...$params)</code>
 - <code title="post /ai/memory/namespaces/{namespace}/profiles/{profile_id}/remember">$client->ai->memory->namespaces->profiles-><a href="./src/Services/AI/Memory/Namespaces/ProfilesService.php">remember</a>(...$params)</code>
 - <code title="get /ai/memory/namespaces/{namespace}/profiles/{profile_id}/summary">$client->ai->memory->namespaces->profiles-><a href="./src/Services/AI/Memory/Namespaces/ProfilesService.php">retrieveSummary</a>(...$params)</code>
@@ -1138,12 +1144,6 @@ Methods:
 
 - <code title="get /global_ip_allowed_ports">$client->globalIPAllowedPorts-><a href="./src/Services/GlobalIPAllowedPortsService.php">list</a>()</code>
 
-# GlobalIPAssignmentHealth
-
-Methods:
-
-- <code title="get /global_ip_assignment_health">$client->globalIPAssignmentHealth-><a href="./src/Services/GlobalIPAssignmentHealthService.php">retrieve</a>(...$params)</code>
-
 # GlobalIPAssignments
 
 Methods:
@@ -1158,7 +1158,7 @@ Methods:
 
 Methods:
 
-- <code title="get /global_ip_assignments_usage">$client->globalIPAssignmentsUsage-><a href="./src/Services/GlobalIPAssignmentsUsageService.php">retrieve</a>(...$params)</code>
+- <code title="get /global_ip_assignments/usage">$client->globalIPAssignmentsUsage-><a href="./src/Services/GlobalIPAssignmentsUsageService.php">retrieve</a>(...$params)</code>
 
 # GlobalIPHealthCheckTypes
 
@@ -1186,12 +1186,6 @@ Methods:
 Methods:
 
 - <code title="get /global_ip_protocols">$client->globalIPProtocols-><a href="./src/Services/GlobalIPProtocolsService.php">list</a>()</code>
-
-# GlobalIPUsage
-
-Methods:
-
-- <code title="get /global_ip_usage">$client->globalIPUsage-><a href="./src/Services/GlobalIPUsageService.php">retrieve</a>(...$params)</code>
 
 # GlobalIPs
 
@@ -1300,7 +1294,6 @@ Methods:
 - <code title="get /messages/{id}">$client->messages-><a href="./src/Services/MessagesService.php">retrieve</a>(...$params)</code>
 - <code title="delete /messages/{id}">$client->messages-><a href="./src/Services/MessagesService.php">cancelScheduled</a>(...$params)</code>
 - <code title="get /messages/group/{message_id}">$client->messages-><a href="./src/Services/MessagesService.php">retrieveGroupMessages</a>(...$params)</code>
-- <code title="post /messages/schedule">$client->messages-><a href="./src/Services/MessagesService.php">schedule</a>(...$params)</code>
 - <code title="post /messages">$client->messages-><a href="./src/Services/MessagesService.php">send</a>(...$params)</code>
 - <code title="post /messages/group_mms">$client->messages-><a href="./src/Services/MessagesService.php">sendGroupMms</a>(...$params)</code>
 - <code title="post /messages/long_code">$client->messages-><a href="./src/Services/MessagesService.php">sendLongCode</a>(...$params)</code>
@@ -1417,7 +1410,6 @@ Methods:
 - <code title="patch /messaging_tollfree/verification/requests/{id}">$client->messagingTollfree->verification->requests-><a href="./src/Services/MessagingTollfree/Verification/RequestsService.php">update</a>(...$params)</code>
 - <code title="get /messaging_tollfree/verification/requests">$client->messagingTollfree->verification->requests-><a href="./src/Services/MessagingTollfree/Verification/RequestsService.php">list</a>(...$params)</code>
 - <code title="delete /messaging_tollfree/verification/requests/{id}">$client->messagingTollfree->verification->requests-><a href="./src/Services/MessagingTollfree/Verification/RequestsService.php">delete</a>(...$params)</code>
-- <code title="get /messaging_tollfree/verification/requests/{id}/status_history">$client->messagingTollfree->verification->requests-><a href="./src/Services/MessagingTollfree/Verification/RequestsService.php">retrieveStatusHistory</a>(...$params)</code>
 
 # MessagingURLDomains
 
@@ -1471,7 +1463,6 @@ Methods:
 
 - <code title="post /notification_channels">$client->notificationChannels-><a href="./src/Services/NotificationChannelsService.php">create</a>(...$params)</code>
 - <code title="get /notification_channels/{id}">$client->notificationChannels-><a href="./src/Services/NotificationChannelsService.php">retrieve</a>(...$params)</code>
-- <code title="patch /notification_channels/{id}">$client->notificationChannels-><a href="./src/Services/NotificationChannelsService.php">update</a>(...$params)</code>
 - <code title="get /notification_channels">$client->notificationChannels-><a href="./src/Services/NotificationChannelsService.php">list</a>(...$params)</code>
 - <code title="delete /notification_channels/{id}">$client->notificationChannels-><a href="./src/Services/NotificationChannelsService.php">delete</a>(...$params)</code>
 
@@ -1956,11 +1947,6 @@ Methods:
 
 # Reports
 
-Methods:
-
-- <code title="get /reports/mdrs">$client->reports-><a href="./src/Services/ReportsService.php">listMdrs</a>(...$params)</code>
-- <code title="get /reports/wdrs">$client->reports-><a href="./src/Services/ReportsService.php">listWdrs</a>(...$params)</code>
-
 ## CdrUsageReports
 
 Methods:
@@ -2165,7 +2151,6 @@ Methods:
 
 - <code title="post /siprec_connectors">$client->siprecConnectors-><a href="./src/Services/SiprecConnectorsService.php">create</a>(...$params)</code>
 - <code title="get /siprec_connectors/{connector_name}">$client->siprecConnectors-><a href="./src/Services/SiprecConnectorsService.php">retrieve</a>(...$params)</code>
-- <code title="put /siprec_connectors/{connector_name}">$client->siprecConnectors-><a href="./src/Services/SiprecConnectorsService.php">update</a>(...$params)</code>
 - <code title="delete /siprec_connectors/{connector_name}">$client->siprecConnectors-><a href="./src/Services/SiprecConnectorsService.php">delete</a>(...$params)</code>
 
 # Storage
@@ -2425,6 +2410,7 @@ Methods:
 
 - <code title="get /usage_reports">$client->usageReports-><a href="./src/Services/UsageReportsService.php">list</a>(...$params)</code>
 - <code title="get /usage_reports/options">$client->usageReports-><a href="./src/Services/UsageReportsService.php">getOptions</a>(...$params)</code>
+- <code title="get /usage_reports/summary">$client->usageReports-><a href="./src/Services/UsageReportsService.php">retrieveSummary</a>(...$params)</code>
 
 # UserAddresses
 
@@ -2627,7 +2613,6 @@ Methods:
 - <code title="delete /10dlc/brand/{brandId}">$client->messaging10dlc->brand-><a href="./src/Services/Messaging10dlc/BrandService.php">delete</a>(...$params)</code>
 - <code title="get /10dlc/brand/feedback/{brandId}">$client->messaging10dlc->brand-><a href="./src/Services/Messaging10dlc/BrandService.php">getFeedback</a>(...$params)</code>
 - <code title="get /10dlc/brand/smsOtp/{referenceId}">$client->messaging10dlc->brand-><a href="./src/Services/Messaging10dlc/BrandService.php">getSMSOtpByReference</a>(...$params)</code>
-- <code title="post /10dlc/brand/{brandId}/2faEmail">$client->messaging10dlc->brand-><a href="./src/Services/Messaging10dlc/BrandService.php">resend2faEmail</a>(...$params)</code>
 - <code title="get /10dlc/brand/{brandId}/smsOtp">$client->messaging10dlc->brand-><a href="./src/Services/Messaging10dlc/BrandService.php">retrieveSMSOtpStatus</a>(...$params)</code>
 - <code title="put /10dlc/brand/{brandId}/revet">$client->messaging10dlc->brand-><a href="./src/Services/Messaging10dlc/BrandService.php">revet</a>(...$params)</code>
 - <code title="post /10dlc/brand/{brandId}/smsOtp">$client->messaging10dlc->brand-><a href="./src/Services/Messaging10dlc/BrandService.php">triggerSMSOtp</a>(...$params)</code>
@@ -2857,9 +2842,9 @@ Methods:
 
 Methods:
 
-- <code title="get /v2/whatsapp_message_templates/{id}">$client->whatsappMessageTemplates-><a href="./src/Services/WhatsappMessageTemplatesService.php">retrieve</a>(...$params)</code>
-- <code title="patch /v2/whatsapp_message_templates/{id}">$client->whatsappMessageTemplates-><a href="./src/Services/WhatsappMessageTemplatesService.php">update</a>(...$params)</code>
-- <code title="delete /v2/whatsapp_message_templates/{id}">$client->whatsappMessageTemplates-><a href="./src/Services/WhatsappMessageTemplatesService.php">delete</a>(...$params)</code>
+- <code title="get /whatsapp/message_templates/{id}">$client->whatsappMessageTemplates-><a href="./src/Services/WhatsappMessageTemplatesService.php">retrieve</a>(...$params)</code>
+- <code title="patch /whatsapp/message_templates/{id}">$client->whatsappMessageTemplates-><a href="./src/Services/WhatsappMessageTemplatesService.php">update</a>(...$params)</code>
+- <code title="delete /whatsapp/message_templates/{id}">$client->whatsappMessageTemplates-><a href="./src/Services/WhatsappMessageTemplatesService.php">delete</a>(...$params)</code>
 
 # X402
 
@@ -3146,7 +3131,6 @@ Methods:
 - <code title="delete /email_domains/{id}">$client->emailDomains-><a href="./src/Services/EmailDomainsService.php">delete</a>(...$params)</code>
 - <code title="get /email_domains/{domain_id}/dns_records">$client->emailDomains-><a href="./src/Services/EmailDomainsService.php">retrieveDNSRecords</a>(...$params)</code>
 - <code title="get /email_domains/{id}/health">$client->emailDomains-><a href="./src/Services/EmailDomainsService.php">retrieveHealth</a>(...$params)</code>
-- <code title="post /email_domains/{domain_id}/rotate_dkim">$client->emailDomains-><a href="./src/Services/EmailDomainsService.php">rotateDkim</a>(...$params)</code>
 - <code title="post /email_domains/{domain_id}/verify">$client->emailDomains-><a href="./src/Services/EmailDomainsService.php">verify</a>(...$params)</code>
 
 ## Webhooks
@@ -3415,7 +3399,6 @@ Methods:
 Methods:
 
 - <code title="post /bot_signup">$client->botSignup-><a href="./src/Services/BotSignupService.php">create</a>(...$params)</code>
-- <code title="post /bot_signup/resend_magic_link">$client->botSignup-><a href="./src/Services/BotSignupService.php">resendMagicLink</a>(...$params)</code>
 
 # MachinePayments
 
@@ -3832,3 +3815,9 @@ Methods:
 - <code title="post /stt_integrations/{id}/enable">$client->sttIntegrations-><a href="./src/Services/SttIntegrationsService.php">enable</a>(...$params)</code>
 - <code title="put /stt_integrations/{id}">$client->sttIntegrations-><a href="./src/Services/SttIntegrationsService.php">replace</a>(...$params)</code>
 - <code title="get /stt_integrations/discoverable">$client->sttIntegrations-><a href="./src/Services/SttIntegrationsService.php">retrieveDiscoverable</a>(...$params)</code>
+
+# AudioWatermarkDetections
+
+Methods:
+
+- <code title="post /audio_watermark_detections">$client->audioWatermarkDetections-><a href="./src/Services/AudioWatermarkDetectionsService.php">create</a>(...$params)</code>

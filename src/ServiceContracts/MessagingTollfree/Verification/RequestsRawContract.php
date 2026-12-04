@@ -7,13 +7,10 @@ namespace Telnyx\ServiceContracts\MessagingTollfree\Verification;
 use Telnyx\Core\Contracts\BaseResponse;
 use Telnyx\Core\Exceptions\APIException;
 use Telnyx\DefaultPaginationForMessagingTollfree;
-use Telnyx\MessagingTollfree\Verification\Requests\MessagingTollFreeVerificationVerificationRequestEgress;
 use Telnyx\MessagingTollfree\Verification\Requests\RequestCreateParams;
-use Telnyx\MessagingTollfree\Verification\Requests\RequestGetResponse;
-use Telnyx\MessagingTollfree\Verification\Requests\RequestGetStatusHistoryResponse;
 use Telnyx\MessagingTollfree\Verification\Requests\RequestListParams;
-use Telnyx\MessagingTollfree\Verification\Requests\RequestRetrieveStatusHistoryParams;
 use Telnyx\MessagingTollfree\Verification\Requests\RequestUpdateParams;
+use Telnyx\MessagingTollfree\Verification\Requests\VerificationRequestEgress;
 use Telnyx\MessagingTollfree\Verification\Requests\VerificationRequestStatus;
 use Telnyx\RequestOptions;
 
@@ -28,7 +25,7 @@ interface RequestsRawContract
      * @param array<string,mixed>|RequestCreateParams $params
      * @param RequestOpts|null $requestOptions
      *
-     * @return BaseResponse<MessagingTollFreeVerificationVerificationRequestEgress>
+     * @return BaseResponse<VerificationRequestEgress>
      *
      * @throws APIException
      */
@@ -43,7 +40,7 @@ interface RequestsRawContract
      * @param string $id unique identifier of the resource
      * @param RequestOpts|null $requestOptions
      *
-     * @return BaseResponse<RequestGetResponse>
+     * @return BaseResponse<VerificationRequestStatus>
      *
      * @throws APIException
      */
@@ -59,7 +56,7 @@ interface RequestsRawContract
      * @param array<string,mixed>|RequestUpdateParams $params
      * @param RequestOpts|null $requestOptions
      *
-     * @return BaseResponse<MessagingTollFreeVerificationVerificationRequestEgress>
+     * @return BaseResponse<VerificationRequestEgress>
      *
      * @throws APIException
      */
@@ -97,22 +94,5 @@ interface RequestsRawContract
     public function delete(
         string $id,
         RequestOptions|array|null $requestOptions = null
-    ): BaseResponse;
-
-    /**
-     * @api
-     *
-     * @param string $id unique identifier of the resource
-     * @param array<string,mixed>|RequestRetrieveStatusHistoryParams $params
-     * @param RequestOpts|null $requestOptions
-     *
-     * @return BaseResponse<RequestGetStatusHistoryResponse>
-     *
-     * @throws APIException
-     */
-    public function retrieveStatusHistory(
-        string $id,
-        array|RequestRetrieveStatusHistoryParams $params,
-        RequestOptions|array|null $requestOptions = null,
     ): BaseResponse;
 }

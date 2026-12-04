@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Telnyx\Calls\Actions;
 
 use Telnyx\Calls\Actions\ActionBridgeParams\MuteDtmf;
+use Telnyx\Calls\Actions\ActionBridgeParams\ParkAfterUnbridge;
 use Telnyx\Calls\Actions\ActionBridgeParams\Record;
 use Telnyx\Calls\Actions\ActionBridgeParams\RecordChannels;
 use Telnyx\Calls\Actions\ActionBridgeParams\RecordFormat;
@@ -13,7 +14,6 @@ use Telnyx\Calls\Actions\ActionBridgeParams\RecordTrack;
 use Telnyx\Calls\Actions\ActionBridgeParams\RecordTrim;
 use Telnyx\Calls\Actions\ActionBridgeParams\Ringtone;
 use Telnyx\Core\Attributes\Optional;
-use Telnyx\Core\Attributes\Required;
 use Telnyx\Core\Concerns\SdkModel;
 use Telnyx\Core\Concerns\SdkParams;
 use Telnyx\Core\Contracts\BaseModel;
@@ -29,12 +29,12 @@ use Telnyx\Core\Contracts\BaseModel;
  * @see Telnyx\Services\Calls\ActionsService::bridge()
  *
  * @phpstan-type ActionBridgeParamsShape = array{
- *   callControlIDToBridgeWith: string,
+ *   callControlIDToBridgeWith?: string|null,
  *   clientState?: string|null,
  *   commandID?: string|null,
  *   holdAfterUnbridge?: bool|null,
  *   muteDtmf?: null|MuteDtmf|value-of<MuteDtmf>,
- *   parkAfterUnbridge?: string|null,
+ *   parkAfterUnbridge?: null|ParkAfterUnbridge|value-of<ParkAfterUnbridge>,
  *   playRingtone?: bool|null,
  *   preventDoubleBridge?: bool|null,
  *   queue?: string|null,
@@ -61,8 +61,8 @@ final class ActionBridgeParams implements BaseModel
     /**
      * The Call Control ID of the call you want to bridge with, can't be used together with queue parameter or video_room_id parameter.
      */
-    #[Required('call_control_id')]
-    public string $callControlIDToBridgeWith;
+    #[Optional('call_control_id')]
+    public ?string $callControlIDToBridgeWith;
 
     /**
      * Use this field to add state to every subsequent webhook. It must be a valid Base-64 encoded string.
@@ -92,8 +92,10 @@ final class ActionBridgeParams implements BaseModel
 
     /**
      * Specifies behavior after the bridge ends (i.e. the opposite leg either hangs up or is transferred). If supplied with the value `self`, the current leg will be parked after unbridge. If not set, the default behavior is to hang up the leg.
+     *
+     * @var value-of<ParkAfterUnbridge>|null $parkAfterUnbridge
      */
-    #[Optional('park_after_unbridge')]
+    #[Optional('park_after_unbridge', enum: ParkAfterUnbridge::class)]
     public ?string $parkAfterUnbridge;
 
     /**
@@ -200,20 +202,6 @@ final class ActionBridgeParams implements BaseModel
     #[Optional('video_room_id')]
     public ?string $videoRoomID;
 
-    /**
-     * `new ActionBridgeParams()` is missing required properties by the API.
-     *
-     * To enforce required parameters use
-     * ```
-     * ActionBridgeParams::with(callControlIDToBridgeWith: ...)
-     * ```
-     *
-     * Otherwise ensure the following setters are called
-     *
-     * ```
-     * (new ActionBridgeParams)->withCallControlIDToBridgeWith(...)
-     * ```
-     */
     public function __construct()
     {
         $this->initialize();
@@ -225,6 +213,7 @@ final class ActionBridgeParams implements BaseModel
      * You must use named parameters to construct any parameters with a default value.
      *
      * @param MuteDtmf|value-of<MuteDtmf>|null $muteDtmf
+     * @param ParkAfterUnbridge|value-of<ParkAfterUnbridge>|null $parkAfterUnbridge
      * @param Record|value-of<Record>|null $record
      * @param RecordChannels|value-of<RecordChannels>|null $recordChannels
      * @param RecordFormat|value-of<RecordFormat>|null $recordFormat
@@ -234,12 +223,12 @@ final class ActionBridgeParams implements BaseModel
      * @param Ringtone|value-of<Ringtone>|null $ringtone
      */
     public static function with(
-        string $callControlIDToBridgeWith,
+        ?string $callControlIDToBridgeWith = null,
         ?string $clientState = null,
         ?string $commandID = null,
         ?bool $holdAfterUnbridge = null,
         MuteDtmf|string|null $muteDtmf = null,
-        ?string $parkAfterUnbridge = null,
+        ParkAfterUnbridge|string|null $parkAfterUnbridge = null,
         ?bool $playRingtone = null,
         ?bool $preventDoubleBridge = null,
         ?string $queue = null,
@@ -258,8 +247,7 @@ final class ActionBridgeParams implements BaseModel
     ): self {
         $self = new self;
 
-        $self['callControlIDToBridgeWith'] = $callControlIDToBridgeWith;
-
+        null !== $callControlIDToBridgeWith && $self['callControlIDToBridgeWith'] = $callControlIDToBridgeWith;
         null !== $clientState && $self['clientState'] = $clientState;
         null !== $commandID && $self['commandID'] = $commandID;
         null !== $holdAfterUnbridge && $self['holdAfterUnbridge'] = $holdAfterUnbridge;
@@ -344,9 +332,12 @@ final class ActionBridgeParams implements BaseModel
 
     /**
      * Specifies behavior after the bridge ends (i.e. the opposite leg either hangs up or is transferred). If supplied with the value `self`, the current leg will be parked after unbridge. If not set, the default behavior is to hang up the leg.
+     *
+     * @param ParkAfterUnbridge|value-of<ParkAfterUnbridge> $parkAfterUnbridge
      */
-    public function withParkAfterUnbridge(string $parkAfterUnbridge): self
-    {
+    public function withParkAfterUnbridge(
+        ParkAfterUnbridge|string $parkAfterUnbridge
+    ): self {
         $self = clone $this;
         $self['parkAfterUnbridge'] = $parkAfterUnbridge;
 

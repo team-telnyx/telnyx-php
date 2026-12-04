@@ -58,14 +58,14 @@ final class OutboundVoiceProfilesService implements OutboundVoiceProfilesContrac
      * @param CallingWindow|CallingWindowShape $callingWindow Specifies the time window and call limits for calls made using this outbound voice profile. Note that all times are UTC in 24-hour clock time.
      * @param int|Omitted|null $concurrentCallLimit Must be no more than your global concurrent call limit. Null means no limit.
      * @param string $dailySpendLimit the maximum amount of usage charges, in USD, you want Telnyx to allow on this outbound voice profile in a day before disallowing new calls
-     * @param bool $dailySpendLimitEnabled specifies whether to enforce the daily_spend_limit on this outbound voice profile
+     * @param bool $dailySpendLimitEnabled Specifies whether to enforce the daily_spend_limit on this outbound voice profile. Supported emergency calls can still be placed after the daily spend limit has been reached.
      * @param bool $enabled Specifies whether the outbound voice profile can be used. Disabled profiles will result in outbound calls being blocked for the associated Connections.
-     * @param float $maxDestinationRate maximum rate (price per minute) for a Destination to be allowed when making outbound calls
+     * @param float $maxDestinationRate Maximum rate (price per minute) for a Destination to be allowed when making outbound calls. Supported emergency calls are exempt from this restriction.
      * @param ServicePlan|value-of<ServicePlan> $servicePlan indicates the coverage of the termination regions
      * @param list<string> $tags
      * @param TrafficType|value-of<TrafficType> $trafficType specifies the type of traffic allowed in this profile
      * @param UsagePaymentMethod|value-of<UsagePaymentMethod> $usagePaymentMethod setting for how costs for outbound profile are calculated
-     * @param list<string> $whitelistedDestinations the list of destinations you want to be able to call using this outbound voice profile formatted in alpha2
+     * @param list<string> $whitelistedDestinations The list of destinations you want to be able to call using this outbound voice profile formatted in alpha2. Supported emergency calls are exempt from this restriction.
      * @param RequestOpts|null $requestOptions
      *
      * @throws APIException
@@ -145,14 +145,14 @@ final class OutboundVoiceProfilesService implements OutboundVoiceProfilesContrac
      * @param \Telnyx\OutboundVoiceProfiles\OutboundVoiceProfileUpdateParams\CallingWindow|CallingWindowShape1 $callingWindow specifies the time window and call limits for calls made using this outbound voice profile
      * @param int|Omitted|null $concurrentCallLimit Must be no more than your global concurrent call limit. Null means no limit.
      * @param string $dailySpendLimit the maximum amount of usage charges, in USD, you want Telnyx to allow on this outbound voice profile in a day before disallowing new calls
-     * @param bool $dailySpendLimitEnabled specifies whether to enforce the daily_spend_limit on this outbound voice profile
+     * @param bool $dailySpendLimitEnabled Specifies whether to enforce the daily_spend_limit on this outbound voice profile. Supported emergency calls can still be placed after the daily spend limit has been reached.
      * @param bool $enabled Specifies whether the outbound voice profile can be used. Disabled profiles will result in outbound calls being blocked for the associated Connections.
-     * @param float $maxDestinationRate maximum rate (price per minute) for a Destination to be allowed when making outbound calls
+     * @param float $maxDestinationRate Maximum rate (price per minute) for a Destination to be allowed when making outbound calls. Supported emergency calls are exempt from this restriction.
      * @param ServicePlan|value-of<ServicePlan> $servicePlan indicates the coverage of the termination regions
      * @param list<string> $tags
      * @param TrafficType|value-of<TrafficType> $trafficType specifies the type of traffic allowed in this profile
      * @param UsagePaymentMethod|value-of<UsagePaymentMethod> $usagePaymentMethod setting for how costs for outbound profile are calculated
-     * @param list<string> $whitelistedDestinations the list of destinations you want to be able to call using this outbound voice profile formatted in alpha2
+     * @param list<string> $whitelistedDestinations The list of destinations you want to be able to call using this outbound voice profile formatted in alpha2. Supported emergency calls are exempt from this restriction.
      * @param RequestOpts|null $requestOptions
      *
      * @throws APIException

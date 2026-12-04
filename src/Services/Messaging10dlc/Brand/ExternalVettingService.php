@@ -8,7 +8,6 @@ use Telnyx\Client;
 use Telnyx\Core\Exceptions\APIException;
 use Telnyx\Core\Omitted;
 use Telnyx\Messaging10dlc\Brand\ExternalVetting\ExternalVetting;
-use Telnyx\Messaging10dlc\Brand\ExternalVetting\ExternalVetting10dlc;
 use Telnyx\Messaging10dlc\Brand\ExternalVetting\ExternalVettingListParams\VettingStatus;
 use Telnyx\RequestOptions;
 use Telnyx\ServiceContracts\Messaging10dlc\Brand\ExternalVettingContract;
@@ -80,7 +79,7 @@ final class ExternalVettingService implements ExternalVettingContract
         string $vettingID,
         ?string $vettingToken = null,
         RequestOptions|array|null $requestOptions = null,
-    ): ExternalVetting10dlc {
+    ): ExternalVetting {
         $params = array_filter(
             [
                 'evpID' => $evpID,
@@ -115,7 +114,7 @@ final class ExternalVettingService implements ExternalVettingContract
         string $evpID,
         string $vettingClass,
         RequestOptions|array|null $requestOptions = null,
-    ): ExternalVetting10dlc {
+    ): ExternalVetting {
         $params = ['evpID' => $evpID, 'vettingClass' => $vettingClass];
 
         // @phpstan-ignore-next-line argument.type

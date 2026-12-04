@@ -8,13 +8,13 @@ use Telnyx\Core\Contracts\BaseResponse;
 use Telnyx\Core\Exceptions\APIException;
 use Telnyx\DefaultFlatPagination;
 use Telnyx\RequestOptions;
+use Telnyx\WirelessBlocklists\WirelessBlocklist;
 use Telnyx\WirelessBlocklists\WirelessBlocklistCreateParams;
 use Telnyx\WirelessBlocklists\WirelessBlocklistGetResponse;
 use Telnyx\WirelessBlocklists\WirelessBlocklistListParams;
 use Telnyx\WirelessBlocklists\WirelessBlocklistNewResponse;
 use Telnyx\WirelessBlocklists\WirelessBlocklistUpdateParams;
 use Telnyx\WirelessBlocklists\WirelessBlocklistUpdateResponse;
-use Telnyx\WirelessBlocklists\WirelessWirelessBlocklist;
 
 /**
  * @phpstan-import-type RequestOpts from \Telnyx\RequestOptions
@@ -74,7 +74,7 @@ interface WirelessBlocklistsRawContract
      * @param array<string,mixed>|WirelessBlocklistListParams $params
      * @param RequestOpts|null $requestOptions
      *
-     * @return BaseResponse<DefaultFlatPagination<WirelessWirelessBlocklist>>
+     * @return BaseResponse<DefaultFlatPagination<WirelessBlocklist>>
      *
      * @throws APIException
      */

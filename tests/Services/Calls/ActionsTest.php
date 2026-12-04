@@ -107,46 +107,7 @@ final class ActionsTest extends TestCase
             $this->markTestSkipped('Mock server tests are disabled');
         }
 
-        $result = $this->client->calls->actions->bridge(
-            'call_control_id',
-            callControlIDToBridgeWith: 'v3:MdI91X4lWFEs7IgbBEOT9M4AigoY08M0WWZFISt1Yw2axZ_IiE4pqg',
-        );
-
-        // @phpstan-ignore-next-line method.alreadyNarrowedType
-        $this->assertInstanceOf(ActionBridgeResponse::class, $result);
-    }
-
-    #[Test]
-    public function testBridgeWithOptionalParams(): void
-    {
-        if (UnsupportedMockTests::$skip) {
-            $this->markTestSkipped('Mock server tests are disabled');
-        }
-
-        $result = $this->client->calls->actions->bridge(
-            'call_control_id',
-            callControlIDToBridgeWith: 'v3:MdI91X4lWFEs7IgbBEOT9M4AigoY08M0WWZFISt1Yw2axZ_IiE4pqg',
-            clientState: 'aGF2ZSBhIG5pY2UgZGF5ID1d',
-            commandID: '891510ac-f3e4-11e8-af5b-de00688a4901',
-            holdAfterUnbridge: true,
-            muteDtmf: 'opposite',
-            parkAfterUnbridge: 'self',
-            playRingtone: true,
-            preventDoubleBridge: true,
-            queue: 'support',
-            record: 'record-from-answer',
-            recordChannels: 'single',
-            recordCustomFileName: 'my_recording_file_name',
-            recordFormat: 'wav',
-            recordMaxLength: 1000,
-            recordRedaction: ['pci', 'pii'],
-            recordTimeoutSecs: 100,
-            recordTrack: 'outbound',
-            recordTrim: 'trim-silence',
-            ringtone: 'pl',
-            videoRoomContext: 'Alice',
-            videoRoomID: '0ccc7b54-4df3-4bca-a65a-3da1ecc777f0',
-        );
+        $result = $this->client->calls->actions->bridge('call_control_id');
 
         // @phpstan-ignore-next-line method.alreadyNarrowedType
         $this->assertInstanceOf(ActionBridgeResponse::class, $result);
@@ -254,8 +215,10 @@ final class ActionsTest extends TestCase
                 ['content' => 'Hello, what\'s your name?', 'role' => 'assistant'],
                 ['content' => 'Hello, I\'m John.', 'role' => 'user'],
             ],
+            pronunciationDictID: '182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e',
             sendMessageHistoryUpdates: true,
             sendPartialResults: true,
+            timeoutMillis: 10000,
             transcription: [
                 'apiKeyRef' => 'api_key_ref',
                 'language' => 'language',
@@ -749,7 +712,7 @@ final class ActionsTest extends TestCase
             timeoutSecs: 0,
             transcription: true,
             transcriptionEngine: 'B',
-            transcriptionLanguage: 'en',
+            transcriptionLanguage: 'en-US',
             transcriptionMaxSpeakerCount: 4,
             transcriptionMinSpeakerCount: 4,
             transcriptionProfanityFilter: true,
@@ -1047,7 +1010,6 @@ final class ActionsTest extends TestCase
             recordTimeoutSecs: 100,
             recordTrack: 'outbound',
             recordTrim: 'trim-silence',
-            routeToMobile: true,
             sendDigitsOnAnswer: 'wwww200',
             sipAuthPassword: 'password',
             sipAuthUsername: 'username',

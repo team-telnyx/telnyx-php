@@ -11,7 +11,6 @@ use Telnyx\RequestOptions;
 use Telnyx\ServiceContracts\SiprecConnectorsRawContract;
 use Telnyx\SiprecConnectors\SiprecConnectorCreateParams;
 use Telnyx\SiprecConnectors\SiprecConnectorResponse;
-use Telnyx\SiprecConnectors\SiprecConnectorUpdateParams;
 
 /**
  * SIPREC connectors configuration.
@@ -80,41 +79,6 @@ final class SiprecConnectorsRawService implements SiprecConnectorsRawContract
             method: 'get',
             path: ['siprec_connectors/%1$s', $connectorName],
             options: $requestOptions,
-            convert: SiprecConnectorResponse::class,
-        );
-    }
-
-    /**
-     * @api
-     *
-     * Updates a stored SIPREC connector configuration.
-     *
-     * @param string $connectorName uniquely identifies a SIPREC connector
-     * @param array{
-     *   host: string, name: string, port: int, appSubdomain?: string
-     * }|SiprecConnectorUpdateParams $params
-     * @param RequestOpts|null $requestOptions
-     *
-     * @return BaseResponse<SiprecConnectorResponse>
-     *
-     * @throws APIException
-     */
-    public function update(
-        string $connectorName,
-        array|SiprecConnectorUpdateParams $params,
-        RequestOptions|array|null $requestOptions = null,
-    ): BaseResponse {
-        [$parsed, $options] = SiprecConnectorUpdateParams::parseRequest(
-            $params,
-            $requestOptions,
-        );
-
-        // @phpstan-ignore-next-line return.type
-        return $this->client->request(
-            method: 'put',
-            path: ['siprec_connectors/%1$s', $connectorName],
-            body: (object) $parsed,
-            options: $options,
             convert: SiprecConnectorResponse::class,
         );
     }
