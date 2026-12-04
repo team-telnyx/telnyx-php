@@ -128,13 +128,13 @@ final class MessagingProfileUpdateParams implements BaseModel
     public ?NumberPoolSettings $numberPoolSettings;
 
     /**
-     * Set to true to enable message content redaction on this profile, or false to disable it. Ignored if the organization is not on the redaction allowlist. See the [Message Redaction guide](/docs/messaging/messages/message-redaction) for what is redacted.
+     * Enables message content redaction for allowlisted organizations. Contact support to enable access. Updates to these fields are ignored for organizations not on the allowlist.
      */
     #[Optional('redaction_enabled')]
     public ?bool $redactionEnabled;
 
     /**
-     * The redaction level to apply when redaction is enabled. 1: redact message records and reporting only. 2 (default): also redact inbound webhook payloads. See the [Message Redaction guide](/docs/messaging/messages/message-redaction).
+     * Applies when redaction_enabled is true. Level 1 redacts message records and reporting, but not inbound webhook payloads. Level 2 (default) also redacts message body, media, and source phone number in inbound webhook payloads. Available only to allowlisted organizations. Updates to these fields are ignored for organizations not on the allowlist.
      */
     #[Optional('redaction_level')]
     public ?int $redactionLevel;
@@ -406,7 +406,7 @@ final class MessagingProfileUpdateParams implements BaseModel
     }
 
     /**
-     * Set to true to enable message content redaction on this profile, or false to disable it. Ignored if the organization is not on the redaction allowlist. See the [Message Redaction guide](/docs/messaging/messages/message-redaction) for what is redacted.
+     * Enables message content redaction for allowlisted organizations. Contact support to enable access. Updates to these fields are ignored for organizations not on the allowlist.
      */
     public function withRedactionEnabled(bool $redactionEnabled): self
     {
@@ -417,7 +417,7 @@ final class MessagingProfileUpdateParams implements BaseModel
     }
 
     /**
-     * The redaction level to apply when redaction is enabled. 1: redact message records and reporting only. 2 (default): also redact inbound webhook payloads. See the [Message Redaction guide](/docs/messaging/messages/message-redaction).
+     * Applies when redaction_enabled is true. Level 1 redacts message records and reporting, but not inbound webhook payloads. Level 2 (default) also redacts message body, media, and source phone number in inbound webhook payloads. Available only to allowlisted organizations. Updates to these fields are ignored for organizations not on the allowlist.
      */
     public function withRedactionLevel(int $redactionLevel): self
     {

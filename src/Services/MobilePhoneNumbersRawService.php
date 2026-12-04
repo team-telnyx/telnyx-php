@@ -79,6 +79,7 @@ final class MobilePhoneNumbersRawService implements MobilePhoneNumbersRawContrac
      *   cnamListing?: CnamListing|CnamListingShape,
      *   connectionID?: string|null,
      *   customerReference?: string|null,
+     *   hdVoiceEnabled?: bool,
      *   inbound?: Inbound|InboundShape,
      *   inboundCallScreening?: InboundCallScreening|value-of<InboundCallScreening>,
      *   noiseSuppression?: bool,

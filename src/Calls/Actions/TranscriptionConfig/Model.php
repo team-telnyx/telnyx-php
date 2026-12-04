@@ -11,13 +11,14 @@ namespace Telnyx\Calls\Actions\TranscriptionConfig;
  * - `deepgram/nova-3` and `deepgram/nova-2` for live streaming transcription.
  * - `speechmatics/standard` and `speechmatics/enhanced` for live streaming transcription.
  * - `speechmatics/linden-1` (preview, vendor-hosted) for live streaming transcription; no auto-detect, so set `language` from Speechmatics' Realtime language list (defaults to `en`).
- * - `assemblyai/universal-3-6-pro` (AssemblyAI Universal-3.6 Pro) for live streaming transcription. The legacy aliases `assemblyai/universal-3-5-pro` and `assemblyai/universal-streaming` are still accepted and run the same Universal-3.6 Pro model.
+ * - `assemblyai/stt-3-7-realtime-agent` (AssemblyAI STT-3.7 Realtime Agent) for live streaming transcription. The legacy aliases `assemblyai/universal-3-6-pro`, `assemblyai/universal-3-5-pro`, and `assemblyai/universal-streaming` are still accepted and run the same STT-3.7 Realtime Agent model.
  * - `xai/grok-stt` for live streaming transcription.
  * - `soniox/stt-rt-v4` and `soniox/stt-rt-v6` for live streaming multilingual transcription with automatic language detection.
  * - `nvidia/parakeet-v3` for multilingual transcription with automatic language detection.
  * - `omi-health/omi-med-stt-v1` for English-only medical transcription (Parakeet-based).
  * - `humain/realtime` for live streaming transcription with native Arabic and Arabic/English code-switching support.
  * - `reson8/turns` for live streaming turn-based transcription of 10 European languages with automatic language detection.
+ * - `fish/transcribe-stream-2` for live streaming turn-based transcription with automatic language detection across 29 languages.
  * - `cohere/ar-stt` for non-streaming Arabic and English transcription.
  * - `azure/fast` and `azure/realtime`; Azure models require `region`, and unsupported regions require `api_key_ref`.
  * - `google/latest_long` for non-streaming multilingual transcription.
@@ -41,6 +42,8 @@ enum Model: string
 
     case SPEECHMATICS_LINDEN_1 = 'speechmatics/linden-1';
 
+    case ASSEMBLYAI_STT_3_7_REALTIME_AGENT = 'assemblyai/stt-3-7-realtime-agent';
+
     case ASSEMBLYAI_UNIVERSAL_3_6_PRO = 'assemblyai/universal-3-6-pro';
 
     case ASSEMBLYAI_UNIVERSAL_3_5_PRO = 'assemblyai/universal-3-5-pro';
@@ -60,6 +63,8 @@ enum Model: string
     case HUMAIN_REALTIME = 'humain/realtime';
 
     case RESON8_TURNS = 'reson8/turns';
+
+    case FISH_TRANSCRIBE_STREAM_2 = 'fish/transcribe-stream-2';
 
     case COHERE_AR_STT = 'cohere/ar-stt';
 

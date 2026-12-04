@@ -11,6 +11,7 @@ use Telnyx\Core\Util;
 use Telnyx\DefaultFlatPagination;
 use Telnyx\RequestOptions;
 use Telnyx\ServiceContracts\WirelessBlocklistsRawContract;
+use Telnyx\WirelessBlocklists\WirelessBlocklist;
 use Telnyx\WirelessBlocklists\WirelessBlocklistCreateParams;
 use Telnyx\WirelessBlocklists\WirelessBlocklistCreateParams\Type;
 use Telnyx\WirelessBlocklists\WirelessBlocklistGetResponse;
@@ -18,7 +19,6 @@ use Telnyx\WirelessBlocklists\WirelessBlocklistListParams;
 use Telnyx\WirelessBlocklists\WirelessBlocklistNewResponse;
 use Telnyx\WirelessBlocklists\WirelessBlocklistUpdateParams;
 use Telnyx\WirelessBlocklists\WirelessBlocklistUpdateResponse;
-use Telnyx\WirelessBlocklists\WirelessWirelessBlocklist;
 
 /**
  * Wireless Blocklists operations.
@@ -136,7 +136,7 @@ final class WirelessBlocklistsRawService implements WirelessBlocklistsRawContrac
      * }|WirelessBlocklistListParams $params
      * @param RequestOpts|null $requestOptions
      *
-     * @return BaseResponse<DefaultFlatPagination<WirelessWirelessBlocklist>>
+     * @return BaseResponse<DefaultFlatPagination<WirelessBlocklist>>
      *
      * @throws APIException
      */
@@ -163,7 +163,7 @@ final class WirelessBlocklistsRawService implements WirelessBlocklistsRawContrac
                 ],
             ),
             options: $options,
-            convert: WirelessWirelessBlocklist::class,
+            convert: WirelessBlocklist::class,
             page: DefaultFlatPagination::class,
         );
     }

@@ -77,43 +77,6 @@ final class SiprecConnectorsTest extends TestCase
     }
 
     #[Test]
-    public function testUpdate(): void
-    {
-        if (UnsupportedMockTests::$skip) {
-            $this->markTestSkipped('Mock server tests are disabled');
-        }
-
-        $result = $this->client->siprecConnectors->update(
-            'connector_name',
-            host: 'siprec.telnyx.com',
-            name: 'my-siprec-connector',
-            port: 5060,
-        );
-
-        // @phpstan-ignore-next-line method.alreadyNarrowedType
-        $this->assertInstanceOf(SiprecConnectorResponse::class, $result);
-    }
-
-    #[Test]
-    public function testUpdateWithOptionalParams(): void
-    {
-        if (UnsupportedMockTests::$skip) {
-            $this->markTestSkipped('Mock server tests are disabled');
-        }
-
-        $result = $this->client->siprecConnectors->update(
-            'connector_name',
-            host: 'siprec.telnyx.com',
-            name: 'my-siprec-connector',
-            port: 5060,
-            appSubdomain: 'my-app',
-        );
-
-        // @phpstan-ignore-next-line method.alreadyNarrowedType
-        $this->assertInstanceOf(SiprecConnectorResponse::class, $result);
-    }
-
-    #[Test]
     public function testDelete(): void
     {
         if (UnsupportedMockTests::$skip) {

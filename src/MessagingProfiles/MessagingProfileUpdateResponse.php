@@ -9,10 +9,10 @@ use Telnyx\Core\Concerns\SdkModel;
 use Telnyx\Core\Contracts\BaseModel;
 
 /**
- * @phpstan-import-type MessagingMessagingProfileShape from \Telnyx\MessagingProfiles\MessagingMessagingProfile
+ * @phpstan-import-type MessagingProfileShape from \Telnyx\MessagingProfiles\MessagingProfile
  *
  * @phpstan-type MessagingProfileUpdateResponseShape = array{
- *   data?: null|MessagingMessagingProfile|MessagingMessagingProfileShape
+ *   data?: null|MessagingProfile|MessagingProfileShape
  * }
  */
 final class MessagingProfileUpdateResponse implements BaseModel
@@ -21,7 +21,7 @@ final class MessagingProfileUpdateResponse implements BaseModel
     use SdkModel;
 
     #[Optional]
-    public ?MessagingMessagingProfile $data;
+    public ?MessagingProfile $data;
 
     public function __construct()
     {
@@ -33,11 +33,10 @@ final class MessagingProfileUpdateResponse implements BaseModel
      *
      * You must use named parameters to construct any parameters with a default value.
      *
-     * @param MessagingMessagingProfile|MessagingMessagingProfileShape|null $data
+     * @param MessagingProfile|MessagingProfileShape|null $data
      */
-    public static function with(
-        MessagingMessagingProfile|array|null $data = null
-    ): self {
+    public static function with(MessagingProfile|array|null $data = null): self
+    {
         $self = new self;
 
         null !== $data && $self['data'] = $data;
@@ -46,9 +45,9 @@ final class MessagingProfileUpdateResponse implements BaseModel
     }
 
     /**
-     * @param MessagingMessagingProfile|MessagingMessagingProfileShape $data
+     * @param MessagingProfile|MessagingProfileShape $data
      */
-    public function withData(MessagingMessagingProfile|array $data): self
+    public function withData(MessagingProfile|array $data): self
     {
         $self = clone $this;
         $self['data'] = $data;

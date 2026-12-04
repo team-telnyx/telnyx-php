@@ -9,6 +9,7 @@ use Telnyx\Core\Concerns\SdkModel;
 use Telnyx\Core\Contracts\BaseModel;
 use Telnyx\Messages\WhatsappContact\Address;
 use Telnyx\Messages\WhatsappContact\Email;
+use Telnyx\Messages\WhatsappContact\Name;
 use Telnyx\Messages\WhatsappContact\Org;
 use Telnyx\Messages\WhatsappContact\Phone;
 use Telnyx\Messages\WhatsappContact\URL;
@@ -16,6 +17,7 @@ use Telnyx\Messages\WhatsappContact\URL;
 /**
  * @phpstan-import-type AddressShape from \Telnyx\Messages\WhatsappContact\Address
  * @phpstan-import-type EmailShape from \Telnyx\Messages\WhatsappContact\Email
+ * @phpstan-import-type NameShape from \Telnyx\Messages\WhatsappContact\Name
  * @phpstan-import-type OrgShape from \Telnyx\Messages\WhatsappContact\Org
  * @phpstan-import-type PhoneShape from \Telnyx\Messages\WhatsappContact\Phone
  * @phpstan-import-type URLShape from \Telnyx\Messages\WhatsappContact\URL
@@ -24,7 +26,7 @@ use Telnyx\Messages\WhatsappContact\URL;
  *   addresses?: list<Address|AddressShape>|null,
  *   birthday?: string|null,
  *   emails?: list<Email|EmailShape>|null,
- *   name?: string|null,
+ *   name?: null|Name|NameShape,
  *   org?: null|Org|OrgShape,
  *   phones?: list<Phone|PhoneShape>|null,
  *   urls?: list<URL|URLShape>|null,
@@ -47,7 +49,7 @@ final class WhatsappContact implements BaseModel
     public ?array $emails;
 
     #[Optional]
-    public ?string $name;
+    public ?Name $name;
 
     #[Optional]
     public ?Org $org;
@@ -72,6 +74,7 @@ final class WhatsappContact implements BaseModel
      *
      * @param list<Address|AddressShape>|null $addresses
      * @param list<Email|EmailShape>|null $emails
+     * @param Name|NameShape|null $name
      * @param Org|OrgShape|null $org
      * @param list<Phone|PhoneShape>|null $phones
      * @param list<URL|URLShape>|null $urls
@@ -80,7 +83,7 @@ final class WhatsappContact implements BaseModel
         ?array $addresses = null,
         ?string $birthday = null,
         ?array $emails = null,
-        ?string $name = null,
+        Name|array|null $name = null,
         Org|array|null $org = null,
         ?array $phones = null,
         ?array $urls = null,
@@ -128,7 +131,10 @@ final class WhatsappContact implements BaseModel
         return $self;
     }
 
-    public function withName(string $name): self
+    /**
+     * @param Name|NameShape $name
+     */
+    public function withName(Name|array $name): self
     {
         $self = clone $this;
         $self['name'] = $name;

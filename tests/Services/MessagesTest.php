@@ -10,7 +10,6 @@ use Telnyx\Core\Util;
 use Telnyx\Messages\MessageCancelScheduledResponse;
 use Telnyx\Messages\MessageGetGroupMessagesResponse;
 use Telnyx\Messages\MessageGetResponse;
-use Telnyx\Messages\MessageScheduleResponse;
 use Telnyx\Messages\MessageSendGroupMmsResponse;
 use Telnyx\Messages\MessageSendLongCodeResponse;
 use Telnyx\Messages\MessageSendNumberPoolResponse;
@@ -84,45 +83,6 @@ final class MessagesTest extends TestCase
     }
 
     #[Test]
-    public function testSchedule(): void
-    {
-        if (UnsupportedMockTests::$skip) {
-            $this->markTestSkipped('Mock server tests are disabled');
-        }
-
-        $result = $this->client->messages->schedule(to: '+18445550001');
-
-        // @phpstan-ignore-next-line method.alreadyNarrowedType
-        $this->assertInstanceOf(MessageScheduleResponse::class, $result);
-    }
-
-    #[Test]
-    public function testScheduleWithOptionalParams(): void
-    {
-        if (UnsupportedMockTests::$skip) {
-            $this->markTestSkipped('Mock server tests are disabled');
-        }
-
-        $result = $this->client->messages->schedule(
-            to: '+18445550001',
-            autoDetect: true,
-            from: '+18445550001',
-            mediaURLs: ['string'],
-            messagingProfileID: 'abc85f64-5717-4562-b3fc-2c9600000000',
-            sendAt: new \DateTimeImmutable('2019-01-23T18:30:00Z'),
-            subject: 'From Telnyx!',
-            text: 'Hello, World!',
-            type: 'SMS',
-            useProfileWebhooks: true,
-            webhookFailoverURL: 'https://backup.example.com/hooks',
-            webhookURL: 'http://example.com/webhooks',
-        );
-
-        // @phpstan-ignore-next-line method.alreadyNarrowedType
-        $this->assertInstanceOf(MessageScheduleResponse::class, $result);
-    }
-
-    #[Test]
     public function testSend(): void
     {
         if (UnsupportedMockTests::$skip) {
@@ -151,9 +111,11 @@ final class MessagesTest extends TestCase
             messagingProfileID: 'abc85f64-5717-4562-b3fc-2c9600000000',
             sendAt: new \DateTimeImmutable('2019-12-27T18:11:19.117Z'),
             subject: 'From Telnyx!',
+            tags: ['string'],
             text: 'Hello, World!',
             type: 'MMS',
             useProfileWebhooks: true,
+            validityPeriodSecs: 0,
             webhookFailoverURL: 'https://backup.example.com/hooks',
             webhookURL: 'http://example.com/webhooks',
             idempotencyKey: '8e03978e-40d5-43e8-bc93-6894a57f9326',
@@ -191,8 +153,10 @@ final class MessagesTest extends TestCase
             to: ['+18655551234', '+14155551234'],
             mediaURLs: ['http://example.com'],
             subject: 'From Telnyx!',
+            tags: ['string'],
             text: 'Hello, World!',
             useProfileWebhooks: true,
+            validityPeriodSecs: 0,
             webhookFailoverURL: 'https://backup.example.com/hooks',
             webhookURL: 'http://example.com/webhooks',
             idempotencyKey: '8e03978e-40d5-43e8-bc93-6894a57f9326',
@@ -232,9 +196,11 @@ final class MessagesTest extends TestCase
             encoding: 'auto',
             mediaURLs: ['http://example.com'],
             subject: 'From Telnyx!',
+            tags: ['string'],
             text: 'Hello, World!',
             type: 'MMS',
             useProfileWebhooks: true,
+            validityPeriodSecs: 0,
             webhookFailoverURL: 'https://backup.example.com/hooks',
             webhookURL: 'http://example.com/webhooks',
             idempotencyKey: '8e03978e-40d5-43e8-bc93-6894a57f9326',
@@ -274,9 +240,11 @@ final class MessagesTest extends TestCase
             encoding: 'auto',
             mediaURLs: ['http://example.com'],
             subject: 'From Telnyx!',
+            tags: ['string'],
             text: 'Hello, World!',
             type: 'MMS',
             useProfileWebhooks: true,
+            validityPeriodSecs: 0,
             webhookFailoverURL: 'https://backup.example.com/hooks',
             webhookURL: 'http://example.com/webhooks',
             idempotencyKey: '8e03978e-40d5-43e8-bc93-6894a57f9326',
@@ -316,9 +284,11 @@ final class MessagesTest extends TestCase
             encoding: 'auto',
             mediaURLs: ['http://example.com'],
             subject: 'From Telnyx!',
+            tags: ['string'],
             text: 'Hello, World!',
             type: 'MMS',
             useProfileWebhooks: true,
+            validityPeriodSecs: 0,
             webhookFailoverURL: 'https://backup.example.com/hooks',
             webhookURL: 'http://example.com/webhooks',
             idempotencyKey: '8e03978e-40d5-43e8-bc93-6894a57f9326',
@@ -361,7 +331,9 @@ final class MessagesTest extends TestCase
             messagingProfileID: '182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e',
             text: 'text',
             to: '+E.164',
+            tags: ['string'],
             useProfileWebhooks: true,
+            validityPeriodSecs: 0,
             webhookFailoverURL: 'webhook_failover_url',
             webhookURL: 'webhook_url',
             idempotencyKey: '8e03978e-40d5-43e8-bc93-6894a57f9326',
@@ -594,6 +566,7 @@ final class MessagesTest extends TestCase
             ],
             messagingProfileID: '182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e',
             type: 'WHATSAPP',
+            webhookFailoverURL: 'webhook_failover_url',
             webhookURL: 'webhook_url',
             idempotencyKey: '8e03978e-40d5-43e8-bc93-6894a57f9326',
         );

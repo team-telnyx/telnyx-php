@@ -10,7 +10,7 @@ use Telnyx\Core\Concerns\SdkParams;
 use Telnyx\Core\Contracts\BaseModel;
 
 /**
- * Update the name and/or items of an existing pronunciation dictionary. Uses optimistic locking — if the dictionary was modified concurrently, the request returns 409 Conflict.
+ * Update the name and/or items of an existing pronunciation dictionary. The item limits are the same as for create (maximum 2,000 items). Uses optimistic locking — if the dictionary was modified concurrently, the request returns 409 Conflict.
  *
  * @see Telnyx\Services\PronunciationDictsService::update()
  *
@@ -28,7 +28,7 @@ final class PronunciationDictUpdateParams implements BaseModel
     use SdkParams;
 
     /**
-     * Updated list of pronunciation items (alias or phoneme type).
+     * Updated list of pronunciation items (alias or phoneme type). 1-2,000 items. Each `text` must be unique, ignoring case.
      *
      * @var list<PronunciationDictItemVariants>|null $items
      */
@@ -64,7 +64,7 @@ final class PronunciationDictUpdateParams implements BaseModel
     }
 
     /**
-     * Updated list of pronunciation items (alias or phoneme type).
+     * Updated list of pronunciation items (alias or phoneme type). 1-2,000 items. Each `text` must be unique, ignoring case.
      *
      * @param list<PronunciationDictItemShape> $items
      */

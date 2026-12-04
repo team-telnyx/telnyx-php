@@ -10,7 +10,7 @@ use Telnyx\Core\Exceptions\APIException;
 use Telnyx\Core\Omitted;
 use Telnyx\DefaultFlatPagination;
 use Telnyx\MessagingProfileMetrics\MessagingMetricsTimeFrame;
-use Telnyx\MessagingProfiles\MessagingMessagingProfile;
+use Telnyx\MessagingProfiles\MessagingProfile;
 use Telnyx\MessagingProfiles\MessagingProfileCreateParams\WebhookAPIVersion;
 use Telnyx\MessagingProfiles\MessagingProfileDeleteResponse;
 use Telnyx\MessagingProfiles\MessagingProfileFeatures;
@@ -87,6 +87,8 @@ final class MessagingProfilesService implements MessagingProfilesContract
      * assigned to the messaging profile.
      *
      * To disable this feature, set the object field to `null`.
+     * @param bool $redactionEnabled Enables message content redaction for allowlisted organizations. Contact support to enable access. For organizations not on the allowlist, creation uses redaction_enabled=false and redaction_level=2.
+     * @param int $redactionLevel Applies when redaction_enabled is true. Level 1 redacts message records and reporting, but not inbound webhook payloads. Level 2 (default) also redacts message body, media, and source phone number in inbound webhook payloads. Available only to allowlisted organizations. For organizations not on the allowlist, creation uses redaction_enabled=false and redaction_level=2.
      * @param string|Omitted|null $resourceGroupID the resource group ID to associate with this messaging profile
      * @param bool $smartEncoding Enables automatic character encoding optimization for SMS messages. When enabled, the system automatically selects the most efficient encoding (GSM-7 or UCS-2) based on message content to maximize character limits and minimize costs.
      * @param Omitted|URLShortenerSettings|URLShortenerSettingsShape|null $urlShortenerSettings The URL shortener feature allows automatic replacement of URLs that were generated using
@@ -118,6 +120,8 @@ final class MessagingProfilesService implements MessagingProfilesContract
         bool $mmsTranscoding = false,
         bool $mobileOnly = false,
         Omitted|NumberPoolSettings|array|null $numberPoolSettings = Omitted::VALUE,
+        bool $redactionEnabled = false,
+        int $redactionLevel = 2,
         string|Omitted|null $resourceGroupID = Omitted::VALUE,
         bool $smartEncoding = false,
         Omitted|URLShortenerSettings|array|null $urlShortenerSettings = Omitted::VALUE,
@@ -142,6 +146,8 @@ final class MessagingProfilesService implements MessagingProfilesContract
                 'mmsTranscoding' => $mmsTranscoding,
                 'mobileOnly' => $mobileOnly,
                 'numberPoolSettings' => $numberPoolSettings,
+                'redactionEnabled' => $redactionEnabled,
+                'redactionLevel' => $redactionLevel,
                 'resourceGroupID' => $resourceGroupID,
                 'smartEncoding' => $smartEncoding,
                 'urlShortenerSettings' => $urlShortenerSettings,
@@ -200,8 +206,8 @@ final class MessagingProfilesService implements MessagingProfilesContract
      * assigned to the messaging profile.
      *
      * To disable this feature, set the object field to `null`.
-     * @param bool $redactionEnabled Set to true to enable message content redaction on this profile, or false to disable it. Ignored if the organization is not on the redaction allowlist. See the [Message Redaction guide](/docs/messaging/messages/message-redaction) for what is redacted.
-     * @param int $redactionLevel The redaction level to apply when redaction is enabled. 1: redact message records and reporting only. 2 (default): also redact inbound webhook payloads. See the [Message Redaction guide](/docs/messaging/messages/message-redaction).
+     * @param bool $redactionEnabled Enables message content redaction for allowlisted organizations. Contact support to enable access. Updates to these fields are ignored for organizations not on the allowlist.
+     * @param int $redactionLevel Applies when redaction_enabled is true. Level 1 redacts message records and reporting, but not inbound webhook payloads. Level 2 (default) also redacts message body, media, and source phone number in inbound webhook payloads. Available only to allowlisted organizations. Updates to these fields are ignored for organizations not on the allowlist.
      * @param bool $smartEncoding Enables automatic character encoding optimization for SMS messages. When enabled, the system automatically selects the most efficient encoding (GSM-7 or UCS-2) based on message content to maximize character limits and minimize costs.
      * @param Omitted|URLShortenerSettings|URLShortenerSettingsShape|null $urlShortenerSettings The URL shortener feature allows automatic replacement of URLs that were generated using
      * a public URL shortener service. Some examples include bit.do, bit.ly, goo.gl, ht.ly,
@@ -289,7 +295,7 @@ final class MessagingProfilesService implements MessagingProfilesContract
      * @param string $filterNameEq filter profiles by exact name match
      * @param RequestOpts|null $requestOptions
      *
-     * @return DefaultFlatPagination<MessagingMessagingProfile>
+     * @return DefaultFlatPagination<MessagingProfile>
      *
      * @throws APIException
      */

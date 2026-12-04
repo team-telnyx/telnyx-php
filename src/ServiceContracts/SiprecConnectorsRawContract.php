@@ -9,7 +9,6 @@ use Telnyx\Core\Exceptions\APIException;
 use Telnyx\RequestOptions;
 use Telnyx\SiprecConnectors\SiprecConnectorCreateParams;
 use Telnyx\SiprecConnectors\SiprecConnectorResponse;
-use Telnyx\SiprecConnectors\SiprecConnectorUpdateParams;
 
 /**
  * @phpstan-import-type RequestOpts from \Telnyx\RequestOptions
@@ -44,23 +43,6 @@ interface SiprecConnectorsRawContract
     public function retrieve(
         string $connectorName,
         RequestOptions|array|null $requestOptions = null
-    ): BaseResponse;
-
-    /**
-     * @api
-     *
-     * @param string $connectorName uniquely identifies a SIPREC connector
-     * @param array<string,mixed>|SiprecConnectorUpdateParams $params
-     * @param RequestOpts|null $requestOptions
-     *
-     * @return BaseResponse<SiprecConnectorResponse>
-     *
-     * @throws APIException
-     */
-    public function update(
-        string $connectorName,
-        array|SiprecConnectorUpdateParams $params,
-        RequestOptions|array|null $requestOptions = null,
     ): BaseResponse;
 
     /**

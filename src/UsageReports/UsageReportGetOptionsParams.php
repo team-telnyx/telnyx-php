@@ -25,7 +25,7 @@ final class UsageReportGetOptionsParams implements BaseModel
     use SdkParams;
 
     /**
-     * Options (dimensions and metrics) for a given product. If none specified, all products will be returned.
+     * Product to return options (dimensions and metrics) for, for example `sip-trunking` or `messaging`. Omit it to return every product, which is the full list of valid `product` values.
      */
     #[Optional]
     public ?string $product;
@@ -59,7 +59,7 @@ final class UsageReportGetOptionsParams implements BaseModel
     }
 
     /**
-     * Options (dimensions and metrics) for a given product. If none specified, all products will be returned.
+     * Product to return options (dimensions and metrics) for, for example `sip-trunking` or `messaging`. Omit it to return every product, which is the full list of valid `product` values.
      */
     public function withProduct(string $product): self
     {

@@ -68,34 +68,4 @@ final class BotSignupTest extends TestCase
         // @phpstan-ignore-next-line method.alreadyNarrowedType
         $this->assertInstanceOf(SuccessResponse::class, $result);
     }
-
-    #[Test]
-    public function testResendMagicLink(): void
-    {
-        if (UnsupportedMockTests::$skip) {
-            $this->markTestSkipped('Mock server tests are disabled');
-        }
-
-        $result = $this->client->botSignup->resendMagicLink(
-            email: 'agent-owner@example.com'
-        );
-
-        // @phpstan-ignore-next-line method.alreadyNarrowedType
-        $this->assertInstanceOf(SuccessResponse::class, $result);
-    }
-
-    #[Test]
-    public function testResendMagicLinkWithOptionalParams(): void
-    {
-        if (UnsupportedMockTests::$skip) {
-            $this->markTestSkipped('Mock server tests are disabled');
-        }
-
-        $result = $this->client->botSignup->resendMagicLink(
-            email: 'agent-owner@example.com'
-        );
-
-        // @phpstan-ignore-next-line method.alreadyNarrowedType
-        $this->assertInstanceOf(SuccessResponse::class, $result);
-    }
 }

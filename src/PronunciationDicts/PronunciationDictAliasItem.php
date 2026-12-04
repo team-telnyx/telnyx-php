@@ -22,13 +22,13 @@ final class PronunciationDictAliasItem implements BaseModel
     use SdkModel;
 
     /**
-     * The replacement text that will be spoken instead.
+     * The replacement text that will be spoken instead: 1-500 characters and at most 4,000 bytes (UTF-8).
      */
     #[Required]
     public string $alias;
 
     /**
-     * The text to match in the input. Case-insensitive matching is used during synthesis.
+     * The text to match in the input: 1-200 characters and at most 1,600 bytes (UTF-8). Matching is case-insensitive. Text that starts and ends with a letter, digit or underscore matches whole words only; other text matches anywhere, including inside a word, and only its ASCII letters match case-insensitively. When items overlap, the leftmost match wins, and the longest match wins at the same position.
      */
     #[Required]
     public string $text;
@@ -82,7 +82,7 @@ final class PronunciationDictAliasItem implements BaseModel
     }
 
     /**
-     * The replacement text that will be spoken instead.
+     * The replacement text that will be spoken instead: 1-500 characters and at most 4,000 bytes (UTF-8).
      */
     public function withAlias(string $alias): self
     {
@@ -93,7 +93,7 @@ final class PronunciationDictAliasItem implements BaseModel
     }
 
     /**
-     * The text to match in the input. Case-insensitive matching is used during synthesis.
+     * The text to match in the input: 1-200 characters and at most 1,600 bytes (UTF-8). Matching is case-insensitive. Text that starts and ends with a letter, digit or underscore matches whole words only; other text matches anywhere, including inside a word, and only its ASCII letters match case-insensitively. When items overlap, the leftmost match wins, and the longest match wins at the same position.
      */
     public function withText(string $text): self
     {

@@ -7,17 +7,17 @@ namespace Telnyx\Webhooks\NumberOrderStatusUpdate;
 use Telnyx\Core\Attributes\Required;
 use Telnyx\Core\Concerns\SdkModel;
 use Telnyx\Core\Contracts\BaseModel;
-use Telnyx\NumberOrders\NumberOrderWithPhoneNumbers;
 use Telnyx\Webhooks\NumberOrderStatusUpdate\Data\EventType;
+use Telnyx\Webhooks\NumberOrderStatusUpdate\Data\Payload;
 
 /**
- * @phpstan-import-type NumberOrderWithPhoneNumbersShape from \Telnyx\NumberOrders\NumberOrderWithPhoneNumbers
+ * @phpstan-import-type PayloadShape from \Telnyx\Webhooks\NumberOrderStatusUpdate\Data\Payload
  *
  * @phpstan-type DataShape = array{
  *   id: string,
  *   eventType: EventType|value-of<EventType>,
  *   occurredAt: \DateTimeInterface,
- *   payload: NumberOrderWithPhoneNumbers|NumberOrderWithPhoneNumbersShape,
+ *   payload: Payload|PayloadShape,
  *   recordType: string,
  * }
  */
@@ -46,8 +46,11 @@ final class Data implements BaseModel
     #[Required('occurred_at')]
     public \DateTimeInterface $occurredAt;
 
+    /**
+     * Number order data delivered in a webhook. Server-generated fields are valid in this outbound webhook request.
+     */
     #[Required]
-    public NumberOrderWithPhoneNumbers $payload;
+    public Payload $payload;
 
     /**
      * Type of record.
@@ -87,13 +90,13 @@ final class Data implements BaseModel
      * You must use named parameters to construct any parameters with a default value.
      *
      * @param EventType|value-of<EventType> $eventType
-     * @param NumberOrderWithPhoneNumbers|NumberOrderWithPhoneNumbersShape $payload
+     * @param Payload|PayloadShape $payload
      */
     public static function with(
         string $id,
         EventType|string $eventType,
         \DateTimeInterface $occurredAt,
-        NumberOrderWithPhoneNumbers|array $payload,
+        Payload|array $payload,
         string $recordType,
     ): self {
         $self = new self;
@@ -143,11 +146,12 @@ final class Data implements BaseModel
     }
 
     /**
-     * @param NumberOrderWithPhoneNumbers|NumberOrderWithPhoneNumbersShape $payload
+     * Number order data delivered in a webhook. Server-generated fields are valid in this outbound webhook request.
+     *
+     * @param Payload|PayloadShape $payload
      */
-    public function withPayload(
-        NumberOrderWithPhoneNumbers|array $payload
-    ): self {
+    public function withPayload(Payload|array $payload): self
+    {
         $self = clone $this;
         $self['payload'] = $payload;
 

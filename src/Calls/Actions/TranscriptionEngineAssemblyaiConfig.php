@@ -37,7 +37,7 @@ final class TranscriptionEngineAssemblyaiConfig implements BaseModel
     public ?string $transcriptionEngine;
 
     /**
-     * The model to use for transcription. `assemblyai/universal-3-6-pro` is the AssemblyAI Universal-3.6 Pro model. `assemblyai/universal-3-5-pro` (the default) and `assemblyai/universal-streaming` are legacy aliases that run the same Universal-3.6 Pro model.
+     * The model to use for transcription. `assemblyai/stt-3-7-realtime-agent` is the AssemblyAI STT-3.7 Realtime Agent model. `assemblyai/universal-3-6-pro`, `assemblyai/universal-3-5-pro` (the default), and `assemblyai/universal-streaming` are legacy aliases that run the same STT-3.7 Realtime Agent model.
      *
      * @var value-of<TranscriptionModel>|null $transcriptionModel
      */
@@ -97,7 +97,7 @@ final class TranscriptionEngineAssemblyaiConfig implements BaseModel
     }
 
     /**
-     * The model to use for transcription. `assemblyai/universal-3-6-pro` is the AssemblyAI Universal-3.6 Pro model. `assemblyai/universal-3-5-pro` (the default) and `assemblyai/universal-streaming` are legacy aliases that run the same Universal-3.6 Pro model.
+     * The model to use for transcription. `assemblyai/stt-3-7-realtime-agent` is the AssemblyAI STT-3.7 Realtime Agent model. `assemblyai/universal-3-6-pro`, `assemblyai/universal-3-5-pro` (the default), and `assemblyai/universal-streaming` are legacy aliases that run the same STT-3.7 Realtime Agent model.
      *
      * @param TranscriptionModel|value-of<TranscriptionModel> $transcriptionModel
      */
