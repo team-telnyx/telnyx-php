@@ -378,6 +378,13 @@ Methods:
 
 - <code title="get /ai/conversations/conversation-insights/aggregates">$client->ai->conversations->conversationInsights-><a href="./src/Services/AI/Conversations/ConversationInsightsService.php">retrieveAggregates</a>(...$params)</code>
 
+### Quality
+
+Methods:
+
+- <code title="get /ai/conversations/quality">$client->ai->conversations->quality-><a href="./src/Services/AI/Conversations/QualityService.php">list</a>(...$params)</code>
+- <code title="get /ai/conversations/{conversation_id}/quality">$client->ai->conversations->quality-><a href="./src/Services/AI/Conversations/QualityService.php">get</a>(...$params)</code>
+
 ## Embeddings
 
 Methods:
