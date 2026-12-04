@@ -12,18 +12,31 @@ use Telnyx\Core\Contracts\BaseModel;
  * A voice available for text-to-speech synthesis.
  *
  * @phpstan-type VoiceShape = array{
+ *   id?: string|null,
+ *   accent?: string|null,
  *   gender?: string|null,
  *   hosted?: bool|null,
  *   language?: string|null,
  *   name?: string|null,
  *   provider?: string|null,
- *   voiceID?: string|null,
  * }
  */
 final class Voice implements BaseModel
 {
     /** @use SdkModel<VoiceShape> */
     use SdkModel;
+
+    /**
+     * Voice identifier.
+     */
+    #[Optional]
+    public ?string $id;
+
+    /**
+     * Accent label, e.g. `New Zealand`, `American`, `British`. Omitted when unknown.
+     */
+    #[Optional]
+    public ?string $accent;
 
     /**
      * Voice gender.
@@ -38,7 +51,7 @@ final class Voice implements BaseModel
     public ?bool $hosted;
 
     /**
-     * Language code.
+     * Language or locale code, e.g. `en`, `en-US`, `en-NZ`, `hi-IN`.
      */
     #[Optional]
     public ?string $language;
@@ -55,12 +68,6 @@ final class Voice implements BaseModel
     #[Optional]
     public ?string $provider;
 
-    /**
-     * Voice identifier.
-     */
-    #[Optional('voice_id')]
-    public ?string $voiceID;
-
     public function __construct()
     {
         $this->initialize();
@@ -72,21 +79,45 @@ final class Voice implements BaseModel
      * You must use named parameters to construct any parameters with a default value.
      */
     public static function with(
+        ?string $id = null,
+        ?string $accent = null,
         ?string $gender = null,
         ?bool $hosted = null,
         ?string $language = null,
         ?string $name = null,
         ?string $provider = null,
-        ?string $voiceID = null,
     ): self {
         $self = new self;
 
+        null !== $id && $self['id'] = $id;
+        null !== $accent && $self['accent'] = $accent;
         null !== $gender && $self['gender'] = $gender;
         null !== $hosted && $self['hosted'] = $hosted;
         null !== $language && $self['language'] = $language;
         null !== $name && $self['name'] = $name;
         null !== $provider && $self['provider'] = $provider;
-        null !== $voiceID && $self['voiceID'] = $voiceID;
+
+        return $self;
+    }
+
+    /**
+     * Voice identifier.
+     */
+    public function withID(string $id): self
+    {
+        $self = clone $this;
+        $self['id'] = $id;
+
+        return $self;
+    }
+
+    /**
+     * Accent label, e.g. `New Zealand`, `American`, `British`. Omitted when unknown.
+     */
+    public function withAccent(string $accent): self
+    {
+        $self = clone $this;
+        $self['accent'] = $accent;
 
         return $self;
     }
@@ -114,7 +145,7 @@ final class Voice implements BaseModel
     }
 
     /**
-     * Language code.
+     * Language or locale code, e.g. `en`, `en-US`, `en-NZ`, `hi-IN`.
      */
     public function withLanguage(string $language): self
     {
@@ -142,17 +173,6 @@ final class Voice implements BaseModel
     {
         $self = clone $this;
         $self['provider'] = $provider;
-
-        return $self;
-    }
-
-    /**
-     * Voice identifier.
-     */
-    public function withVoiceID(string $voiceID): self
-    {
-        $self = clone $this;
-        $self['voiceID'] = $voiceID;
 
         return $self;
     }
