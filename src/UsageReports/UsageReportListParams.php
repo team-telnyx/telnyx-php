@@ -55,7 +55,7 @@ final class UsageReportListParams implements BaseModel
     public array $metrics;
 
     /**
-     * Telnyx product.
+     * Product to report on, for example `sip-trunking` or `messaging`. The valid values are the `product` values returned by `GET /usage_reports/options`; `GET /usage_reports/summary` returns the products with usage in a time range.
      */
     #[Required]
     public string $product;
@@ -212,7 +212,7 @@ final class UsageReportListParams implements BaseModel
     }
 
     /**
-     * Telnyx product.
+     * Product to report on, for example `sip-trunking` or `messaging`. The valid values are the `product` values returned by `GET /usage_reports/options`; `GET /usage_reports/summary` returns the products with usage in a time range.
      */
     public function withProduct(string $product): self
     {

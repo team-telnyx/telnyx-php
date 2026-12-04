@@ -10,7 +10,9 @@ use Telnyx\DefaultFlatPagination;
 use Telnyx\RequestOptions;
 use Telnyx\UsageReports\UsageReportGetOptionsParams;
 use Telnyx\UsageReports\UsageReportGetOptionsResponse;
+use Telnyx\UsageReports\UsageReportGetSummaryResponse;
 use Telnyx\UsageReports\UsageReportListParams;
+use Telnyx\UsageReports\UsageReportRetrieveSummaryParams;
 
 /**
  * @phpstan-import-type RequestOpts from \Telnyx\RequestOptions
@@ -44,6 +46,21 @@ interface UsageReportsRawContract
      */
     public function getOptions(
         array|UsageReportGetOptionsParams $params,
+        RequestOptions|array|null $requestOptions = null,
+    ): BaseResponse;
+
+    /**
+     * @api
+     *
+     * @param array<string,mixed>|UsageReportRetrieveSummaryParams $params
+     * @param RequestOpts|null $requestOptions
+     *
+     * @return BaseResponse<UsageReportGetSummaryResponse>
+     *
+     * @throws APIException
+     */
+    public function retrieveSummary(
+        array|UsageReportRetrieveSummaryParams $params,
         RequestOptions|array|null $requestOptions = null,
     ): BaseResponse;
 }

@@ -2410,6 +2410,7 @@ Methods:
 
 - <code title="get /usage_reports">$client->usageReports-><a href="./src/Services/UsageReportsService.php">list</a>(...$params)</code>
 - <code title="get /usage_reports/options">$client->usageReports-><a href="./src/Services/UsageReportsService.php">getOptions</a>(...$params)</code>
+- <code title="get /usage_reports/summary">$client->usageReports-><a href="./src/Services/UsageReportsService.php">retrieveSummary</a>(...$params)</code>
 
 # UserAddresses
 
