@@ -3815,3 +3815,9 @@ Methods:
 - <code title="post /stt_integrations/{id}/enable">$client->sttIntegrations-><a href="./src/Services/SttIntegrationsService.php">enable</a>(...$params)</code>
 - <code title="put /stt_integrations/{id}">$client->sttIntegrations-><a href="./src/Services/SttIntegrationsService.php">replace</a>(...$params)</code>
 - <code title="get /stt_integrations/discoverable">$client->sttIntegrations-><a href="./src/Services/SttIntegrationsService.php">retrieveDiscoverable</a>(...$params)</code>
+
+# AudioWatermarkDetections
+
+Methods:
+
+- <code title="post /audio_watermark_detections">$client->audioWatermarkDetections-><a href="./src/Services/AudioWatermarkDetectionsService.php">create</a>(...$params)</code>

@@ -18,6 +18,7 @@ use Telnyx\Services\AgentGatewaysService;
 use Telnyx\Services\AIService;
 use Telnyx\Services\AlphanumericSenderIDsService;
 use Telnyx\Services\ArtifactDownloadsService;
+use Telnyx\Services\AudioWatermarkDetectionsService;
 use Telnyx\Services\AuditEventsService;
 use Telnyx\Services\AuthenticationProvidersService;
 use Telnyx\Services\AvailablePhoneNumberBlocksService;
@@ -1250,6 +1251,11 @@ class Client extends BaseClient
      */
     public SttIntegrationsService $sttIntegrations;
 
+    /**
+     * @api
+     */
+    public AudioWatermarkDetectionsService $audioWatermarkDetections;
+
     private ?string $oauthAccessToken = null;
 
     private ?int $oauthTokenExpiresAt = null;
@@ -1526,6 +1532,7 @@ class Client extends BaseClient
         $this->dnsServers = new DNSServersService($this);
         $this->iam = new IamService($this);
         $this->sttIntegrations = new SttIntegrationsService($this);
+        $this->audioWatermarkDetections = new AudioWatermarkDetectionsService($this);
     }
 
     /** @return array<string,string> */
