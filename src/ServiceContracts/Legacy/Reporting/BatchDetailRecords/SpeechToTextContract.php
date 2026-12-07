@@ -52,7 +52,9 @@ interface SpeechToTextContract
      * @throws APIException
      */
     public function list(
-        RequestOptions|array|null $requestOptions = null
+        ?int $pageNumber = null,
+        ?int $pageSize = null,
+        RequestOptions|array|null $requestOptions = null,
     ): SpeechToTextListResponse;
 
     /**

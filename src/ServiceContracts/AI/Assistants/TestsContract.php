@@ -21,7 +21,7 @@ interface TestsContract
     /**
      * @api
      *
-     * @param string $destination Body param: The target destination for the test conversation. Format depends on the channel: phone number for SMS/voice, webhook URL for web chat, etc.
+     * @param string $destination Body param: The target destination for the test conversation. Use the assistant ID for `web_chat` (the default channel), or an E.164 phone number for `phone_call`.
      * @param string $instructions Body param: Detailed instructions that define the test scenario and what the assistant should accomplish. This guides the test execution and evaluation.
      * @param string $name Body param: A descriptive name for the assistant test. This will be used to identify the test in the UI and reports.
      * @param list<Rubric|RubricShape> $rubric Body param: Evaluation criteria used to assess the assistant's performance. Each rubric item contains a name and specific criteria for evaluation.

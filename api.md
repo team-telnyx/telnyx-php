@@ -27,7 +27,7 @@ Methods:
 
 - <code title="post /legacy/reporting/batch_detail_records/messaging">$client->legacy->reporting->batchDetailRecords->messaging-><a href="./src/Services/Legacy/Reporting/BatchDetailRecords/MessagingService.php">create</a>(...$params)</code>
 - <code title="get /legacy/reporting/batch_detail_records/messaging/{id}">$client->legacy->reporting->batchDetailRecords->messaging-><a href="./src/Services/Legacy/Reporting/BatchDetailRecords/MessagingService.php">retrieve</a>(...$params)</code>
-- <code title="get /legacy/reporting/batch_detail_records/messaging">$client->legacy->reporting->batchDetailRecords->messaging-><a href="./src/Services/Legacy/Reporting/BatchDetailRecords/MessagingService.php">list</a>()</code>
+- <code title="get /legacy/reporting/batch_detail_records/messaging">$client->legacy->reporting->batchDetailRecords->messaging-><a href="./src/Services/Legacy/Reporting/BatchDetailRecords/MessagingService.php">list</a>(...$params)</code>
 - <code title="delete /legacy/reporting/batch_detail_records/messaging/{id}">$client->legacy->reporting->batchDetailRecords->messaging-><a href="./src/Services/Legacy/Reporting/BatchDetailRecords/MessagingService.php">delete</a>(...$params)</code>
 
 #### SpeechToText
@@ -36,7 +36,7 @@ Methods:
 
 - <code title="post /legacy/reporting/batch_detail_records/speech_to_text">$client->legacy->reporting->batchDetailRecords->speechToText-><a href="./src/Services/Legacy/Reporting/BatchDetailRecords/SpeechToTextService.php">create</a>(...$params)</code>
 - <code title="get /legacy/reporting/batch_detail_records/speech_to_text/{id}">$client->legacy->reporting->batchDetailRecords->speechToText-><a href="./src/Services/Legacy/Reporting/BatchDetailRecords/SpeechToTextService.php">retrieve</a>(...$params)</code>
-- <code title="get /legacy/reporting/batch_detail_records/speech_to_text">$client->legacy->reporting->batchDetailRecords->speechToText-><a href="./src/Services/Legacy/Reporting/BatchDetailRecords/SpeechToTextService.php">list</a>()</code>
+- <code title="get /legacy/reporting/batch_detail_records/speech_to_text">$client->legacy->reporting->batchDetailRecords->speechToText-><a href="./src/Services/Legacy/Reporting/BatchDetailRecords/SpeechToTextService.php">list</a>(...$params)</code>
 - <code title="delete /legacy/reporting/batch_detail_records/speech_to_text/{id}">$client->legacy->reporting->batchDetailRecords->speechToText-><a href="./src/Services/Legacy/Reporting/BatchDetailRecords/SpeechToTextService.php">delete</a>(...$params)</code>
 
 #### Voice
@@ -45,7 +45,7 @@ Methods:
 
 - <code title="post /legacy/reporting/batch_detail_records/voice">$client->legacy->reporting->batchDetailRecords->voice-><a href="./src/Services/Legacy/Reporting/BatchDetailRecords/VoiceService.php">create</a>(...$params)</code>
 - <code title="get /legacy/reporting/batch_detail_records/voice/{id}">$client->legacy->reporting->batchDetailRecords->voice-><a href="./src/Services/Legacy/Reporting/BatchDetailRecords/VoiceService.php">retrieve</a>(...$params)</code>
-- <code title="get /legacy/reporting/batch_detail_records/voice">$client->legacy->reporting->batchDetailRecords->voice-><a href="./src/Services/Legacy/Reporting/BatchDetailRecords/VoiceService.php">list</a>()</code>
+- <code title="get /legacy/reporting/batch_detail_records/voice">$client->legacy->reporting->batchDetailRecords->voice-><a href="./src/Services/Legacy/Reporting/BatchDetailRecords/VoiceService.php">list</a>(...$params)</code>
 - <code title="delete /legacy/reporting/batch_detail_records/voice/{id}">$client->legacy->reporting->batchDetailRecords->voice-><a href="./src/Services/Legacy/Reporting/BatchDetailRecords/VoiceService.php">delete</a>(...$params)</code>
 - <code title="get /legacy/reporting/batch_detail_records/voice/fields">$client->legacy->reporting->batchDetailRecords->voice-><a href="./src/Services/Legacy/Reporting/BatchDetailRecords/VoiceService.php">retrieveFields</a>()</code>
 

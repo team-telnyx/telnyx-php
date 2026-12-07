@@ -7,12 +7,15 @@ namespace Telnyx\Services\Legacy\Reporting\BatchDetailRecords;
 use Telnyx\Client;
 use Telnyx\Core\Contracts\BaseResponse;
 use Telnyx\Core\Exceptions\APIException;
+use Telnyx\Core\Util;
+use Telnyx\DefaultFlatPagination;
 use Telnyx\Legacy\Reporting\BatchDetailRecords\Filter;
+use Telnyx\Legacy\Reporting\BatchDetailRecords\Voice\CdrDetailedReqResponse;
 use Telnyx\Legacy\Reporting\BatchDetailRecords\Voice\VoiceCreateParams;
 use Telnyx\Legacy\Reporting\BatchDetailRecords\Voice\VoiceDeleteResponse;
 use Telnyx\Legacy\Reporting\BatchDetailRecords\Voice\VoiceGetFieldsResponse;
 use Telnyx\Legacy\Reporting\BatchDetailRecords\Voice\VoiceGetResponse;
-use Telnyx\Legacy\Reporting\BatchDetailRecords\Voice\VoiceListResponse;
+use Telnyx\Legacy\Reporting\BatchDetailRecords\Voice\VoiceListParams;
 use Telnyx\Legacy\Reporting\BatchDetailRecords\Voice\VoiceNewResponse;
 use Telnyx\RequestOptions;
 use Telnyx\ServiceContracts\Legacy\Reporting\BatchDetailRecords\VoiceRawContract;
@@ -106,21 +109,33 @@ final class VoiceRawService implements VoiceRawContract
      *
      * Retrieves all CDR report requests for the authenticated user
      *
+     * @param array{pageNumber?: int, pageSize?: int}|VoiceListParams $params
      * @param RequestOpts|null $requestOptions
      *
-     * @return BaseResponse<VoiceListResponse>
+     * @return BaseResponse<DefaultFlatPagination<CdrDetailedReqResponse>>
      *
      * @throws APIException
      */
     public function list(
-        RequestOptions|array|null $requestOptions = null
+        array|VoiceListParams $params,
+        RequestOptions|array|null $requestOptions = null,
     ): BaseResponse {
+        [$parsed, $options] = VoiceListParams::parseRequest(
+            $params,
+            $requestOptions,
+        );
+
         // @phpstan-ignore-next-line return.type
         return $this->client->request(
             method: 'get',
             path: 'legacy/reporting/batch_detail_records/voice',
-            options: $requestOptions,
-            convert: VoiceListResponse::class,
+            query: Util::array_transform_keys(
+                $parsed,
+                ['pageNumber' => 'page[number]', 'pageSize' => 'page[size]']
+            ),
+            options: $options,
+            convert: CdrDetailedReqResponse::class,
+            page: DefaultFlatPagination::class,
         );
     }
 
