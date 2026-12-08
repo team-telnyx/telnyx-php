@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace Telnyx\PhoneNumbers\PhoneNumberListParams\Filter;
 
 /**
- * When set to 'true', filters for phone numbers that do not have any tags applied. All other values are ignored.
+ * When true, returns numbers with no tags. When false, no tag filtering is applied.
  */
 enum WithoutTags: string
 {

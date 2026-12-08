@@ -8,6 +8,7 @@ use Telnyx\Core\Exceptions\APIException;
 use Telnyx\DefaultFlatPagination;
 use Telnyx\RequestOptions;
 use Telnyx\UsageReports\UsageReportGetOptionsResponse;
+use Telnyx\UsageReports\UsageReportGetSummaryResponse;
 use Telnyx\UsageReports\UsageReportListParams\Format;
 
 /**
@@ -20,7 +21,7 @@ interface UsageReportsContract
      *
      * @param list<string> $dimensions Query param: Breakout by specified product dimensions
      * @param list<string> $metrics Query param: Specified product usage values
-     * @param string $product Query param: Telnyx product
+     * @param string $product Query param: Product to report on, for example `sip-trunking` or `messaging`. The valid values are the `product` values returned by `GET /usage_reports/options`; `GET /usage_reports/summary` returns the products with usage in a time range.
      * @param string $dateRange Query param: A more user-friendly way to specify the timespan you want to filter by. More options can be found in the Telnyx API Reference docs.
      * @param string $endDate Query param: The end date for the time range you are interested in. The maximum time range is 31 days. Format: YYYY-MM-DDTHH:mm:ssZ
      * @param string $filter Query param: Filter records on dimensions
@@ -57,7 +58,7 @@ interface UsageReportsContract
     /**
      * @api
      *
-     * @param string $product Query param: Options (dimensions and metrics) for a given product. If none specified, all products will be returned.
+     * @param string $product Query param: Product to return options (dimensions and metrics) for, for example `sip-trunking` or `messaging`. Omit it to return every product, which is the full list of valid `product` values.
      * @param string $authorizationBearer Header param: Authenticates the request with your Telnyx API V2 KEY
      * @param RequestOpts|null $requestOptions
      *
@@ -68,4 +69,23 @@ interface UsageReportsContract
         ?string $authorizationBearer = null,
         RequestOptions|array|null $requestOptions = null,
     ): UsageReportGetOptionsResponse;
+
+    /**
+     * @api
+     *
+     * @param string $dateRange Query param: A date literal that sets the time range, used instead of `start_date` and `end_date`. The range it resolves to can span at most 31 days.
+     * @param string $endDate Query param: The end of the time range (exclusive). Usage is counted by the hour, so an hour that starts before the end is included in full. The maximum time range is 31 days. Format: YYYY-MM-DDTHH:mm:ssZ
+     * @param string $startDate Query param: The start of the time range. Usage is counted by the hour, so the start is rounded down to the hour. The maximum time range is 31 days. Format: YYYY-MM-DDTHH:mm:ssZ
+     * @param string $authorizationBearer Header param: Authenticates the request with your Telnyx API V2 KEY
+     * @param RequestOpts|null $requestOptions
+     *
+     * @throws APIException
+     */
+    public function retrieveSummary(
+        ?string $dateRange = null,
+        ?string $endDate = null,
+        ?string $startDate = null,
+        ?string $authorizationBearer = null,
+        RequestOptions|array|null $requestOptions = null,
+    ): UsageReportGetSummaryResponse;
 }

@@ -7,9 +7,11 @@ namespace Telnyx\Services\Legacy\Reporting\BatchDetailRecords;
 use Telnyx\Client;
 use Telnyx\Core\Contracts\BaseResponse;
 use Telnyx\Core\Exceptions\APIException;
+use Telnyx\Core\Util;
 use Telnyx\Legacy\Reporting\BatchDetailRecords\SpeechToText\SpeechToTextCreateParams;
 use Telnyx\Legacy\Reporting\BatchDetailRecords\SpeechToText\SpeechToTextDeleteResponse;
 use Telnyx\Legacy\Reporting\BatchDetailRecords\SpeechToText\SpeechToTextGetResponse;
+use Telnyx\Legacy\Reporting\BatchDetailRecords\SpeechToText\SpeechToTextListParams;
 use Telnyx\Legacy\Reporting\BatchDetailRecords\SpeechToText\SpeechToTextListResponse;
 use Telnyx\Legacy\Reporting\BatchDetailRecords\SpeechToText\SpeechToTextNewResponse;
 use Telnyx\RequestOptions;
@@ -91,6 +93,7 @@ final class SpeechToTextRawService implements SpeechToTextRawContract
      *
      * Retrieves all Speech to Text batch report requests for the authenticated user
      *
+     * @param array{pageNumber?: int, pageSize?: int}|SpeechToTextListParams $params
      * @param RequestOpts|null $requestOptions
      *
      * @return BaseResponse<SpeechToTextListResponse>
@@ -98,13 +101,23 @@ final class SpeechToTextRawService implements SpeechToTextRawContract
      * @throws APIException
      */
     public function list(
-        RequestOptions|array|null $requestOptions = null
+        array|SpeechToTextListParams $params,
+        RequestOptions|array|null $requestOptions = null,
     ): BaseResponse {
+        [$parsed, $options] = SpeechToTextListParams::parseRequest(
+            $params,
+            $requestOptions,
+        );
+
         // @phpstan-ignore-next-line return.type
         return $this->client->request(
             method: 'get',
             path: 'legacy/reporting/batch_detail_records/speech_to_text',
-            options: $requestOptions,
+            query: Util::array_transform_keys(
+                $parsed,
+                ['pageNumber' => 'page[number]', 'pageSize' => 'page[size]']
+            ),
+            options: $options,
             convert: SpeechToTextListResponse::class,
         );
     }

@@ -6,11 +6,13 @@ namespace Telnyx\ServiceContracts\Legacy\Reporting\BatchDetailRecords;
 
 use Telnyx\Core\Contracts\BaseResponse;
 use Telnyx\Core\Exceptions\APIException;
+use Telnyx\DefaultFlatPagination;
+use Telnyx\Legacy\Reporting\BatchDetailRecords\Voice\CdrDetailedReqResponse;
 use Telnyx\Legacy\Reporting\BatchDetailRecords\Voice\VoiceCreateParams;
 use Telnyx\Legacy\Reporting\BatchDetailRecords\Voice\VoiceDeleteResponse;
 use Telnyx\Legacy\Reporting\BatchDetailRecords\Voice\VoiceGetFieldsResponse;
 use Telnyx\Legacy\Reporting\BatchDetailRecords\Voice\VoiceGetResponse;
-use Telnyx\Legacy\Reporting\BatchDetailRecords\Voice\VoiceListResponse;
+use Telnyx\Legacy\Reporting\BatchDetailRecords\Voice\VoiceListParams;
 use Telnyx\Legacy\Reporting\BatchDetailRecords\Voice\VoiceNewResponse;
 use Telnyx\RequestOptions;
 
@@ -52,14 +54,16 @@ interface VoiceRawContract
     /**
      * @api
      *
+     * @param array<string,mixed>|VoiceListParams $params
      * @param RequestOpts|null $requestOptions
      *
-     * @return BaseResponse<VoiceListResponse>
+     * @return BaseResponse<DefaultFlatPagination<CdrDetailedReqResponse>>
      *
      * @throws APIException
      */
     public function list(
-        RequestOptions|array|null $requestOptions = null
+        array|VoiceListParams $params,
+        RequestOptions|array|null $requestOptions = null,
     ): BaseResponse;
 
     /**

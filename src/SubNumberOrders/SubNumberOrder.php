@@ -11,6 +11,7 @@ use Telnyx\SubNumberOrders\SubNumberOrder\PhoneNumberType;
 use Telnyx\SubNumberOrders\SubNumberOrder\Status;
 
 /**
+ * @phpstan-import-type SubNumberOrderPhoneNumberShape from \Telnyx\SubNumberOrders\SubNumberOrderPhoneNumber
  * @phpstan-import-type SubNumberOrderRegulatoryRequirementShape from \Telnyx\SubNumberOrders\SubNumberOrderRegulatoryRequirement
  *
  * @phpstan-type SubNumberOrderShape = array{
@@ -21,6 +22,7 @@ use Telnyx\SubNumberOrders\SubNumberOrder\Status;
  *   isBlockSubNumberOrder?: bool|null,
  *   orderRequestID?: string|null,
  *   phoneNumberType?: null|PhoneNumberType|value-of<PhoneNumberType>,
+ *   phoneNumbers?: list<SubNumberOrderPhoneNumber|SubNumberOrderPhoneNumberShape>|null,
  *   phoneNumbersCount?: int|null,
  *   recordType?: string|null,
  *   regulatoryRequirements?: list<SubNumberOrderRegulatoryRequirement|SubNumberOrderRegulatoryRequirementShape>|null,
@@ -65,6 +67,14 @@ final class SubNumberOrder implements BaseModel
     /** @var value-of<PhoneNumberType>|null $phoneNumberType */
     #[Optional('phone_number_type', enum: PhoneNumberType::class)]
     public ?string $phoneNumberType;
+
+    /**
+     * The first 50 phone numbers in the sub number order, including their per-number regulatory requirement statuses. Only present when filter[include_phone_numbers]=true is used.
+     *
+     * @var list<SubNumberOrderPhoneNumber>|null $phoneNumbers
+     */
+    #[Optional('phone_numbers', list: SubNumberOrderPhoneNumber::class)]
+    public ?array $phoneNumbers;
 
     /**
      * The count of phone numbers in the number order.
@@ -116,6 +126,7 @@ final class SubNumberOrder implements BaseModel
      * You must use named parameters to construct any parameters with a default value.
      *
      * @param PhoneNumberType|value-of<PhoneNumberType>|null $phoneNumberType
+     * @param list<SubNumberOrderPhoneNumber|SubNumberOrderPhoneNumberShape>|null $phoneNumbers
      * @param list<SubNumberOrderRegulatoryRequirement|SubNumberOrderRegulatoryRequirementShape>|null $regulatoryRequirements
      * @param Status|value-of<Status>|null $status
      */
@@ -127,6 +138,7 @@ final class SubNumberOrder implements BaseModel
         ?bool $isBlockSubNumberOrder = null,
         ?string $orderRequestID = null,
         PhoneNumberType|string|null $phoneNumberType = null,
+        ?array $phoneNumbers = null,
         ?int $phoneNumbersCount = null,
         ?string $recordType = null,
         ?array $regulatoryRequirements = null,
@@ -144,6 +156,7 @@ final class SubNumberOrder implements BaseModel
         null !== $isBlockSubNumberOrder && $self['isBlockSubNumberOrder'] = $isBlockSubNumberOrder;
         null !== $orderRequestID && $self['orderRequestID'] = $orderRequestID;
         null !== $phoneNumberType && $self['phoneNumberType'] = $phoneNumberType;
+        null !== $phoneNumbers && $self['phoneNumbers'] = $phoneNumbers;
         null !== $phoneNumbersCount && $self['phoneNumbersCount'] = $phoneNumbersCount;
         null !== $recordType && $self['recordType'] = $recordType;
         null !== $regulatoryRequirements && $self['regulatoryRequirements'] = $regulatoryRequirements;
@@ -220,6 +233,19 @@ final class SubNumberOrder implements BaseModel
     ): self {
         $self = clone $this;
         $self['phoneNumberType'] = $phoneNumberType;
+
+        return $self;
+    }
+
+    /**
+     * The first 50 phone numbers in the sub number order, including their per-number regulatory requirement statuses. Only present when filter[include_phone_numbers]=true is used.
+     *
+     * @param list<SubNumberOrderPhoneNumber|SubNumberOrderPhoneNumberShape> $phoneNumbers
+     */
+    public function withPhoneNumbers(array $phoneNumbers): self
+    {
+        $self = clone $this;
+        $self['phoneNumbers'] = $phoneNumbers;
 
         return $self;
     }

@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace Telnyx\Messaging10dlc\Brand;
 
 use Telnyx\Core\Attributes\Optional;
-use Telnyx\Core\Attributes\Required;
 use Telnyx\Core\Concerns\SdkModel;
 use Telnyx\Core\Concerns\SdkParams;
 use Telnyx\Core\Contracts\BaseModel;
@@ -16,17 +15,16 @@ use Telnyx\Core\Contracts\BaseModel;
  * @see Telnyx\Services\Messaging10dlc\BrandService::update()
  *
  * @phpstan-type BrandUpdateParamsShape = array{
- *   country: string,
- *   displayName: string,
- *   email: string,
- *   entityType: EntityType|value-of<EntityType>,
- *   vertical: Vertical|value-of<Vertical>,
  *   altBusinessID?: string|null,
  *   altBusinessIDType?: null|AltBusinessIDType|value-of<AltBusinessIDType>,
  *   businessContactEmail?: string|null,
  *   city?: string|null,
  *   companyName?: string|null,
+ *   country?: string|null,
+ *   displayName?: string|null,
  *   ein?: string|null,
+ *   email?: string|null,
+ *   entityType?: null|EntityType|value-of<EntityType>,
  *   firstName?: string|null,
  *   identityStatus?: null|BrandIdentityStatus|value-of<BrandIdentityStatus>,
  *   ipAddress?: string|null,
@@ -38,6 +36,7 @@ use Telnyx\Core\Contracts\BaseModel;
  *   stockExchange?: null|StockExchange|value-of<StockExchange>,
  *   stockSymbol?: string|null,
  *   street?: string|null,
+ *   vertical?: null|Vertical|value-of<Vertical>,
  *   webhookFailoverURL?: string|null,
  *   webhookURL?: string|null,
  *   website?: string|null,
@@ -48,40 +47,6 @@ final class BrandUpdateParams implements BaseModel
     /** @use SdkModel<BrandUpdateParamsShape> */
     use SdkModel;
     use SdkParams;
-
-    /**
-     * ISO2 2 characters country code. Example: US - United States.
-     */
-    #[Required]
-    public string $country;
-
-    /**
-     * Display or marketing name of the brand.
-     */
-    #[Required]
-    public string $displayName;
-
-    /**
-     * Valid email address of brand support contact.
-     */
-    #[Required]
-    public string $email;
-
-    /**
-     * Entity type behind the brand. This is the form of business establishment.
-     *
-     * @var value-of<EntityType> $entityType
-     */
-    #[Required(enum: EntityType::class)]
-    public string $entityType;
-
-    /**
-     * Vertical or industry segment of the brand or campaign.
-     *
-     * @var value-of<Vertical> $vertical
-     */
-    #[Required(enum: Vertical::class)]
-    public string $vertical;
 
     /**
      * Alternate business identifier such as DUNS, LEI, or GIIN.
@@ -118,10 +83,36 @@ final class BrandUpdateParams implements BaseModel
     public ?string $companyName;
 
     /**
+     * ISO2 2 characters country code. Example: US - United States.
+     */
+    #[Optional]
+    public ?string $country;
+
+    /**
+     * Display or marketing name of the brand.
+     */
+    #[Optional]
+    public ?string $displayName;
+
+    /**
      * (Required for Non-profit) Government assigned corporate tax ID. EIN is 9-digits in U.S.
      */
     #[Optional]
     public ?string $ein;
+
+    /**
+     * Valid email address of brand support contact.
+     */
+    #[Optional]
+    public ?string $email;
+
+    /**
+     * Entity type behind the brand. This is the form of business establishment.
+     *
+     * @var value-of<EntityType>|null $entityType
+     */
+    #[Optional(enum: EntityType::class)]
+    public ?string $entityType;
 
     /**
      * First name of business contact.
@@ -191,6 +182,14 @@ final class BrandUpdateParams implements BaseModel
     public ?string $street;
 
     /**
+     * Vertical or industry segment of the brand or campaign.
+     *
+     * @var value-of<Vertical>|null $vertical
+     */
+    #[Optional(enum: Vertical::class)]
+    public ?string $vertical;
+
+    /**
      * Webhook failover URL for brand status updates.
      */
     #[Optional]
@@ -208,27 +207,6 @@ final class BrandUpdateParams implements BaseModel
     #[Optional]
     public ?string $website;
 
-    /**
-     * `new BrandUpdateParams()` is missing required properties by the API.
-     *
-     * To enforce required parameters use
-     * ```
-     * BrandUpdateParams::with(
-     *   country: ..., displayName: ..., email: ..., entityType: ..., vertical: ...
-     * )
-     * ```
-     *
-     * Otherwise ensure the following setters are called
-     *
-     * ```
-     * (new BrandUpdateParams)
-     *   ->withCountry(...)
-     *   ->withDisplayName(...)
-     *   ->withEmail(...)
-     *   ->withEntityType(...)
-     *   ->withVertical(...)
-     * ```
-     */
     public function __construct()
     {
         $this->initialize();
@@ -239,24 +217,23 @@ final class BrandUpdateParams implements BaseModel
      *
      * You must use named parameters to construct any parameters with a default value.
      *
-     * @param EntityType|value-of<EntityType> $entityType
-     * @param Vertical|value-of<Vertical> $vertical
      * @param AltBusinessIDType|value-of<AltBusinessIDType>|null $altBusinessIDType
+     * @param EntityType|value-of<EntityType>|null $entityType
      * @param BrandIdentityStatus|value-of<BrandIdentityStatus>|null $identityStatus
      * @param StockExchange|value-of<StockExchange>|null $stockExchange
+     * @param Vertical|value-of<Vertical>|null $vertical
      */
     public static function with(
-        string $country,
-        string $displayName,
-        string $email,
-        EntityType|string $entityType,
-        Vertical|string $vertical,
         ?string $altBusinessID = null,
         AltBusinessIDType|string|null $altBusinessIDType = null,
         ?string $businessContactEmail = null,
         ?string $city = null,
         ?string $companyName = null,
+        ?string $country = null,
+        ?string $displayName = null,
         ?string $ein = null,
+        ?string $email = null,
+        EntityType|string|null $entityType = null,
         ?string $firstName = null,
         BrandIdentityStatus|string|null $identityStatus = null,
         ?string $ipAddress = null,
@@ -268,24 +245,23 @@ final class BrandUpdateParams implements BaseModel
         StockExchange|string|null $stockExchange = null,
         ?string $stockSymbol = null,
         ?string $street = null,
+        Vertical|string|null $vertical = null,
         ?string $webhookFailoverURL = null,
         ?string $webhookURL = null,
         ?string $website = null,
     ): self {
         $self = new self;
 
-        $self['country'] = $country;
-        $self['displayName'] = $displayName;
-        $self['email'] = $email;
-        $self['entityType'] = $entityType;
-        $self['vertical'] = $vertical;
-
         null !== $altBusinessID && $self['altBusinessID'] = $altBusinessID;
         null !== $altBusinessIDType && $self['altBusinessIDType'] = $altBusinessIDType;
         null !== $businessContactEmail && $self['businessContactEmail'] = $businessContactEmail;
         null !== $city && $self['city'] = $city;
         null !== $companyName && $self['companyName'] = $companyName;
+        null !== $country && $self['country'] = $country;
+        null !== $displayName && $self['displayName'] = $displayName;
         null !== $ein && $self['ein'] = $ein;
+        null !== $email && $self['email'] = $email;
+        null !== $entityType && $self['entityType'] = $entityType;
         null !== $firstName && $self['firstName'] = $firstName;
         null !== $identityStatus && $self['identityStatus'] = $identityStatus;
         null !== $ipAddress && $self['ipAddress'] = $ipAddress;
@@ -297,68 +273,10 @@ final class BrandUpdateParams implements BaseModel
         null !== $stockExchange && $self['stockExchange'] = $stockExchange;
         null !== $stockSymbol && $self['stockSymbol'] = $stockSymbol;
         null !== $street && $self['street'] = $street;
+        null !== $vertical && $self['vertical'] = $vertical;
         null !== $webhookFailoverURL && $self['webhookFailoverURL'] = $webhookFailoverURL;
         null !== $webhookURL && $self['webhookURL'] = $webhookURL;
         null !== $website && $self['website'] = $website;
-
-        return $self;
-    }
-
-    /**
-     * ISO2 2 characters country code. Example: US - United States.
-     */
-    public function withCountry(string $country): self
-    {
-        $self = clone $this;
-        $self['country'] = $country;
-
-        return $self;
-    }
-
-    /**
-     * Display or marketing name of the brand.
-     */
-    public function withDisplayName(string $displayName): self
-    {
-        $self = clone $this;
-        $self['displayName'] = $displayName;
-
-        return $self;
-    }
-
-    /**
-     * Valid email address of brand support contact.
-     */
-    public function withEmail(string $email): self
-    {
-        $self = clone $this;
-        $self['email'] = $email;
-
-        return $self;
-    }
-
-    /**
-     * Entity type behind the brand. This is the form of business establishment.
-     *
-     * @param EntityType|value-of<EntityType> $entityType
-     */
-    public function withEntityType(EntityType|string $entityType): self
-    {
-        $self = clone $this;
-        $self['entityType'] = $entityType;
-
-        return $self;
-    }
-
-    /**
-     * Vertical or industry segment of the brand or campaign.
-     *
-     * @param Vertical|value-of<Vertical> $vertical
-     */
-    public function withVertical(Vertical|string $vertical): self
-    {
-        $self = clone $this;
-        $self['vertical'] = $vertical;
 
         return $self;
     }
@@ -424,12 +342,58 @@ final class BrandUpdateParams implements BaseModel
     }
 
     /**
+     * ISO2 2 characters country code. Example: US - United States.
+     */
+    public function withCountry(string $country): self
+    {
+        $self = clone $this;
+        $self['country'] = $country;
+
+        return $self;
+    }
+
+    /**
+     * Display or marketing name of the brand.
+     */
+    public function withDisplayName(string $displayName): self
+    {
+        $self = clone $this;
+        $self['displayName'] = $displayName;
+
+        return $self;
+    }
+
+    /**
      * (Required for Non-profit) Government assigned corporate tax ID. EIN is 9-digits in U.S.
      */
     public function withEin(string $ein): self
     {
         $self = clone $this;
         $self['ein'] = $ein;
+
+        return $self;
+    }
+
+    /**
+     * Valid email address of brand support contact.
+     */
+    public function withEmail(string $email): self
+    {
+        $self = clone $this;
+        $self['email'] = $email;
+
+        return $self;
+    }
+
+    /**
+     * Entity type behind the brand. This is the form of business establishment.
+     *
+     * @param EntityType|value-of<EntityType> $entityType
+     */
+    public function withEntityType(EntityType|string $entityType): self
+    {
+        $self = clone $this;
+        $self['entityType'] = $entityType;
 
         return $self;
     }
@@ -553,6 +517,19 @@ final class BrandUpdateParams implements BaseModel
     {
         $self = clone $this;
         $self['street'] = $street;
+
+        return $self;
+    }
+
+    /**
+     * Vertical or industry segment of the brand or campaign.
+     *
+     * @param Vertical|value-of<Vertical> $vertical
+     */
+    public function withVertical(Vertical|string $vertical): self
+    {
+        $self = clone $this;
+        $self['vertical'] = $vertical;
 
         return $self;
     }

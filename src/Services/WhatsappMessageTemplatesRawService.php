@@ -47,7 +47,7 @@ final class WhatsappMessageTemplatesRawService implements WhatsappMessageTemplat
         // @phpstan-ignore-next-line return.type
         return $this->client->request(
             method: 'get',
-            path: ['v2/whatsapp_message_templates/%1$s', $id],
+            path: ['whatsapp/message_templates/%1$s', $id],
             options: $requestOptions,
             convert: WhatsappMessageTemplateGetResponse::class,
         );
@@ -81,7 +81,7 @@ final class WhatsappMessageTemplatesRawService implements WhatsappMessageTemplat
         // @phpstan-ignore-next-line return.type
         return $this->client->request(
             method: 'patch',
-            path: ['v2/whatsapp_message_templates/%1$s', $id],
+            path: ['whatsapp/message_templates/%1$s', $id],
             body: (object) $parsed,
             options: $options,
             convert: WhatsappMessageTemplateUpdateResponse::class,
@@ -107,7 +107,7 @@ final class WhatsappMessageTemplatesRawService implements WhatsappMessageTemplat
         // @phpstan-ignore-next-line return.type
         return $this->client->request(
             method: 'delete',
-            path: ['v2/whatsapp_message_templates/%1$s', $id],
+            path: ['whatsapp/message_templates/%1$s', $id],
             options: $requestOptions,
             convert: null,
         );

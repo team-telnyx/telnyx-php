@@ -37,6 +37,8 @@ use Telnyx\MessagingProfiles\MessagingProfileCreateParams\WebhookAPIVersion;
  *   mmsTranscoding?: bool|null,
  *   mobileOnly?: bool|null,
  *   numberPoolSettings?: null|NumberPoolSettings|NumberPoolSettingsShape,
+ *   redactionEnabled?: bool|null,
+ *   redactionLevel?: int|null,
  *   resourceGroupID?: string|null,
  *   smartEncoding?: bool|null,
  *   urlShortenerSettings?: null|URLShortenerSettings|URLShortenerSettingsShape,
@@ -142,6 +144,18 @@ final class MessagingProfileCreateParams implements BaseModel
     public ?NumberPoolSettings $numberPoolSettings;
 
     /**
+     * Enables message content redaction for allowlisted organizations. Contact support to enable access. For organizations not on the allowlist, creation uses redaction_enabled=false and redaction_level=2.
+     */
+    #[Optional('redaction_enabled')]
+    public ?bool $redactionEnabled;
+
+    /**
+     * Applies when redaction_enabled is true. Level 1 redacts message records and reporting, but not inbound webhook payloads. Level 2 (default) also redacts message body, media, and source phone number in inbound webhook payloads. Available only to allowlisted organizations. For organizations not on the allowlist, creation uses redaction_enabled=false and redaction_level=2.
+     */
+    #[Optional('redaction_level')]
+    public ?int $redactionLevel;
+
+    /**
      * The resource group ID to associate with this messaging profile.
      */
     #[Optional('resource_group_id', nullable: true)]
@@ -237,6 +251,8 @@ final class MessagingProfileCreateParams implements BaseModel
         ?bool $mmsFallBackToSMS = null,
         ?bool $mmsTranscoding = null,
         ?bool $mobileOnly = null,
+        ?bool $redactionEnabled = null,
+        ?int $redactionLevel = null,
         ?bool $smartEncoding = null,
         WebhookAPIVersion|string|null $webhookAPIVersion = null,
     ): self {
@@ -257,6 +273,8 @@ final class MessagingProfileCreateParams implements BaseModel
         null !== $mmsTranscoding && $self['mmsTranscoding'] = $mmsTranscoding;
         null !== $mobileOnly && $self['mobileOnly'] = $mobileOnly;
         Omitted::VALUE !== $numberPoolSettings && $self['numberPoolSettings'] = $numberPoolSettings;
+        null !== $redactionEnabled && $self['redactionEnabled'] = $redactionEnabled;
+        null !== $redactionLevel && $self['redactionLevel'] = $redactionLevel;
         Omitted::VALUE !== $resourceGroupID && $self['resourceGroupID'] = $resourceGroupID;
         null !== $smartEncoding && $self['smartEncoding'] = $smartEncoding;
         Omitted::VALUE !== $urlShortenerSettings && $self['urlShortenerSettings'] = $urlShortenerSettings;
@@ -433,6 +451,28 @@ final class MessagingProfileCreateParams implements BaseModel
     ): self {
         $self = clone $this;
         $self['numberPoolSettings'] = $numberPoolSettings;
+
+        return $self;
+    }
+
+    /**
+     * Enables message content redaction for allowlisted organizations. Contact support to enable access. For organizations not on the allowlist, creation uses redaction_enabled=false and redaction_level=2.
+     */
+    public function withRedactionEnabled(bool $redactionEnabled): self
+    {
+        $self = clone $this;
+        $self['redactionEnabled'] = $redactionEnabled;
+
+        return $self;
+    }
+
+    /**
+     * Applies when redaction_enabled is true. Level 1 redacts message records and reporting, but not inbound webhook payloads. Level 2 (default) also redacts message body, media, and source phone number in inbound webhook payloads. Available only to allowlisted organizations. For organizations not on the allowlist, creation uses redaction_enabled=false and redaction_level=2.
+     */
+    public function withRedactionLevel(int $redactionLevel): self
+    {
+        $self = clone $this;
+        $self['redactionLevel'] = $redactionLevel;
 
         return $self;
     }

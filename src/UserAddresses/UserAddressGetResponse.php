@@ -9,10 +9,10 @@ use Telnyx\Core\Concerns\SdkModel;
 use Telnyx\Core\Contracts\BaseModel;
 
 /**
- * @phpstan-import-type UserAddressesUserAddressShape from \Telnyx\UserAddresses\UserAddressesUserAddress
+ * @phpstan-import-type UserAddressShape from \Telnyx\UserAddresses\UserAddress
  *
  * @phpstan-type UserAddressGetResponseShape = array{
- *   data?: null|UserAddressesUserAddress|UserAddressesUserAddressShape
+ *   data?: null|UserAddress|UserAddressShape
  * }
  */
 final class UserAddressGetResponse implements BaseModel
@@ -21,7 +21,7 @@ final class UserAddressGetResponse implements BaseModel
     use SdkModel;
 
     #[Optional]
-    public ?UserAddressesUserAddress $data;
+    public ?UserAddress $data;
 
     public function __construct()
     {
@@ -33,11 +33,10 @@ final class UserAddressGetResponse implements BaseModel
      *
      * You must use named parameters to construct any parameters with a default value.
      *
-     * @param UserAddressesUserAddress|UserAddressesUserAddressShape|null $data
+     * @param UserAddress|UserAddressShape|null $data
      */
-    public static function with(
-        UserAddressesUserAddress|array|null $data = null
-    ): self {
+    public static function with(UserAddress|array|null $data = null): self
+    {
         $self = new self;
 
         null !== $data && $self['data'] = $data;
@@ -46,9 +45,9 @@ final class UserAddressGetResponse implements BaseModel
     }
 
     /**
-     * @param UserAddressesUserAddress|UserAddressesUserAddressShape $data
+     * @param UserAddress|UserAddressShape $data
      */
-    public function withData(UserAddressesUserAddress|array $data): self
+    public function withData(UserAddress|array $data): self
     {
         $self = clone $this;
         $self['data'] = $data;

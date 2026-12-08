@@ -14,7 +14,6 @@ use Telnyx\NotificationChannels\NotificationChannelDeleteResponse;
 use Telnyx\NotificationChannels\NotificationChannelGetResponse;
 use Telnyx\NotificationChannels\NotificationChannelListParams\Filter;
 use Telnyx\NotificationChannels\NotificationChannelNewResponse;
-use Telnyx\NotificationChannels\NotificationChannelUpdateResponse;
 use Telnyx\RequestOptions;
 use Telnyx\ServiceContracts\NotificationChannelsContract;
 
@@ -88,41 +87,6 @@ final class NotificationChannelsService implements NotificationChannelsContract
     ): NotificationChannelGetResponse {
         // @phpstan-ignore-next-line argument.type
         $response = $this->raw->retrieve($id, requestOptions: $requestOptions);
-
-        return $response->parse();
-    }
-
-    /**
-     * @api
-     *
-     * Updates the specified notification channel and returns the updated channel.
-     *
-     * @param string $notificationChannelID the id of the resource
-     * @param string $channelDestination the destination associated with the channel type
-     * @param \Telnyx\NotificationChannels\NotificationChannelUpdateParams\ChannelTypeID|value-of<\Telnyx\NotificationChannels\NotificationChannelUpdateParams\ChannelTypeID> $channelTypeID A Channel Type ID
-     * @param string $notificationProfileID a UUID reference to the associated Notification Profile
-     * @param RequestOpts|null $requestOptions
-     *
-     * @throws APIException
-     */
-    public function update(
-        string $notificationChannelID,
-        ?string $channelDestination = null,
-        \Telnyx\NotificationChannels\NotificationChannelUpdateParams\ChannelTypeID|string|null $channelTypeID = null,
-        ?string $notificationProfileID = null,
-        RequestOptions|array|null $requestOptions = null,
-    ): NotificationChannelUpdateResponse {
-        $params = array_filter(
-            [
-                'channelDestination' => $channelDestination ?? Omitted::VALUE,
-                'channelTypeID' => $channelTypeID ?? Omitted::VALUE,
-                'notificationProfileID' => $notificationProfileID ?? Omitted::VALUE,
-            ],
-            static fn ($value) => Omitted::VALUE !== $value,
-        );
-
-        // @phpstan-ignore-next-line argument.type
-        $response = $this->raw->update($notificationChannelID, params: $params, requestOptions: $requestOptions);
 
         return $response->parse();
     }

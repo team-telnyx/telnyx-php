@@ -11,6 +11,7 @@ use Telnyx\Calls\CallDialParams\AnsweringMachineDetectionConfig;
 use Telnyx\Calls\CallDialParams\ConferenceConfig;
 use Telnyx\Calls\CallDialParams\DeepfakeDetection;
 use Telnyx\Calls\CallDialParams\MediaEncryption;
+use Telnyx\Calls\CallDialParams\ParkAfterUnbridge;
 use Telnyx\Calls\CallDialParams\Privacy;
 use Telnyx\Calls\CallDialParams\Record;
 use Telnyx\Calls\CallDialParams\RecordChannels;
@@ -85,6 +86,8 @@ final class CallsService implements CallsContract
      *
      * Dial a number or SIP URI from a given connection. A successful response will include a `call_leg_id` which can be used to correlate the command with subsequent webhooks.
      *
+     * Emergency calls are not supported.
+     *
      * To place the call with an AI assistant from the start, include `assistant.id` and any per-call overrides in the `assistant` object; Telnyx attempts to warm up the assistant before placing the call and starts it automatically when the called party answers.
      *
      * **Expected Webhooks:**
@@ -128,7 +131,7 @@ final class CallsService implements CallsContract
      * @param string $linkTo Use another call's control id for sharing the same call session id
      * @param MediaEncryption|value-of<MediaEncryption> $mediaEncryption Defines whether media should be encrypted on the call. For SIP URI destinations, media encryption can also be requested per endpoint with the `secure` URI parameter: `;secure=true` or `;secure=srtp` enables SRTP, and `;secure=dtls` enables DTLS. This parameter, when set to `SRTP` or `DTLS`, takes precedence over the per-endpoint `secure` value.
      * @param string $mediaName The media_name of a file to be played back to the callee when the call is answered. The media_name must point to a file previously uploaded to api.telnyx.com/v2/media by the same user/organization. The file must either be a WAV or MP3 file.
-     * @param string $parkAfterUnbridge If supplied with the value `self`, the current leg will be parked after unbridge. If not set, the default behavior is to hang up the leg. When park_after_unbridge is set, link_to becomes required.
+     * @param ParkAfterUnbridge|value-of<ParkAfterUnbridge> $parkAfterUnbridge If supplied with the value `self`, the current leg will be parked after unbridge. If not set, the default behavior is to hang up the leg. When park_after_unbridge is set, link_to becomes required.
      * @param string $preferredCodecs the list of comma-separated codecs in a preferred order for the forked media to be received
      * @param bool $preventDoubleBridge Prevents bridging and hangs up the call if the target is already bridged. Disabled by default.
      * @param Privacy|value-of<Privacy> $privacy Indicates the privacy level to be used for the call. When set to `id`, caller ID information (name and number) will be hidden from the called party. When set to `none` or omitted, caller ID will be shown normally.
@@ -162,7 +165,7 @@ final class CallsService implements CallsContract
      * @param string $streamURL the destination WebSocket address where the stream is going to be delivered
      * @param string $superviseCallControlID the call leg which will be supervised by the new call
      * @param SupervisorRole|value-of<SupervisorRole> $supervisorRole The role of the supervisor call. 'barge' means that supervisor call hears and is being heard by both ends of the call (caller & callee). 'whisper' means that only supervised_call_control_id hears supervisor but supervisor can hear everything. 'monitor' means that nobody can hear supervisor call, but supervisor can hear everything on the call.
-     * @param int $timeLimitSecs Sets the maximum duration of a Call Control Leg in seconds. If the time limit is reached, the call will hangup and a `call.hangup` webhook with a `hangup_cause` of `time_limit` will be sent. For example, by setting a time limit of 120 seconds, a Call Leg will be automatically terminated two minutes after being answered. The default time limit is 14400 seconds or 4 hours and this is also the maximum allowed call length.
+     * @param int $timeLimitSecs Sets the maximum duration of a Call Control Leg in seconds. If the time limit is reached, the call will hangup and a `call.hangup` webhook with a `hangup_cause` of `time_limit` will be sent. For example, by setting a time limit of 120 seconds, a Call Leg will be automatically terminated two minutes after being answered. The default time limit is 14,400 seconds (4 hours). The maximum allowed call length is 43,200 seconds (12 hours).
      * @param int $timeoutSecs The number of seconds that Telnyx will wait for the call to be answered by the destination to which it is being called. If the timeout is reached before an answer is received, the call will hangup and a `call.hangup` webhook with a `hangup_cause` of `timeout` will be sent. Minimum value is 5 seconds. Maximum value is 600 seconds.
      * @param bool $transcription Enable transcription upon call answer. The default value is false.
      * @param TranscriptionStartRequest|TranscriptionStartRequestShape $transcriptionConfig
@@ -200,7 +203,7 @@ final class CallsService implements CallsContract
         ?string $linkTo = null,
         MediaEncryption|string $mediaEncryption = 'disabled',
         ?string $mediaName = null,
-        ?string $parkAfterUnbridge = null,
+        ParkAfterUnbridge|string|null $parkAfterUnbridge = null,
         ?string $preferredCodecs = null,
         bool $preventDoubleBridge = false,
         Privacy|string|null $privacy = null,
@@ -227,7 +230,7 @@ final class CallsService implements CallsContract
         StreamBidirectionalCodec|string $streamBidirectionalCodec = 'PCMU',
         StreamBidirectionalMode|string $streamBidirectionalMode = 'mp3',
         StreamBidirectionalSamplingRate|int $streamBidirectionalSamplingRate = 8000,
-        StreamBidirectionalTargetLegs|string $streamBidirectionalTargetLegs = 'opposite',
+        StreamBidirectionalTargetLegs|string $streamBidirectionalTargetLegs = 'self',
         StreamCodec|string $streamCodec = 'default',
         bool $streamEstablishBeforeCallOriginate = false,
         StreamTrack|string $streamTrack = 'inbound_track',

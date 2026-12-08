@@ -45,6 +45,7 @@ interface MessagingContract
      * * Set this field to `""` to unassign the number from its messaging profile
      * * Set this field to a quoted UUID of a messaging profile to assign this number to that messaging profile
      * @param list<string> $tags tags to set on this phone number
+     * @param bool $testMode if true, one can send test messages from this number to the verified phone number
      * @param RequestOpts|null $requestOptions
      *
      * @throws APIException
@@ -54,6 +55,7 @@ interface MessagingContract
         ?string $messagingProduct = null,
         ?string $messagingProfileID = null,
         ?array $tags = null,
+        ?bool $testMode = null,
         RequestOptions|array|null $requestOptions = null,
     ): MessagingUpdateResponse;
 

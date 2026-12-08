@@ -79,15 +79,15 @@ final class SpeechToTextService implements SpeechToTextContract
      *
      * Open a WebSocket connection to stream audio and receive transcriptions in real-time. Authentication is provided via the standard `Authorization: Bearer <API_KEY>` header.
      *
-     * Supported engines: `Azure`, `Deepgram`, `Google`, `Telnyx`, `xAI`, `Speechmatics`, `Soniox`, `Parakeet`, `Humain`, `Reson8`, `Cohere`.
+     * Supported engines: `Azure`, `Deepgram`, `Google`, `Telnyx`, `xAI`, `Speechmatics`, `Soniox`, `Parakeet`, `Humain`, `Reson8`, `Cohere`, `FishAudio`.
      *
      * **Connection flow:**
      * 1. Open WebSocket with query parameters specifying engine, input format, and language.
-     * 2. Send binary audio frames (mp3, wav, linear16, or linear32 format, per `input_format`).
+     * 2. Send binary audio frames (mp3, wav, linear16, linear32, mulaw, or alaw format, per `input_format`).
      * 3. Receive JSON transcript frames with `transcript`, `is_final`, and `confidence` fields.
      * 4. Close connection when done.
      *
-     * @param InputFormat|value-of<InputFormat> $inputFormat the format of input audio stream
+     * @param InputFormat|value-of<InputFormat> $inputFormat The format of input audio stream. Supported formats vary by engine and model; `mulaw` and `alaw` are raw telephony encodings and need `sample_rate`. See [Audio formats](https://developers.telnyx.com/docs/voice/stt/websocket-streaming/parameters/audio-formats).
      * @param TranscriptionEngine|value-of<TranscriptionEngine> $transcriptionEngine the transcription engine to use for processing the audio stream
      * @param int $endpointing Silence duration (in milliseconds) that triggers end-of-speech detection. When set, the engine uses this value to determine when a speaker has stopped talking. Supported by `xAI`, `Deepgram`, `Google`, `Speechmatics` (`speechmatics/standard` only; `speechmatics/linden-1` uses fixed service-side voice activity detection and ignores it), and `Soniox`. `Soniox` accepts values between 500 and 3000. Other engines may not support this parameter.
      * @param bool $interimResults whether to receive interim transcription results

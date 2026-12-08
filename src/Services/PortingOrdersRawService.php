@@ -348,7 +348,7 @@ final class PortingOrdersRawService implements PortingOrdersRawContract
      * }|PortingOrderRetrieveRequirementsParams $params
      * @param RequestOpts|null $requestOptions
      *
-     * @return BaseResponse<DefaultFlatPagination<PortingOrderGetRequirementsResponse>>
+     * @return BaseResponse<PortingOrderGetRequirementsResponse>
      *
      * @throws APIException
      */
@@ -372,7 +372,6 @@ final class PortingOrdersRawService implements PortingOrdersRawContract
             ),
             options: $options,
             convert: PortingOrderGetRequirementsResponse::class,
-            page: DefaultFlatPagination::class,
         );
     }
 

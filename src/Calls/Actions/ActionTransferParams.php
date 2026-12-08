@@ -8,6 +8,7 @@ use Telnyx\Calls\Actions\ActionTransferParams\AnsweringMachineDetection;
 use Telnyx\Calls\Actions\ActionTransferParams\AnsweringMachineDetectionConfig;
 use Telnyx\Calls\Actions\ActionTransferParams\MediaEncryption;
 use Telnyx\Calls\Actions\ActionTransferParams\MuteDtmf;
+use Telnyx\Calls\Actions\ActionTransferParams\ParkAfterUnbridge;
 use Telnyx\Calls\Actions\ActionTransferParams\Privacy;
 use Telnyx\Calls\Actions\ActionTransferParams\Record;
 use Telnyx\Calls\Actions\ActionTransferParams\RecordChannels;
@@ -67,7 +68,7 @@ use Telnyx\Core\Conversion\ListOf;
  *   mediaEncryption?: null|MediaEncryption|value-of<MediaEncryption>,
  *   mediaName?: string|null,
  *   muteDtmf?: null|MuteDtmf|value-of<MuteDtmf>,
- *   parkAfterUnbridge?: string|null,
+ *   parkAfterUnbridge?: null|ParkAfterUnbridge|value-of<ParkAfterUnbridge>,
  *   preferredCodecs?: string|null,
  *   privacy?: null|Privacy|value-of<Privacy>,
  *   record?: null|Record|value-of<Record>,
@@ -79,7 +80,6 @@ use Telnyx\Core\Conversion\ListOf;
  *   recordTimeoutSecs?: int|null,
  *   recordTrack?: null|RecordTrack|value-of<RecordTrack>,
  *   recordTrim?: null|RecordTrim|value-of<RecordTrim>,
- *   routeToMobile?: bool|null,
  *   sendDigitsOnAnswer?: string|null,
  *   sipAuthPassword?: string|null,
  *   sipAuthUsername?: string|null,
@@ -200,8 +200,10 @@ final class ActionTransferParams implements BaseModel
 
     /**
      * Specifies behavior after the bridge ends (i.e. the opposite leg either hangs up or is transferred). If supplied with the value `self`, the current leg will be parked after unbridge. If not set, the default behavior is to hang up the leg.
+     *
+     * @var value-of<ParkAfterUnbridge>|null $parkAfterUnbridge
      */
-    #[Optional('park_after_unbridge')]
+    #[Optional('park_after_unbridge', enum: ParkAfterUnbridge::class)]
     public ?string $parkAfterUnbridge;
 
     /**
@@ -285,12 +287,6 @@ final class ActionTransferParams implements BaseModel
     public ?string $recordTrim;
 
     /**
-     * When set to true, routes the call directly to the mobile device associated with the destination Telnyx Mobile number, bypassing Inbound Calls Interception configured in the Telnyx Portal under Mobile Numbers → select the number → Voice → Call Interception. Use this when transferring an intercepted call to the mobile device to prevent the call from being intercepted again. Defaults to false.
-     */
-    #[Optional('route_to_mobile')]
-    public ?bool $routeToMobile;
-
-    /**
      * DTMF digits to send automatically after the transfer destination answers. Useful for reaching an extension behind an IVR (e.g. `"200"` to dial extension 200 once the called party picks up). Allowed characters: `0-9`, `A-D`, `w` (0.5s pause), `W` (1s pause), `*`, `#`. Maximum 64 characters. When omitted, no automatic DTMF is sent. May also be supplied inline by appending `,<digits>` to `to` (e.g. `to=+18004247767,200`); if both forms are present, this explicit field takes precedence.
      */
     #[Optional('send_digits_on_answer')]
@@ -345,7 +341,7 @@ final class ActionTransferParams implements BaseModel
     public ?string $targetLegClientState;
 
     /**
-     * Sets the maximum duration of a Call Control Leg in seconds. If the time limit is reached, the call will hangup and a `call.hangup` webhook with a `hangup_cause` of `time_limit` will be sent. For example, by setting a time limit of 120 seconds, a Call Leg will be automatically terminated two minutes after being answered. The default time limit is 14400 seconds or 4 hours and this is also the maximum allowed call length.
+     * Sets the maximum duration of a Call Control Leg in seconds. If the time limit is reached, the call will hangup and a `call.hangup` webhook with a `hangup_cause` of `time_limit` will be sent. For example, by setting a time limit of 120 seconds, a Call Leg will be automatically terminated two minutes after being answered. The default time limit is 14,400 seconds (4 hours). The maximum allowed call length is 43,200 seconds (12 hours).
      */
     #[Optional('time_limit_secs')]
     public ?int $timeLimitSecs;
@@ -423,6 +419,7 @@ final class ActionTransferParams implements BaseModel
      * @param list<CustomSipHeader|CustomSipHeaderShape>|null $customHeaders
      * @param MediaEncryption|value-of<MediaEncryption>|null $mediaEncryption
      * @param MuteDtmf|value-of<MuteDtmf>|null $muteDtmf
+     * @param ParkAfterUnbridge|value-of<ParkAfterUnbridge>|null $parkAfterUnbridge
      * @param Privacy|value-of<Privacy>|null $privacy
      * @param Record|value-of<Record>|null $record
      * @param RecordChannels|value-of<RecordChannels>|null $recordChannels
@@ -454,7 +451,7 @@ final class ActionTransferParams implements BaseModel
         MediaEncryption|string|null $mediaEncryption = null,
         ?string $mediaName = null,
         MuteDtmf|string|null $muteDtmf = null,
-        ?string $parkAfterUnbridge = null,
+        ParkAfterUnbridge|string|null $parkAfterUnbridge = null,
         ?string $preferredCodecs = null,
         Privacy|string|null $privacy = null,
         Record|string|null $record = null,
@@ -466,7 +463,6 @@ final class ActionTransferParams implements BaseModel
         ?int $recordTimeoutSecs = null,
         RecordTrack|string|null $recordTrack = null,
         RecordTrim|string|null $recordTrim = null,
-        ?bool $routeToMobile = null,
         ?string $sendDigitsOnAnswer = null,
         ?string $sipAuthPassword = null,
         ?string $sipAuthUsername = null,
@@ -512,7 +508,6 @@ final class ActionTransferParams implements BaseModel
         null !== $recordTimeoutSecs && $self['recordTimeoutSecs'] = $recordTimeoutSecs;
         null !== $recordTrack && $self['recordTrack'] = $recordTrack;
         null !== $recordTrim && $self['recordTrim'] = $recordTrim;
-        null !== $routeToMobile && $self['routeToMobile'] = $routeToMobile;
         null !== $sendDigitsOnAnswer && $self['sendDigitsOnAnswer'] = $sendDigitsOnAnswer;
         null !== $sipAuthPassword && $self['sipAuthPassword'] = $sipAuthPassword;
         null !== $sipAuthUsername && $self['sipAuthUsername'] = $sipAuthUsername;
@@ -701,9 +696,12 @@ final class ActionTransferParams implements BaseModel
 
     /**
      * Specifies behavior after the bridge ends (i.e. the opposite leg either hangs up or is transferred). If supplied with the value `self`, the current leg will be parked after unbridge. If not set, the default behavior is to hang up the leg.
+     *
+     * @param ParkAfterUnbridge|value-of<ParkAfterUnbridge> $parkAfterUnbridge
      */
-    public function withParkAfterUnbridge(string $parkAfterUnbridge): self
-    {
+    public function withParkAfterUnbridge(
+        ParkAfterUnbridge|string $parkAfterUnbridge
+    ): self {
         $self = clone $this;
         $self['parkAfterUnbridge'] = $parkAfterUnbridge;
 
@@ -847,17 +845,6 @@ final class ActionTransferParams implements BaseModel
     }
 
     /**
-     * When set to true, routes the call directly to the mobile device associated with the destination Telnyx Mobile number, bypassing Inbound Calls Interception configured in the Telnyx Portal under Mobile Numbers → select the number → Voice → Call Interception. Use this when transferring an intercepted call to the mobile device to prevent the call from being intercepted again. Defaults to false.
-     */
-    public function withRouteToMobile(bool $routeToMobile): self
-    {
-        $self = clone $this;
-        $self['routeToMobile'] = $routeToMobile;
-
-        return $self;
-    }
-
-    /**
      * DTMF digits to send automatically after the transfer destination answers. Useful for reaching an extension behind an IVR (e.g. `"200"` to dial extension 200 once the called party picks up). Allowed characters: `0-9`, `A-D`, `w` (0.5s pause), `W` (1s pause), `*`, `#`. Maximum 64 characters. When omitted, no automatic DTMF is sent. May also be supplied inline by appending `,<digits>` to `to` (e.g. `to=+18004247767,200`); if both forms are present, this explicit field takes precedence.
      */
     public function withSendDigitsOnAnswer(string $sendDigitsOnAnswer): self
@@ -956,7 +943,7 @@ final class ActionTransferParams implements BaseModel
     }
 
     /**
-     * Sets the maximum duration of a Call Control Leg in seconds. If the time limit is reached, the call will hangup and a `call.hangup` webhook with a `hangup_cause` of `time_limit` will be sent. For example, by setting a time limit of 120 seconds, a Call Leg will be automatically terminated two minutes after being answered. The default time limit is 14400 seconds or 4 hours and this is also the maximum allowed call length.
+     * Sets the maximum duration of a Call Control Leg in seconds. If the time limit is reached, the call will hangup and a `call.hangup` webhook with a `hangup_cause` of `time_limit` will be sent. For example, by setting a time limit of 120 seconds, a Call Leg will be automatically terminated two minutes after being answered. The default time limit is 14,400 seconds (4 hours). The maximum allowed call length is 43,200 seconds (12 hours).
      */
     public function withTimeLimitSecs(int $timeLimitSecs): self
     {

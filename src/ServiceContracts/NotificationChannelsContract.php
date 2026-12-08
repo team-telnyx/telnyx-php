@@ -12,7 +12,6 @@ use Telnyx\NotificationChannels\NotificationChannelDeleteResponse;
 use Telnyx\NotificationChannels\NotificationChannelGetResponse;
 use Telnyx\NotificationChannels\NotificationChannelListParams\Filter;
 use Telnyx\NotificationChannels\NotificationChannelNewResponse;
-use Telnyx\NotificationChannels\NotificationChannelUpdateResponse;
 use Telnyx\RequestOptions;
 
 /**
@@ -50,25 +49,6 @@ interface NotificationChannelsContract
         string $id,
         RequestOptions|array|null $requestOptions = null
     ): NotificationChannelGetResponse;
-
-    /**
-     * @api
-     *
-     * @param string $notificationChannelID the id of the resource
-     * @param string $channelDestination the destination associated with the channel type
-     * @param \Telnyx\NotificationChannels\NotificationChannelUpdateParams\ChannelTypeID|value-of<\Telnyx\NotificationChannels\NotificationChannelUpdateParams\ChannelTypeID> $channelTypeID A Channel Type ID
-     * @param string $notificationProfileID a UUID reference to the associated Notification Profile
-     * @param RequestOpts|null $requestOptions
-     *
-     * @throws APIException
-     */
-    public function update(
-        string $notificationChannelID,
-        ?string $channelDestination = null,
-        \Telnyx\NotificationChannels\NotificationChannelUpdateParams\ChannelTypeID|string|null $channelTypeID = null,
-        ?string $notificationProfileID = null,
-        RequestOptions|array|null $requestOptions = null,
-    ): NotificationChannelUpdateResponse;
 
     /**
      * @api

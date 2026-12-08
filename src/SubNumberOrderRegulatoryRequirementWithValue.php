@@ -8,6 +8,7 @@ use Telnyx\Core\Attributes\Optional;
 use Telnyx\Core\Concerns\SdkModel;
 use Telnyx\Core\Contracts\BaseModel;
 use Telnyx\SubNumberOrderRegulatoryRequirementWithValue\FieldType;
+use Telnyx\SubNumberOrderRegulatoryRequirementWithValue\Status;
 
 /**
  * @phpstan-type SubNumberOrderRegulatoryRequirementWithValueShape = array{
@@ -15,6 +16,7 @@ use Telnyx\SubNumberOrderRegulatoryRequirementWithValue\FieldType;
  *   fieldValue?: string|null,
  *   recordType?: string|null,
  *   requirementID?: string|null,
+ *   status?: null|Status|value-of<Status>,
  * }
  */
 final class SubNumberOrderRegulatoryRequirementWithValue implements BaseModel
@@ -41,6 +43,14 @@ final class SubNumberOrderRegulatoryRequirementWithValue implements BaseModel
     #[Optional('requirement_id')]
     public ?string $requirementID;
 
+    /**
+     * The status of the regulatory requirement for this phone number.
+     *
+     * @var value-of<Status>|null $status
+     */
+    #[Optional(enum: Status::class)]
+    public ?string $status;
+
     public function __construct()
     {
         $this->initialize();
@@ -52,12 +62,14 @@ final class SubNumberOrderRegulatoryRequirementWithValue implements BaseModel
      * You must use named parameters to construct any parameters with a default value.
      *
      * @param FieldType|value-of<FieldType>|null $fieldType
+     * @param Status|value-of<Status>|null $status
      */
     public static function with(
         FieldType|string|null $fieldType = null,
         ?string $fieldValue = null,
         ?string $recordType = null,
         ?string $requirementID = null,
+        Status|string|null $status = null,
     ): self {
         $self = new self;
 
@@ -65,6 +77,7 @@ final class SubNumberOrderRegulatoryRequirementWithValue implements BaseModel
         null !== $fieldValue && $self['fieldValue'] = $fieldValue;
         null !== $recordType && $self['recordType'] = $recordType;
         null !== $requirementID && $self['requirementID'] = $requirementID;
+        null !== $status && $self['status'] = $status;
 
         return $self;
     }
@@ -106,6 +119,19 @@ final class SubNumberOrderRegulatoryRequirementWithValue implements BaseModel
     {
         $self = clone $this;
         $self['requirementID'] = $requirementID;
+
+        return $self;
+    }
+
+    /**
+     * The status of the regulatory requirement for this phone number.
+     *
+     * @param Status|value-of<Status> $status
+     */
+    public function withStatus(Status|string $status): self
+    {
+        $self = clone $this;
+        $self['status'] = $status;
 
         return $self;
     }

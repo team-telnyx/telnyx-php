@@ -38,7 +38,7 @@ final class TestsTest extends TestCase
         }
 
         $result = $this->client->ai->assistants->tests->create(
-            destination: '+15551234567',
+            destination: '550e8400-e29b-41d4-a716-446655440000',
             instructions: 'Act as a frustrated customer who received a damaged product. Ask for a refund and escalate if not satisfied with the initial response.',
             name: 'Customer Support Bot Test',
             rubric: [
@@ -65,7 +65,7 @@ final class TestsTest extends TestCase
         }
 
         $result = $this->client->ai->assistants->tests->create(
-            destination: '+15551234567',
+            destination: '550e8400-e29b-41d4-a716-446655440000',
             instructions: 'Act as a frustrated customer who received a damaged product. Ask for a refund and escalate if not satisfied with the initial response.',
             name: 'Customer Support Bot Test',
             rubric: [

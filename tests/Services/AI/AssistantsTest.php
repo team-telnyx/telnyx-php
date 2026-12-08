@@ -83,9 +83,10 @@ final class AssistantsTest extends TestCase
             ],
             avatarSettings: [
                 'avatarID' => 'elena',
-                'backgroundID' => 'office',
                 'model' => 'foxtrot-1',
                 'provider' => 'telnyx',
+                'backgroundColor' => '#1F1F1F',
+                'backgroundID' => 'office',
             ],
             conversationFlow: [
                 'nodes' => [

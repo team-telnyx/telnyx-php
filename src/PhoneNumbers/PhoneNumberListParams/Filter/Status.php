@@ -26,4 +26,12 @@ enum Status: string
     case PORTED_OUT = 'ported-out';
 
     case PORT_OUT_PENDING = 'port-out-pending';
+
+    case REQUIREMENT_INFO_PENDING = 'requirement-info-pending';
+
+    case REQUIREMENT_INFO_UNDER_REVIEW = 'requirement-info-under-review';
+
+    case REQUIREMENT_INFO_EXCEPTION = 'requirement-info-exception';
+
+    case PROVISION_PENDING = 'provision-pending';
 }

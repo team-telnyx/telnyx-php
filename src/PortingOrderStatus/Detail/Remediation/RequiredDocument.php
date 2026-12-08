@@ -12,6 +12,4 @@ enum RequiredDocument: string
     case LOA = 'loa';
 
     case INVOICE = 'invoice';
-
-    case NULL = 'null';
 }

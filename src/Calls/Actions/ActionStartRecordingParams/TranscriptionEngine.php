@@ -13,5 +13,13 @@ enum TranscriptionEngine: string
 
     case B = 'B';
 
+    case DEEPGRAM_LOWERCASE = 'deepgram';
+
+    case DEEPGRAM_CAPITALIZED = 'Deepgram';
+
+    case DEEPGRAM_NOVA_2 = 'deepgram/nova-2';
+
     case DEEPGRAM_NOVA_3 = 'deepgram/nova-3';
+
+    case SPEECHMATICS_STANDARD = 'speechmatics/standard';
 }

@@ -19,6 +19,8 @@ enum Value: string
 
     case FOC_DATE_CONFIRMED = 'foc-date-confirmed';
 
+    case ACTIVATION_IN_PROGRESS = 'activation-in-progress';
+
     case PORTED = 'ported';
 
     case CANCELLED = 'cancelled';

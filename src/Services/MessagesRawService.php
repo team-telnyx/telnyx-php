@@ -11,9 +11,6 @@ use Telnyx\Core\Util;
 use Telnyx\Messages\MessageCancelScheduledResponse;
 use Telnyx\Messages\MessageGetGroupMessagesResponse;
 use Telnyx\Messages\MessageGetResponse;
-use Telnyx\Messages\MessageScheduleParams;
-use Telnyx\Messages\MessageScheduleParams\Type;
-use Telnyx\Messages\MessageScheduleResponse;
 use Telnyx\Messages\MessageSendGroupMmsParams;
 use Telnyx\Messages\MessageSendGroupMmsResponse;
 use Telnyx\Messages\MessageSendLongCodeParams;
@@ -22,19 +19,20 @@ use Telnyx\Messages\MessageSendNumberPoolParams;
 use Telnyx\Messages\MessageSendNumberPoolResponse;
 use Telnyx\Messages\MessageSendParams;
 use Telnyx\Messages\MessageSendParams\Encoding;
+use Telnyx\Messages\MessageSendParams\Type;
 use Telnyx\Messages\MessageSendResponse;
 use Telnyx\Messages\MessageSendShortCodeParams;
 use Telnyx\Messages\MessageSendShortCodeResponse;
 use Telnyx\Messages\MessageSendWithAlphanumericSenderParams;
 use Telnyx\Messages\MessageSendWithAlphanumericSenderResponse;
 use Telnyx\Messages\MessageWhatsappParams;
-use Telnyx\Messages\MessageWhatsappParams\WhatsappMessage;
 use Telnyx\Messages\MessageWhatsappResponse;
+use Telnyx\Messages\WhatsappMessageContent;
 use Telnyx\RequestOptions;
 use Telnyx\ServiceContracts\MessagesRawContract;
 
 /**
- * @phpstan-import-type WhatsappMessageShape from \Telnyx\Messages\MessageWhatsappParams\WhatsappMessage
+ * @phpstan-import-type WhatsappMessageContentShape from \Telnyx\Messages\WhatsappMessageContent
  * @phpstan-import-type RequestOpts from \Telnyx\RequestOptions
  */
 final class MessagesRawService implements MessagesRawContract
@@ -123,54 +121,6 @@ final class MessagesRawService implements MessagesRawContract
     /**
      * @api
      *
-     * Schedule a message with a Phone Number, Alphanumeric Sender ID, Short Code or Number Pool.
-     *
-     * This endpoint allows you to schedule a message with any messaging resource.
-     * Current messaging resources include: long-code, short-code, number-pool, and
-     * alphanumeric-sender-id.
-     *
-     * @param array{
-     *   to: string,
-     *   autoDetect?: bool,
-     *   from?: string,
-     *   mediaURLs?: list<string>,
-     *   messagingProfileID?: string,
-     *   sendAt?: \DateTimeInterface,
-     *   subject?: string,
-     *   text?: string,
-     *   type?: Type|value-of<Type>,
-     *   useProfileWebhooks?: bool,
-     *   webhookFailoverURL?: string,
-     *   webhookURL?: string,
-     * }|MessageScheduleParams $params
-     * @param RequestOpts|null $requestOptions
-     *
-     * @return BaseResponse<MessageScheduleResponse>
-     *
-     * @throws APIException
-     */
-    public function schedule(
-        array|MessageScheduleParams $params,
-        RequestOptions|array|null $requestOptions = null,
-    ): BaseResponse {
-        [$parsed, $options] = MessageScheduleParams::parseRequest(
-            $params,
-            $requestOptions,
-        );
-
-        // @phpstan-ignore-next-line return.type
-        return $this->client->request(
-            method: 'post',
-            path: 'messages/schedule',
-            body: (object) $parsed,
-            options: $options,
-            convert: MessageScheduleResponse::class,
-        );
-    }
-
-    /**
-     * @api
-     *
      * Send a message with a Phone Number, Alphanumeric Sender ID, Short Code or Number Pool.
      *
      * This endpoint allows you to send a message with any messaging resource.
@@ -186,9 +136,11 @@ final class MessagesRawService implements MessagesRawContract
      *   messagingProfileID?: string,
      *   sendAt?: \DateTimeInterface|null,
      *   subject?: string,
+     *   tags?: list<string>,
      *   text?: string,
-     *   type?: MessageSendParams\Type|value-of<MessageSendParams\Type>,
+     *   type?: Type|value-of<Type>,
      *   useProfileWebhooks?: bool,
+     *   validityPeriodSecs?: float,
      *   webhookFailoverURL?: string,
      *   webhookURL?: string,
      *   idempotencyKey?: string,
@@ -236,8 +188,10 @@ final class MessagesRawService implements MessagesRawContract
      *   to: list<string>,
      *   mediaURLs?: list<string>,
      *   subject?: string,
+     *   tags?: list<string>,
      *   text?: string,
      *   useProfileWebhooks?: bool,
+     *   validityPeriodSecs?: float,
      *   webhookFailoverURL?: string,
      *   webhookURL?: string,
      *   idempotencyKey?: string,
@@ -287,9 +241,11 @@ final class MessagesRawService implements MessagesRawContract
      *   encoding?: MessageSendLongCodeParams\Encoding|value-of<MessageSendLongCodeParams\Encoding>,
      *   mediaURLs?: list<string>,
      *   subject?: string,
+     *   tags?: list<string>,
      *   text?: string,
      *   type?: MessageSendLongCodeParams\Type|value-of<MessageSendLongCodeParams\Type>,
      *   useProfileWebhooks?: bool,
+     *   validityPeriodSecs?: float,
      *   webhookFailoverURL?: string,
      *   webhookURL?: string,
      *   idempotencyKey?: string,
@@ -339,9 +295,11 @@ final class MessagesRawService implements MessagesRawContract
      *   encoding?: MessageSendNumberPoolParams\Encoding|value-of<MessageSendNumberPoolParams\Encoding>,
      *   mediaURLs?: list<string>,
      *   subject?: string,
+     *   tags?: list<string>,
      *   text?: string,
      *   type?: MessageSendNumberPoolParams\Type|value-of<MessageSendNumberPoolParams\Type>,
      *   useProfileWebhooks?: bool,
+     *   validityPeriodSecs?: float,
      *   webhookFailoverURL?: string,
      *   webhookURL?: string,
      *   idempotencyKey?: string,
@@ -391,9 +349,11 @@ final class MessagesRawService implements MessagesRawContract
      *   encoding?: MessageSendShortCodeParams\Encoding|value-of<MessageSendShortCodeParams\Encoding>,
      *   mediaURLs?: list<string>,
      *   subject?: string,
+     *   tags?: list<string>,
      *   text?: string,
      *   type?: MessageSendShortCodeParams\Type|value-of<MessageSendShortCodeParams\Type>,
      *   useProfileWebhooks?: bool,
+     *   validityPeriodSecs?: float,
      *   webhookFailoverURL?: string,
      *   webhookURL?: string,
      *   idempotencyKey?: string,
@@ -441,7 +401,9 @@ final class MessagesRawService implements MessagesRawContract
      *   messagingProfileID: string,
      *   text: string,
      *   to: string,
+     *   tags?: list<string>,
      *   useProfileWebhooks?: bool,
+     *   validityPeriodSecs?: float,
      *   webhookFailoverURL?: string|null,
      *   webhookURL?: string|null,
      *   idempotencyKey?: string,
@@ -487,9 +449,10 @@ final class MessagesRawService implements MessagesRawContract
      * @param array{
      *   from: string,
      *   to: string,
-     *   whatsappMessage: WhatsappMessage|WhatsappMessageShape,
+     *   whatsappMessage: WhatsappMessageContent|WhatsappMessageContentShape,
      *   messagingProfileID?: string,
      *   type?: MessageWhatsappParams\Type|value-of<MessageWhatsappParams\Type>,
+     *   webhookFailoverURL?: string,
      *   webhookURL?: string,
      *   idempotencyKey?: string,
      * }|MessageWhatsappParams $params

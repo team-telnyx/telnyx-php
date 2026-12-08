@@ -9,10 +9,10 @@ use Telnyx\Core\Concerns\SdkModel;
 use Telnyx\Core\Contracts\BaseModel;
 
 /**
- * @phpstan-import-type NumbersSubNumberOrderShape from \Telnyx\SubNumberOrders\NumbersSubNumberOrder
+ * @phpstan-import-type SubNumberOrderShape from \Telnyx\SubNumberOrders\SubNumberOrder
  *
  * @phpstan-type SubNumberOrderCancelResponseShape = array{
- *   data?: null|NumbersSubNumberOrder|NumbersSubNumberOrderShape
+ *   data?: null|SubNumberOrder|SubNumberOrderShape
  * }
  */
 final class SubNumberOrderCancelResponse implements BaseModel
@@ -21,7 +21,7 @@ final class SubNumberOrderCancelResponse implements BaseModel
     use SdkModel;
 
     #[Optional]
-    public ?NumbersSubNumberOrder $data;
+    public ?SubNumberOrder $data;
 
     public function __construct()
     {
@@ -33,9 +33,9 @@ final class SubNumberOrderCancelResponse implements BaseModel
      *
      * You must use named parameters to construct any parameters with a default value.
      *
-     * @param NumbersSubNumberOrder|NumbersSubNumberOrderShape|null $data
+     * @param SubNumberOrder|SubNumberOrderShape|null $data
      */
-    public static function with(NumbersSubNumberOrder|array|null $data = null): self
+    public static function with(SubNumberOrder|array|null $data = null): self
     {
         $self = new self;
 
@@ -45,9 +45,9 @@ final class SubNumberOrderCancelResponse implements BaseModel
     }
 
     /**
-     * @param NumbersSubNumberOrder|NumbersSubNumberOrderShape $data
+     * @param SubNumberOrder|SubNumberOrderShape $data
      */
-    public function withData(NumbersSubNumberOrder|array $data): self
+    public function withData(SubNumberOrder|array $data): self
     {
         $self = clone $this;
         $self['data'] = $data;

@@ -6,7 +6,6 @@ namespace Telnyx\ServiceContracts\Messaging10dlc\Brand;
 
 use Telnyx\Core\Exceptions\APIException;
 use Telnyx\Messaging10dlc\Brand\ExternalVetting\ExternalVetting;
-use Telnyx\Messaging10dlc\Brand\ExternalVetting\ExternalVetting10dlc;
 use Telnyx\Messaging10dlc\Brand\ExternalVetting\ExternalVettingListParams\VettingStatus;
 use Telnyx\RequestOptions;
 
@@ -49,7 +48,7 @@ interface ExternalVettingContract
         string $vettingID,
         ?string $vettingToken = null,
         RequestOptions|array|null $requestOptions = null,
-    ): ExternalVetting10dlc;
+    ): ExternalVetting;
 
     /**
      * @api
@@ -66,5 +65,5 @@ interface ExternalVettingContract
         string $evpID,
         string $vettingClass,
         RequestOptions|array|null $requestOptions = null,
-    ): ExternalVetting10dlc;
+    ): ExternalVetting;
 }

@@ -14,7 +14,6 @@ use Telnyx\WirelessBlocklists\WirelessBlocklist\Type;
  *   id?: string|null,
  *   createdAt?: string|null,
  *   name?: string|null,
- *   recordType?: string|null,
  *   type?: null|Type|value-of<Type>,
  *   updatedAt?: string|null,
  *   values?: list<string>|null,
@@ -42,9 +41,6 @@ final class WirelessBlocklist implements BaseModel
      */
     #[Optional]
     public ?string $name;
-
-    #[Optional('record_type')]
-    public ?string $recordType;
 
     /**
      * The type of the wireless blocklist.
@@ -85,7 +81,6 @@ final class WirelessBlocklist implements BaseModel
         ?string $id = null,
         ?string $createdAt = null,
         ?string $name = null,
-        ?string $recordType = null,
         Type|string|null $type = null,
         ?string $updatedAt = null,
         ?array $values = null,
@@ -95,7 +90,6 @@ final class WirelessBlocklist implements BaseModel
         null !== $id && $self['id'] = $id;
         null !== $createdAt && $self['createdAt'] = $createdAt;
         null !== $name && $self['name'] = $name;
-        null !== $recordType && $self['recordType'] = $recordType;
         null !== $type && $self['type'] = $type;
         null !== $updatedAt && $self['updatedAt'] = $updatedAt;
         null !== $values && $self['values'] = $values;
@@ -132,14 +126,6 @@ final class WirelessBlocklist implements BaseModel
     {
         $self = clone $this;
         $self['name'] = $name;
-
-        return $self;
-    }
-
-    public function withRecordType(string $recordType): self
-    {
-        $self = clone $this;
-        $self['recordType'] = $recordType;
 
         return $self;
     }

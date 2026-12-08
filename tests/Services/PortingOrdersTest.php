@@ -187,20 +187,15 @@ final class PortingOrdersTest extends TestCase
             $this->markTestSkipped('Mock server tests are disabled');
         }
 
-        $page = $this->client->portingOrders->retrieveRequirements(
+        $result = $this->client->portingOrders->retrieveRequirements(
             '182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e'
         );
 
         // @phpstan-ignore-next-line method.alreadyNarrowedType
-        $this->assertInstanceOf(DefaultFlatPagination::class, $page);
-
-        if ($item = $page->getItems()[0] ?? null) {
-            // @phpstan-ignore-next-line method.alreadyNarrowedType
-            $this->assertInstanceOf(
-                PortingOrderGetRequirementsResponse::class,
-                $item
-            );
-        }
+        $this->assertInstanceOf(
+            PortingOrderGetRequirementsResponse::class,
+            $result
+        );
     }
 
     #[Test]

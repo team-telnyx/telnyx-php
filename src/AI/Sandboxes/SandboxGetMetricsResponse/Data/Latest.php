@@ -42,7 +42,7 @@ final class Latest implements BaseModel
     public ?int $diskBytes;
 
     /**
-     * Per-GPU usage. Not reported yet: always `null`.
+     * One entry per GPU, ordered by `index`; `null` when not reported for this period (for example, sandboxes started before GPU metrics, or images without glibc).
      *
      * @var list<GPU>|null $gpus
      */
@@ -68,7 +68,7 @@ final class Latest implements BaseModel
     public ?int $netTxBytes;
 
     /**
-     * When the sample was taken.
+     * When the latest sample was taken. Each value in `latest` is from within a minute of it, except `disk_bytes`, which is refreshed every one to two minutes and shown for up to four, and `gpus`; both may be newer than `ts`.
      */
     #[Required]
     public \DateTimeInterface $ts;
@@ -159,7 +159,7 @@ final class Latest implements BaseModel
     }
 
     /**
-     * Per-GPU usage. Not reported yet: always `null`.
+     * One entry per GPU, ordered by `index`; `null` when not reported for this period (for example, sandboxes started before GPU metrics, or images without glibc).
      *
      * @param list<GPU|GPUShape>|null $gpus
      */
@@ -205,7 +205,7 @@ final class Latest implements BaseModel
     }
 
     /**
-     * When the sample was taken.
+     * When the latest sample was taken. Each value in `latest` is from within a minute of it, except `disk_bytes`, which is refreshed every one to two minutes and shown for up to four, and `gpus`; both may be newer than `ts`.
      */
     public function withTs(\DateTimeInterface $ts): self
     {

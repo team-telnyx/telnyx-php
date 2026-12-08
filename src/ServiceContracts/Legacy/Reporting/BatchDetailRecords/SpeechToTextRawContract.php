@@ -9,6 +9,7 @@ use Telnyx\Core\Exceptions\APIException;
 use Telnyx\Legacy\Reporting\BatchDetailRecords\SpeechToText\SpeechToTextCreateParams;
 use Telnyx\Legacy\Reporting\BatchDetailRecords\SpeechToText\SpeechToTextDeleteResponse;
 use Telnyx\Legacy\Reporting\BatchDetailRecords\SpeechToText\SpeechToTextGetResponse;
+use Telnyx\Legacy\Reporting\BatchDetailRecords\SpeechToText\SpeechToTextListParams;
 use Telnyx\Legacy\Reporting\BatchDetailRecords\SpeechToText\SpeechToTextListResponse;
 use Telnyx\Legacy\Reporting\BatchDetailRecords\SpeechToText\SpeechToTextNewResponse;
 use Telnyx\RequestOptions;
@@ -51,6 +52,7 @@ interface SpeechToTextRawContract
     /**
      * @api
      *
+     * @param array<string,mixed>|SpeechToTextListParams $params
      * @param RequestOpts|null $requestOptions
      *
      * @return BaseResponse<SpeechToTextListResponse>
@@ -58,7 +60,8 @@ interface SpeechToTextRawContract
      * @throws APIException
      */
     public function list(
-        RequestOptions|array|null $requestOptions = null
+        array|SpeechToTextListParams $params,
+        RequestOptions|array|null $requestOptions = null,
     ): BaseResponse;
 
     /**

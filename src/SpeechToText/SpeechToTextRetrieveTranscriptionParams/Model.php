@@ -53,5 +53,7 @@ enum Model: string
 
     case RESON8_TURNS = 'reson8/turns';
 
+    case FISH_TRANSCRIBE_STREAM_2 = 'fish/transcribe-stream-2';
+
     case COHERE_AR_STT = 'cohere/ar-stt';
 }

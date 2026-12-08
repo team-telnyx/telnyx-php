@@ -9,6 +9,7 @@ use Telnyx\Client;
 use Telnyx\Core\Util;
 use Telnyx\DefaultFlatPagination;
 use Telnyx\UsageReports\UsageReportGetOptionsResponse;
+use Telnyx\UsageReports\UsageReportGetSummaryResponse;
 use Tests\UnsupportedMockTests;
 
 /**
@@ -94,5 +95,18 @@ final class UsageReportsTest extends TestCase
 
         // @phpstan-ignore-next-line method.alreadyNarrowedType
         $this->assertInstanceOf(UsageReportGetOptionsResponse::class, $result);
+    }
+
+    #[Test]
+    public function testRetrieveSummary(): void
+    {
+        if (UnsupportedMockTests::$skip) {
+            $this->markTestSkipped('Mock server tests are disabled');
+        }
+
+        $result = $this->client->usageReports->retrieveSummary();
+
+        // @phpstan-ignore-next-line method.alreadyNarrowedType
+        $this->assertInstanceOf(UsageReportGetSummaryResponse::class, $result);
     }
 }
