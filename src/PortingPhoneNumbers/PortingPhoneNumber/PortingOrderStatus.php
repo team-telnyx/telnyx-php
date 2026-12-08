@@ -19,6 +19,8 @@ enum PortingOrderStatus: string
 
     case FOC_DATE_CONFIRMED = 'foc-date-confirmed';
 
+    case ACTIVATION_IN_PROGRESS = 'activation-in-progress';
+
     case CANCEL_PENDING = 'cancel-pending';
 
     case PORTED = 'ported';

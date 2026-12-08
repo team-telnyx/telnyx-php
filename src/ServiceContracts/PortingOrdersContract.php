@@ -187,8 +187,6 @@ interface PortingOrdersContract
      * @param string $id Porting Order id
      * @param RequestOpts|null $requestOptions
      *
-     * @return DefaultFlatPagination<PortingOrderGetRequirementsResponse>
-     *
      * @throws APIException
      */
     public function retrieveRequirements(
@@ -196,7 +194,7 @@ interface PortingOrdersContract
         ?int $pageNumber = null,
         ?int $pageSize = null,
         RequestOptions|array|null $requestOptions = null,
-    ): DefaultFlatPagination;
+    ): PortingOrderGetRequirementsResponse;
 
     /**
      * @api

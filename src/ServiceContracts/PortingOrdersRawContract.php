@@ -159,7 +159,7 @@ interface PortingOrdersRawContract
      * @param array<string,mixed>|PortingOrderRetrieveRequirementsParams $params
      * @param RequestOpts|null $requestOptions
      *
-     * @return BaseResponse<DefaultFlatPagination<PortingOrderGetRequirementsResponse>>
+     * @return BaseResponse<PortingOrderGetRequirementsResponse>
      *
      * @throws APIException
      */

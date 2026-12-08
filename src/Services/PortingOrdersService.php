@@ -381,8 +381,6 @@ final class PortingOrdersService implements PortingOrdersContract
      * @param string $id Porting Order id
      * @param RequestOpts|null $requestOptions
      *
-     * @return DefaultFlatPagination<PortingOrderGetRequirementsResponse>
-     *
      * @throws APIException
      */
     public function retrieveRequirements(
@@ -390,7 +388,7 @@ final class PortingOrdersService implements PortingOrdersContract
         ?int $pageNumber = null,
         ?int $pageSize = null,
         RequestOptions|array|null $requestOptions = null,
-    ): DefaultFlatPagination {
+    ): PortingOrderGetRequirementsResponse {
         $params = array_filter(
             [
                 'pageNumber' => $pageNumber ?? Omitted::VALUE,
