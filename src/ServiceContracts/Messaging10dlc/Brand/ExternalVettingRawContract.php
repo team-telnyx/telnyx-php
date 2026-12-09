@@ -7,7 +7,6 @@ namespace Telnyx\ServiceContracts\Messaging10dlc\Brand;
 use Telnyx\Core\Contracts\BaseResponse;
 use Telnyx\Core\Exceptions\APIException;
 use Telnyx\Messaging10dlc\Brand\ExternalVetting\ExternalVetting;
-use Telnyx\Messaging10dlc\Brand\ExternalVetting\ExternalVetting10dlc;
 use Telnyx\Messaging10dlc\Brand\ExternalVetting\ExternalVettingImportsParams;
 use Telnyx\Messaging10dlc\Brand\ExternalVetting\ExternalVettingListParams;
 use Telnyx\Messaging10dlc\Brand\ExternalVetting\ExternalVettingOrderParams;
@@ -42,7 +41,7 @@ interface ExternalVettingRawContract
      * @param array<string,mixed>|ExternalVettingImportsParams $params
      * @param RequestOpts|null $requestOptions
      *
-     * @return BaseResponse<ExternalVetting10dlc>
+     * @return BaseResponse<ExternalVetting>
      *
      * @throws APIException
      */
@@ -59,7 +58,7 @@ interface ExternalVettingRawContract
      * @param array<string,mixed>|ExternalVettingOrderParams $params
      * @param RequestOpts|null $requestOptions
      *
-     * @return BaseResponse<ExternalVetting10dlc>
+     * @return BaseResponse<ExternalVetting>
      *
      * @throws APIException
      */

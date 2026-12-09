@@ -287,9 +287,9 @@ final class SandboxesService implements SandboxesContract
     /**
      * @api
      *
-     * The latest values plus a per-minute series for a time range: CPU, memory, disk and network. The range defaults to the last 60 minutes of the sandbox's life (up to now, or to its end) and spans at most 24 h; the series has one point per 60 s, is empty where nothing is stored, and is kept 30 days.
+     * The latest values plus a per-minute series for a time range: CPU, memory, disk, network, and each GPU's utilization and memory. The range defaults to the last 60 minutes of the sandbox's life (up to now, or to its end) and spans at most 24 h; the series has one point per 60 s, is empty where nothing is stored, and is kept 30 days.
      *
-     * CPU, network and disk are measured on the host, outside the sandbox; disk is the bytes used on `/data`, the sandbox's disk, refreshed every one to two minutes, and doesn't include the root filesystem. Memory is reported from inside the sandbox. Memory and disk are for display only. GPU usage isn't reported yet: `gpus` is always `null`. A sandbox's last few seconds, and a sandbox that lives less than about 15 s, may not be measured.
+     * CPU, network and disk are measured on the host, outside the sandbox; disk is the bytes used on `/data`, the sandbox's disk, refreshed every one to two minutes, and doesn't include the root filesystem. Memory and GPU numbers are reported from inside the sandbox. Memory, disk and GPU numbers are for display only. GPU numbers are read inside the sandbox with `nvidia-smi` about every 15 s, so they need an image with glibc. A sandbox's last few seconds, and a sandbox that lives less than about 15 s, may not be measured.
      *
      * @param string $sandboxID sandbox ID (`sb-…`)
      * @param \DateTimeInterface $from Start of the range (RFC 3339, with a UTC offset). Default: 60 minutes before `to`, clipped to the sandbox's lifetime.

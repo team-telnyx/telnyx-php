@@ -11,7 +11,7 @@ use Telnyx\Core\Exceptions\APIException;
 use Telnyx\Core\Util;
 use Telnyx\DefaultFlatPagination;
 use Telnyx\MessagingProfileMetrics\MessagingMetricsTimeFrame;
-use Telnyx\MessagingProfiles\MessagingMessagingProfile;
+use Telnyx\MessagingProfiles\MessagingProfile;
 use Telnyx\MessagingProfiles\MessagingProfileCreateParams;
 use Telnyx\MessagingProfiles\MessagingProfileCreateParams\WebhookAPIVersion;
 use Telnyx\MessagingProfiles\MessagingProfileDeleteResponse;
@@ -71,6 +71,8 @@ final class MessagingProfilesRawService implements MessagingProfilesRawContract
      *   mmsTranscoding?: bool,
      *   mobileOnly?: bool,
      *   numberPoolSettings?: NumberPoolSettings|NumberPoolSettingsShape|null,
+     *   redactionEnabled?: bool,
+     *   redactionLevel?: int,
      *   resourceGroupID?: string|null,
      *   smartEncoding?: bool,
      *   urlShortenerSettings?: URLShortenerSettings|URLShortenerSettingsShape|null,
@@ -197,7 +199,7 @@ final class MessagingProfilesRawService implements MessagingProfilesRawContract
      * }|MessagingProfileListParams $params
      * @param RequestOpts|null $requestOptions
      *
-     * @return BaseResponse<DefaultFlatPagination<MessagingMessagingProfile>>
+     * @return BaseResponse<DefaultFlatPagination<MessagingProfile>>
      *
      * @throws APIException
      */
@@ -224,7 +226,7 @@ final class MessagingProfilesRawService implements MessagingProfilesRawContract
                 ],
             ),
             options: $options,
-            convert: MessagingMessagingProfile::class,
+            convert: MessagingProfile::class,
             page: DefaultFlatPagination::class,
         );
     }

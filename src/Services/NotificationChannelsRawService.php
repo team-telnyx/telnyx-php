@@ -17,8 +17,6 @@ use Telnyx\NotificationChannels\NotificationChannelGetResponse;
 use Telnyx\NotificationChannels\NotificationChannelListParams;
 use Telnyx\NotificationChannels\NotificationChannelListParams\Filter;
 use Telnyx\NotificationChannels\NotificationChannelNewResponse;
-use Telnyx\NotificationChannels\NotificationChannelUpdateParams;
-use Telnyx\NotificationChannels\NotificationChannelUpdateResponse;
 use Telnyx\RequestOptions;
 use Telnyx\ServiceContracts\NotificationChannelsRawContract;
 
@@ -93,43 +91,6 @@ final class NotificationChannelsRawService implements NotificationChannelsRawCon
             path: ['notification_channels/%1$s', $id],
             options: $requestOptions,
             convert: NotificationChannelGetResponse::class,
-        );
-    }
-
-    /**
-     * @api
-     *
-     * Updates the specified notification channel and returns the updated channel.
-     *
-     * @param string $notificationChannelID the id of the resource
-     * @param array{
-     *   channelDestination?: string,
-     *   channelTypeID?: NotificationChannelUpdateParams\ChannelTypeID|value-of<NotificationChannelUpdateParams\ChannelTypeID>,
-     *   notificationProfileID?: string,
-     * }|NotificationChannelUpdateParams $params
-     * @param RequestOpts|null $requestOptions
-     *
-     * @return BaseResponse<NotificationChannelUpdateResponse>
-     *
-     * @throws APIException
-     */
-    public function update(
-        string $notificationChannelID,
-        array|NotificationChannelUpdateParams $params,
-        RequestOptions|array|null $requestOptions = null,
-    ): BaseResponse {
-        [$parsed, $options] = NotificationChannelUpdateParams::parseRequest(
-            $params,
-            $requestOptions,
-        );
-
-        // @phpstan-ignore-next-line return.type
-        return $this->client->request(
-            method: 'patch',
-            path: ['notification_channels/%1$s', $notificationChannelID],
-            body: (object) $parsed,
-            options: $options,
-            convert: NotificationChannelUpdateResponse::class,
         );
     }
 

@@ -7,11 +7,11 @@ namespace Telnyx\ServiceContracts;
 use Telnyx\Core\Exceptions\APIException;
 use Telnyx\DefaultFlatPagination;
 use Telnyx\RequestOptions;
+use Telnyx\WirelessBlocklists\WirelessBlocklist;
 use Telnyx\WirelessBlocklists\WirelessBlocklistCreateParams\Type;
 use Telnyx\WirelessBlocklists\WirelessBlocklistGetResponse;
 use Telnyx\WirelessBlocklists\WirelessBlocklistNewResponse;
 use Telnyx\WirelessBlocklists\WirelessBlocklistUpdateResponse;
-use Telnyx\WirelessBlocklists\WirelessWirelessBlocklist;
 
 /**
  * @phpstan-import-type RequestOpts from \Telnyx\RequestOptions
@@ -74,7 +74,7 @@ interface WirelessBlocklistsContract
      * @param int $pageSize the size of the page
      * @param RequestOpts|null $requestOptions
      *
-     * @return DefaultFlatPagination<WirelessWirelessBlocklist>
+     * @return DefaultFlatPagination<WirelessBlocklist>
      *
      * @throws APIException
      */

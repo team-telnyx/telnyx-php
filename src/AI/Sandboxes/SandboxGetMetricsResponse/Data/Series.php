@@ -50,7 +50,7 @@ final class Series implements BaseModel
     public ?int $diskBytes;
 
     /**
-     * Per-GPU usage. Not reported yet: always `null`.
+     * One entry per GPU, ordered by `index`; `null` when not reported for this period (for example, sandboxes started before GPU metrics, or images without glibc).
      *
      * @var list<GPU>|null $gpus
      */
@@ -192,7 +192,7 @@ final class Series implements BaseModel
     }
 
     /**
-     * Per-GPU usage. Not reported yet: always `null`.
+     * One entry per GPU, ordered by `index`; `null` when not reported for this period (for example, sandboxes started before GPU metrics, or images without glibc).
      *
      * @param list<GPU|GPUShape>|null $gpus
      */

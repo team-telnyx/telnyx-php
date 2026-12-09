@@ -6,10 +6,12 @@ namespace Telnyx\ServiceContracts\Legacy\Reporting\BatchDetailRecords;
 
 use Telnyx\Core\Contracts\BaseResponse;
 use Telnyx\Core\Exceptions\APIException;
+use Telnyx\DefaultFlatPagination;
+use Telnyx\Legacy\Reporting\BatchDetailRecords\Messaging\MdrDetailReportResponse;
 use Telnyx\Legacy\Reporting\BatchDetailRecords\Messaging\MessagingCreateParams;
 use Telnyx\Legacy\Reporting\BatchDetailRecords\Messaging\MessagingDeleteResponse;
 use Telnyx\Legacy\Reporting\BatchDetailRecords\Messaging\MessagingGetResponse;
-use Telnyx\Legacy\Reporting\BatchDetailRecords\Messaging\MessagingListResponse;
+use Telnyx\Legacy\Reporting\BatchDetailRecords\Messaging\MessagingListParams;
 use Telnyx\Legacy\Reporting\BatchDetailRecords\Messaging\MessagingNewResponse;
 use Telnyx\RequestOptions;
 
@@ -51,14 +53,16 @@ interface MessagingRawContract
     /**
      * @api
      *
+     * @param array<string,mixed>|MessagingListParams $params
      * @param RequestOpts|null $requestOptions
      *
-     * @return BaseResponse<MessagingListResponse>
+     * @return BaseResponse<DefaultFlatPagination<MdrDetailReportResponse>>
      *
      * @throws APIException
      */
     public function list(
-        RequestOptions|array|null $requestOptions = null
+        array|MessagingListParams $params,
+        RequestOptions|array|null $requestOptions = null,
     ): BaseResponse;
 
     /**

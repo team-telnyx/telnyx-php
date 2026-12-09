@@ -7,11 +7,14 @@ namespace Telnyx\Services\Legacy\Reporting\BatchDetailRecords;
 use Telnyx\Client;
 use Telnyx\Core\Contracts\BaseResponse;
 use Telnyx\Core\Exceptions\APIException;
+use Telnyx\Core\Util;
+use Telnyx\DefaultFlatPagination;
 use Telnyx\Legacy\Reporting\BatchDetailRecords\Filter;
+use Telnyx\Legacy\Reporting\BatchDetailRecords\Messaging\MdrDetailReportResponse;
 use Telnyx\Legacy\Reporting\BatchDetailRecords\Messaging\MessagingCreateParams;
 use Telnyx\Legacy\Reporting\BatchDetailRecords\Messaging\MessagingDeleteResponse;
 use Telnyx\Legacy\Reporting\BatchDetailRecords\Messaging\MessagingGetResponse;
-use Telnyx\Legacy\Reporting\BatchDetailRecords\Messaging\MessagingListResponse;
+use Telnyx\Legacy\Reporting\BatchDetailRecords\Messaging\MessagingListParams;
 use Telnyx\Legacy\Reporting\BatchDetailRecords\Messaging\MessagingNewResponse;
 use Telnyx\RequestOptions;
 use Telnyx\ServiceContracts\Legacy\Reporting\BatchDetailRecords\MessagingRawContract;
@@ -104,21 +107,33 @@ final class MessagingRawService implements MessagingRawContract
      *
      * Retrieves all MDR detailed report requests for the authenticated user
      *
+     * @param array{pageNumber?: int, pageSize?: int}|MessagingListParams $params
      * @param RequestOpts|null $requestOptions
      *
-     * @return BaseResponse<MessagingListResponse>
+     * @return BaseResponse<DefaultFlatPagination<MdrDetailReportResponse>>
      *
      * @throws APIException
      */
     public function list(
-        RequestOptions|array|null $requestOptions = null
+        array|MessagingListParams $params,
+        RequestOptions|array|null $requestOptions = null,
     ): BaseResponse {
+        [$parsed, $options] = MessagingListParams::parseRequest(
+            $params,
+            $requestOptions,
+        );
+
         // @phpstan-ignore-next-line return.type
         return $this->client->request(
             method: 'get',
             path: 'legacy/reporting/batch_detail_records/messaging',
-            options: $requestOptions,
-            convert: MessagingListResponse::class,
+            query: Util::array_transform_keys(
+                $parsed,
+                ['pageNumber' => 'page[number]', 'pageSize' => 'page[size]']
+            ),
+            options: $options,
+            convert: MdrDetailReportResponse::class,
+            page: DefaultFlatPagination::class,
         );
     }
 

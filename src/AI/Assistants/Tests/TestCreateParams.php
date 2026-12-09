@@ -37,7 +37,7 @@ final class TestCreateParams implements BaseModel
     use SdkParams;
 
     /**
-     * The target destination for the test conversation. Format depends on the channel: phone number for SMS/voice, webhook URL for web chat, etc.
+     * The target destination for the test conversation. Use the assistant ID for `web_chat` (the default channel), or an E.164 phone number for `phone_call`.
      */
     #[Required]
     public string $destination;
@@ -155,7 +155,7 @@ final class TestCreateParams implements BaseModel
     }
 
     /**
-     * The target destination for the test conversation. Format depends on the channel: phone number for SMS/voice, webhook URL for web chat, etc.
+     * The target destination for the test conversation. Use the assistant ID for `web_chat` (the default channel), or an E.164 phone number for `phone_call`.
      */
     public function withDestination(string $destination): self
     {

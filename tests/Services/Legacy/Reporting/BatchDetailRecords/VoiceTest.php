@@ -7,10 +7,11 @@ use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
 use Telnyx\Client;
 use Telnyx\Core\Util;
+use Telnyx\DefaultFlatPagination;
+use Telnyx\Legacy\Reporting\BatchDetailRecords\Voice\CdrDetailedReqResponse;
 use Telnyx\Legacy\Reporting\BatchDetailRecords\Voice\VoiceDeleteResponse;
 use Telnyx\Legacy\Reporting\BatchDetailRecords\Voice\VoiceGetFieldsResponse;
 use Telnyx\Legacy\Reporting\BatchDetailRecords\Voice\VoiceGetResponse;
-use Telnyx\Legacy\Reporting\BatchDetailRecords\Voice\VoiceListResponse;
 use Telnyx\Legacy\Reporting\BatchDetailRecords\Voice\VoiceNewResponse;
 use Tests\UnsupportedMockTests;
 
@@ -129,11 +130,15 @@ final class VoiceTest extends TestCase
             $this->markTestSkipped('Mock server tests are disabled');
         }
 
-        $result = $this->client->legacy->reporting->batchDetailRecords->voice->list(
-        );
+        $page = $this->client->legacy->reporting->batchDetailRecords->voice->list();
 
         // @phpstan-ignore-next-line method.alreadyNarrowedType
-        $this->assertInstanceOf(VoiceListResponse::class, $result);
+        $this->assertInstanceOf(DefaultFlatPagination::class, $page);
+
+        if ($item = $page->getItems()[0] ?? null) {
+            // @phpstan-ignore-next-line method.alreadyNarrowedType
+            $this->assertInstanceOf(CdrDetailedReqResponse::class, $item);
+        }
     }
 
     #[Test]

@@ -19,6 +19,7 @@ use Telnyx\PhoneNumbers\PhoneNumberListParams\Sort;
 use Telnyx\PhoneNumbers\PhoneNumberSlimListParams;
 use Telnyx\PhoneNumbers\PhoneNumberSlimListResponse;
 use Telnyx\PhoneNumbers\PhoneNumberUpdateParams;
+use Telnyx\PhoneNumbers\PhoneNumberUpdateParams\NoiseSuppression;
 use Telnyx\PhoneNumbers\PhoneNumberUpdateResponse;
 use Telnyx\RequestOptions;
 use Telnyx\ServiceContracts\PhoneNumbersRawContract;
@@ -42,6 +43,12 @@ final class PhoneNumbersRawService implements PhoneNumbersRawContract
      * @api
      *
      * Returns the detailed configuration and current state of the phone number identified by `id`.
+     *
+     * ### Get this number's emergency address
+     *
+     * If `emergency_address_id` is set, use it with `GET /v2/addresses/{emergency_address_id}` to retrieve the address. The response also includes `emergency_enabled` and `emergency_status`.
+     *
+     * See [Retrieve an address](https://developers.telnyx.com/api-reference/addresses/retrieve-an-address).
      *
      * @param string $id identifies the resource
      * @param RequestOpts|null $requestOptions
@@ -70,12 +77,13 @@ final class PhoneNumbersRawService implements PhoneNumbersRawContract
      *
      * @param string $phoneNumberID identifies the resource
      * @param array{
-     *   addressID?: string,
      *   billingGroupID?: string,
      *   connectionID?: string,
      *   customerReference?: string,
+     *   deletionLockEnabled?: bool,
      *   externalPin?: string,
      *   hdVoiceEnabled?: bool,
+     *   noiseSuppression?: NoiseSuppression|value-of<NoiseSuppression>,
      *   tags?: list<string>,
      * }|PhoneNumberUpdateParams $params
      * @param RequestOpts|null $requestOptions
@@ -114,7 +122,7 @@ final class PhoneNumbersRawService implements PhoneNumbersRawContract
      *   handleMessagingProfileError?: HandleMessagingProfileError|value-of<HandleMessagingProfileError>,
      *   pageNumber?: int,
      *   pageSize?: int,
-     *   sort?: Sort|value-of<Sort>,
+     *   sort?: value-of<Sort>,
      * }|PhoneNumberListParams $params
      * @param RequestOpts|null $requestOptions
      *
@@ -185,7 +193,7 @@ final class PhoneNumbersRawService implements PhoneNumbersRawContract
      *   includeTags?: bool,
      *   pageNumber?: int,
      *   pageSize?: int,
-     *   sort?: PhoneNumberSlimListParams\Sort|value-of<PhoneNumberSlimListParams\Sort>,
+     *   sort?: value-of<PhoneNumberSlimListParams\Sort>,
      * }|PhoneNumberSlimListParams $params
      * @param RequestOpts|null $requestOptions
      *

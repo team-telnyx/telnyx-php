@@ -5,14 +5,17 @@ declare(strict_types=1);
 namespace Telnyx\Messages\WhatsappInteractive;
 
 use Telnyx\Core\Attributes\Optional;
+use Telnyx\Core\Attributes\Required;
 use Telnyx\Core\Concerns\SdkModel;
 use Telnyx\Core\Contracts\BaseModel;
+use Telnyx\Messages\WhatsappInteractive\Header\Type;
 use Telnyx\Messages\WhatsappMedia;
 
 /**
  * @phpstan-import-type WhatsappMediaShape from \Telnyx\Messages\WhatsappMedia
  *
  * @phpstan-type HeaderShape = array{
+ *   type: \Telnyx\Messages\WhatsappInteractive\Header\Type|value-of<\Telnyx\Messages\WhatsappInteractive\Header\Type>,
  *   document?: null|WhatsappMedia|WhatsappMediaShape,
  *   image?: null|WhatsappMedia|WhatsappMediaShape,
  *   subText?: string|null,
@@ -24,6 +27,14 @@ final class Header implements BaseModel
 {
     /** @use SdkModel<HeaderShape> */
     use SdkModel;
+
+    /**
+     * header type. Required when a header is provided; the matching document, image, text, or video field must be set.
+     *
+     * @var value-of<Type> $type
+     */
+    #[Required(enum: Type::class)]
+    public string $type;
 
     #[Optional]
     public ?WhatsappMedia $document;
@@ -43,6 +54,20 @@ final class Header implements BaseModel
     #[Optional]
     public ?WhatsappMedia $video;
 
+    /**
+     * `new Header()` is missing required properties by the API.
+     *
+     * To enforce required parameters use
+     * ```
+     * Header::with(type: ...)
+     * ```
+     *
+     * Otherwise ensure the following setters are called
+     *
+     * ```
+     * (new Header)->withType(...)
+     * ```
+     */
     public function __construct()
     {
         $this->initialize();
@@ -53,11 +78,13 @@ final class Header implements BaseModel
      *
      * You must use named parameters to construct any parameters with a default value.
      *
+     * @param Type|value-of<Type> $type
      * @param WhatsappMedia|WhatsappMediaShape|null $document
      * @param WhatsappMedia|WhatsappMediaShape|null $image
      * @param WhatsappMedia|WhatsappMediaShape|null $video
      */
     public static function with(
+        Type|string $type,
         WhatsappMedia|array|null $document = null,
         WhatsappMedia|array|null $image = null,
         ?string $subText = null,
@@ -66,11 +93,27 @@ final class Header implements BaseModel
     ): self {
         $self = new self;
 
+        $self['type'] = $type;
+
         null !== $document && $self['document'] = $document;
         null !== $image && $self['image'] = $image;
         null !== $subText && $self['subText'] = $subText;
         null !== $text && $self['text'] = $text;
         null !== $video && $self['video'] = $video;
+
+        return $self;
+    }
+
+    /**
+     * header type. Required when a header is provided; the matching document, image, text, or video field must be set.
+     *
+     * @param Type|value-of<Type> $type
+     */
+    public function withType(
+        Type|string $type
+    ): self {
+        $self = clone $this;
+        $self['type'] = $type;
 
         return $self;
     }

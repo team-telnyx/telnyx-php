@@ -7,14 +7,12 @@ namespace Telnyx\ServiceContracts\MessagingTollfree\Verification;
 use Telnyx\Core\Exceptions\APIException;
 use Telnyx\Core\Omitted;
 use Telnyx\DefaultPaginationForMessagingTollfree;
-use Telnyx\MessagingTollfree\Verification\Requests\MessagingTollFreeVerificationEntityType;
-use Telnyx\MessagingTollfree\Verification\Requests\MessagingTollFreeVerificationVerificationRequestEgress;
-use Telnyx\MessagingTollfree\Verification\Requests\RequestGetResponse;
-use Telnyx\MessagingTollfree\Verification\Requests\RequestGetStatusHistoryResponse;
 use Telnyx\MessagingTollfree\Verification\Requests\TfPhoneNumber;
 use Telnyx\MessagingTollfree\Verification\Requests\TfVerificationStatus;
+use Telnyx\MessagingTollfree\Verification\Requests\TollFreeVerificationEntityType;
 use Telnyx\MessagingTollfree\Verification\Requests\URL;
 use Telnyx\MessagingTollfree\Verification\Requests\UseCaseCategories;
+use Telnyx\MessagingTollfree\Verification\Requests\VerificationRequestEgress;
 use Telnyx\MessagingTollfree\Verification\Requests\VerificationRequestStatus;
 use Telnyx\MessagingTollfree\Verification\Requests\Volume;
 use Telnyx\RequestOptions;
@@ -54,7 +52,7 @@ interface RequestsContract
      * @param string|Omitted|null $businessRegistrationType Type of business registration being provided. Required from January 2026.
      * @param string|Omitted|null $campaignVerifyAuthorizationToken Campaign Verify Authorization Token required for Political use case submissions starting February 17, 2026. This token is validated by Zipwhip and must be provided for all Political use case verifications after the deadline.
      * @param string|Omitted|null $doingBusinessAs Doing Business As (DBA) name if different from legal name
-     * @param Omitted|MessagingTollFreeVerificationEntityType|value-of<MessagingTollFreeVerificationEntityType>|null $entityType Business entity classification
+     * @param Omitted|TollFreeVerificationEntityType|value-of<TollFreeVerificationEntityType>|null $entityType Business entity classification
      * @param string|Omitted|null $helpMessageResponse The message returned when users text 'HELP'
      * @param string|Omitted|null $isvReseller ISV name
      * @param string|Omitted|null $optInConfirmationResponse Message sent to users confirming their opt-in to receive messages
@@ -92,7 +90,7 @@ interface RequestsContract
         string|Omitted|null $businessRegistrationType = Omitted::VALUE,
         string|Omitted|null $campaignVerifyAuthorizationToken = Omitted::VALUE,
         string|Omitted|null $doingBusinessAs = Omitted::VALUE,
-        Omitted|MessagingTollFreeVerificationEntityType|string|null $entityType = Omitted::VALUE,
+        Omitted|TollFreeVerificationEntityType|string|null $entityType = Omitted::VALUE,
         string|Omitted|null $helpMessageResponse = Omitted::VALUE,
         string|Omitted|null $isvReseller = Omitted::VALUE,
         string|Omitted|null $optInConfirmationResponse = Omitted::VALUE,
@@ -101,7 +99,7 @@ interface RequestsContract
         string|Omitted|null $termsAndConditionURL = Omitted::VALUE,
         ?string $webhookURL = null,
         RequestOptions|array|null $requestOptions = null,
-    ): MessagingTollFreeVerificationVerificationRequestEgress;
+    ): VerificationRequestEgress;
 
     /**
      * @api
@@ -114,7 +112,7 @@ interface RequestsContract
     public function retrieve(
         string $id,
         RequestOptions|array|null $requestOptions = null
-    ): RequestGetResponse;
+    ): VerificationRequestStatus;
 
     /**
      * @api
@@ -145,7 +143,7 @@ interface RequestsContract
      * @param string|Omitted|null $businessRegistrationType Type of business registration being provided. Required from January 2026.
      * @param string|Omitted|null $campaignVerifyAuthorizationToken Campaign Verify Authorization Token required for Political use case submissions starting February 17, 2026. This token is validated by Zipwhip and must be provided for all Political use case verifications after the deadline.
      * @param string|Omitted|null $doingBusinessAs Doing Business As (DBA) name if different from legal name
-     * @param Omitted|MessagingTollFreeVerificationEntityType|value-of<MessagingTollFreeVerificationEntityType>|null $entityType Business entity classification
+     * @param Omitted|TollFreeVerificationEntityType|value-of<TollFreeVerificationEntityType>|null $entityType Business entity classification
      * @param string|Omitted|null $helpMessageResponse The message returned when users text 'HELP'
      * @param string|Omitted|null $isvReseller ISV name
      * @param string|Omitted|null $optInConfirmationResponse Message sent to users confirming their opt-in to receive messages
@@ -184,7 +182,7 @@ interface RequestsContract
         string|Omitted|null $businessRegistrationType = Omitted::VALUE,
         string|Omitted|null $campaignVerifyAuthorizationToken = Omitted::VALUE,
         string|Omitted|null $doingBusinessAs = Omitted::VALUE,
-        Omitted|MessagingTollFreeVerificationEntityType|string|null $entityType = Omitted::VALUE,
+        Omitted|TollFreeVerificationEntityType|string|null $entityType = Omitted::VALUE,
         string|Omitted|null $helpMessageResponse = Omitted::VALUE,
         string|Omitted|null $isvReseller = Omitted::VALUE,
         string|Omitted|null $optInConfirmationResponse = Omitted::VALUE,
@@ -193,7 +191,7 @@ interface RequestsContract
         string|Omitted|null $termsAndConditionURL = Omitted::VALUE,
         ?string $webhookURL = null,
         RequestOptions|array|null $requestOptions = null,
-    ): MessagingTollFreeVerificationVerificationRequestEgress;
+    ): VerificationRequestEgress;
 
     /**
      * @api
@@ -237,21 +235,4 @@ interface RequestsContract
         string $id,
         RequestOptions|array|null $requestOptions = null
     ): mixed;
-
-    /**
-     * @api
-     *
-     * @param string $id unique identifier of the resource
-     * @param int $pageNumber page number to retrieve (1-based)
-     * @param int $pageSize number of items to return per page
-     * @param RequestOpts|null $requestOptions
-     *
-     * @throws APIException
-     */
-    public function retrieveStatusHistory(
-        string $id,
-        int $pageNumber,
-        int $pageSize,
-        RequestOptions|array|null $requestOptions = null,
-    ): RequestGetStatusHistoryResponse;
 }

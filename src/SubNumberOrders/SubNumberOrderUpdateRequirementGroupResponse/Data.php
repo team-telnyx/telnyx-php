@@ -7,11 +7,11 @@ namespace Telnyx\SubNumberOrders\SubNumberOrderUpdateRequirementGroupResponse;
 use Telnyx\Core\Attributes\Optional;
 use Telnyx\Core\Concerns\SdkModel;
 use Telnyx\Core\Contracts\BaseModel;
-use Telnyx\SubNumberOrders\SubNumberOrderUpdateRequirementGroupResponse\Data\PhoneNumber;
+use Telnyx\SubNumberOrders\SubNumberOrderPhoneNumber;
 use Telnyx\SubNumberOrders\SubNumberOrderUpdateRequirementGroupResponse\Data\RegulatoryRequirement;
 
 /**
- * @phpstan-import-type PhoneNumberShape from \Telnyx\SubNumberOrders\SubNumberOrderUpdateRequirementGroupResponse\Data\PhoneNumber
+ * @phpstan-import-type SubNumberOrderPhoneNumberShape from \Telnyx\SubNumberOrders\SubNumberOrderPhoneNumber
  * @phpstan-import-type RegulatoryRequirementShape from \Telnyx\SubNumberOrders\SubNumberOrderUpdateRequirementGroupResponse\Data\RegulatoryRequirement
  *
  * @phpstan-type DataShape = array{
@@ -22,7 +22,7 @@ use Telnyx\SubNumberOrders\SubNumberOrderUpdateRequirementGroupResponse\Data\Reg
  *   isBlockSubNumberOrder?: bool|null,
  *   orderRequestID?: string|null,
  *   phoneNumberType?: string|null,
- *   phoneNumbers?: list<PhoneNumber|PhoneNumberShape>|null,
+ *   phoneNumbers?: list<SubNumberOrderPhoneNumber|SubNumberOrderPhoneNumberShape>|null,
  *   phoneNumbersCount?: int|null,
  *   recordType?: string|null,
  *   regulatoryRequirements?: list<RegulatoryRequirement|RegulatoryRequirementShape>|null,
@@ -57,8 +57,8 @@ final class Data implements BaseModel
     #[Optional('phone_number_type')]
     public ?string $phoneNumberType;
 
-    /** @var list<PhoneNumber>|null $phoneNumbers */
-    #[Optional('phone_numbers', list: PhoneNumber::class)]
+    /** @var list<SubNumberOrderPhoneNumber>|null $phoneNumbers */
+    #[Optional('phone_numbers', list: SubNumberOrderPhoneNumber::class)]
     public ?array $phoneNumbers;
 
     #[Optional('phone_numbers_count')]
@@ -90,7 +90,7 @@ final class Data implements BaseModel
      *
      * You must use named parameters to construct any parameters with a default value.
      *
-     * @param list<PhoneNumber|PhoneNumberShape>|null $phoneNumbers
+     * @param list<SubNumberOrderPhoneNumber|SubNumberOrderPhoneNumberShape>|null $phoneNumbers
      * @param list<RegulatoryRequirement|RegulatoryRequirementShape>|null $regulatoryRequirements
      */
     public static function with(
@@ -186,7 +186,7 @@ final class Data implements BaseModel
     }
 
     /**
-     * @param list<PhoneNumber|PhoneNumberShape> $phoneNumbers
+     * @param list<SubNumberOrderPhoneNumber|SubNumberOrderPhoneNumberShape> $phoneNumbers
      */
     public function withPhoneNumbers(array $phoneNumbers): self
     {

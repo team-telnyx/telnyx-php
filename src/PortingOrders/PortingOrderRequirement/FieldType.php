@@ -10,4 +10,8 @@ namespace Telnyx\PortingOrders\PortingOrderRequirement;
 enum FieldType: string
 {
     case DOCUMENT = 'document';
+
+    case TEXTUAL = 'textual';
+
+    case ACTION = 'action';
 }

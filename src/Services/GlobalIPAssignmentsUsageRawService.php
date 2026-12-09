@@ -53,7 +53,7 @@ final class GlobalIPAssignmentsUsageRawService implements GlobalIPAssignmentsUsa
         // @phpstan-ignore-next-line return.type
         return $this->client->request(
             method: 'get',
-            path: 'global_ip_assignments_usage',
+            path: 'global_ip_assignments/usage',
             query: $parsed,
             options: $options,
             convert: GlobalIPAssignmentsUsageGetResponse::class,

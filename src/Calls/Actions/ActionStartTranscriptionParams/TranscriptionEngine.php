@@ -33,6 +33,8 @@ enum TranscriptionEngine: string
 
     case COHERE = 'Cohere';
 
+    case FISH_AUDIO = 'FishAudio';
+
     case A = 'A';
 
     case B = 'B';

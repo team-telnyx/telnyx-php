@@ -18,6 +18,7 @@ use Telnyx\Services\AI\Conversations\ConversationInsightsService;
 use Telnyx\Services\AI\Conversations\InsightGroupsService;
 use Telnyx\Services\AI\Conversations\InsightsService;
 use Telnyx\Services\AI\Conversations\MessagesService;
+use Telnyx\Services\AI\Conversations\QualityService;
 
 /**
  * Manage historical AI assistant conversations.
@@ -54,6 +55,11 @@ final class ConversationsService implements ConversationsContract
     public ConversationInsightsService $conversationInsights;
 
     /**
+     * @api
+     */
+    public QualityService $quality;
+
+    /**
      * @internal
      */
     public function __construct(private Client $client)
@@ -63,6 +69,7 @@ final class ConversationsService implements ConversationsContract
         $this->insights = new InsightsService($client);
         $this->messages = new MessagesService($client);
         $this->conversationInsights = new ConversationInsightsService($client);
+        $this->quality = new QualityService($client);
     }
 
     /**

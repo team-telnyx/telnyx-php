@@ -64,7 +64,10 @@ final class MessagingRawService implements MessagingRawContract
      *
      * @param string $id the phone number to update
      * @param array{
-     *   messagingProduct?: string, messagingProfileID?: string, tags?: list<string>
+     *   messagingProduct?: string,
+     *   messagingProfileID?: string,
+     *   tags?: list<string>,
+     *   testMode?: bool,
      * }|MessagingUpdateParams $params
      * @param RequestOpts|null $requestOptions
      *

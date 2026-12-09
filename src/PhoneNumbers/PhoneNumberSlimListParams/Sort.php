@@ -16,4 +16,8 @@ enum Sort: string
     case CONNECTION_NAME = 'connection_name';
 
     case USAGE_PAYMENT_METHOD = 'usage_payment_method';
+
+    case TAGS = 'tags';
+
+    case MINUS_TAGS = '-tags';
 }

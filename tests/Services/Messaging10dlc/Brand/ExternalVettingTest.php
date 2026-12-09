@@ -7,7 +7,7 @@ use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
 use Telnyx\Client;
 use Telnyx\Core\Util;
-use Telnyx\Messaging10dlc\Brand\ExternalVetting\ExternalVetting10dlc;
+use Telnyx\Messaging10dlc\Brand\ExternalVetting\ExternalVetting;
 use Tests\UnsupportedMockTests;
 
 /**
@@ -57,7 +57,7 @@ final class ExternalVettingTest extends TestCase
         );
 
         // @phpstan-ignore-next-line method.alreadyNarrowedType
-        $this->assertInstanceOf(ExternalVetting10dlc::class, $result);
+        $this->assertInstanceOf(ExternalVetting::class, $result);
     }
 
     #[Test]
@@ -75,7 +75,7 @@ final class ExternalVettingTest extends TestCase
         );
 
         // @phpstan-ignore-next-line method.alreadyNarrowedType
-        $this->assertInstanceOf(ExternalVetting10dlc::class, $result);
+        $this->assertInstanceOf(ExternalVetting::class, $result);
     }
 
     #[Test]
@@ -92,7 +92,7 @@ final class ExternalVettingTest extends TestCase
         );
 
         // @phpstan-ignore-next-line method.alreadyNarrowedType
-        $this->assertInstanceOf(ExternalVetting10dlc::class, $result);
+        $this->assertInstanceOf(ExternalVetting::class, $result);
     }
 
     #[Test]
@@ -109,6 +109,6 @@ final class ExternalVettingTest extends TestCase
         );
 
         // @phpstan-ignore-next-line method.alreadyNarrowedType
-        $this->assertInstanceOf(ExternalVetting10dlc::class, $result);
+        $this->assertInstanceOf(ExternalVetting::class, $result);
     }
 }

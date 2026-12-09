@@ -31,6 +31,7 @@ use Telnyx\Messages\RcsAgentMessage;
  *   mmsFallback?: null|MmsFallback|MmsFallbackShape,
  *   smsFallback?: null|SMSFallback|SMSFallbackShape,
  *   type?: null|Type|value-of<Type>,
+ *   webhookFailoverURL?: string|null,
  *   webhookURL?: string|null,
  *   idempotencyKey?: string|null,
  * }
@@ -75,6 +76,12 @@ final class RcSendParams implements BaseModel
      */
     #[Optional(enum: Type::class)]
     public ?string $type;
+
+    /**
+     * The failover URL where webhooks related to this message will be sent if the primary `webhook_url` is unreachable.
+     */
+    #[Optional('webhook_failover_url')]
+    public ?string $webhookFailoverURL;
 
     /**
      * The URL where webhooks related to this message will be sent.
@@ -128,6 +135,7 @@ final class RcSendParams implements BaseModel
         MmsFallback|array|null $mmsFallback = null,
         SMSFallback|array|null $smsFallback = null,
         Type|string|null $type = null,
+        ?string $webhookFailoverURL = null,
         ?string $webhookURL = null,
         ?string $idempotencyKey = null,
     ): self {
@@ -141,6 +149,7 @@ final class RcSendParams implements BaseModel
         null !== $mmsFallback && $self['mmsFallback'] = $mmsFallback;
         null !== $smsFallback && $self['smsFallback'] = $smsFallback;
         null !== $type && $self['type'] = $type;
+        null !== $webhookFailoverURL && $self['webhookFailoverURL'] = $webhookFailoverURL;
         null !== $webhookURL && $self['webhookURL'] = $webhookURL;
         null !== $idempotencyKey && $self['idempotencyKey'] = $idempotencyKey;
 
@@ -222,6 +231,17 @@ final class RcSendParams implements BaseModel
     {
         $self = clone $this;
         $self['type'] = $type;
+
+        return $self;
+    }
+
+    /**
+     * The failover URL where webhooks related to this message will be sent if the primary `webhook_url` is unreachable.
+     */
+    public function withWebhookFailoverURL(string $webhookFailoverURL): self
+    {
+        $self = clone $this;
+        $self['webhookFailoverURL'] = $webhookFailoverURL;
 
         return $self;
     }

@@ -34,13 +34,13 @@ final class PronunciationDictPhonemeItem implements BaseModel
     public string $alphabet;
 
     /**
-     * The phoneme notation representing the desired pronunciation.
+     * The phoneme notation representing the desired pronunciation: 1-500 characters and at most 4,000 bytes (UTF-8).
      */
     #[Required]
     public string $phoneme;
 
     /**
-     * The text to match in the input. Case-insensitive matching is used during synthesis.
+     * The text to match in the input: 1-200 characters and at most 1,600 bytes (UTF-8). Matching is case-insensitive. Text that starts and ends with a letter, digit or underscore matches whole words only; other text matches anywhere, including inside a word, and only its ASCII letters match case-insensitively. When items overlap, the leftmost match wins, and the longest match wins at the same position.
      */
     #[Required]
     public string $text;
@@ -116,7 +116,7 @@ final class PronunciationDictPhonemeItem implements BaseModel
     }
 
     /**
-     * The phoneme notation representing the desired pronunciation.
+     * The phoneme notation representing the desired pronunciation: 1-500 characters and at most 4,000 bytes (UTF-8).
      */
     public function withPhoneme(string $phoneme): self
     {
@@ -127,7 +127,7 @@ final class PronunciationDictPhonemeItem implements BaseModel
     }
 
     /**
-     * The text to match in the input. Case-insensitive matching is used during synthesis.
+     * The text to match in the input: 1-200 characters and at most 1,600 bytes (UTF-8). Matching is case-insensitive. Text that starts and ends with a letter, digit or underscore matches whole words only; other text matches anywhere, including inside a word, and only its ASCII letters match case-insensitively. When items overlap, the leftmost match wins, and the longest match wins at the same position.
      */
     public function withText(string $text): self
     {

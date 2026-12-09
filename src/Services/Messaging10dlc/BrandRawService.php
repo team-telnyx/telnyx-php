@@ -49,13 +49,17 @@ final class BrandRawService implements BrandRawContract
      * This endpoint is used to create a new brand. A brand is an entity created by The Campaign Registry (TCR) that represents an organization or a company. It is this entity that TCR created campaigns will be associated with. Each brand creation will entail an upfront, non-refundable $4 expense.
      *
      * @param array{
+     *   city: string,
      *   country: string,
      *   displayName: string,
      *   email: string,
      *   entityType: EntityType|value-of<EntityType>,
+     *   phone: string,
+     *   postalCode: string,
+     *   state: string,
+     *   street: string,
      *   vertical: value-of<Vertical>,
      *   businessContactEmail?: string,
-     *   city?: string,
      *   companyName?: string,
      *   ein?: string,
      *   firstName?: string,
@@ -64,12 +68,8 @@ final class BrandRawService implements BrandRawContract
      *   lastName?: string,
      *   mobilePhone?: string,
      *   mock?: bool,
-     *   phone?: string,
-     *   postalCode?: string,
-     *   state?: string,
      *   stockExchange?: value-of<StockExchange>,
      *   stockSymbol?: string,
-     *   street?: string,
      *   webhookFailoverURL?: string,
      *   webhookURL?: string,
      *   website?: string,
@@ -131,17 +131,16 @@ final class BrandRawService implements BrandRawContract
      *
      * @param string $brandID unique identifier of the brand
      * @param array{
-     *   country: string,
-     *   displayName: string,
-     *   email: string,
-     *   entityType: EntityType|value-of<EntityType>,
-     *   vertical: value-of<Vertical>,
      *   altBusinessID?: string,
      *   altBusinessIDType?: AltBusinessIDType|value-of<AltBusinessIDType>,
      *   businessContactEmail?: string,
      *   city?: string,
      *   companyName?: string,
+     *   country?: string,
+     *   displayName?: string,
      *   ein?: string,
+     *   email?: string,
+     *   entityType?: EntityType|value-of<EntityType>,
      *   firstName?: string,
      *   identityStatus?: BrandIdentityStatus|value-of<BrandIdentityStatus>,
      *   ipAddress?: string,
@@ -153,6 +152,7 @@ final class BrandRawService implements BrandRawContract
      *   stockExchange?: value-of<StockExchange>,
      *   stockSymbol?: string,
      *   street?: string,
+     *   vertical?: value-of<Vertical>,
      *   webhookFailoverURL?: string,
      *   webhookURL?: string,
      *   website?: string,
@@ -327,31 +327,6 @@ final class BrandRawService implements BrandRawContract
             query: Util::array_transform_keys($parsed, ['brandID' => 'brandId']),
             options: $options,
             convert: BrandSMSOtpStatus::class,
-        );
-    }
-
-    /**
-     * @api
-     *
-     * Requests a new two-factor authentication email for the specified 10DLC brand. Complete verification through the link delivered to the brand contact before continuing registration.
-     *
-     * @param string $brandID unique identifier of the brand
-     * @param RequestOpts|null $requestOptions
-     *
-     * @return BaseResponse<mixed>
-     *
-     * @throws APIException
-     */
-    public function resend2faEmail(
-        string $brandID,
-        RequestOptions|array|null $requestOptions = null
-    ): BaseResponse {
-        // @phpstan-ignore-next-line return.type
-        return $this->client->request(
-            method: 'post',
-            path: ['10dlc/brand/%1$s/2faEmail', $brandID],
-            options: $requestOptions,
-            convert: null,
         );
     }
 

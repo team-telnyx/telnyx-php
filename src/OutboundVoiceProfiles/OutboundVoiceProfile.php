@@ -94,7 +94,7 @@ final class OutboundVoiceProfile implements BaseModel
     public ?string $dailySpendLimit;
 
     /**
-     * Specifies whether to enforce the daily_spend_limit on this outbound voice profile.
+     * Specifies whether to enforce the daily_spend_limit on this outbound voice profile. Supported emergency calls can still be placed after the daily spend limit has been reached.
      */
     #[Optional('daily_spend_limit_enabled')]
     public ?bool $dailySpendLimitEnabled;
@@ -106,7 +106,7 @@ final class OutboundVoiceProfile implements BaseModel
     public ?bool $enabled;
 
     /**
-     * Maximum rate (price per minute) for a Destination to be allowed when making outbound calls.
+     * Maximum rate (price per minute) for a Destination to be allowed when making outbound calls. Supported emergency calls are exempt from this restriction.
      */
     #[Optional('max_destination_rate')]
     public ?float $maxDestinationRate;
@@ -152,7 +152,7 @@ final class OutboundVoiceProfile implements BaseModel
     public ?string $usagePaymentMethod;
 
     /**
-     * The list of destinations you want to be able to call using this outbound voice profile formatted in alpha2.
+     * The list of destinations you want to be able to call using this outbound voice profile formatted in alpha2. Supported emergency calls are exempt from this restriction.
      *
      * @var list<string>|null $whitelistedDestinations
      */
@@ -341,7 +341,7 @@ final class OutboundVoiceProfile implements BaseModel
     }
 
     /**
-     * Specifies whether to enforce the daily_spend_limit on this outbound voice profile.
+     * Specifies whether to enforce the daily_spend_limit on this outbound voice profile. Supported emergency calls can still be placed after the daily spend limit has been reached.
      */
     public function withDailySpendLimitEnabled(
         bool $dailySpendLimitEnabled
@@ -364,7 +364,7 @@ final class OutboundVoiceProfile implements BaseModel
     }
 
     /**
-     * Maximum rate (price per minute) for a Destination to be allowed when making outbound calls.
+     * Maximum rate (price per minute) for a Destination to be allowed when making outbound calls. Supported emergency calls are exempt from this restriction.
      */
     public function withMaxDestinationRate(float $maxDestinationRate): self
     {
@@ -448,7 +448,7 @@ final class OutboundVoiceProfile implements BaseModel
     }
 
     /**
-     * The list of destinations you want to be able to call using this outbound voice profile formatted in alpha2.
+     * The list of destinations you want to be able to call using this outbound voice profile formatted in alpha2. Supported emergency calls are exempt from this restriction.
      *
      * @param list<string> $whitelistedDestinations
      */

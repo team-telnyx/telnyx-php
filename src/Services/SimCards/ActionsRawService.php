@@ -31,7 +31,7 @@ use Telnyx\SimCards\Actions\ActionSetPublicIPResponse;
 use Telnyx\SimCards\Actions\ActionSetStandbyResponse;
 use Telnyx\SimCards\Actions\ActionValidateRegistrationCodesParams;
 use Telnyx\SimCards\Actions\ActionValidateRegistrationCodesResponse;
-use Telnyx\SimCards\Actions\WirelessSimCardAction;
+use Telnyx\SimCards\Actions\SimCardAction;
 
 /**
  * @phpstan-import-type FilterShape from \Telnyx\SimCards\Actions\ActionListParams\Filter
@@ -80,7 +80,7 @@ final class ActionsRawService implements ActionsRawContract
      * }|ActionListParams $params
      * @param RequestOpts|null $requestOptions
      *
-     * @return BaseResponse<DefaultFlatPagination<WirelessSimCardAction>>
+     * @return BaseResponse<DefaultFlatPagination<SimCardAction>>
      *
      * @throws APIException
      */
@@ -102,7 +102,7 @@ final class ActionsRawService implements ActionsRawContract
                 ['pageNumber' => 'page[number]', 'pageSize' => 'page[size]']
             ),
             options: $options,
-            convert: WirelessSimCardAction::class,
+            convert: SimCardAction::class,
             page: DefaultFlatPagination::class,
         );
     }
