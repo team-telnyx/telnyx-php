@@ -132,7 +132,7 @@ final class ActionStartRecordingParams implements BaseModel
     public ?bool $transcription;
 
     /**
-     * Engine to use for speech recognition. `A` - `Google`, `B` - `Telnyx`, `deepgram/nova-3` - `Deepgram Nova-3`. Note: `deepgram/nova-3` supports only `en` and `en-{Region}` languages. When `redaction` is set, leave this out or set a Deepgram engine.
+     * Engine to use for speech recognition. `A` - `Google`, `B` - `Telnyx`, `deepgram/nova-3` - `Deepgram Nova-3`, `nvidia/parakeet-v3` - `NVIDIA Parakeet`. Note: `deepgram/nova-3` supports only `en` and `en-{Region}` languages. When `redaction` is set, leave this out or set a Deepgram engine.
      *
      * @var value-of<TranscriptionEngine>|null $transcriptionEngine
      */
@@ -148,7 +148,7 @@ final class ActionStartRecordingParams implements BaseModel
     public ?string $transcriptionLanguage;
 
     /**
-     * Defines maximum number of speakers in the conversation. Applies to `google` engine only.
+     * Defines maximum number of speakers in the conversation. Applies to `google` and `nvidia/parakeet-v3` engines only. With `nvidia/parakeet-v3`, it must be from 1 to 8.
      */
     #[Optional('transcription_max_speaker_count')]
     public ?int $transcriptionMaxSpeakerCount;
@@ -166,7 +166,7 @@ final class ActionStartRecordingParams implements BaseModel
     public ?bool $transcriptionProfanityFilter;
 
     /**
-     * Enables speaker diarization. Applies to `google` engine only.
+     * Enables speaker diarization. Applies to `google` and `nvidia/parakeet-v3` engines only.
      */
     #[Optional('transcription_speaker_diarization')]
     public ?bool $transcriptionSpeakerDiarization;
@@ -389,7 +389,7 @@ final class ActionStartRecordingParams implements BaseModel
     }
 
     /**
-     * Engine to use for speech recognition. `A` - `Google`, `B` - `Telnyx`, `deepgram/nova-3` - `Deepgram Nova-3`. Note: `deepgram/nova-3` supports only `en` and `en-{Region}` languages. When `redaction` is set, leave this out or set a Deepgram engine.
+     * Engine to use for speech recognition. `A` - `Google`, `B` - `Telnyx`, `deepgram/nova-3` - `Deepgram Nova-3`, `nvidia/parakeet-v3` - `NVIDIA Parakeet`. Note: `deepgram/nova-3` supports only `en` and `en-{Region}` languages. When `redaction` is set, leave this out or set a Deepgram engine.
      *
      * @param TranscriptionEngine|value-of<TranscriptionEngine> $transcriptionEngine
      */
@@ -417,7 +417,7 @@ final class ActionStartRecordingParams implements BaseModel
     }
 
     /**
-     * Defines maximum number of speakers in the conversation. Applies to `google` engine only.
+     * Defines maximum number of speakers in the conversation. Applies to `google` and `nvidia/parakeet-v3` engines only. With `nvidia/parakeet-v3`, it must be from 1 to 8.
      */
     public function withTranscriptionMaxSpeakerCount(
         int $transcriptionMaxSpeakerCount
@@ -453,7 +453,7 @@ final class ActionStartRecordingParams implements BaseModel
     }
 
     /**
-     * Enables speaker diarization. Applies to `google` engine only.
+     * Enables speaker diarization. Applies to `google` and `nvidia/parakeet-v3` engines only.
      */
     public function withTranscriptionSpeakerDiarization(
         bool $transcriptionSpeakerDiarization

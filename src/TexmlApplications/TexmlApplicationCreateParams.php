@@ -107,7 +107,7 @@ final class TexmlApplicationCreateParams implements BaseModel
     public ?Outbound $outbound;
 
     /**
-     * URL for Telnyx to send requests to containing information about call progress events.
+     * URL for Telnyx to send requests to containing information about call progress events. This URL has no dedicated fallback parameter. If delivery fails, Telnyx uses `voice_fallback_url`, the fallback URL shared with TeXML instruction requests.
      */
     #[Optional('status_callback')]
     public ?string $statusCallback;
@@ -129,7 +129,7 @@ final class TexmlApplicationCreateParams implements BaseModel
     public ?array $tags;
 
     /**
-     * URL to which Telnyx will deliver your XML Translator webhooks if we get an error response from your voice_url.
+     * Fallback URL for the TeXML Application. Telnyx delivers XML Translator webhooks to this URL when `voice_url` returns an error response. Call progress event callbacks share this fallback: Telnyx also uses this URL when delivery to `status_callback` fails. `status_callback` has no separate fallback parameter, so independent failover destinations for TeXML instructions and call progress callbacks are not available. The endpoint at this URL must handle both request types.
      */
     #[Optional('voice_fallback_url')]
     public ?string $voiceFallbackURL;
@@ -330,7 +330,7 @@ final class TexmlApplicationCreateParams implements BaseModel
     }
 
     /**
-     * URL for Telnyx to send requests to containing information about call progress events.
+     * URL for Telnyx to send requests to containing information about call progress events. This URL has no dedicated fallback parameter. If delivery fails, Telnyx uses `voice_fallback_url`, the fallback URL shared with TeXML instruction requests.
      */
     public function withStatusCallback(string $statusCallback): self
     {
@@ -368,7 +368,7 @@ final class TexmlApplicationCreateParams implements BaseModel
     }
 
     /**
-     * URL to which Telnyx will deliver your XML Translator webhooks if we get an error response from your voice_url.
+     * Fallback URL for the TeXML Application. Telnyx delivers XML Translator webhooks to this URL when `voice_url` returns an error response. Call progress event callbacks share this fallback: Telnyx also uses this URL when delivery to `status_callback` fails. `status_callback` has no separate fallback parameter, so independent failover destinations for TeXML instructions and call progress callbacks are not available. The endpoint at this URL must handle both request types.
      */
     public function withVoiceFallbackURL(string $voiceFallbackURL): self
     {
