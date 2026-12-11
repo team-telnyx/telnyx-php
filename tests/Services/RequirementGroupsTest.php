@@ -57,6 +57,7 @@ final class RequirementGroupsTest extends TestCase
             countryCode: 'US',
             phoneNumberType: 'local',
             customerReference: 'My Requirement Group',
+            endUserType: 'individual',
             regulatoryRequirements: [
                 ['fieldValue' => 'field_value', 'requirementID' => 'requirement_id'],
             ],

@@ -27,6 +27,7 @@ use Telnyx\Core\Omitted;
  *   noiseSuppression?: null|NoiseSuppression|value-of<NoiseSuppression>,
  *   noiseSuppressionConfig?: null|NoiseSuppressionConfig|NoiseSuppressionConfigShape,
  *   recordingSettings?: null|RecordingSettings|RecordingSettingsShape,
+ *   sendConversationMessageEvents?: bool|null,
  *   sendMessageHistoryUpdates?: bool|null,
  *   supportsUnauthenticatedWebCalls?: bool|null,
  *   timeLimitSecs?: int|null,
@@ -91,7 +92,13 @@ final class TelephonySettings implements BaseModel
     public ?RecordingSettings $recordingSettings;
 
     /**
-     * Whether the assistant sends a `call.ai_gather.message_history_updated` webhook with the full message history every time the conversation history changes. Leave unset to inherit the `send_message_history_updates` value from the `ai_assistant_start` or `gather_using_ai` command that started the conversation. Setting it here is authoritative: `true` turns the webhooks on even when the start command did not request them, and `false` turns them off even when it did. Messages exchanged during a private warm transfer acceptance phase are never included.
+     * Whether the assistant sends a [`call.conversation.messages_added`](/api-reference/callbacks/call-conversation-messages-added) webhook carrying only the messages added since the previous one, once per conversation turn. A lighter alternative to `send_message_history_updates`, which sends the full history each time. On TeXML the event is delivered as a callback with `CallStatus=conversation_messages_added` to the `conversationMessagesCallback` URL of `<AIAssistant>`, otherwise to the call's `StatusCallback` and every `StatusCallbacks` URL. Only sent when the assistant's data retention is enabled: the messages are reported as they are stored.
+     */
+    #[Optional('send_conversation_message_events')]
+    public ?bool $sendConversationMessageEvents;
+
+    /**
+     * Whether the assistant sends a `call.ai_gather.message_history_updated` webhook with the full message history every time the conversation history changes. Leave unset to inherit the `send_message_history_updates` value from the `ai_assistant_start` or `gather_using_ai` command that started the conversation. Setting it here is authoritative: `true` turns the webhooks on even when the start command did not request them, and `false` turns them off even when it did. Messages exchanged during a private warm transfer acceptance phase are never included. On TeXML the update is delivered as a callback with `CallStatus=message_history_updated` and the history in `MessageHistory`, to the `conversationMessagesCallback` URL of `<AIAssistant>`, otherwise to the call's `StatusCallback` and every `StatusCallbacks` URL.
      */
     #[Optional('send_message_history_updates')]
     public ?bool $sendMessageHistoryUpdates;
@@ -150,6 +157,7 @@ final class TelephonySettings implements BaseModel
         NoiseSuppression|string|null $noiseSuppression = null,
         NoiseSuppressionConfig|array|null $noiseSuppressionConfig = null,
         RecordingSettings|array|null $recordingSettings = null,
+        ?bool $sendConversationMessageEvents = null,
         ?bool $sendMessageHistoryUpdates = null,
         ?bool $supportsUnauthenticatedWebCalls = null,
         ?int $timeLimitSecs = null,
@@ -167,6 +175,7 @@ final class TelephonySettings implements BaseModel
         null !== $noiseSuppression && $self['noiseSuppression'] = $noiseSuppression;
         null !== $noiseSuppressionConfig && $self['noiseSuppressionConfig'] = $noiseSuppressionConfig;
         null !== $recordingSettings && $self['recordingSettings'] = $recordingSettings;
+        null !== $sendConversationMessageEvents && $self['sendConversationMessageEvents'] = $sendConversationMessageEvents;
         null !== $sendMessageHistoryUpdates && $self['sendMessageHistoryUpdates'] = $sendMessageHistoryUpdates;
         null !== $supportsUnauthenticatedWebCalls && $self['supportsUnauthenticatedWebCalls'] = $supportsUnauthenticatedWebCalls;
         null !== $timeLimitSecs && $self['timeLimitSecs'] = $timeLimitSecs;
@@ -276,7 +285,19 @@ final class TelephonySettings implements BaseModel
     }
 
     /**
-     * Whether the assistant sends a `call.ai_gather.message_history_updated` webhook with the full message history every time the conversation history changes. Leave unset to inherit the `send_message_history_updates` value from the `ai_assistant_start` or `gather_using_ai` command that started the conversation. Setting it here is authoritative: `true` turns the webhooks on even when the start command did not request them, and `false` turns them off even when it did. Messages exchanged during a private warm transfer acceptance phase are never included.
+     * Whether the assistant sends a [`call.conversation.messages_added`](/api-reference/callbacks/call-conversation-messages-added) webhook carrying only the messages added since the previous one, once per conversation turn. A lighter alternative to `send_message_history_updates`, which sends the full history each time. On TeXML the event is delivered as a callback with `CallStatus=conversation_messages_added` to the `conversationMessagesCallback` URL of `<AIAssistant>`, otherwise to the call's `StatusCallback` and every `StatusCallbacks` URL. Only sent when the assistant's data retention is enabled: the messages are reported as they are stored.
+     */
+    public function withSendConversationMessageEvents(
+        bool $sendConversationMessageEvents
+    ): self {
+        $self = clone $this;
+        $self['sendConversationMessageEvents'] = $sendConversationMessageEvents;
+
+        return $self;
+    }
+
+    /**
+     * Whether the assistant sends a `call.ai_gather.message_history_updated` webhook with the full message history every time the conversation history changes. Leave unset to inherit the `send_message_history_updates` value from the `ai_assistant_start` or `gather_using_ai` command that started the conversation. Setting it here is authoritative: `true` turns the webhooks on even when the start command did not request them, and `false` turns them off even when it did. Messages exchanged during a private warm transfer acceptance phase are never included. On TeXML the update is delivered as a callback with `CallStatus=message_history_updated` and the history in `MessageHistory`, to the `conversationMessagesCallback` URL of `<AIAssistant>`, otherwise to the call's `StatusCallback` and every `StatusCallbacks` URL.
      */
     public function withSendMessageHistoryUpdates(
         bool $sendMessageHistoryUpdates

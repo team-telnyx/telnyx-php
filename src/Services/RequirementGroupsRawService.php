@@ -12,6 +12,7 @@ use Telnyx\RequestOptions;
 use Telnyx\RequirementGroups\RequirementGroup;
 use Telnyx\RequirementGroups\RequirementGroupCreateParams;
 use Telnyx\RequirementGroups\RequirementGroupCreateParams\Action;
+use Telnyx\RequirementGroups\RequirementGroupCreateParams\EndUserType;
 use Telnyx\RequirementGroups\RequirementGroupCreateParams\PhoneNumberType;
 use Telnyx\RequirementGroups\RequirementGroupCreateParams\RegulatoryRequirement;
 use Telnyx\RequirementGroups\RequirementGroupListParams;
@@ -38,13 +39,14 @@ final class RequirementGroupsRawService implements RequirementGroupsRawContract
     /**
      * @api
      *
-     * Creates a regulatory requirement group for a country, number type, and ordering or porting action. Optional customer-reference and requirement values are retained on the created group.
+     * Creates a regulatory requirement group for a country, number type, and ordering or porting action. Optional customer-reference and requirement values are retained on the created group. Where the requirements that apply depend on who holds the numbers (currently India, `IN`), `end_user_type` is required: send it at creation and then read `regulatory_requirements` from `GET /requirement_groups/{id}` to see which values must be supplied.
      *
      * @param array{
      *   action: Action|value-of<Action>,
      *   countryCode: string,
      *   phoneNumberType: PhoneNumberType|value-of<PhoneNumberType>,
      *   customerReference?: string,
+     *   endUserType?: EndUserType|value-of<EndUserType>,
      *   regulatoryRequirements?: list<RegulatoryRequirement|RegulatoryRequirementShape>,
      * }|RequirementGroupCreateParams $params
      * @param RequestOpts|null $requestOptions
