@@ -16,7 +16,7 @@ use Telnyx\Core\Omitted;
  *
  * This endpoint takes an API key or a Mission Control Portal session, not an OAuth access token.
  *
- * Only the organization owner can call this endpoint. Its action is `service_account_tokens.create`. Other users and service account tokens get `403`.
+ * Its action is `service_account_tokens.create`. The organization owner can always call this endpoint. Once the organization has enabled IAM, so can a user whose roles allow the action. Service account tokens get `403`.
  *
  * @see Telnyx\Services\Iam\ServiceAccounts\TokensService::create()
  *
@@ -37,7 +37,7 @@ final class TokenCreateParams implements BaseModel
     public string $name;
 
     /**
-     * When the token expires, in the future. Leave it out for a token that never expires.
+     * When the token expires, in the future. Leave it out for a token that never expires. When IAM lifetime enforcement applies, creation requires an explicit expiry within service_account_token_rules.max_lifetime_days from creation. Existing tokens are not rewritten.
      */
     #[Optional('expires_at', nullable: true)]
     public ?\DateTimeInterface $expiresAt;
@@ -103,7 +103,7 @@ final class TokenCreateParams implements BaseModel
     }
 
     /**
-     * When the token expires, in the future. Leave it out for a token that never expires.
+     * When the token expires, in the future. Leave it out for a token that never expires. When IAM lifetime enforcement applies, creation requires an explicit expiry within service_account_token_rules.max_lifetime_days from creation. Existing tokens are not rewritten.
      */
     public function withExpiresAt(?\DateTimeInterface $expiresAt): self
     {

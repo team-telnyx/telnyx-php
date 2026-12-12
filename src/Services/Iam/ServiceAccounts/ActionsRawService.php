@@ -29,7 +29,7 @@ final class ActionsRawService implements ActionsRawContract
      *
      * Sets a service account to `inactive` and deactivates every active token it holds, so none of them authenticates until the service account is enabled and each token is activated again.
      *
-     * Only the organization owner can call this endpoint. Its action is `service_accounts.disable`. Other users and service account tokens get `403`.
+     * Its action is `service_accounts.disable`. The organization owner can always call this endpoint. Once the organization has enabled IAM, so can a user whose roles allow the action. Service account tokens get `403`.
      *
      * @param string $id the service account's ID
      * @param RequestOpts|null $requestOptions
@@ -56,7 +56,7 @@ final class ActionsRawService implements ActionsRawContract
      *
      * Sets a service account back to `active`. Its tokens keep their status, so a token that was deactivated, including by `POST /v2/iam/service_accounts/{id}/actions/disable`, stays `inactive` until it is activated.
      *
-     * Only the organization owner can call this endpoint. Its action is `service_accounts.enable`. Other users and service account tokens get `403`.
+     * Its action is `service_accounts.enable`. The organization owner can always call this endpoint. Once the organization has enabled IAM, so can a user whose roles allow the action. Service account tokens get `403`.
      *
      * @param string $id the service account's ID
      * @param RequestOpts|null $requestOptions

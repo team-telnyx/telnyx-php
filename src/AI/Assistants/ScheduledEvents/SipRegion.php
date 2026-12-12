@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Telnyx\AI\Assistants\ScheduledEvents\ScheduledCallSettings;
+namespace Telnyx\AI\Assistants\ScheduledEvents;
 
 /**
  * SIP region passed to Telnyx when initiating an outbound call. Values

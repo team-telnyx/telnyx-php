@@ -6,8 +6,10 @@ namespace Telnyx\Services\Iam\Guardrail;
 
 use Telnyx\Client;
 use Telnyx\Core\Exceptions\APIException;
+use Telnyx\Core\Omitted;
 use Telnyx\DefaultFlatPagination;
 use Telnyx\Iam\Guardrail\Statements\GuardrailStatement;
+use Telnyx\Iam\Guardrail\Statements\GuardrailStatementConditions;
 use Telnyx\Iam\Guardrail\Statements\GuardrailStatementResponse;
 use Telnyx\Iam\Guardrail\Statements\StatementCreateParams\Effect;
 use Telnyx\RequestOptions;
@@ -16,6 +18,7 @@ use Telnyx\ServiceContracts\Iam\Guardrail\StatementsContract;
 /**
  * Statements on the whole organization that every request must pass while IAM is enabled, the owner's included.
  *
+ * @phpstan-import-type GuardrailStatementConditionsShape from \Telnyx\Iam\Guardrail\Statements\GuardrailStatementConditions
  * @phpstan-import-type RequestOpts from \Telnyx\RequestOptions
  */
 final class StatementsService implements StatementsContract
@@ -45,6 +48,7 @@ final class StatementsService implements StatementsContract
      * Its action is `iam_guardrail.update`.
      *
      * @param list<string> $actions Exact action IDs from `GET /v2/iam/actions`, wildcards such as `number.*`, which covers every action ID that starts with `number.`, or `*`, which covers every action. Every entry must match the catalog. Duplicates are removed.
+     * @param GuardrailStatementConditions|GuardrailStatementConditionsShape $conditions
      * @param Effect|value-of<Effect> $effect whether the statement allows or denies its actions
      * @param RequestOpts|null $requestOptions
      *
@@ -52,10 +56,18 @@ final class StatementsService implements StatementsContract
      */
     public function create(
         array $actions,
+        GuardrailStatementConditions|array|null $conditions = null,
         Effect|string $effect = 'allow',
         RequestOptions|array|null $requestOptions = null,
     ): GuardrailStatementResponse {
-        $params = ['actions' => $actions, 'effect' => $effect];
+        $params = array_filter(
+            [
+                'actions' => $actions,
+                'conditions' => $conditions ?? Omitted::VALUE,
+                'effect' => $effect,
+            ],
+            static fn ($value) => Omitted::VALUE !== $value,
+        );
 
         // @phpstan-ignore-next-line argument.type
         $response = $this->raw->create(params: $params, requestOptions: $requestOptions);
@@ -75,6 +87,7 @@ final class StatementsService implements StatementsContract
      * @param string $statementID the guardrail statement's ID
      * @param list<string> $actions Exact action IDs from `GET /v2/iam/actions`, wildcards such as `number.*`, which covers every action ID that starts with `number.`, or `*`, which covers every action. Every entry must match the catalog. Duplicates are removed.
      * @param \Telnyx\Iam\Guardrail\Statements\StatementUpdateParams\Effect|value-of<\Telnyx\Iam\Guardrail\Statements\StatementUpdateParams\Effect> $effect whether the statement allows or denies its actions
+     * @param GuardrailStatementConditions|GuardrailStatementConditionsShape $conditions Omitting conditions or auth_methods on replacement clears the existing condition. Null conditions are invalid.
      * @param RequestOpts|null $requestOptions
      *
      * @throws APIException
@@ -83,9 +96,17 @@ final class StatementsService implements StatementsContract
         string $statementID,
         array $actions,
         \Telnyx\Iam\Guardrail\Statements\StatementUpdateParams\Effect|string $effect,
+        GuardrailStatementConditions|array|null $conditions = null,
         RequestOptions|array|null $requestOptions = null,
     ): GuardrailStatementResponse {
-        $params = ['actions' => $actions, 'effect' => $effect];
+        $params = array_filter(
+            [
+                'actions' => $actions,
+                'effect' => $effect,
+                'conditions' => $conditions ?? Omitted::VALUE,
+            ],
+            static fn ($value) => Omitted::VALUE !== $value,
+        );
 
         // @phpstan-ignore-next-line argument.type
         $response = $this->raw->update($statementID, params: $params, requestOptions: $requestOptions);

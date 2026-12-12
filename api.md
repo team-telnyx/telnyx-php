@@ -3780,12 +3780,26 @@ Methods:
 - <code title="post /iam/service_accounts/{id}/tokens/{token_id}/actions/activate">$client->iam->serviceAccounts->tokens->actions-><a href="./src/Services/Iam/ServiceAccounts/Tokens/ActionsService.php">activate</a>(...$params)</code>
 - <code title="post /iam/service_accounts/{id}/tokens/{token_id}/actions/deactivate">$client->iam->serviceAccounts->tokens->actions-><a href="./src/Services/Iam/ServiceAccounts/Tokens/ActionsService.php">deactivate</a>(...$params)</code>
 
+### FederatedCredentials
+
+Methods:
+
+- <code title="post /iam/service_accounts/{id}/federated_credentials">$client->iam->serviceAccounts->federatedCredentials-><a href="./src/Services/Iam/ServiceAccounts/FederatedCredentialsService.php">create</a>(...$params)</code>
+- <code title="get /iam/service_accounts/{id}/federated_credentials">$client->iam->serviceAccounts->federatedCredentials-><a href="./src/Services/Iam/ServiceAccounts/FederatedCredentialsService.php">list</a>(...$params)</code>
+- <code title="delete /iam/service_accounts/{id}/federated_credentials/{credential_id}">$client->iam->serviceAccounts->federatedCredentials-><a href="./src/Services/Iam/ServiceAccounts/FederatedCredentialsService.php">delete</a>(...$params)</code>
+
 ## Settings
 
 Methods:
 
 - <code title="get /iam/settings">$client->iam->settings-><a href="./src/Services/Iam/SettingsService.php">list</a>()</code>
 - <code title="patch /iam/settings">$client->iam->settings-><a href="./src/Services/Iam/SettingsService.php">patchAll</a>(...$params)</code>
+
+### Actions
+
+Methods:
+
+- <code title="post /iam/settings/actions/apply_template">$client->iam->settings->actions-><a href="./src/Services/Iam/Settings/ActionsService.php">applyTemplate</a>(...$params)</code>
 
 ## Guardrail
 

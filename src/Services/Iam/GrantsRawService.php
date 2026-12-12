@@ -34,9 +34,9 @@ final class GrantsRawService implements GrantsRawContract
     /**
      * @api
      *
-     * Gives one of the organization's roles to a user or a service account of the organization. A grant cannot name the organization owner, who holds no roles. A principal holds at most 10 grants, and a role it already holds cannot be granted again. Once the organization has enabled IAM, the granted roles decide what the principal may do. A change applies to new requests within five seconds.
+     * Grants a role to a user, a service account, or a Mission Control organization group of the organization. A principal can hold at most 10 roles, and the organization owner cannot hold grants. Groups and their active members sync from Mission Control every five minutes, keeping their Mission Control UUIDs.
      *
-     * Only the organization owner can call this endpoint. Its action is `iam_grants.create`. Other users and service account tokens get `403`.
+     * Its action is `iam_grants.create`. The organization owner can always call this endpoint. Once the organization has enabled IAM, so can a user whose roles allow the action. Service account tokens get `403`.
      *
      * @param array{
      *   principalID: string,
@@ -73,7 +73,7 @@ final class GrantsRawService implements GrantsRawContract
      *
      * Lists the organization's grants, newest first. Filter by role to see who holds it, or by principal to see the roles a user or a service account holds.
      *
-     * Only the organization owner can call this endpoint. Its action is `iam_grants.read`. Other users and service account tokens get `403`.
+     * Its action is `iam_grants.read`. The organization owner can always call this endpoint. Once the organization has enabled IAM, so can a user whose roles allow the action. Service account tokens get `403`.
      *
      * @param array{
      *   filterPrincipalID?: string,
@@ -122,7 +122,7 @@ final class GrantsRawService implements GrantsRawContract
      *
      * Revokes a grant, so the principal no longer holds the role. While IAM is enabled, a user or a service account left without grants is refused every action, apart from the seven actions a user signed in with a session or an OAuth token always keeps: `account_levels.read`, `in_app_notification.read`, `organization.read`, `self.read`, `self.update`, `whoami.read`, and `workspace.read`. A change applies to new requests within five seconds.
      *
-     * Only the organization owner can call this endpoint. Its action is `iam_grants.delete`. Other users and service account tokens get `403`.
+     * Its action is `iam_grants.delete`. The organization owner can always call this endpoint. Once the organization has enabled IAM, so can a user whose roles allow the action. Service account tokens get `403`.
      *
      * @param string $id the grant's ID
      * @param RequestOpts|null $requestOptions

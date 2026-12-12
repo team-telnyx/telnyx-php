@@ -42,7 +42,7 @@ final class ServiceAccountToken implements BaseModel
     public \DateTimeInterface $createdAt;
 
     /**
-     * When the token expires. `null` for a token that never expires.
+     * When the token expires. `null` for a token that never expires. When IAM lifetime enforcement applies, creation requires an explicit expiry within service_account_token_rules.max_lifetime_days from creation. Existing tokens are not rewritten.
      */
     #[Required('expires_at')]
     public ?\DateTimeInterface $expiresAt;
@@ -195,7 +195,7 @@ final class ServiceAccountToken implements BaseModel
     }
 
     /**
-     * When the token expires. `null` for a token that never expires.
+     * When the token expires. `null` for a token that never expires. When IAM lifetime enforcement applies, creation requires an explicit expiry within service_account_token_rules.max_lifetime_days from creation. Existing tokens are not rewritten.
      */
     public function withExpiresAt(?\DateTimeInterface $expiresAt): self
     {

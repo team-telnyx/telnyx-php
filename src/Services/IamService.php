@@ -7,6 +7,7 @@ namespace Telnyx\Services;
 use Telnyx\Client;
 use Telnyx\Core\Exceptions\APIException;
 use Telnyx\Core\Omitted;
+use Telnyx\Iam\IamExplainParams\AuthMethod;
 use Telnyx\Iam\IamExplainParams\PrincipalType;
 use Telnyx\Iam\IamExplainResponse;
 use Telnyx\Iam\IamGetAccessLogsResponse;
@@ -91,9 +92,10 @@ final class IamService implements IamContract
      *
      * The action is an exact action ID, and a wildcard or an unknown action answers `422`. Explain decides for the principal, not for a credential, so it does not apply an API key's scope. While the organization has enabled IAM, explain applies the organization's guardrail, to the owner too. For a user other than the owner and one of the seven actions a signed-in user always keeps, it answers `allow` whether or not IAM is enabled. Explain does not check that the principal exists, so an unknown ID is decided like a principal without grants.
      *
-     * Only the organization owner can call this endpoint. Its action is `iam.explain`. Other users and service account tokens get `403`.
+     * Its action is `iam.explain`. The organization owner can always call this endpoint. Once the organization has enabled IAM, so can a user whose roles allow the action. Service account tokens get `403`.
      *
      * @param string $action An exact action ID from the catalog. A wildcard is refused.
+     * @param AuthMethod|value-of<AuthMethod> $authMethod Authentication method of the hypothetical request. Actual API-key scopes are not evaluated.
      * @param string $principalID the ID of the user or service account to decide for
      * @param PrincipalType|value-of<PrincipalType> $principalType whether the principal is a user or a service account
      * @param string|Omitted|null $ip The client IPv4 or IPv6 address to decide for, without a CIDR prefix. Without it, a matching statement with an IP condition counts as a deny.
@@ -103,6 +105,7 @@ final class IamService implements IamContract
      */
     public function explain(
         string $action,
+        AuthMethod|string $authMethod,
         string $principalID,
         PrincipalType|string $principalType,
         string|Omitted|null $ip = Omitted::VALUE,
@@ -111,6 +114,7 @@ final class IamService implements IamContract
         $params = array_filter(
             [
                 'action' => $action,
+                'authMethod' => $authMethod,
                 'principalID' => $principalID,
                 'principalType' => $principalType,
                 'ip' => $ip,
@@ -133,7 +137,7 @@ final class IamService implements IamContract
      *
      * The time range runs from `start_time` to `end_time` and spans at most 14 days. `end_time` defaults to now, and `start_time` to 14 days before `end_time`. Pages hold up to 500 entries, 249 by default. Pass `metadata.cursors.after` as `page[after]` to get the next page.
      *
-     * Only the organization owner can call this endpoint. Its action is `iam_access_logs.read`. Other users and service account tokens get `403`.
+     * Its action is `iam_access_logs.read`. The organization owner can always call this endpoint. Once the organization has enabled IAM, so can a user whose roles allow the action. Service account tokens get `403`.
      *
      * @param \DateTimeInterface $endTime The end of the time range, in ISO 8601. Defaults to now.
      * @param list<string> $filterAction Keeps the entries for these actions. One value, or several separated by commas.
@@ -197,7 +201,7 @@ final class IamService implements IamContract
      *
      * A simulate names 1 to 10 roles of the organization and 1 to 50 requests, each an exact action ID. A role of another organization, a wildcard, or an unknown action answers `422`. Simulate decides from the given roles only, so it applies neither an API key's scope nor the actions a signed-in user always keeps. It applies the organization's guardrail whether or not IAM is enabled, to the owner too. The organization owner holds no roles, so the given roles do not change the owner's decisions.
      *
-     * Only the organization owner can call this endpoint. Its action is `iam.simulate`. Other users and service account tokens get `403`.
+     * Its action is `iam.simulate`. The organization owner can always call this endpoint. Once the organization has enabled IAM, so can a user whose roles allow the action. Service account tokens get `403`.
      *
      * @param string $principalID the ID of the user or service account to decide for
      * @param \Telnyx\Iam\IamSimulateParams\PrincipalType|value-of<\Telnyx\Iam\IamSimulateParams\PrincipalType> $principalType whether the principal is a user or a service account

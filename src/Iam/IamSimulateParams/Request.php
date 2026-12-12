@@ -9,9 +9,12 @@ use Telnyx\Core\Attributes\Required;
 use Telnyx\Core\Concerns\SdkModel;
 use Telnyx\Core\Contracts\BaseModel;
 use Telnyx\Core\Omitted;
+use Telnyx\Iam\IamSimulateParams\Request\AuthMethod;
 
 /**
- * @phpstan-type RequestShape = array{action: string, ip?: string|null}
+ * @phpstan-type RequestShape = array{
+ *   action: string, authMethod: AuthMethod|value-of<AuthMethod>, ip?: string|null
+ * }
  */
 final class Request implements BaseModel
 {
@@ -25,6 +28,14 @@ final class Request implements BaseModel
     public string $action;
 
     /**
+     * Authentication method of the hypothetical request. Actual API-key scopes are not evaluated.
+     *
+     * @var value-of<AuthMethod> $authMethod
+     */
+    #[Required('auth_method', enum: AuthMethod::class)]
+    public string $authMethod;
+
+    /**
      * The client IPv4 or IPv6 address to decide for, without a CIDR prefix. Without it, a matching statement with an IP condition counts as a deny.
      */
     #[Optional(nullable: true)]
@@ -35,13 +46,13 @@ final class Request implements BaseModel
      *
      * To enforce required parameters use
      * ```
-     * Request::with(action: ...)
+     * Request::with(action: ..., authMethod: ...)
      * ```
      *
      * Otherwise ensure the following setters are called
      *
      * ```
-     * (new Request)->withAction(...)
+     * (new Request)->withAction(...)->withAuthMethod(...)
      * ```
      */
     public function __construct()
@@ -53,14 +64,18 @@ final class Request implements BaseModel
      * Construct an instance from the required parameters.
      *
      * You must use named parameters to construct any parameters with a default value.
+     *
+     * @param AuthMethod|value-of<AuthMethod> $authMethod
      */
     public static function with(
         string $action,
-        string|Omitted|null $ip = Omitted::VALUE
+        AuthMethod|string $authMethod,
+        string|Omitted|null $ip = Omitted::VALUE,
     ): self {
         $self = new self;
 
         $self['action'] = $action;
+        $self['authMethod'] = $authMethod;
 
         Omitted::VALUE !== $ip && $self['ip'] = $ip;
 
@@ -74,6 +89,19 @@ final class Request implements BaseModel
     {
         $self = clone $this;
         $self['action'] = $action;
+
+        return $self;
+    }
+
+    /**
+     * Authentication method of the hypothetical request. Actual API-key scopes are not evaluated.
+     *
+     * @param AuthMethod|value-of<AuthMethod> $authMethod
+     */
+    public function withAuthMethod(AuthMethod|string $authMethod): self
+    {
+        $self = clone $this;
+        $self['authMethod'] = $authMethod;
 
         return $self;
     }

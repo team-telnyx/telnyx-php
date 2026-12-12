@@ -52,7 +52,8 @@ final class StatementsTest extends TestCase
 
         $result = $this->client->iam->guardrail->statements->create(
             actions: ['*'],
-            effect: 'allow'
+            conditions: ['authMethods' => ['v2_api_key']],
+            effect: 'allow',
         );
 
         // @phpstan-ignore-next-line method.alreadyNarrowedType
@@ -87,6 +88,7 @@ final class StatementsTest extends TestCase
             'b7e2d9f4-1a3c-4f6e-8d20-5c9a0e3f7b61',
             actions: ['number.delete'],
             effect: 'deny',
+            conditions: ['authMethods' => ['v2_api_key']],
         );
 
         // @phpstan-ignore-next-line method.alreadyNarrowedType

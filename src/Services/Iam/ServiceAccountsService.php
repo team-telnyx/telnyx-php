@@ -14,6 +14,7 @@ use Telnyx\Iam\ServiceAccounts\ServiceAccountListParams\FilterStatus;
 use Telnyx\RequestOptions;
 use Telnyx\ServiceContracts\Iam\ServiceAccountsContract;
 use Telnyx\Services\Iam\ServiceAccounts\ActionsService;
+use Telnyx\Services\Iam\ServiceAccounts\FederatedCredentialsService;
 use Telnyx\Services\Iam\ServiceAccounts\TokensService;
 
 /**
@@ -39,6 +40,11 @@ final class ServiceAccountsService implements ServiceAccountsContract
     public TokensService $tokens;
 
     /**
+     * @api
+     */
+    public FederatedCredentialsService $federatedCredentials;
+
+    /**
      * @internal
      */
     public function __construct(private Client $client)
@@ -46,6 +52,7 @@ final class ServiceAccountsService implements ServiceAccountsContract
         $this->raw = new ServiceAccountsRawService($client);
         $this->actions = new ActionsService($client);
         $this->tokens = new TokensService($client);
+        $this->federatedCredentials = new FederatedCredentialsService($client);
     }
 
     /**
@@ -53,7 +60,7 @@ final class ServiceAccountsService implements ServiceAccountsContract
      *
      * Creates a service account, a principal for a workload such as a server, a pipeline, or an integration. It starts `active` and authenticates with tokens of its own, created at `POST /v2/iam/service_accounts/{id}/tokens`. Give it roles with `POST /v2/iam/grants`.
      *
-     * Only the organization owner can call this endpoint. Its action is `service_accounts.create`. Other users and service account tokens get `403`.
+     * Its action is `service_accounts.create`. The organization owner can always call this endpoint. Once the organization has enabled IAM, so can a user whose roles allow the action. Service account tokens get `403`.
      *
      * @param string $name the service account's name, unique among the organization's service accounts
      * @param string|Omitted|null $description what the service account is for
@@ -82,7 +89,7 @@ final class ServiceAccountsService implements ServiceAccountsContract
      *
      * Returns one of the organization's service accounts.
      *
-     * Only the organization owner can call this endpoint. Its action is `service_accounts.read`. Other users and service account tokens get `403`.
+     * Its action is `service_accounts.read`. The organization owner can always call this endpoint. Once the organization has enabled IAM, so can a user whose roles allow the action. Service account tokens get `403`.
      *
      * @param string $id the service account's ID
      * @param RequestOpts|null $requestOptions
@@ -104,7 +111,7 @@ final class ServiceAccountsService implements ServiceAccountsContract
      *
      * Changes a service account's name, its description, or both. A field left out keeps its value.
      *
-     * Only the organization owner can call this endpoint. Its action is `service_accounts.update`. Other users and service account tokens get `403`.
+     * Its action is `service_accounts.update`. The organization owner can always call this endpoint. Once the organization has enabled IAM, so can a user whose roles allow the action. Service account tokens get `403`.
      *
      * @param string $id the service account's ID
      * @param string|Omitted|null $description what the service account is for
@@ -135,7 +142,7 @@ final class ServiceAccountsService implements ServiceAccountsContract
      *
      * Lists the organization's service accounts, newest first. Deleted service accounts are not listed.
      *
-     * Only the organization owner can call this endpoint. Its action is `service_accounts.read`. Other users and service account tokens get `403`.
+     * Its action is `service_accounts.read`. The organization owner can always call this endpoint. Once the organization has enabled IAM, so can a user whose roles allow the action. Service account tokens get `403`.
      *
      * @param string $filterNameContains keeps the service accounts whose name contains this text, without regard to case
      * @param list<FilterStatus|value-of<FilterStatus>> $filterStatus Keeps the service accounts with these statuses. One value, or several separated by commas.
@@ -175,7 +182,7 @@ final class ServiceAccountsService implements ServiceAccountsContract
      *
      * Deletes a service account and every token it holds. A deleted service account is no longer listed, and its tokens no longer authenticate.
      *
-     * Only the organization owner can call this endpoint. Its action is `service_accounts.delete`. Other users and service account tokens get `403`.
+     * Its action is `service_accounts.delete`. The organization owner can always call this endpoint. Once the organization has enabled IAM, so can a user whose roles allow the action. Service account tokens get `403`.
      *
      * @param string $id the service account's ID
      * @param RequestOpts|null $requestOptions

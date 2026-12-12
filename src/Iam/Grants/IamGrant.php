@@ -46,13 +46,13 @@ final class IamGrant implements BaseModel
     public string $organizationID;
 
     /**
-     * The ID of the user or service account that holds the role.
+     * The ID of the user, service account, or Mission Control organization group (UUID from `GET /v2/organizations/groups`), in lower case as the API returns it.
      */
     #[Required('principal_id')]
     public string $principalID;
 
     /**
-     * Whether the principal is a user or a service account.
+     * Whether the principal is a user, a service account, or a group.
      *
      * @var value-of<PrincipalType> $principalType
      */
@@ -181,7 +181,7 @@ final class IamGrant implements BaseModel
     }
 
     /**
-     * The ID of the user or service account that holds the role.
+     * The ID of the user, service account, or Mission Control organization group (UUID from `GET /v2/organizations/groups`), in lower case as the API returns it.
      */
     public function withPrincipalID(string $principalID): self
     {
@@ -192,7 +192,7 @@ final class IamGrant implements BaseModel
     }
 
     /**
-     * Whether the principal is a user or a service account.
+     * Whether the principal is a user, a service account, or a group.
      *
      * @param PrincipalType|value-of<PrincipalType> $principalType
      */

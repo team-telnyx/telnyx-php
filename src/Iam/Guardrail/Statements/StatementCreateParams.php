@@ -22,8 +22,12 @@ use Telnyx\Iam\Guardrail\Statements\StatementCreateParams\Effect;
  *
  * @see Telnyx\Services\Iam\Guardrail\StatementsService::create()
  *
+ * @phpstan-import-type GuardrailStatementConditionsShape from \Telnyx\Iam\Guardrail\Statements\GuardrailStatementConditions
+ *
  * @phpstan-type StatementCreateParamsShape = array{
- *   actions: list<string>, effect?: null|Effect|value-of<Effect>
+ *   actions: list<string>,
+ *   conditions?: null|GuardrailStatementConditions|GuardrailStatementConditionsShape,
+ *   effect?: null|Effect|value-of<Effect>,
  * }
  */
 final class StatementCreateParams implements BaseModel
@@ -39,6 +43,9 @@ final class StatementCreateParams implements BaseModel
      */
     #[Required(list: 'string')]
     public array $actions;
+
+    #[Optional]
+    public ?GuardrailStatementConditions $conditions;
 
     /**
      * Whether the statement allows or denies its actions.
@@ -73,16 +80,19 @@ final class StatementCreateParams implements BaseModel
      * You must use named parameters to construct any parameters with a default value.
      *
      * @param list<string> $actions
+     * @param GuardrailStatementConditions|GuardrailStatementConditionsShape|null $conditions
      * @param Effect|value-of<Effect>|null $effect
      */
     public static function with(
         array $actions,
-        Effect|string|null $effect = null
+        GuardrailStatementConditions|array|null $conditions = null,
+        Effect|string|null $effect = null,
     ): self {
         $self = new self;
 
         $self['actions'] = $actions;
 
+        null !== $conditions && $self['conditions'] = $conditions;
         null !== $effect && $self['effect'] = $effect;
 
         return $self;
@@ -97,6 +107,18 @@ final class StatementCreateParams implements BaseModel
     {
         $self = clone $this;
         $self['actions'] = $actions;
+
+        return $self;
+    }
+
+    /**
+     * @param GuardrailStatementConditions|GuardrailStatementConditionsShape $conditions
+     */
+    public function withConditions(
+        GuardrailStatementConditions|array $conditions
+    ): self {
+        $self = clone $this;
+        $self['conditions'] = $conditions;
 
         return $self;
     }

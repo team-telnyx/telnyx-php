@@ -14,7 +14,7 @@ use Telnyx\Core\Omitted;
 /**
  * Creates a service account, a principal for a workload such as a server, a pipeline, or an integration. It starts `active` and authenticates with tokens of its own, created at `POST /v2/iam/service_accounts/{id}/tokens`. Give it roles with `POST /v2/iam/grants`.
  *
- * Only the organization owner can call this endpoint. Its action is `service_accounts.create`. Other users and service account tokens get `403`.
+ * Its action is `service_accounts.create`. The organization owner can always call this endpoint. Once the organization has enabled IAM, so can a user whose roles allow the action. Service account tokens get `403`.
  *
  * @see Telnyx\Services\Iam\ServiceAccountsService::create()
  *

@@ -11,9 +11,12 @@ use Telnyx\Iam\Guardrail\Statements\GuardrailStatement\Effect;
 use Telnyx\Iam\Guardrail\Statements\GuardrailStatement\RecordType;
 
 /**
+ * @phpstan-import-type GuardrailStatementConditionsShape from \Telnyx\Iam\Guardrail\Statements\GuardrailStatementConditions
+ *
  * @phpstan-type GuardrailStatementShape = array{
  *   id: string,
  *   actions: list<string>,
+ *   conditions: GuardrailStatementConditions|GuardrailStatementConditionsShape,
  *   createdAt: \DateTimeInterface,
  *   effect: Effect|value-of<Effect>,
  *   organizationID: string,
@@ -39,6 +42,9 @@ final class GuardrailStatement implements BaseModel
      */
     #[Required(list: 'string')]
     public array $actions;
+
+    #[Required]
+    public GuardrailStatementConditions $conditions;
 
     /**
      * When the statement was created.
@@ -82,6 +88,7 @@ final class GuardrailStatement implements BaseModel
      * GuardrailStatement::with(
      *   id: ...,
      *   actions: ...,
+     *   conditions: ...,
      *   createdAt: ...,
      *   effect: ...,
      *   organizationID: ...,
@@ -96,6 +103,7 @@ final class GuardrailStatement implements BaseModel
      * (new GuardrailStatement)
      *   ->withID(...)
      *   ->withActions(...)
+     *   ->withConditions(...)
      *   ->withCreatedAt(...)
      *   ->withEffect(...)
      *   ->withOrganizationID(...)
@@ -114,12 +122,14 @@ final class GuardrailStatement implements BaseModel
      * You must use named parameters to construct any parameters with a default value.
      *
      * @param list<string> $actions
+     * @param GuardrailStatementConditions|GuardrailStatementConditionsShape $conditions
      * @param Effect|value-of<Effect> $effect
      * @param RecordType|value-of<RecordType> $recordType
      */
     public static function with(
         string $id,
         array $actions,
+        GuardrailStatementConditions|array $conditions,
         \DateTimeInterface $createdAt,
         Effect|string $effect,
         string $organizationID,
@@ -130,6 +140,7 @@ final class GuardrailStatement implements BaseModel
 
         $self['id'] = $id;
         $self['actions'] = $actions;
+        $self['conditions'] = $conditions;
         $self['createdAt'] = $createdAt;
         $self['effect'] = $effect;
         $self['organizationID'] = $organizationID;
@@ -159,6 +170,18 @@ final class GuardrailStatement implements BaseModel
     {
         $self = clone $this;
         $self['actions'] = $actions;
+
+        return $self;
+    }
+
+    /**
+     * @param GuardrailStatementConditions|GuardrailStatementConditionsShape $conditions
+     */
+    public function withConditions(
+        GuardrailStatementConditions|array $conditions
+    ): self {
+        $self = clone $this;
+        $self['conditions'] = $conditions;
 
         return $self;
     }

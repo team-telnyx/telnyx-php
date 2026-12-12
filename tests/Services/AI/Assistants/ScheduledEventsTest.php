@@ -6,6 +6,7 @@ use PHPUnit\Framework\Attributes\CoversNothing;
 use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
 use Telnyx\AI\Assistants\ScheduledEvents\ConversationChannelType;
+use Telnyx\AI\Assistants\ScheduledEvents\SipRegion;
 use Telnyx\Client;
 use Telnyx\Core\Util;
 use Telnyx\DefaultFlatPagination;
@@ -65,7 +66,7 @@ final class ScheduledEventsTest extends TestCase
             telnyxAgentTarget: 'telnyx_agent_target',
             telnyxConversationChannel: ConversationChannelType::PHONE_CALL,
             telnyxEndUserTarget: 'telnyx_end_user_target',
-            callSettings: ['sipRegion' => 'US'],
+            callSettings: ['sipRegion' => SipRegion::US],
             conversationMetadata: ['foo' => 'string'],
             dynamicVariables: ['foo' => 'string'],
             maxRetriesClientErrors: 0,

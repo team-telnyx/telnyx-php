@@ -9,6 +9,7 @@ use Telnyx\Core\Contracts\BaseResponse;
 use Telnyx\Core\Exceptions\APIException;
 use Telnyx\Core\Util;
 use Telnyx\Iam\IamExplainParams;
+use Telnyx\Iam\IamExplainParams\AuthMethod;
 use Telnyx\Iam\IamExplainParams\PrincipalType;
 use Telnyx\Iam\IamExplainResponse;
 use Telnyx\Iam\IamGetAccessLogsResponse;
@@ -39,10 +40,11 @@ final class IamRawService implements IamRawContract
      *
      * The action is an exact action ID, and a wildcard or an unknown action answers `422`. Explain decides for the principal, not for a credential, so it does not apply an API key's scope. While the organization has enabled IAM, explain applies the organization's guardrail, to the owner too. For a user other than the owner and one of the seven actions a signed-in user always keeps, it answers `allow` whether or not IAM is enabled. Explain does not check that the principal exists, so an unknown ID is decided like a principal without grants.
      *
-     * Only the organization owner can call this endpoint. Its action is `iam.explain`. Other users and service account tokens get `403`.
+     * Its action is `iam.explain`. The organization owner can always call this endpoint. Once the organization has enabled IAM, so can a user whose roles allow the action. Service account tokens get `403`.
      *
      * @param array{
      *   action: string,
+     *   authMethod: AuthMethod|value-of<AuthMethod>,
      *   principalID: string,
      *   principalType: PrincipalType|value-of<PrincipalType>,
      *   ip?: string|null,
@@ -81,7 +83,7 @@ final class IamRawService implements IamRawContract
      *
      * The time range runs from `start_time` to `end_time` and spans at most 14 days. `end_time` defaults to now, and `start_time` to 14 days before `end_time`. Pages hold up to 500 entries, 249 by default. Pass `metadata.cursors.after` as `page[after]` to get the next page.
      *
-     * Only the organization owner can call this endpoint. Its action is `iam_access_logs.read`. Other users and service account tokens get `403`.
+     * Its action is `iam_access_logs.read`. The organization owner can always call this endpoint. Once the organization has enabled IAM, so can a user whose roles allow the action. Service account tokens get `403`.
      *
      * @param array{
      *   endTime?: \DateTimeInterface,
@@ -145,7 +147,7 @@ final class IamRawService implements IamRawContract
      *
      * A simulate names 1 to 10 roles of the organization and 1 to 50 requests, each an exact action ID. A role of another organization, a wildcard, or an unknown action answers `422`. Simulate decides from the given roles only, so it applies neither an API key's scope nor the actions a signed-in user always keeps. It applies the organization's guardrail whether or not IAM is enabled, to the owner too. The organization owner holds no roles, so the given roles do not change the owner's decisions.
      *
-     * Only the organization owner can call this endpoint. Its action is `iam.simulate`. Other users and service account tokens get `403`.
+     * Its action is `iam.simulate`. The organization owner can always call this endpoint. Once the organization has enabled IAM, so can a user whose roles allow the action. Service account tokens get `403`.
      *
      * @param array{
      *   principalID: string,
