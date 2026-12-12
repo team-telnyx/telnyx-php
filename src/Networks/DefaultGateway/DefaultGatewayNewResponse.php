@@ -4,18 +4,15 @@ declare(strict_types=1);
 
 namespace Telnyx\Networks\DefaultGateway;
 
-use Telnyx\AuthenticationProviders\PaginationMeta;
 use Telnyx\Core\Attributes\Optional;
 use Telnyx\Core\Concerns\SdkModel;
 use Telnyx\Core\Contracts\BaseModel;
 
 /**
  * @phpstan-import-type DefaultGatewayShape from \Telnyx\Networks\DefaultGateway\DefaultGateway
- * @phpstan-import-type PaginationMetaShape from \Telnyx\AuthenticationProviders\PaginationMeta
  *
  * @phpstan-type DefaultGatewayNewResponseShape = array{
- *   data?: list<DefaultGateway|DefaultGatewayShape>|null,
- *   meta?: null|PaginationMeta|PaginationMetaShape,
+ *   data?: null|DefaultGateway|DefaultGatewayShape
  * }
  */
 final class DefaultGatewayNewResponse implements BaseModel
@@ -23,12 +20,8 @@ final class DefaultGatewayNewResponse implements BaseModel
     /** @use SdkModel<DefaultGatewayNewResponseShape> */
     use SdkModel;
 
-    /** @var list<DefaultGateway>|null $data */
-    #[Optional(list: DefaultGateway::class)]
-    public ?array $data;
-
     #[Optional]
-    public ?PaginationMeta $meta;
+    public ?DefaultGateway $data;
 
     public function __construct()
     {
@@ -40,39 +33,24 @@ final class DefaultGatewayNewResponse implements BaseModel
      *
      * You must use named parameters to construct any parameters with a default value.
      *
-     * @param list<DefaultGateway|DefaultGatewayShape>|null $data
-     * @param PaginationMeta|PaginationMetaShape|null $meta
+     * @param DefaultGateway|DefaultGatewayShape|null $data
      */
-    public static function with(
-        ?array $data = null,
-        PaginationMeta|array|null $meta = null
-    ): self {
+    public static function with(DefaultGateway|array|null $data = null): self
+    {
         $self = new self;
 
         null !== $data && $self['data'] = $data;
-        null !== $meta && $self['meta'] = $meta;
 
         return $self;
     }
 
     /**
-     * @param list<DefaultGateway|DefaultGatewayShape> $data
+     * @param DefaultGateway|DefaultGatewayShape $data
      */
-    public function withData(array $data): self
+    public function withData(DefaultGateway|array $data): self
     {
         $self = clone $this;
         $self['data'] = $data;
-
-        return $self;
-    }
-
-    /**
-     * @param PaginationMeta|PaginationMetaShape $meta
-     */
-    public function withMeta(PaginationMeta|array $meta): self
-    {
-        $self = clone $this;
-        $self['meta'] = $meta;
 
         return $self;
     }

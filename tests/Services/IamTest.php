@@ -39,6 +39,7 @@ final class IamTest extends TestCase
 
         $result = $this->client->iam->explain(
             action: 'number_order.create',
+            authMethod: 'oauth2',
             principalID: 'e6cd1ff6-6e3a-4ff3-88d5-2234142c1df2',
             principalType: 'service_account',
         );
@@ -56,6 +57,7 @@ final class IamTest extends TestCase
 
         $result = $this->client->iam->explain(
             action: 'number_order.create',
+            authMethod: 'oauth2',
             principalID: 'e6cd1ff6-6e3a-4ff3-88d5-2234142c1df2',
             principalType: 'service_account',
             ip: 'ip',
@@ -89,7 +91,8 @@ final class IamTest extends TestCase
             principalID: 'b1d7e2c4-9a3f-4e58-8c61-0f2a7d5e9b13',
             principalType: 'user',
             requests: [
-                ['action' => 'number_order.create'], ['action' => 'number.delete'],
+                ['action' => 'number_order.create', 'authMethod' => 'oauth2'],
+                ['action' => 'number.delete', 'authMethod' => 'oauth2'],
             ],
             withRoleIDs: ['8c4a9715-0246-4c6f-9eca-390e13bd8af0'],
         );
@@ -109,8 +112,12 @@ final class IamTest extends TestCase
             principalID: 'b1d7e2c4-9a3f-4e58-8c61-0f2a7d5e9b13',
             principalType: 'user',
             requests: [
-                ['action' => 'number_order.create', 'ip' => 'ip'],
-                ['action' => 'number.delete', 'ip' => 'ip'],
+                [
+                    'action' => 'number_order.create',
+                    'authMethod' => 'oauth2',
+                    'ip' => 'ip',
+                ],
+                ['action' => 'number.delete', 'authMethod' => 'oauth2', 'ip' => 'ip'],
             ],
             withRoleIDs: ['8c4a9715-0246-4c6f-9eca-390e13bd8af0'],
         );

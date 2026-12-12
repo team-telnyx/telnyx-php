@@ -12,7 +12,7 @@ use Telnyx\Core\Contracts\BaseModel;
 /**
  * Deletes one statement from a role. A role without statements allows nothing.
  *
- * Only the organization owner can call this endpoint. Its action is `iam_roles.update`. Other users and service account tokens get `403`.
+ * Its action is `iam_roles.update`. The organization owner can always call this endpoint. Once the organization has enabled IAM, so can a user whose roles allow the action. Service account tokens get `403`.
  *
  * @see Telnyx\Services\Iam\Roles\StatementsService::delete()
  *

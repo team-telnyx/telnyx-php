@@ -78,7 +78,7 @@ final class DynamicEmergencyAddress implements BaseModel
     public ?string $recordType;
 
     /**
-     * Unique location reference string to be used in SIP INVITE from / p-asserted headers.
+     * Unique location reference for the dynamic emergency address. Include this value in the `Geolocation` header of the SIP INVITE.
      */
     #[Optional('sip_geolocation_id')]
     public ?string $sipGeolocationID;
@@ -287,7 +287,7 @@ final class DynamicEmergencyAddress implements BaseModel
     }
 
     /**
-     * Unique location reference string to be used in SIP INVITE from / p-asserted headers.
+     * Unique location reference for the dynamic emergency address. Include this value in the `Geolocation` header of the SIP INVITE.
      */
     public function withSipGeolocationID(string $sipGeolocationID): self
     {

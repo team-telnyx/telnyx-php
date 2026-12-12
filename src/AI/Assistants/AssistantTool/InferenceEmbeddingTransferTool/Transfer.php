@@ -9,6 +9,7 @@ use Telnyx\AI\Assistants\AssistantTool\InferenceEmbeddingTransferTool\Transfer\C
 use Telnyx\AI\Assistants\AssistantTool\InferenceEmbeddingTransferTool\Transfer\Targets;
 use Telnyx\AI\Assistants\AssistantTool\InferenceEmbeddingTransferTool\Transfer\VoicemailDetection;
 use Telnyx\AI\Assistants\AssistantTool\InferenceEmbeddingTransferTool\Transfer\WarmTransferAcceptance;
+use Telnyx\AI\Assistants\ScheduledEvents\SipRegion;
 use Telnyx\Core\Attributes\Optional;
 use Telnyx\Core\Attributes\Required;
 use Telnyx\Core\Concerns\SdkModel;
@@ -29,7 +30,9 @@ use Telnyx\Core\Omitted;
  *   bridgeBeep?: null|BridgeBeep|BridgeBeepShape,
  *   customHeaders?: list<CustomHeader|CustomHeaderShape>|null,
  *   description?: string|null,
+ *   dialTimeoutSecs?: int|null,
  *   diversion?: string|null,
+ *   sipRegion?: null|SipRegion|value-of<SipRegion>,
  *   voicemailDetection?: null|VoicemailDetection|VoicemailDetectionShape,
  *   warmMessageDelayMs?: int|null,
  *   warmTransferAcceptance?: null|WarmTransferAcceptance|WarmTransferAcceptanceShape,
@@ -76,10 +79,24 @@ final class Transfer implements BaseModel
     public ?string $description;
 
     /**
+     * How long, in seconds, the dialled destination may keep ringing before the transfer leg is hung up. Mirrors the Call Control dial command's `timeout_secs` (minimum 5, maximum 600); when omitted, the transfer default of 30 seconds applies. The warm-transfer acceptance `timeout_secs` is the separate post-answer consult timer.
+     */
+    #[Optional('dial_timeout_secs')]
+    public ?int $dialTimeoutSecs;
+
+    /**
      * The number the inbound call was received on, forwarded so an unverified non-Telnyx `from` can be used as the caller id -- typically to transfer out as the original caller by pairing `from: "{{telnyx_end_user_target}}"` with `diversion: "{{telnyx_agent_target}}"`. The caller id is only accepted while that number is still on an active inbound call to this `diversion` number, and the `diversion` number must be one you own or have verified.
      */
     #[Optional]
     public ?string $diversion;
+
+    /**
+     * SIP edge region the transfer leg egresses from (the Call Control dial command's `sip_region`). When omitted, the default `US` region is used; the platform validates the value.
+     *
+     * @var value-of<SipRegion>|null $sipRegion
+     */
+    #[Optional('sip_region', enum: SipRegion::class)]
+    public ?string $sipRegion;
 
     /**
      * Configuration for voicemail detection (AMD - Answering Machine Detection) on the transferred call. Allows the assistant to detect when a voicemail system answers the transferred call and take appropriate action.
@@ -132,6 +149,7 @@ final class Transfer implements BaseModel
      * @param TargetsShape $targets
      * @param BridgeBeep|BridgeBeepShape|null $bridgeBeep
      * @param list<CustomHeader|CustomHeaderShape>|null $customHeaders
+     * @param SipRegion|value-of<SipRegion>|null $sipRegion
      * @param VoicemailDetection|VoicemailDetectionShape|null $voicemailDetection
      * @param WarmTransferAcceptance|WarmTransferAcceptanceShape|null $warmTransferAcceptance
      */
@@ -142,7 +160,9 @@ final class Transfer implements BaseModel
         BridgeBeep|array|null $bridgeBeep = null,
         ?array $customHeaders = null,
         ?string $description = null,
+        ?int $dialTimeoutSecs = null,
         ?string $diversion = null,
+        SipRegion|string|null $sipRegion = null,
         VoicemailDetection|array|null $voicemailDetection = null,
         WarmTransferAcceptance|array|null $warmTransferAcceptance = null,
         ?string $warmTransferInstructions = null,
@@ -155,7 +175,9 @@ final class Transfer implements BaseModel
         null !== $bridgeBeep && $self['bridgeBeep'] = $bridgeBeep;
         null !== $customHeaders && $self['customHeaders'] = $customHeaders;
         null !== $description && $self['description'] = $description;
+        null !== $dialTimeoutSecs && $self['dialTimeoutSecs'] = $dialTimeoutSecs;
         null !== $diversion && $self['diversion'] = $diversion;
+        null !== $sipRegion && $self['sipRegion'] = $sipRegion;
         null !== $voicemailDetection && $self['voicemailDetection'] = $voicemailDetection;
         Omitted::VALUE !== $warmMessageDelayMs && $self['warmMessageDelayMs'] = $warmMessageDelayMs;
         null !== $warmTransferAcceptance && $self['warmTransferAcceptance'] = $warmTransferAcceptance;
@@ -226,12 +248,36 @@ final class Transfer implements BaseModel
     }
 
     /**
+     * How long, in seconds, the dialled destination may keep ringing before the transfer leg is hung up. Mirrors the Call Control dial command's `timeout_secs` (minimum 5, maximum 600); when omitted, the transfer default of 30 seconds applies. The warm-transfer acceptance `timeout_secs` is the separate post-answer consult timer.
+     */
+    public function withDialTimeoutSecs(int $dialTimeoutSecs): self
+    {
+        $self = clone $this;
+        $self['dialTimeoutSecs'] = $dialTimeoutSecs;
+
+        return $self;
+    }
+
+    /**
      * The number the inbound call was received on, forwarded so an unverified non-Telnyx `from` can be used as the caller id -- typically to transfer out as the original caller by pairing `from: "{{telnyx_end_user_target}}"` with `diversion: "{{telnyx_agent_target}}"`. The caller id is only accepted while that number is still on an active inbound call to this `diversion` number, and the `diversion` number must be one you own or have verified.
      */
     public function withDiversion(string $diversion): self
     {
         $self = clone $this;
         $self['diversion'] = $diversion;
+
+        return $self;
+    }
+
+    /**
+     * SIP edge region the transfer leg egresses from (the Call Control dial command's `sip_region`). When omitted, the default `US` region is used; the platform validates the value.
+     *
+     * @param SipRegion|value-of<SipRegion> $sipRegion
+     */
+    public function withSipRegion(SipRegion|string $sipRegion): self
+    {
+        $self = clone $this;
+        $self['sipRegion'] = $sipRegion;
 
         return $self;
     }

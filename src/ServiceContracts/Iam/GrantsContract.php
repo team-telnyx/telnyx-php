@@ -20,8 +20,8 @@ interface GrantsContract
     /**
      * @api
      *
-     * @param string $principalID The ID of a user of the organization other than the owner, as the Organization Users API returns it, or the ID of a service account of the organization. Send it in lower case, as the API returns it.
-     * @param PrincipalType|value-of<PrincipalType> $principalType whether the principal is a user or a service account
+     * @param string $principalID the ID of the user, service account, or Mission Control organization group (UUID from `GET /v2/organizations/groups`), in lower case as the API returns it
+     * @param PrincipalType|value-of<PrincipalType> $principalType whether the principal is a user, a service account, or a group
      * @param string $roleID the role to grant, one of the organization's roles
      * @param RequestOpts|null $requestOptions
      *
@@ -38,7 +38,7 @@ interface GrantsContract
      * @api
      *
      * @param string $filterPrincipalID keeps the grants to this user or service account
-     * @param FilterPrincipalType|value-of<FilterPrincipalType> $filterPrincipalType keeps the grants to users or to service accounts
+     * @param FilterPrincipalType|value-of<FilterPrincipalType> $filterPrincipalType keep grants for this principal type: `user`, `service_account`, or `group`
      * @param string $filterRoleID keeps the grants of this role
      * @param int $pageNumber the page to return, counting from 1
      * @param int $pageSize the number of results per page

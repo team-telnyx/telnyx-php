@@ -41,7 +41,7 @@ final class TokensRawService implements TokensRawContract
      *
      * This endpoint takes an API key or a Mission Control Portal session, not an OAuth access token.
      *
-     * Only the organization owner can call this endpoint. Its action is `service_account_tokens.create`. Other users and service account tokens get `403`.
+     * Its action is `service_account_tokens.create`. The organization owner can always call this endpoint. Once the organization has enabled IAM, so can a user whose roles allow the action. Service account tokens get `403`.
      *
      * @param string $id the service account's ID
      * @param array{
@@ -78,7 +78,7 @@ final class TokensRawService implements TokensRawContract
      *
      * Returns one token of a service account, without its value.
      *
-     * Only the organization owner can call this endpoint. Its action is `service_account_tokens.read`. Other users and service account tokens get `403`.
+     * Its action is `service_account_tokens.read`. The organization owner can always call this endpoint. Once the organization has enabled IAM, so can a user whose roles allow the action. Service account tokens get `403`.
      *
      * @param string $tokenID the token's ID, starting with `SAT`
      * @param array{id: string}|TokenRetrieveParams $params
@@ -114,7 +114,7 @@ final class TokensRawService implements TokensRawContract
      *
      * Changes a token's name, its tags, or both. A field left out keeps its value. The service account must be active.
      *
-     * Only the organization owner can call this endpoint. Its action is `service_account_tokens.update`. Other users and service account tokens get `403`.
+     * Its action is `service_account_tokens.update`. The organization owner can always call this endpoint. Once the organization has enabled IAM, so can a user whose roles allow the action. Service account tokens get `403`.
      *
      * @param string $tokenID path param: The token's ID, starting with `SAT`
      * @param array{
@@ -153,7 +153,7 @@ final class TokensRawService implements TokensRawContract
      *
      * Lists a service account's tokens, newest first, without their values. Deleted tokens are not listed.
      *
-     * Only the organization owner can call this endpoint. Its action is `service_account_tokens.read`. Other users and service account tokens get `403`.
+     * Its action is `service_account_tokens.read`. The organization owner can always call this endpoint. Once the organization has enabled IAM, so can a user whose roles allow the action. Service account tokens get `403`.
      *
      * @param string $id the service account's ID
      * @param array{
@@ -206,7 +206,7 @@ final class TokensRawService implements TokensRawContract
      *
      * Deletes a token. A deleted token no longer authenticates and cannot be activated again.
      *
-     * Only the organization owner can call this endpoint. Its action is `service_account_tokens.delete`. Other users and service account tokens get `403`.
+     * Its action is `service_account_tokens.delete`. The organization owner can always call this endpoint. Once the organization has enabled IAM, so can a user whose roles allow the action. Service account tokens get `403`.
      *
      * @param string $tokenID the token's ID, starting with `SAT`
      * @param array{id: string}|TokenDeleteParams $params

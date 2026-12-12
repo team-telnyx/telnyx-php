@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace Telnyx\AI\Assistants\InferenceEmbeddingVoiceSettings;
 
 /**
- * Enhances recognition for specific languages and dialects during MiniMax TTS synthesis. Default is null (no boost). Set to 'auto' for automatic language detection. Only applicable when using MiniMax voices.
+ * Language hint for speech synthesis. Default is null (no hint). Set to `auto` for automatic language detection. Used by Telnyx Ultra (`Telnyx.Ultra.*`), Telnyx Qwen3TTS (`Telnyx.Qwen3TTS.*`) and MiniMax (`Minimax.*`) voices. The accepted values depend on the voice, and a value the voice does not support is rejected with a `400`. Telnyx Ultra accepts every listed value except `Afrikaans`, `Catalan`, `Chinese,Yue`, `Filipino`, `Nynorsk`, `Persian` and `Slovenian`; `Georgian`, `Kannada`, `Malayalam` and `Tagalog` are accepted only for Telnyx Ultra. Telnyx Qwen3TTS accepts `auto`, `Chinese`, `English`, `French`, `German`, `Italian`, `Japanese`, `Korean`, `Portuguese`, `Russian` and `Spanish`. MiniMax accepts every listed value except `Bengali`, `Georgian`, `Gujarati`, `Kannada`, `Malayalam`, `Marathi`, `Māori`, `Punjabi`, `Tagalog` and `Telugu`. For any other voice, the API accepts every listed value except the four that are Telnyx Ultra only; whether the hint has an effect depends on the voice provider. Supports dynamic variable templates like `{{caller_language}}`, resolved from the assistant's dynamic variables at fetch time.
  */
 enum LanguageBoost: string
 {
@@ -90,4 +90,24 @@ enum LanguageBoost: string
     case TAMIL = 'Tamil';
 
     case AFRIKAANS = 'Afrikaans';
+
+    case BENGALI = 'Bengali';
+
+    case GEORGIAN = 'Georgian';
+
+    case GUJARATI = 'Gujarati';
+
+    case KANNADA = 'Kannada';
+
+    case MALAYALAM = 'Malayalam';
+
+    case MARATHI = 'Marathi';
+
+    case M_ORI = 'Māori';
+
+    case PUNJABI = 'Punjabi';
+
+    case TAGALOG = 'Tagalog';
+
+    case TELUGU = 'Telugu';
 }

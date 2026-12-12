@@ -65,7 +65,7 @@ final class Payload implements BaseModel
     public ?string $from;
 
     /**
-     * The history of the messages exchanged during the AI gather.
+     * The history of the messages exchanged during the conversation so far.
      *
      * @var list<MessageHistory>|null $messageHistory
      */
@@ -181,7 +181,7 @@ final class Payload implements BaseModel
     }
 
     /**
-     * The history of the messages exchanged during the AI gather.
+     * The history of the messages exchanged during the conversation so far.
      *
      * @param list<MessageHistory|MessageHistoryShape> $messageHistory
      */

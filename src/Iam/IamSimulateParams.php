@@ -16,7 +16,7 @@ use Telnyx\Iam\IamSimulateParams\Request;
  *
  * A simulate names 1 to 10 roles of the organization and 1 to 50 requests, each an exact action ID. A role of another organization, a wildcard, or an unknown action answers `422`. Simulate decides from the given roles only, so it applies neither an API key's scope nor the actions a signed-in user always keeps. It applies the organization's guardrail whether or not IAM is enabled, to the owner too. The organization owner holds no roles, so the given roles do not change the owner's decisions.
  *
- * Only the organization owner can call this endpoint. Its action is `iam.simulate`. Other users and service account tokens get `403`.
+ * Its action is `iam.simulate`. The organization owner can always call this endpoint. Once the organization has enabled IAM, so can a user whose roles allow the action. Service account tokens get `403`.
  *
  * @see Telnyx\Services\IamService::simulate()
  *

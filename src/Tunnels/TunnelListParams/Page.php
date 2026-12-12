@@ -25,7 +25,7 @@ final class Page implements BaseModel
     public ?string $after;
 
     /**
-     * The number of results per page.
+     * The number of results per page. Values above 100 are clamped to 100.
      */
     #[Optional]
     public ?int $limit;
@@ -62,7 +62,7 @@ final class Page implements BaseModel
     }
 
     /**
-     * The number of results per page.
+     * The number of results per page. Values above 100 are clamped to 100.
      */
     public function withLimit(int $limit): self
     {

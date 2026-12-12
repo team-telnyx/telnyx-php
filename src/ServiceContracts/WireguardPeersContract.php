@@ -7,7 +7,7 @@ namespace Telnyx\ServiceContracts;
 use Telnyx\Core\Exceptions\APIException;
 use Telnyx\DefaultFlatPagination;
 use Telnyx\RequestOptions;
-use Telnyx\WireguardPeers\WireguardPeer;
+use Telnyx\WireguardPeers\NetappsWireguardPeer;
 use Telnyx\WireguardPeers\WireguardPeerCreateParams\Body;
 use Telnyx\WireguardPeers\WireguardPeerDeleteResponse;
 use Telnyx\WireguardPeers\WireguardPeerGetResponse;
@@ -69,7 +69,7 @@ interface WireguardPeersContract
      * @param Filter|FilterShape $filter Consolidated filter parameter (deepObject style). Originally: filter[wireguard_interface_id]
      * @param RequestOpts|null $requestOptions
      *
-     * @return DefaultFlatPagination<WireguardPeer>
+     * @return DefaultFlatPagination<NetappsWireguardPeer>
      *
      * @throws APIException
      */

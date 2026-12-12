@@ -23,7 +23,7 @@ interface TokensContract
      *
      * @param string $id the service account's ID
      * @param string $name the token's name, unique among the service account's tokens
-     * @param \DateTimeInterface|Omitted|null $expiresAt When the token expires, in the future. Leave it out for a token that never expires.
+     * @param \DateTimeInterface|Omitted|null $expiresAt When the token expires, in the future. Leave it out for a token that never expires. When IAM lifetime enforcement applies, creation requires an explicit expiry within service_account_token_rules.max_lifetime_days from creation. Existing tokens are not rewritten.
      * @param list<string> $tags up to 10 labels for grouping and filtering tokens, each up to 150 characters
      * @param RequestOpts|null $requestOptions
      *

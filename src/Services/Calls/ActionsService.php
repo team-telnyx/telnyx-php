@@ -1419,6 +1419,8 @@ final class ActionsService implements ActionsContract
      * - [`call.conversation.created`](/api-reference/callbacks/call-conversation-created) includes `conversation_id` during startup
      * - `call.conversation.ended`
      * - `call.conversation_insights.generated`
+     * - [`call.conversation.messages_added`](/api-reference/callbacks/call-conversation-messages-added) (if the assistant has `telephony_settings.send_conversation_message_events` enabled)
+     * - `call.ai_gather.message_history_updated` (if `send_message_history_updates` is set to `true`, or the assistant has `telephony_settings.send_message_history_updates` enabled)
      *
      * @param string $callControlID Unique identifier and token for controlling the call
      * @param CallAssistantRequest|CallAssistantRequestShape $assistant AI Assistant configuration and per-call overrides. All fields except `id` are optional. Omitted assistant fields use the stored configuration. Supplied `voice_settings` and `transcription` objects replace their stored objects rather than merging individual settings; include every setting you want to retain. `dynamic_variables` are merged, with request values taking precedence.
@@ -1771,12 +1773,12 @@ final class ActionsService implements ActionsContract
      * Note: when redaction is enabled, transcription is forced on and requires a Deepgram transcription engine with an English transcription language.
      * @param int $timeoutSecs The number of seconds that Telnyx will wait for the recording to be stopped if silence is detected. The timer only starts when the speech is detected. Please note that call transcription is used to detect silence and the related charge will be applied. The minimum value is 0. The default value is 0 (infinite)
      * @param bool $transcription Enable post recording transcription. The default value is false.
-     * @param \Telnyx\Calls\Actions\ActionStartRecordingParams\TranscriptionEngine|value-of<\Telnyx\Calls\Actions\ActionStartRecordingParams\TranscriptionEngine> $transcriptionEngine Engine to use for speech recognition. `A` - `Google`, `B` - `Telnyx`, `deepgram/nova-3` - `Deepgram Nova-3`. Note: `deepgram/nova-3` supports only `en` and `en-{Region}` languages. When `redaction` is set, leave this out or set a Deepgram engine.
+     * @param \Telnyx\Calls\Actions\ActionStartRecordingParams\TranscriptionEngine|value-of<\Telnyx\Calls\Actions\ActionStartRecordingParams\TranscriptionEngine> $transcriptionEngine Engine to use for speech recognition. `A` - `Google`, `B` - `Telnyx`, `deepgram/nova-3` - `Deepgram Nova-3`, `nvidia/parakeet-v3` - `NVIDIA Parakeet`. Note: `deepgram/nova-3` supports only `en` and `en-{Region}` languages. When `redaction` is set, leave this out or set a Deepgram engine.
      * @param TranscriptionLanguage|value-of<TranscriptionLanguage> $transcriptionLanguage Language code for transcription. Note: Not all languages are supported by all transcription engines (google, telnyx, deepgram). See engine-specific documentation for supported values.
-     * @param int $transcriptionMaxSpeakerCount Defines maximum number of speakers in the conversation. Applies to `google` engine only.
+     * @param int $transcriptionMaxSpeakerCount Defines maximum number of speakers in the conversation. Applies to `google` and `nvidia/parakeet-v3` engines only. With `nvidia/parakeet-v3`, it must be from 1 to 8.
      * @param int $transcriptionMinSpeakerCount Defines minimum number of speakers in the conversation. Applies to `google` engine only.
      * @param bool $transcriptionProfanityFilter Enables profanity_filter. Applies to `google` engine only.
-     * @param bool $transcriptionSpeakerDiarization Enables speaker diarization. Applies to `google` engine only.
+     * @param bool $transcriptionSpeakerDiarization Enables speaker diarization. Applies to `google` and `nvidia/parakeet-v3` engines only.
      * @param Trim|value-of<Trim> $trim when set to `trim-silence`, silence will be removed from the beginning and end of the recording
      * @param RequestOpts|null $requestOptions
      *

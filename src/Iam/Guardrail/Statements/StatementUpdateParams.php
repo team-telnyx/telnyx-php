@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Telnyx\Iam\Guardrail\Statements;
 
+use Telnyx\Core\Attributes\Optional;
 use Telnyx\Core\Attributes\Required;
 use Telnyx\Core\Concerns\SdkModel;
 use Telnyx\Core\Concerns\SdkParams;
@@ -19,8 +20,12 @@ use Telnyx\Iam\Guardrail\Statements\StatementUpdateParams\Effect;
  *
  * @see Telnyx\Services\Iam\Guardrail\StatementsService::update()
  *
+ * @phpstan-import-type GuardrailStatementConditionsShape from \Telnyx\Iam\Guardrail\Statements\GuardrailStatementConditions
+ *
  * @phpstan-type StatementUpdateParamsShape = array{
- *   actions: list<string>, effect: Effect|value-of<Effect>
+ *   actions: list<string>,
+ *   effect: Effect|value-of<Effect>,
+ *   conditions?: null|GuardrailStatementConditions|GuardrailStatementConditionsShape,
  * }
  */
 final class StatementUpdateParams implements BaseModel
@@ -44,6 +49,12 @@ final class StatementUpdateParams implements BaseModel
      */
     #[Required(enum: Effect::class)]
     public string $effect;
+
+    /**
+     * Omitting conditions or auth_methods on replacement clears the existing condition. Null conditions are invalid.
+     */
+    #[Optional]
+    public ?GuardrailStatementConditions $conditions;
 
     /**
      * `new StatementUpdateParams()` is missing required properties by the API.
@@ -71,13 +82,19 @@ final class StatementUpdateParams implements BaseModel
      *
      * @param list<string> $actions
      * @param Effect|value-of<Effect> $effect
+     * @param GuardrailStatementConditions|GuardrailStatementConditionsShape|null $conditions
      */
-    public static function with(array $actions, Effect|string $effect): self
-    {
+    public static function with(
+        array $actions,
+        Effect|string $effect,
+        GuardrailStatementConditions|array|null $conditions = null,
+    ): self {
         $self = new self;
 
         $self['actions'] = $actions;
         $self['effect'] = $effect;
+
+        null !== $conditions && $self['conditions'] = $conditions;
 
         return $self;
     }
@@ -104,6 +121,20 @@ final class StatementUpdateParams implements BaseModel
     {
         $self = clone $this;
         $self['effect'] = $effect;
+
+        return $self;
+    }
+
+    /**
+     * Omitting conditions or auth_methods on replacement clears the existing condition. Null conditions are invalid.
+     *
+     * @param GuardrailStatementConditions|GuardrailStatementConditionsShape $conditions
+     */
+    public function withConditions(
+        GuardrailStatementConditions|array $conditions
+    ): self {
+        $self = clone $this;
+        $self['conditions'] = $conditions;
 
         return $self;
     }

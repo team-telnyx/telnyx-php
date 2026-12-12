@@ -66,7 +66,7 @@ final class TranscriptionSettingsConfig implements BaseModel
     public ?float $eotThreshold;
 
     /**
-     * Available only for deepgram/flux. Maximum milliseconds of silence before forcing an end of turn, regardless of confidence.
+     * Available only for deepgram/flux. Maximum milliseconds of silence before forcing an end of turn, regardless of confidence. Telnyx passes this value to Deepgram Flux, which applies it only after it has detected the start of a turn: it caps the silence that follows speech inside that turn. It does not bound silence when no turn was detected, for example when the caller has not spoken.
      */
     #[Optional('eot_timeout_ms')]
     public ?int $eotTimeoutMs;
@@ -237,7 +237,7 @@ final class TranscriptionSettingsConfig implements BaseModel
     }
 
     /**
-     * Available only for deepgram/flux. Maximum milliseconds of silence before forcing an end of turn, regardless of confidence.
+     * Available only for deepgram/flux. Maximum milliseconds of silence before forcing an end of turn, regardless of confidence. Telnyx passes this value to Deepgram Flux, which applies it only after it has detected the start of a turn: it caps the silence that follows speech inside that turn. It does not bound silence when no turn was detected, for example when the caller has not spoken.
      */
     public function withEotTimeoutMs(int $eotTimeoutMs): self
     {
