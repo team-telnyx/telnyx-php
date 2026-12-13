@@ -53,6 +53,14 @@ jobs:
       - name: Run Bootstrap
         run: ./scripts/bootstrap
 
+      - name: Restore incremental build inputs
+        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: /tmp/phpstan/resultCache.php
+          key: phpstan-8.3-${{ hashFiles('composer.*', 'phpstan*.neon') }}-${{ github.sha }}
+          restore-keys: |
+            phpstan-8.3-${{ hashFiles('composer.*', 'phpstan*.neon') }}-
+
       - name: Run lints
         run: ./scripts/lint
 
