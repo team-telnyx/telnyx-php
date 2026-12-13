@@ -11,6 +11,8 @@ use Telnyx\NumberLookup\NumberLookupGetResponse\Data\Portability\LineType;
 use Telnyx\NumberLookup\NumberLookupGetResponse\Data\Portability\PortedStatus;
 
 /**
+ * Number portability data for North American (NANP) numbers. Full portability data (the complete LRN, ported status and date, and SPID and alternate SPID details) comes from NPAC and is licensed. It is returned only to accounts approved as Permitted NPAC Users, such as verified PTRS providers. For other accounts, `lrn` is masked after the first six digits (for example, `224570XXXX`), `ported_status`, `ported_date`, `spid`, `spid_carrier_type`, and the `altspid` fields are empty strings, and `line_type` and `spid_carrier_name` are derived from LERG data for the number block rather than from NPAC. Contact support to request Permitted NPAC User access.
+ *
  * @phpstan-type PortabilityShape = array{
  *   altspid?: string|null,
  *   altspidCarrierName?: string|null,
@@ -33,19 +35,19 @@ final class Portability implements BaseModel
     use SdkModel;
 
     /**
-     * Alternative SPID (Service Provider ID). Often used when a carrier is using a number from another carrier.
+     * Alternative SPID (Service Provider ID). Often used when a carrier is using a number from another carrier. Empty string unless the account is a Permitted NPAC User.
      */
     #[Optional]
     public ?string $altspid;
 
     /**
-     * Alternative service provider name.
+     * Alternative service provider name. Empty string unless the account is a Permitted NPAC User.
      */
     #[Optional('altspid_carrier_name')]
     public ?string $altspidCarrierName;
 
     /**
-     * Alternative service provider type.
+     * Alternative service provider type. Empty string unless the account is a Permitted NPAC User.
      */
     #[Optional('altspid_carrier_type')]
     public ?string $altspidCarrierType;
@@ -57,7 +59,7 @@ final class Portability implements BaseModel
     public ?string $city;
 
     /**
-     * The line type of the phone number. Uses the same value set as carrier.type; see the API reference for the full list.
+     * The line type of the phone number. Uses the same value set as carrier.type; see the API reference for the full list. For Permitted NPAC Users this reflects the number's current service type in NPAC, including ports between wireless and wireline; for other accounts it is derived from the LERG type of the number block and does not reflect ports.
      *
      * @var value-of<LineType>|null $lineType
      */
@@ -65,7 +67,7 @@ final class Portability implements BaseModel
     public ?string $lineType;
 
     /**
-     * Local Routing Number, if assigned to the requested phone number.
+     * Local Routing Number, if assigned to the requested phone number. The full 10-digit LRN is returned only to Permitted NPAC Users; for other accounts it is masked after the first six digits (for example, `224570XXXX`).
      */
     #[Optional]
     public ?string $lrn;
@@ -77,13 +79,13 @@ final class Portability implements BaseModel
     public ?string $ocn;
 
     /**
-     * ISO-formatted date when the requested phone number has been ported.
+     * ISO-formatted date when the requested phone number has been ported. Empty string unless the account is a Permitted NPAC User.
      */
     #[Optional('ported_date')]
     public ?string $portedDate;
 
     /**
-     * Indicates whether or not the requested phone number has been ported.
+     * Indicates whether or not the requested phone number has been ported. Empty string unless the account is a Permitted NPAC User.
      *
      * @var value-of<PortedStatus>|null $portedStatus
      */
@@ -91,19 +93,19 @@ final class Portability implements BaseModel
     public ?string $portedStatus;
 
     /**
-     * SPID (Service Provider ID).
+     * SPID (Service Provider ID). Empty string unless the account is a Permitted NPAC User.
      */
     #[Optional]
     public ?string $spid;
 
     /**
-     * Service provider name.
+     * Service provider name. For Permitted NPAC Users this is the current service provider from NPAC; for other accounts it is derived from LERG data.
      */
     #[Optional('spid_carrier_name')]
     public ?string $spidCarrierName;
 
     /**
-     * Service provider type.
+     * Service provider type. Empty string unless the account is a Permitted NPAC User.
      */
     #[Optional('spid_carrier_type')]
     public ?string $spidCarrierType;
@@ -159,7 +161,7 @@ final class Portability implements BaseModel
     }
 
     /**
-     * Alternative SPID (Service Provider ID). Often used when a carrier is using a number from another carrier.
+     * Alternative SPID (Service Provider ID). Often used when a carrier is using a number from another carrier. Empty string unless the account is a Permitted NPAC User.
      */
     public function withAltspid(string $altspid): self
     {
@@ -170,7 +172,7 @@ final class Portability implements BaseModel
     }
 
     /**
-     * Alternative service provider name.
+     * Alternative service provider name. Empty string unless the account is a Permitted NPAC User.
      */
     public function withAltspidCarrierName(string $altspidCarrierName): self
     {
@@ -181,7 +183,7 @@ final class Portability implements BaseModel
     }
 
     /**
-     * Alternative service provider type.
+     * Alternative service provider type. Empty string unless the account is a Permitted NPAC User.
      */
     public function withAltspidCarrierType(string $altspidCarrierType): self
     {
@@ -203,7 +205,7 @@ final class Portability implements BaseModel
     }
 
     /**
-     * The line type of the phone number. Uses the same value set as carrier.type; see the API reference for the full list.
+     * The line type of the phone number. Uses the same value set as carrier.type; see the API reference for the full list. For Permitted NPAC Users this reflects the number's current service type in NPAC, including ports between wireless and wireline; for other accounts it is derived from the LERG type of the number block and does not reflect ports.
      *
      * @param LineType|value-of<LineType> $lineType
      */
@@ -216,7 +218,7 @@ final class Portability implements BaseModel
     }
 
     /**
-     * Local Routing Number, if assigned to the requested phone number.
+     * Local Routing Number, if assigned to the requested phone number. The full 10-digit LRN is returned only to Permitted NPAC Users; for other accounts it is masked after the first six digits (for example, `224570XXXX`).
      */
     public function withLrn(string $lrn): self
     {
@@ -238,7 +240,7 @@ final class Portability implements BaseModel
     }
 
     /**
-     * ISO-formatted date when the requested phone number has been ported.
+     * ISO-formatted date when the requested phone number has been ported. Empty string unless the account is a Permitted NPAC User.
      */
     public function withPortedDate(string $portedDate): self
     {
@@ -249,7 +251,7 @@ final class Portability implements BaseModel
     }
 
     /**
-     * Indicates whether or not the requested phone number has been ported.
+     * Indicates whether or not the requested phone number has been ported. Empty string unless the account is a Permitted NPAC User.
      *
      * @param PortedStatus|value-of<PortedStatus> $portedStatus
      */
@@ -262,7 +264,7 @@ final class Portability implements BaseModel
     }
 
     /**
-     * SPID (Service Provider ID).
+     * SPID (Service Provider ID). Empty string unless the account is a Permitted NPAC User.
      */
     public function withSpid(string $spid): self
     {
@@ -273,7 +275,7 @@ final class Portability implements BaseModel
     }
 
     /**
-     * Service provider name.
+     * Service provider name. For Permitted NPAC Users this is the current service provider from NPAC; for other accounts it is derived from LERG data.
      */
     public function withSpidCarrierName(string $spidCarrierName): self
     {
@@ -284,7 +286,7 @@ final class Portability implements BaseModel
     }
 
     /**
-     * Service provider type.
+     * Service provider type. Empty string unless the account is a Permitted NPAC User.
      */
     public function withSpidCarrierType(string $spidCarrierType): self
     {

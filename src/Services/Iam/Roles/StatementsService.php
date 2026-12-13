@@ -41,7 +41,7 @@ final class StatementsService implements StatementsContract
      *
      * Adds one statement to a role. A statement has an effect, `allow` unless it says `deny`, and a list of actions: exact action IDs, wildcards such as `number_order.*`, or `*`. Every entry must match the catalog, and there is no upper limit on the number of entries. A role can hold both an allow and a deny, such as an allow of `number.*` and a deny of `number.delete`. A statement can also carry `conditions.ip`, a list of IPv4 or IPv6 addresses or CIDR ranges, and then applies only to requests from those addresses. A change applies to new requests within five seconds.
      *
-     * Only the organization owner can call this endpoint. Its action is `iam_roles.update`. Other users and service account tokens get `403`.
+     * Its action is `iam_roles.update`. The organization owner can always call this endpoint. Once the organization has enabled IAM, so can a user whose roles allow the action. Service account tokens get `403`.
      *
      * @param string $roleID the role's ID
      * @param list<string> $actions Exact action IDs from `GET /v2/iam/actions`, wildcards such as `number_order.*`, which covers every action ID that starts with `number_order.`, or `*`, which covers every action. Every entry must match the catalog. Duplicates are removed.
@@ -78,7 +78,7 @@ final class StatementsService implements StatementsContract
      *
      * Replaces a statement's effect, actions, and conditions. `effect` and `actions` are required, and leaving out `conditions` clears them. A change applies to new requests within five seconds.
      *
-     * Only the organization owner can call this endpoint. Its action is `iam_roles.update`. Other users and service account tokens get `403`.
+     * Its action is `iam_roles.update`. The organization owner can always call this endpoint. Once the organization has enabled IAM, so can a user whose roles allow the action. Service account tokens get `403`.
      *
      * @param string $statementID path param: The statement's ID
      * @param string $roleID path param: The role's ID
@@ -118,7 +118,7 @@ final class StatementsService implements StatementsContract
      *
      * Lists a role's statements, oldest first.
      *
-     * Only the organization owner can call this endpoint. Its action is `iam_roles.read`. Other users and service account tokens get `403`.
+     * Its action is `iam_roles.read`. The organization owner can always call this endpoint. Once the organization has enabled IAM, so can a user whose roles allow the action. Service account tokens get `403`.
      *
      * @param string $roleID the role's ID
      * @param int $pageNumber the page to return, counting from 1
@@ -148,7 +148,7 @@ final class StatementsService implements StatementsContract
      *
      * Deletes one statement from a role. A role without statements allows nothing.
      *
-     * Only the organization owner can call this endpoint. Its action is `iam_roles.update`. Other users and service account tokens get `403`.
+     * Its action is `iam_roles.update`. The organization owner can always call this endpoint. Once the organization has enabled IAM, so can a user whose roles allow the action. Service account tokens get `403`.
      *
      * @param string $statementID the statement's ID
      * @param string $roleID the role's ID

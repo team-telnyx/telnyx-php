@@ -13,7 +13,7 @@ use Telnyx\Iam\Grants\GrantListParams\FilterPrincipalType;
 /**
  * Lists the organization's grants, newest first. Filter by role to see who holds it, or by principal to see the roles a user or a service account holds.
  *
- * Only the organization owner can call this endpoint. Its action is `iam_grants.read`. Other users and service account tokens get `403`.
+ * Its action is `iam_grants.read`. The organization owner can always call this endpoint. Once the organization has enabled IAM, so can a user whose roles allow the action. Service account tokens get `403`.
  *
  * @see Telnyx\Services\Iam\GrantsService::list()
  *
@@ -38,7 +38,7 @@ final class GrantListParams implements BaseModel
     public ?string $filterPrincipalID;
 
     /**
-     * Keeps the grants to users or to service accounts.
+     * Keep grants for this principal type: `user`, `service_account`, or `group`.
      *
      * @var value-of<FilterPrincipalType>|null $filterPrincipalType
      */
@@ -105,7 +105,7 @@ final class GrantListParams implements BaseModel
     }
 
     /**
-     * Keeps the grants to users or to service accounts.
+     * Keep grants for this principal type: `user`, `service_account`, or `group`.
      *
      * @param FilterPrincipalType|value-of<FilterPrincipalType> $filterPrincipalType
      */

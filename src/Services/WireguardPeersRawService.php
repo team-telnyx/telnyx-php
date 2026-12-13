@@ -11,7 +11,7 @@ use Telnyx\Core\Util;
 use Telnyx\DefaultFlatPagination;
 use Telnyx\RequestOptions;
 use Telnyx\ServiceContracts\WireguardPeersRawContract;
-use Telnyx\WireguardPeers\WireguardPeer;
+use Telnyx\WireguardPeers\NetappsWireguardPeer;
 use Telnyx\WireguardPeers\WireguardPeerCreateParams;
 use Telnyx\WireguardPeers\WireguardPeerCreateParams\Body;
 use Telnyx\WireguardPeers\WireguardPeerDeleteResponse;
@@ -136,7 +136,7 @@ final class WireguardPeersRawService implements WireguardPeersRawContract
      * }|WireguardPeerListParams $params
      * @param RequestOpts|null $requestOptions
      *
-     * @return BaseResponse<DefaultFlatPagination<WireguardPeer>>
+     * @return BaseResponse<DefaultFlatPagination<NetappsWireguardPeer>>
      *
      * @throws APIException
      */
@@ -158,7 +158,7 @@ final class WireguardPeersRawService implements WireguardPeersRawContract
                 ['pageNumber' => 'page[number]', 'pageSize' => 'page[size]']
             ),
             options: $options,
-            convert: WireguardPeer::class,
+            convert: NetappsWireguardPeer::class,
             page: DefaultFlatPagination::class,
         );
     }

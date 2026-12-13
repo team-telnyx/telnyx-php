@@ -62,7 +62,7 @@ final class Data implements BaseModel
     public string $credID;
 
     /**
-     * The kind of credential the request used: `apikey`, `tmptok` for a Mission Control Portal session, `oauth2`, or `sat` for a service account token.
+     * The kind of credential the request used: `apikey`, `tmptok` for a Mission Control Portal session, `oauth2`, `sat` for a service account token, or `wit` for the token of a workload a service account trusts.
      */
     #[Required('cred_type')]
     public string $credType;
@@ -76,7 +76,7 @@ final class Data implements BaseModel
     public string $decision;
 
     /**
-     * Why, as a code, such as `action_allowed`, `action_denied`, `action_not_granted`, `credential_scope_denied`, `credential_scope_not_allowed`, `guardrail_denied`, or `guardrail_not_allowed`.
+     * Why, as a code, such as `action_allowed`, `action_denied`, `action_not_granted`, `credential_scope_required`, `credential_scope_denied`, `credential_scope_not_allowed`, `guardrail_denied`, or `guardrail_not_allowed`.
      */
     #[Required('decision_reason')]
     public string $decisionReason;
@@ -288,7 +288,7 @@ final class Data implements BaseModel
     }
 
     /**
-     * The kind of credential the request used: `apikey`, `tmptok` for a Mission Control Portal session, `oauth2`, or `sat` for a service account token.
+     * The kind of credential the request used: `apikey`, `tmptok` for a Mission Control Portal session, `oauth2`, `sat` for a service account token, or `wit` for the token of a workload a service account trusts.
      */
     public function withCredType(string $credType): self
     {
@@ -312,7 +312,7 @@ final class Data implements BaseModel
     }
 
     /**
-     * Why, as a code, such as `action_allowed`, `action_denied`, `action_not_granted`, `credential_scope_denied`, `credential_scope_not_allowed`, `guardrail_denied`, or `guardrail_not_allowed`.
+     * Why, as a code, such as `action_allowed`, `action_denied`, `action_not_granted`, `credential_scope_required`, `credential_scope_denied`, `credential_scope_not_allowed`, `guardrail_denied`, or `guardrail_not_allowed`.
      */
     public function withDecisionReason(string $decisionReason): self
     {

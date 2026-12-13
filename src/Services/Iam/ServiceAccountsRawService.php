@@ -36,7 +36,7 @@ final class ServiceAccountsRawService implements ServiceAccountsRawContract
      *
      * Creates a service account, a principal for a workload such as a server, a pipeline, or an integration. It starts `active` and authenticates with tokens of its own, created at `POST /v2/iam/service_accounts/{id}/tokens`. Give it roles with `POST /v2/iam/grants`.
      *
-     * Only the organization owner can call this endpoint. Its action is `service_accounts.create`. Other users and service account tokens get `403`.
+     * Its action is `service_accounts.create`. The organization owner can always call this endpoint. Once the organization has enabled IAM, so can a user whose roles allow the action. Service account tokens get `403`.
      *
      * @param array{
      *   name: string, description?: string|null
@@ -71,7 +71,7 @@ final class ServiceAccountsRawService implements ServiceAccountsRawContract
      *
      * Returns one of the organization's service accounts.
      *
-     * Only the organization owner can call this endpoint. Its action is `service_accounts.read`. Other users and service account tokens get `403`.
+     * Its action is `service_accounts.read`. The organization owner can always call this endpoint. Once the organization has enabled IAM, so can a user whose roles allow the action. Service account tokens get `403`.
      *
      * @param string $id the service account's ID
      * @param RequestOpts|null $requestOptions
@@ -98,7 +98,7 @@ final class ServiceAccountsRawService implements ServiceAccountsRawContract
      *
      * Changes a service account's name, its description, or both. A field left out keeps its value.
      *
-     * Only the organization owner can call this endpoint. Its action is `service_accounts.update`. Other users and service account tokens get `403`.
+     * Its action is `service_accounts.update`. The organization owner can always call this endpoint. Once the organization has enabled IAM, so can a user whose roles allow the action. Service account tokens get `403`.
      *
      * @param string $id the service account's ID
      * @param array{
@@ -135,7 +135,7 @@ final class ServiceAccountsRawService implements ServiceAccountsRawContract
      *
      * Lists the organization's service accounts, newest first. Deleted service accounts are not listed.
      *
-     * Only the organization owner can call this endpoint. Its action is `service_accounts.read`. Other users and service account tokens get `403`.
+     * Its action is `service_accounts.read`. The organization owner can always call this endpoint. Once the organization has enabled IAM, so can a user whose roles allow the action. Service account tokens get `403`.
      *
      * @param array{
      *   filterNameContains?: string,
@@ -182,7 +182,7 @@ final class ServiceAccountsRawService implements ServiceAccountsRawContract
      *
      * Deletes a service account and every token it holds. A deleted service account is no longer listed, and its tokens no longer authenticate.
      *
-     * Only the organization owner can call this endpoint. Its action is `service_accounts.delete`. Other users and service account tokens get `403`.
+     * Its action is `service_accounts.delete`. The organization owner can always call this endpoint. Once the organization has enabled IAM, so can a user whose roles allow the action. Service account tokens get `403`.
      *
      * @param string $id the service account's ID
      * @param RequestOpts|null $requestOptions

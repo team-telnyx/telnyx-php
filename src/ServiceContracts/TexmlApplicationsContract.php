@@ -44,10 +44,10 @@ interface TexmlApplicationsContract
      * @param int $firstCommandTimeoutSecs specifies how many seconds to wait before timing out a dial command
      * @param Inbound|InboundShape $inbound
      * @param Outbound|OutboundShape $outbound
-     * @param string $statusCallback URL for Telnyx to send requests to containing information about call progress events
+     * @param string $statusCallback URL for Telnyx to send requests to containing information about call progress events. This URL has no dedicated fallback parameter. If delivery fails, Telnyx uses `voice_fallback_url`, the fallback URL shared with TeXML instruction requests.
      * @param StatusCallbackMethod|value-of<StatusCallbackMethod> $statusCallbackMethod HTTP request method Telnyx should use when requesting the status_callback URL
      * @param list<string> $tags tags associated with the Texml Application
-     * @param string $voiceFallbackURL URL to which Telnyx will deliver your XML Translator webhooks if we get an error response from your voice_url
+     * @param string $voiceFallbackURL Fallback URL for the TeXML Application. Telnyx delivers XML Translator webhooks to this URL when `voice_url` returns an error response. Call progress event callbacks share this fallback: Telnyx also uses this URL when delivery to `status_callback` fails. `status_callback` has no separate fallback parameter, so independent failover destinations for TeXML instructions and call progress callbacks are not available. The endpoint at this URL must handle both request types.
      * @param VoiceMethod|value-of<VoiceMethod> $voiceMethod HTTP request method Telnyx will use to interact with your XML Translator webhooks. Either 'get' or 'post'.
      * @param RequestOpts|null $requestOptions
      *
@@ -99,10 +99,10 @@ interface TexmlApplicationsContract
      * @param int $firstCommandTimeoutSecs specifies how many seconds to wait before timing out a dial command
      * @param \Telnyx\TexmlApplications\TexmlApplicationUpdateParams\Inbound|InboundShape1 $inbound
      * @param \Telnyx\TexmlApplications\TexmlApplicationUpdateParams\Outbound|OutboundShape1 $outbound
-     * @param string $statusCallback URL for Telnyx to send requests to containing information about call progress events
+     * @param string $statusCallback URL for Telnyx to send requests to containing information about call progress events. This URL has no dedicated fallback parameter. If delivery fails, Telnyx uses `voice_fallback_url`, the fallback URL shared with TeXML instruction requests.
      * @param \Telnyx\TexmlApplications\TexmlApplicationUpdateParams\StatusCallbackMethod|value-of<\Telnyx\TexmlApplications\TexmlApplicationUpdateParams\StatusCallbackMethod> $statusCallbackMethod HTTP request method Telnyx should use when requesting the status_callback URL
      * @param list<string> $tags tags associated with the Texml Application
-     * @param string $voiceFallbackURL URL to which Telnyx will deliver your XML Translator webhooks if we get an error response from your voice_url
+     * @param string $voiceFallbackURL Fallback URL for the TeXML Application. Telnyx delivers XML Translator webhooks to this URL when `voice_url` returns an error response. Call progress event callbacks share this fallback: Telnyx also uses this URL when delivery to `status_callback` fails. `status_callback` has no separate fallback parameter, so independent failover destinations for TeXML instructions and call progress callbacks are not available. The endpoint at this URL must handle both request types.
      * @param \Telnyx\TexmlApplications\TexmlApplicationUpdateParams\VoiceMethod|value-of<\Telnyx\TexmlApplications\TexmlApplicationUpdateParams\VoiceMethod> $voiceMethod HTTP request method Telnyx will use to interact with your XML Translator webhooks. Either 'get' or 'post'.
      * @param RequestOpts|null $requestOptions
      *

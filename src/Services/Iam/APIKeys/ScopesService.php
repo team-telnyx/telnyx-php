@@ -40,7 +40,7 @@ final class ScopesService implements ScopesContract
      *
      * A scope statement has an effect, `allow` unless it says `deny`, and a list of actions: exact action IDs, wildcards such as `number_order.*`, or `*`. Scopes apply only while the organization has enabled IAM. While IAM is disabled, a scoped key does whatever its user may do. A change applies to new requests within five seconds.
      *
-     * Only the organization owner can call this endpoint. Its action is `organization_api_keys.update`. Other users and service account tokens get `403`.
+     * Its action is `organization_api_keys.update`. The organization owner can always call this endpoint. Once the organization has enabled IAM, so can a user whose roles allow the action. Service account tokens get `403`.
      *
      * @param string $id the API key's ID, starting with `KEY`
      * @param list<string> $actions Exact action IDs from `GET /v2/iam/actions`, wildcards such as `number_order.*`, which covers every action ID that starts with `number_order.`, or `*`, which covers every action. Every entry must match the catalog. Duplicates are removed.
@@ -68,7 +68,7 @@ final class ScopesService implements ScopesContract
      *
      * Replaces a scope statement's effect and actions. Both are required. A change applies to new requests within five seconds.
      *
-     * Only the organization owner can call this endpoint. Its action is `organization_api_keys.update`. Other users and service account tokens get `403`.
+     * Its action is `organization_api_keys.update`. The organization owner can always call this endpoint. Once the organization has enabled IAM, so can a user whose roles allow the action. Service account tokens get `403`.
      *
      * @param string $scopeID path param: The scope statement's ID
      * @param string $id path param: The API key's ID, starting with `KEY`
@@ -98,7 +98,7 @@ final class ScopesService implements ScopesContract
      *
      * Lists the scope statements of an API key, oldest first. A key without scope statements may do everything its user may do.
      *
-     * Only the organization owner can call this endpoint. Its action is `organization_api_keys.read`. Other users and service account tokens get `403`.
+     * Its action is `organization_api_keys.read`. The organization owner can always call this endpoint. Once the organization has enabled IAM, so can a user whose roles allow the action. Service account tokens get `403`.
      *
      * @param string $id the API key's ID, starting with `KEY`
      * @param int $pageNumber the page to return, counting from 1
@@ -128,7 +128,7 @@ final class ScopesService implements ScopesContract
      *
      * Deletes one scope statement. A key left without scope statements is no longer narrowed.
      *
-     * Only the organization owner can call this endpoint. Its action is `organization_api_keys.update`. Other users and service account tokens get `403`.
+     * Its action is `organization_api_keys.update`. The organization owner can always call this endpoint. Once the organization has enabled IAM, so can a user whose roles allow the action. Service account tokens get `403`.
      *
      * @param string $scopeID the scope statement's ID
      * @param string $id the API key's ID, starting with `KEY`

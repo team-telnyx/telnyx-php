@@ -17,7 +17,7 @@ use Telnyx\Iam\IamRetrieveAccessLogsParams\FilterDecision;
  *
  * The time range runs from `start_time` to `end_time` and spans at most 14 days. `end_time` defaults to now, and `start_time` to 14 days before `end_time`. Pages hold up to 500 entries, 249 by default. Pass `metadata.cursors.after` as `page[after]` to get the next page.
  *
- * Only the organization owner can call this endpoint. Its action is `iam_access_logs.read`. Other users and service account tokens get `403`.
+ * Its action is `iam_access_logs.read`. The organization owner can always call this endpoint. Once the organization has enabled IAM, so can a user whose roles allow the action. Service account tokens get `403`.
  *
  * @see Telnyx\Services\IamService::retrieveAccessLogs()
  *

@@ -10,6 +10,7 @@ use Telnyx\Core\Exceptions\APIException;
 use Telnyx\Core\Util;
 use Telnyx\DefaultFlatPagination;
 use Telnyx\Iam\Guardrail\Statements\GuardrailStatement;
+use Telnyx\Iam\Guardrail\Statements\GuardrailStatementConditions;
 use Telnyx\Iam\Guardrail\Statements\GuardrailStatementResponse;
 use Telnyx\Iam\Guardrail\Statements\StatementCreateParams;
 use Telnyx\Iam\Guardrail\Statements\StatementCreateParams\Effect;
@@ -21,6 +22,7 @@ use Telnyx\ServiceContracts\Iam\Guardrail\StatementsRawContract;
 /**
  * Statements on the whole organization that every request must pass while IAM is enabled, the owner's included.
  *
+ * @phpstan-import-type GuardrailStatementConditionsShape from \Telnyx\Iam\Guardrail\Statements\GuardrailStatementConditions
  * @phpstan-import-type RequestOpts from \Telnyx\RequestOptions
  */
 final class StatementsRawService implements StatementsRawContract
@@ -43,7 +45,9 @@ final class StatementsRawService implements StatementsRawContract
      * Its action is `iam_guardrail.update`.
      *
      * @param array{
-     *   actions: list<string>, effect?: Effect|value-of<Effect>
+     *   actions: list<string>,
+     *   conditions?: GuardrailStatementConditions|GuardrailStatementConditionsShape,
+     *   effect?: Effect|value-of<Effect>,
      * }|StatementCreateParams $params
      * @param RequestOpts|null $requestOptions
      *
@@ -83,6 +87,7 @@ final class StatementsRawService implements StatementsRawContract
      * @param array{
      *   actions: list<string>,
      *   effect: StatementUpdateParams\Effect|value-of<StatementUpdateParams\Effect>,
+     *   conditions?: GuardrailStatementConditions|GuardrailStatementConditionsShape,
      * }|StatementUpdateParams $params
      * @param RequestOpts|null $requestOptions
      *

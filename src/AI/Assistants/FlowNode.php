@@ -7,6 +7,7 @@ namespace Telnyx\AI\Assistants;
 use Telnyx\AI\Assistants\FlowNode\InstructionsMode;
 use Telnyx\AI\Assistants\FlowNode\ToolsMode;
 use Telnyx\AI\Assistants\FlowNode\Type;
+use Telnyx\AI\Assistants\FlowNode\VoiceSettings;
 use Telnyx\Core\Attributes\Optional;
 use Telnyx\Core\Attributes\Required;
 use Telnyx\Core\Concerns\SdkModel;
@@ -21,7 +22,7 @@ use Telnyx\Core\Conversion\ListOf;
  * @phpstan-import-type NodePositionShape from \Telnyx\AI\Assistants\NodePosition
  * @phpstan-import-type AssistantToolShape from \Telnyx\AI\Assistants\AssistantTool
  * @phpstan-import-type TranscriptionSettingsShape from \Telnyx\AI\Assistants\TranscriptionSettings
- * @phpstan-import-type InferenceEmbeddingVoiceSettingsShape from \Telnyx\AI\Assistants\InferenceEmbeddingVoiceSettings
+ * @phpstan-import-type VoiceSettingsShape from \Telnyx\AI\Assistants\FlowNode\VoiceSettings
  *
  * @phpstan-type FlowNodeShape = array{
  *   id: string,
@@ -37,7 +38,7 @@ use Telnyx\Core\Conversion\ListOf;
  *   toolsMode?: null|ToolsMode|value-of<ToolsMode>,
  *   transcription?: null|TranscriptionSettings|TranscriptionSettingsShape,
  *   type?: null|Type|value-of<Type>,
- *   voiceSettings?: null|InferenceEmbeddingVoiceSettings|InferenceEmbeddingVoiceSettingsShape,
+ *   voiceSettings?: null|\Telnyx\AI\Assistants\FlowNode\VoiceSettings|VoiceSettingsShape,
  * }
  */
 final class FlowNode implements BaseModel
@@ -137,7 +138,7 @@ final class FlowNode implements BaseModel
      * Per-node voice override (response form).
      */
     #[Optional('voice_settings')]
-    public ?InferenceEmbeddingVoiceSettings $voiceSettings;
+    public ?VoiceSettings $voiceSettings;
 
     /**
      * `new FlowNode()` is missing required properties by the API.
@@ -171,7 +172,7 @@ final class FlowNode implements BaseModel
      * @param ToolsMode|value-of<ToolsMode>|null $toolsMode
      * @param TranscriptionSettings|TranscriptionSettingsShape|null $transcription
      * @param Type|value-of<Type>|null $type
-     * @param InferenceEmbeddingVoiceSettings|InferenceEmbeddingVoiceSettingsShape|null $voiceSettings
+     * @param VoiceSettings|VoiceSettingsShape|null $voiceSettings
      */
     public static function with(
         string $id,
@@ -187,7 +188,7 @@ final class FlowNode implements BaseModel
         ToolsMode|string|null $toolsMode = null,
         TranscriptionSettings|array|null $transcription = null,
         Type|string|null $type = null,
-        InferenceEmbeddingVoiceSettings|array|null $voiceSettings = null,
+        VoiceSettings|array|null $voiceSettings = null,
     ): self {
         $self = new self;
 
@@ -374,10 +375,10 @@ final class FlowNode implements BaseModel
     /**
      * Per-node voice override (response form).
      *
-     * @param InferenceEmbeddingVoiceSettings|InferenceEmbeddingVoiceSettingsShape $voiceSettings
+     * @param VoiceSettings|VoiceSettingsShape $voiceSettings
      */
     public function withVoiceSettings(
-        InferenceEmbeddingVoiceSettings|array $voiceSettings
+        VoiceSettings|array $voiceSettings
     ): self {
         $self = clone $this;
         $self['voiceSettings'] = $voiceSettings;

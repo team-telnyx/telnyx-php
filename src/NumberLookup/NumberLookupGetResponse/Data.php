@@ -91,6 +91,9 @@ final class Data implements BaseModel
     #[Optional('phone_number')]
     public ?string $phoneNumber;
 
+    /**
+     * Number portability data for North American (NANP) numbers. Full portability data (the complete LRN, ported status and date, and SPID and alternate SPID details) comes from NPAC and is licensed. It is returned only to accounts approved as Permitted NPAC Users, such as verified PTRS providers. For other accounts, `lrn` is masked after the first six digits (for example, `224570XXXX`), `ported_status`, `ported_date`, `spid`, `spid_carrier_type`, and the `altspid` fields are empty strings, and `line_type` and `spid_carrier_name` are derived from LERG data for the number block rather than from NPAC. Contact support to request Permitted NPAC User access.
+     */
     #[Optional]
     public ?Portability $portability;
 
@@ -264,6 +267,8 @@ final class Data implements BaseModel
     }
 
     /**
+     * Number portability data for North American (NANP) numbers. Full portability data (the complete LRN, ported status and date, and SPID and alternate SPID details) comes from NPAC and is licensed. It is returned only to accounts approved as Permitted NPAC Users, such as verified PTRS providers. For other accounts, `lrn` is masked after the first six digits (for example, `224570XXXX`), `ported_status`, `ported_date`, `spid`, `spid_carrier_type`, and the `altspid` fields are empty strings, and `line_type` and `spid_carrier_name` are derived from LERG data for the number block rather than from NPAC. Contact support to request Permitted NPAC User access.
+     *
      * @param Portability|PortabilityShape $portability
      */
     public function withPortability(Portability|array $portability): self

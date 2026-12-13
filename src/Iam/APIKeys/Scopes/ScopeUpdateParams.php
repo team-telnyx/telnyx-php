@@ -13,7 +13,7 @@ use Telnyx\Iam\APIKeys\Scopes\ScopeUpdateParams\Effect;
 /**
  * Replaces a scope statement's effect and actions. Both are required. A change applies to new requests within five seconds.
  *
- * Only the organization owner can call this endpoint. Its action is `organization_api_keys.update`. Other users and service account tokens get `403`.
+ * Its action is `organization_api_keys.update`. The organization owner can always call this endpoint. Once the organization has enabled IAM, so can a user whose roles allow the action. Service account tokens get `403`.
  *
  * @see Telnyx\Services\Iam\APIKeys\ScopesService::update()
  *

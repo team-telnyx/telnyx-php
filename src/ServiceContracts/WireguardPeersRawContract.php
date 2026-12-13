@@ -8,7 +8,7 @@ use Telnyx\Core\Contracts\BaseResponse;
 use Telnyx\Core\Exceptions\APIException;
 use Telnyx\DefaultFlatPagination;
 use Telnyx\RequestOptions;
-use Telnyx\WireguardPeers\WireguardPeer;
+use Telnyx\WireguardPeers\NetappsWireguardPeer;
 use Telnyx\WireguardPeers\WireguardPeerCreateParams;
 use Telnyx\WireguardPeers\WireguardPeerDeleteResponse;
 use Telnyx\WireguardPeers\WireguardPeerGetResponse;
@@ -75,7 +75,7 @@ interface WireguardPeersRawContract
      * @param array<string,mixed>|WireguardPeerListParams $params
      * @param RequestOpts|null $requestOptions
      *
-     * @return BaseResponse<DefaultFlatPagination<WireguardPeer>>
+     * @return BaseResponse<DefaultFlatPagination<NetappsWireguardPeer>>
      *
      * @throws APIException
      */

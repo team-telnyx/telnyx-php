@@ -7,6 +7,7 @@ namespace Telnyx\AI\Assistants;
 use Telnyx\AI\Assistants\FlowNodeReq\InstructionsMode;
 use Telnyx\AI\Assistants\FlowNodeReq\ToolsMode;
 use Telnyx\AI\Assistants\FlowNodeReq\Type;
+use Telnyx\AI\Assistants\FlowNodeReq\VoiceSettings;
 use Telnyx\Core\Attributes\Optional;
 use Telnyx\Core\Attributes\Required;
 use Telnyx\Core\Concerns\SdkModel;
@@ -21,7 +22,7 @@ use Telnyx\Core\Contracts\BaseModel;
  * @phpstan-import-type ExternalLlmReqShape from \Telnyx\AI\Assistants\ExternalLlmReq
  * @phpstan-import-type NodePositionShape from \Telnyx\AI\Assistants\NodePosition
  * @phpstan-import-type TranscriptionSettingsShape from \Telnyx\AI\Assistants\TranscriptionSettings
- * @phpstan-import-type InferenceEmbeddingVoiceSettingsShape from \Telnyx\AI\Assistants\InferenceEmbeddingVoiceSettings
+ * @phpstan-import-type VoiceSettingsShape from \Telnyx\AI\Assistants\FlowNodeReq\VoiceSettings
  *
  * @phpstan-type FlowNodeReqShape = array{
  *   id: string,
@@ -36,7 +37,7 @@ use Telnyx\Core\Contracts\BaseModel;
  *   toolsMode?: null|ToolsMode|value-of<ToolsMode>,
  *   transcription?: null|TranscriptionSettings|TranscriptionSettingsShape,
  *   type?: null|Type|value-of<Type>,
- *   voiceSettings?: null|InferenceEmbeddingVoiceSettings|InferenceEmbeddingVoiceSettingsShape,
+ *   voiceSettings?: null|\Telnyx\AI\Assistants\FlowNodeReq\VoiceSettings|VoiceSettingsShape,
  * }
  */
 final class FlowNodeReq implements BaseModel
@@ -125,10 +126,10 @@ final class FlowNodeReq implements BaseModel
     public ?string $type;
 
     /**
-     * Per-node voice override. Only fields set here override the assistant-level voice settings; unset fields cascade.
+     * Per-node voice override. Only fields set here override the assistant-level voice settings; unset fields cascade. `language_voices` is not accepted here: per-language voice switching applies to the whole conversation and can only be set on the assistant's `voice_settings`.
      */
     #[Optional('voice_settings')]
-    public ?InferenceEmbeddingVoiceSettings $voiceSettings;
+    public ?VoiceSettings $voiceSettings;
 
     /**
      * `new FlowNodeReq()` is missing required properties by the API.
@@ -161,7 +162,7 @@ final class FlowNodeReq implements BaseModel
      * @param ToolsMode|value-of<ToolsMode>|null $toolsMode
      * @param TranscriptionSettings|TranscriptionSettingsShape|null $transcription
      * @param Type|value-of<Type>|null $type
-     * @param InferenceEmbeddingVoiceSettings|InferenceEmbeddingVoiceSettingsShape|null $voiceSettings
+     * @param VoiceSettings|VoiceSettingsShape|null $voiceSettings
      */
     public static function with(
         string $id,
@@ -176,7 +177,7 @@ final class FlowNodeReq implements BaseModel
         ToolsMode|string|null $toolsMode = null,
         TranscriptionSettings|array|null $transcription = null,
         Type|string|null $type = null,
-        InferenceEmbeddingVoiceSettings|array|null $voiceSettings = null,
+        VoiceSettings|array|null $voiceSettings = null,
     ): self {
         $self = new self;
 
@@ -347,12 +348,12 @@ final class FlowNodeReq implements BaseModel
     }
 
     /**
-     * Per-node voice override. Only fields set here override the assistant-level voice settings; unset fields cascade.
+     * Per-node voice override. Only fields set here override the assistant-level voice settings; unset fields cascade. `language_voices` is not accepted here: per-language voice switching applies to the whole conversation and can only be set on the assistant's `voice_settings`.
      *
-     * @param InferenceEmbeddingVoiceSettings|InferenceEmbeddingVoiceSettingsShape $voiceSettings
+     * @param VoiceSettings|VoiceSettingsShape $voiceSettings
      */
     public function withVoiceSettings(
-        InferenceEmbeddingVoiceSettings|array $voiceSettings
+        VoiceSettings|array $voiceSettings
     ): self {
         $self = clone $this;
         $self['voiceSettings'] = $voiceSettings;

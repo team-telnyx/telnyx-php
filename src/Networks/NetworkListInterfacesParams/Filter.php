@@ -7,15 +7,13 @@ namespace Telnyx\Networks\NetworkListInterfacesParams;
 use Telnyx\Core\Attributes\Optional;
 use Telnyx\Core\Concerns\SdkModel;
 use Telnyx\Core\Contracts\BaseModel;
-use Telnyx\Networks\InterfaceStatus;
+use Telnyx\Networks\NetworkListInterfacesParams\Filter\Status;
 
 /**
  * Consolidated filter parameter (deepObject style). Originally: filter[name], filter[type], filter[status].
  *
  * @phpstan-type FilterShape = array{
- *   name?: string|null,
- *   status?: null|InterfaceStatus|value-of<InterfaceStatus>,
- *   type?: string|null,
+ *   name?: string|null, status?: null|Status|value-of<Status>, type?: string|null
  * }
  */
 final class Filter implements BaseModel
@@ -32,9 +30,9 @@ final class Filter implements BaseModel
     /**
      * The interface status to filter on.
      *
-     * @var value-of<InterfaceStatus>|null $status
+     * @var value-of<Status>|null $status
      */
-    #[Optional(enum: InterfaceStatus::class)]
+    #[Optional(enum: Status::class)]
     public ?string $status;
 
     /**
@@ -53,12 +51,12 @@ final class Filter implements BaseModel
      *
      * You must use named parameters to construct any parameters with a default value.
      *
-     * @param InterfaceStatus|value-of<InterfaceStatus>|null $status
+     * @param Status|value-of<Status>|null $status
      */
     public static function with(
         ?string $name = null,
-        InterfaceStatus|string|null $status = null,
-        ?string $type = null,
+        Status|string|null $status = null,
+        ?string $type = null
     ): self {
         $self = new self;
 
@@ -83,9 +81,9 @@ final class Filter implements BaseModel
     /**
      * The interface status to filter on.
      *
-     * @param InterfaceStatus|value-of<InterfaceStatus> $status
+     * @param Status|value-of<Status> $status
      */
-    public function withStatus(InterfaceStatus|string $status): self
+    public function withStatus(Status|string $status): self
     {
         $self = clone $this;
         $self['status'] = $status;

@@ -16,7 +16,7 @@ use Telnyx\Iam\APIKeys\Scopes\ScopeCreateParams\Effect;
  *
  * A scope statement has an effect, `allow` unless it says `deny`, and a list of actions: exact action IDs, wildcards such as `number_order.*`, or `*`. Scopes apply only while the organization has enabled IAM. While IAM is disabled, a scoped key does whatever its user may do. A change applies to new requests within five seconds.
  *
- * Only the organization owner can call this endpoint. Its action is `organization_api_keys.update`. Other users and service account tokens get `403`.
+ * Its action is `organization_api_keys.update`. The organization owner can always call this endpoint. Once the organization has enabled IAM, so can a user whose roles allow the action. Service account tokens get `403`.
  *
  * @see Telnyx\Services\Iam\APIKeys\ScopesService::create()
  *

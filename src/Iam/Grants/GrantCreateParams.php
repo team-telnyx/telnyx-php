@@ -11,9 +11,9 @@ use Telnyx\Core\Contracts\BaseModel;
 use Telnyx\Iam\Grants\GrantCreateParams\PrincipalType;
 
 /**
- * Gives one of the organization's roles to a user or a service account of the organization. A grant cannot name the organization owner, who holds no roles. A principal holds at most 10 grants, and a role it already holds cannot be granted again. Once the organization has enabled IAM, the granted roles decide what the principal may do. A change applies to new requests within five seconds.
+ * Grants a role to a user, a service account, or a Mission Control organization group of the organization. A principal can hold at most 10 roles, and the organization owner cannot hold grants. Groups and their active members sync from Mission Control every five minutes, keeping their Mission Control UUIDs.
  *
- * Only the organization owner can call this endpoint. Its action is `iam_grants.create`. Other users and service account tokens get `403`.
+ * Its action is `iam_grants.create`. The organization owner can always call this endpoint. Once the organization has enabled IAM, so can a user whose roles allow the action. Service account tokens get `403`.
  *
  * @see Telnyx\Services\Iam\GrantsService::create()
  *
@@ -30,13 +30,13 @@ final class GrantCreateParams implements BaseModel
     use SdkParams;
 
     /**
-     * The ID of a user of the organization other than the owner, as the Organization Users API returns it, or the ID of a service account of the organization. Send it in lower case, as the API returns it.
+     * The ID of the user, service account, or Mission Control organization group (UUID from `GET /v2/organizations/groups`), in lower case as the API returns it.
      */
     #[Required('principal_id')]
     public string $principalID;
 
     /**
-     * Whether the principal is a user or a service account.
+     * Whether the principal is a user, a service account, or a group.
      *
      * @var value-of<PrincipalType> $principalType
      */
@@ -93,7 +93,7 @@ final class GrantCreateParams implements BaseModel
     }
 
     /**
-     * The ID of a user of the organization other than the owner, as the Organization Users API returns it, or the ID of a service account of the organization. Send it in lower case, as the API returns it.
+     * The ID of the user, service account, or Mission Control organization group (UUID from `GET /v2/organizations/groups`), in lower case as the API returns it.
      */
     public function withPrincipalID(string $principalID): self
     {
@@ -104,7 +104,7 @@ final class GrantCreateParams implements BaseModel
     }
 
     /**
-     * Whether the principal is a user or a service account.
+     * Whether the principal is a user, a service account, or a group.
      *
      * @param PrincipalType|value-of<PrincipalType> $principalType
      */

@@ -8,6 +8,7 @@ use Telnyx\AI\Assistants\InferenceEmbeddingVoiceSettings\BackgroundAudio\MediaNa
 use Telnyx\AI\Assistants\InferenceEmbeddingVoiceSettings\BackgroundAudio\MediaURL;
 use Telnyx\AI\Assistants\InferenceEmbeddingVoiceSettings\BackgroundAudio\PredefinedMedia;
 use Telnyx\AI\Assistants\InferenceEmbeddingVoiceSettings\LanguageBoost;
+use Telnyx\AI\Assistants\InferenceEmbeddingVoiceSettings\LanguageVoice;
 use Telnyx\Core\Attributes\Optional;
 use Telnyx\Core\Attributes\Required;
 use Telnyx\Core\Concerns\SdkModel;
@@ -18,6 +19,7 @@ use Telnyx\Core\Omitted;
  * @phpstan-import-type BackgroundAudioVariants from \Telnyx\AI\Assistants\InferenceEmbeddingVoiceSettings\BackgroundAudio
  * @phpstan-import-type ToolCallAudioVariants from \Telnyx\AI\Assistants\InferenceEmbeddingVoiceSettings\ToolCallAudio
  * @phpstan-import-type BackgroundAudioShape from \Telnyx\AI\Assistants\InferenceEmbeddingVoiceSettings\BackgroundAudio
+ * @phpstan-import-type LanguageVoiceShape from \Telnyx\AI\Assistants\InferenceEmbeddingVoiceSettings\LanguageVoice
  * @phpstan-import-type ToolCallAudioShape from \Telnyx\AI\Assistants\InferenceEmbeddingVoiceSettings\ToolCallAudio
  *
  * @phpstan-type InferenceEmbeddingVoiceSettingsShape = array{
@@ -26,7 +28,8 @@ use Telnyx\Core\Omitted;
  *   backgroundAudio?: BackgroundAudioShape|null,
  *   expressiveMode?: bool|null,
  *   language?: string|null,
- *   languageBoost?: null|LanguageBoost|value-of<LanguageBoost>,
+ *   languageBoost?: null|string|LanguageBoost|value-of<LanguageBoost>,
+ *   languageVoices?: list<LanguageVoice|LanguageVoiceShape>|null,
  *   similarityBoost?: float|null,
  *   style?: float|null,
  *   temperature?: float|null,
@@ -69,18 +72,26 @@ final class InferenceEmbeddingVoiceSettings implements BaseModel
     public ?bool $expressiveMode;
 
     /**
-     * Two-letter ISO 639-1 code of the language the voice speaks, for example `es`. Only applicable to Soniox voices, which speak every language of their model. When unset, the voice speaks English.
+     * Two-letter ISO 639-1 code of the language the voice synthesizes, for example `es`. Applies to Soniox and AssemblyAI voices, which speak every language of their model (AssemblyAI voices speak `en`, `es`, `de`, `fr`, `it`, `pt`). When unset, the voice synthesizes English.
      */
     #[Optional(nullable: true)]
     public ?string $language;
 
     /**
-     * Enhances recognition for specific languages and dialects during MiniMax TTS synthesis. Default is null (no boost). Set to 'auto' for automatic language detection. Only applicable when using MiniMax voices.
+     * Language hint for speech synthesis. Default is null (no hint). Set to `auto` for automatic language detection. Used by Telnyx Ultra (`Telnyx.Ultra.*`), Telnyx Qwen3TTS (`Telnyx.Qwen3TTS.*`) and MiniMax (`Minimax.*`) voices. The accepted values depend on the voice, and a value the voice does not support is rejected with a `400`. Telnyx Ultra accepts every listed value except `Afrikaans`, `Catalan`, `Chinese,Yue`, `Filipino`, `Nynorsk`, `Persian` and `Slovenian`; `Georgian`, `Kannada`, `Malayalam` and `Tagalog` are accepted only for Telnyx Ultra. Telnyx Qwen3TTS accepts `auto`, `Chinese`, `English`, `French`, `German`, `Italian`, `Japanese`, `Korean`, `Portuguese`, `Russian` and `Spanish`. MiniMax accepts every listed value except `Bengali`, `Georgian`, `Gujarati`, `Kannada`, `Malayalam`, `Marathi`, `Māori`, `Punjabi`, `Tagalog` and `Telugu`. For any other voice, the API accepts every listed value except the four that are Telnyx Ultra only; whether the hint has an effect depends on the voice provider. Supports dynamic variable templates like `{{caller_language}}`, resolved from the assistant's dynamic variables at fetch time.
      *
-     * @var value-of<LanguageBoost>|null $languageBoost
+     * @var string|value-of<LanguageBoost>|null $languageBoost
      */
-    #[Optional('language_boost', enum: LanguageBoost::class, nullable: true)]
+    #[Optional('language_boost', enum: LanguageBoost::class)]
     public ?string $languageBoost;
+
+    /**
+     * Per-language voice settings for AI Assistants: when the caller's language is detected, the assistant switches to the matching entry for the rest of the call. Each entry is a voice settings object plus the two-letter ISO 639-1 `language` it applies to; fields the entry leaves unset are inherited from these voice settings, and a detected language with no entry keeps these voice settings. Set `language_voices` only on the assistant's `voice_settings`, not on a conversation-flow node. Voice switching runs only while the transcription language is `auto`, `auto_beta`, or `multi`, and only detections at or above the runtime confidence gate (default 0.7) switch the voice. Entries cannot use OpenAI Live, PersonaPlex, NemotronLabs VoiceChat, or Grok voices, and the same restriction applies to the assistant's own voice: setting `language_voices` is rejected when the assistant's voice is one of these. An entry's `language` must be a language its voice speaks, and for Soniox and AssemblyAI voices it is also the synthesis language. At most 10 entries.
+     *
+     * @var list<LanguageVoice>|null $languageVoices
+     */
+    #[Optional('language_voices', list: LanguageVoice::class, nullable: true)]
+    public ?array $languageVoices;
 
     /**
      * Determines how closely the AI should adhere to the original voice when attempting to replicate it. Only applicable when using ElevenLabs.
@@ -144,7 +155,8 @@ final class InferenceEmbeddingVoiceSettings implements BaseModel
      *
      * You must use named parameters to construct any parameters with a default value.
      *
-     * @param Omitted|LanguageBoost|value-of<LanguageBoost>|null $languageBoost
+     * @param string|Omitted|LanguageBoost|value-of<LanguageBoost>|null $languageBoost
+     * @param list<LanguageVoice|LanguageVoiceShape>|Omitted|null $languageVoices
      * @param ToolCallAudioShape|Omitted|null $toolCallAudio
      * @param BackgroundAudioShape|null $backgroundAudio
      */
@@ -152,6 +164,7 @@ final class InferenceEmbeddingVoiceSettings implements BaseModel
         string $voice,
         string|Omitted|null $language = Omitted::VALUE,
         Omitted|LanguageBoost|string|null $languageBoost = Omitted::VALUE,
+        array|Omitted|null $languageVoices = Omitted::VALUE,
         Omitted|InferenceEmbeddingVoiceSettings\ToolCallAudio\PredefinedMedia|array|InferenceEmbeddingVoiceSettings\ToolCallAudio\MediaURL|null $toolCallAudio = Omitted::VALUE,
         ?string $apiKeyRef = null,
         PredefinedMedia|array|MediaURL|MediaName|null $backgroundAudio = null,
@@ -171,6 +184,7 @@ final class InferenceEmbeddingVoiceSettings implements BaseModel
         null !== $expressiveMode && $self['expressiveMode'] = $expressiveMode;
         Omitted::VALUE !== $language && $self['language'] = $language;
         Omitted::VALUE !== $languageBoost && $self['languageBoost'] = $languageBoost;
+        Omitted::VALUE !== $languageVoices && $self['languageVoices'] = $languageVoices;
         null !== $similarityBoost && $self['similarityBoost'] = $similarityBoost;
         null !== $style && $self['style'] = $style;
         null !== $temperature && $self['temperature'] = $temperature;
@@ -231,7 +245,7 @@ final class InferenceEmbeddingVoiceSettings implements BaseModel
     }
 
     /**
-     * Two-letter ISO 639-1 code of the language the voice speaks, for example `es`. Only applicable to Soniox voices, which speak every language of their model. When unset, the voice speaks English.
+     * Two-letter ISO 639-1 code of the language the voice synthesizes, for example `es`. Applies to Soniox and AssemblyAI voices, which speak every language of their model (AssemblyAI voices speak `en`, `es`, `de`, `fr`, `it`, `pt`). When unset, the voice synthesizes English.
      */
     public function withLanguage(?string $language): self
     {
@@ -242,15 +256,28 @@ final class InferenceEmbeddingVoiceSettings implements BaseModel
     }
 
     /**
-     * Enhances recognition for specific languages and dialects during MiniMax TTS synthesis. Default is null (no boost). Set to 'auto' for automatic language detection. Only applicable when using MiniMax voices.
+     * Language hint for speech synthesis. Default is null (no hint). Set to `auto` for automatic language detection. Used by Telnyx Ultra (`Telnyx.Ultra.*`), Telnyx Qwen3TTS (`Telnyx.Qwen3TTS.*`) and MiniMax (`Minimax.*`) voices. The accepted values depend on the voice, and a value the voice does not support is rejected with a `400`. Telnyx Ultra accepts every listed value except `Afrikaans`, `Catalan`, `Chinese,Yue`, `Filipino`, `Nynorsk`, `Persian` and `Slovenian`; `Georgian`, `Kannada`, `Malayalam` and `Tagalog` are accepted only for Telnyx Ultra. Telnyx Qwen3TTS accepts `auto`, `Chinese`, `English`, `French`, `German`, `Italian`, `Japanese`, `Korean`, `Portuguese`, `Russian` and `Spanish`. MiniMax accepts every listed value except `Bengali`, `Georgian`, `Gujarati`, `Kannada`, `Malayalam`, `Marathi`, `Māori`, `Punjabi`, `Tagalog` and `Telugu`. For any other voice, the API accepts every listed value except the four that are Telnyx Ultra only; whether the hint has an effect depends on the voice provider. Supports dynamic variable templates like `{{caller_language}}`, resolved from the assistant's dynamic variables at fetch time.
      *
-     * @param LanguageBoost|value-of<LanguageBoost>|null $languageBoost
+     * @param string|LanguageBoost|value-of<LanguageBoost>|null $languageBoost
      */
     public function withLanguageBoost(
         LanguageBoost|string|null $languageBoost
     ): self {
         $self = clone $this;
         $self['languageBoost'] = $languageBoost;
+
+        return $self;
+    }
+
+    /**
+     * Per-language voice settings for AI Assistants: when the caller's language is detected, the assistant switches to the matching entry for the rest of the call. Each entry is a voice settings object plus the two-letter ISO 639-1 `language` it applies to; fields the entry leaves unset are inherited from these voice settings, and a detected language with no entry keeps these voice settings. Set `language_voices` only on the assistant's `voice_settings`, not on a conversation-flow node. Voice switching runs only while the transcription language is `auto`, `auto_beta`, or `multi`, and only detections at or above the runtime confidence gate (default 0.7) switch the voice. Entries cannot use OpenAI Live, PersonaPlex, NemotronLabs VoiceChat, or Grok voices, and the same restriction applies to the assistant's own voice: setting `language_voices` is rejected when the assistant's voice is one of these. An entry's `language` must be a language its voice speaks, and for Soniox and AssemblyAI voices it is also the synthesis language. At most 10 entries.
+     *
+     * @param list<LanguageVoice|LanguageVoiceShape>|null $languageVoices
+     */
+    public function withLanguageVoices(?array $languageVoices): self
+    {
+        $self = clone $this;
+        $self['languageVoices'] = $languageVoices;
 
         return $self;
     }

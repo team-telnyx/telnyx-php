@@ -39,7 +39,7 @@ final class ScopesRawService implements ScopesRawContract
      *
      * A scope statement has an effect, `allow` unless it says `deny`, and a list of actions: exact action IDs, wildcards such as `number_order.*`, or `*`. Scopes apply only while the organization has enabled IAM. While IAM is disabled, a scoped key does whatever its user may do. A change applies to new requests within five seconds.
      *
-     * Only the organization owner can call this endpoint. Its action is `organization_api_keys.update`. Other users and service account tokens get `403`.
+     * Its action is `organization_api_keys.update`. The organization owner can always call this endpoint. Once the organization has enabled IAM, so can a user whose roles allow the action. Service account tokens get `403`.
      *
      * @param string $id the API key's ID, starting with `KEY`
      * @param array{
@@ -76,7 +76,7 @@ final class ScopesRawService implements ScopesRawContract
      *
      * Replaces a scope statement's effect and actions. Both are required. A change applies to new requests within five seconds.
      *
-     * Only the organization owner can call this endpoint. Its action is `organization_api_keys.update`. Other users and service account tokens get `403`.
+     * Its action is `organization_api_keys.update`. The organization owner can always call this endpoint. Once the organization has enabled IAM, so can a user whose roles allow the action. Service account tokens get `403`.
      *
      * @param string $scopeID path param: The scope statement's ID
      * @param array{
@@ -117,7 +117,7 @@ final class ScopesRawService implements ScopesRawContract
      *
      * Lists the scope statements of an API key, oldest first. A key without scope statements may do everything its user may do.
      *
-     * Only the organization owner can call this endpoint. Its action is `organization_api_keys.read`. Other users and service account tokens get `403`.
+     * Its action is `organization_api_keys.read`. The organization owner can always call this endpoint. Once the organization has enabled IAM, so can a user whose roles allow the action. Service account tokens get `403`.
      *
      * @param string $id the API key's ID, starting with `KEY`
      * @param array{pageNumber?: int, pageSize?: int}|ScopeListParams $params
@@ -156,7 +156,7 @@ final class ScopesRawService implements ScopesRawContract
      *
      * Deletes one scope statement. A key left without scope statements is no longer narrowed.
      *
-     * Only the organization owner can call this endpoint. Its action is `organization_api_keys.update`. Other users and service account tokens get `403`.
+     * Its action is `organization_api_keys.update`. The organization owner can always call this endpoint. Once the organization has enabled IAM, so can a user whose roles allow the action. Service account tokens get `403`.
      *
      * @param string $scopeID the scope statement's ID
      * @param array{id: string}|ScopeDeleteParams $params

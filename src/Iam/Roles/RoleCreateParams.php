@@ -14,7 +14,7 @@ use Telnyx\Core\Omitted;
 /**
  * Creates a role with a name and an optional description. The name must be unique in the organization, without regard to case. A new role allows nothing until it has a statement. Add statements with `POST /v2/iam/roles/{role_id}/statements`, and give the role to users and service accounts with `POST /v2/iam/grants`.
  *
- * Only the organization owner can call this endpoint. Its action is `iam_roles.create`. Other users and service account tokens get `403`.
+ * Its action is `iam_roles.create`. The organization owner can always call this endpoint. Once the organization has enabled IAM, so can a user whose roles allow the action. Service account tokens get `403`.
  *
  * @see Telnyx\Services\Iam\RolesService::create()
  *
