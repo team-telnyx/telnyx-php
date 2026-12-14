@@ -33,6 +33,7 @@ use Telnyx\IPConnections\IPConnection\WebhookAPIVersion;
  *   androidPushCredentialID?: string|null,
  *   bridgeGenerateComfortNoiseOnCn?: bool|null,
  *   callCostInWebhooks?: bool|null,
+ *   confirmBlindTransfer?: bool|null,
  *   connectionName?: string|null,
  *   conversationPersistence?: bool|null,
  *   createdAt?: string|null,
@@ -101,6 +102,12 @@ final class IPConnection implements BaseModel
      */
     #[Optional('call_cost_in_webhooks')]
     public ?bool $callCostInWebhooks;
+
+    /**
+     * Whether confirmed blind-transfer handling is requested for this SIP connection. Returns the saved value. The preference defaults to false on creation. Call handling depends on runtime support.
+     */
+    #[Optional('confirm_blind_transfer')]
+    public ?bool $confirmBlindTransfer;
 
     #[Optional('connection_name')]
     public ?string $connectionName;
@@ -283,6 +290,7 @@ final class IPConnection implements BaseModel
         AnchorsiteOverride|string|null $anchorsiteOverride = null,
         ?bool $bridgeGenerateComfortNoiseOnCn = null,
         ?bool $callCostInWebhooks = null,
+        ?bool $confirmBlindTransfer = null,
         ?string $connectionName = null,
         ?bool $conversationPersistence = null,
         ?string $createdAt = null,
@@ -312,6 +320,7 @@ final class IPConnection implements BaseModel
         Omitted::VALUE !== $androidPushCredentialID && $self['androidPushCredentialID'] = $androidPushCredentialID;
         null !== $bridgeGenerateComfortNoiseOnCn && $self['bridgeGenerateComfortNoiseOnCn'] = $bridgeGenerateComfortNoiseOnCn;
         null !== $callCostInWebhooks && $self['callCostInWebhooks'] = $callCostInWebhooks;
+        null !== $confirmBlindTransfer && $self['confirmBlindTransfer'] = $confirmBlindTransfer;
         null !== $connectionName && $self['connectionName'] = $connectionName;
         null !== $conversationPersistence && $self['conversationPersistence'] = $conversationPersistence;
         null !== $createdAt && $self['createdAt'] = $createdAt;
@@ -407,6 +416,17 @@ final class IPConnection implements BaseModel
     {
         $self = clone $this;
         $self['callCostInWebhooks'] = $callCostInWebhooks;
+
+        return $self;
+    }
+
+    /**
+     * Whether confirmed blind-transfer handling is requested for this SIP connection. Returns the saved value. The preference defaults to false on creation. Call handling depends on runtime support.
+     */
+    public function withConfirmBlindTransfer(bool $confirmBlindTransfer): self
+    {
+        $self = clone $this;
+        $self['confirmBlindTransfer'] = $confirmBlindTransfer;
 
         return $self;
     }
