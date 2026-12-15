@@ -43,7 +43,7 @@ final class UserDataRawService implements UserDataRawContract
         // @phpstan-ignore-next-line return.type
         return $this->client->request(
             method: 'get',
-            path: 'v2/whatsapp/user_data',
+            path: 'whatsapp/user_data',
             options: $requestOptions,
             convert: UserDataGetResponse::class,
         );
@@ -75,7 +75,7 @@ final class UserDataRawService implements UserDataRawContract
         // @phpstan-ignore-next-line return.type
         return $this->client->request(
             method: 'patch',
-            path: 'v2/whatsapp/user_data',
+            path: 'whatsapp/user_data',
             body: (object) $parsed,
             options: $options,
             convert: UserDataUpdateResponse::class,

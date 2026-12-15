@@ -45,7 +45,7 @@ final class SettingsRawService implements SettingsRawContract
         // @phpstan-ignore-next-line return.type
         return $this->client->request(
             method: 'get',
-            path: ['v2/whatsapp/business_accounts/%1$s/settings', $id],
+            path: ['whatsapp/business_accounts/%1$s/settings', $id],
             options: $requestOptions,
             convert: SettingGetResponse::class,
         );
@@ -84,7 +84,7 @@ final class SettingsRawService implements SettingsRawContract
         // @phpstan-ignore-next-line return.type
         return $this->client->request(
             method: 'patch',
-            path: ['v2/whatsapp/business_accounts/%1$s/settings', $id],
+            path: ['whatsapp/business_accounts/%1$s/settings', $id],
             body: (object) $parsed,
             options: $options,
             convert: SettingUpdateResponse::class,

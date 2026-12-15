@@ -48,7 +48,7 @@ final class ConversationalComponentsRawService implements ConversationalComponen
         return $this->client->request(
             method: 'get',
             path: [
-                'v2/whatsapp/phone_numbers/%1$s/conversational_components', $phoneNumber,
+                'whatsapp/phone_numbers/%1$s/conversational_components', $phoneNumber,
             ],
             options: $requestOptions,
             convert: ConversationalComponentListResponse::class,
@@ -84,7 +84,7 @@ final class ConversationalComponentsRawService implements ConversationalComponen
         return $this->client->request(
             method: 'patch',
             path: [
-                'v2/whatsapp/phone_numbers/%1$s/conversational_components', $phoneNumber,
+                'whatsapp/phone_numbers/%1$s/conversational_components', $phoneNumber,
             ],
             body: (object) $parsed,
             options: $options,

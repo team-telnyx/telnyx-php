@@ -53,7 +53,7 @@ final class PhoneNumbersRawService implements PhoneNumbersRawContract
         // @phpstan-ignore-next-line return.type
         return $this->client->request(
             method: 'get',
-            path: ['v2/whatsapp/business_accounts/%1$s/phone_numbers', $id],
+            path: ['whatsapp/business_accounts/%1$s/phone_numbers', $id],
             query: Util::array_transform_keys(
                 $parsed,
                 ['pageNumber' => 'page[number]', 'pageSize' => 'page[size]']
@@ -95,7 +95,7 @@ final class PhoneNumbersRawService implements PhoneNumbersRawContract
         // @phpstan-ignore-next-line return.type
         return $this->client->request(
             method: 'post',
-            path: ['v2/whatsapp/business_accounts/%1$s/phone_numbers', $id],
+            path: ['whatsapp/business_accounts/%1$s/phone_numbers', $id],
             body: (object) $parsed,
             options: $options,
             convert: null,

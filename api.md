@@ -2743,71 +2743,71 @@ Methods:
 
 Methods:
 
-- <code title="get /v2/whatsapp/business_accounts/{id}">$client->whatsapp->businessAccounts-><a href="./src/Services/Whatsapp/BusinessAccountsService.php">retrieve</a>(...$params)</code>
-- <code title="get /v2/whatsapp/business_accounts">$client->whatsapp->businessAccounts-><a href="./src/Services/Whatsapp/BusinessAccountsService.php">list</a>(...$params)</code>
-- <code title="delete /v2/whatsapp/business_accounts/{id}">$client->whatsapp->businessAccounts-><a href="./src/Services/Whatsapp/BusinessAccountsService.php">delete</a>(...$params)</code>
+- <code title="get /whatsapp/business_accounts/{id}">$client->whatsapp->businessAccounts-><a href="./src/Services/Whatsapp/BusinessAccountsService.php">retrieve</a>(...$params)</code>
+- <code title="get /whatsapp/business_accounts">$client->whatsapp->businessAccounts-><a href="./src/Services/Whatsapp/BusinessAccountsService.php">list</a>(...$params)</code>
+- <code title="delete /whatsapp/business_accounts/{id}">$client->whatsapp->businessAccounts-><a href="./src/Services/Whatsapp/BusinessAccountsService.php">delete</a>(...$params)</code>
 
 ### PhoneNumbers
 
 Methods:
 
-- <code title="get /v2/whatsapp/business_accounts/{id}/phone_numbers">$client->whatsapp->businessAccounts->phoneNumbers-><a href="./src/Services/Whatsapp/BusinessAccounts/PhoneNumbersService.php">list</a>(...$params)</code>
-- <code title="post /v2/whatsapp/business_accounts/{id}/phone_numbers">$client->whatsapp->businessAccounts->phoneNumbers-><a href="./src/Services/Whatsapp/BusinessAccounts/PhoneNumbersService.php">initializeVerification</a>(...$params)</code>
+- <code title="get /whatsapp/business_accounts/{id}/phone_numbers">$client->whatsapp->businessAccounts->phoneNumbers-><a href="./src/Services/Whatsapp/BusinessAccounts/PhoneNumbersService.php">list</a>(...$params)</code>
+- <code title="post /whatsapp/business_accounts/{id}/phone_numbers">$client->whatsapp->businessAccounts->phoneNumbers-><a href="./src/Services/Whatsapp/BusinessAccounts/PhoneNumbersService.php">initializeVerification</a>(...$params)</code>
 
 ### Settings
 
 Methods:
 
-- <code title="get /v2/whatsapp/business_accounts/{id}/settings">$client->whatsapp->businessAccounts->settings-><a href="./src/Services/Whatsapp/BusinessAccounts/SettingsService.php">retrieve</a>(...$params)</code>
-- <code title="patch /v2/whatsapp/business_accounts/{id}/settings">$client->whatsapp->businessAccounts->settings-><a href="./src/Services/Whatsapp/BusinessAccounts/SettingsService.php">update</a>(...$params)</code>
+- <code title="get /whatsapp/business_accounts/{id}/settings">$client->whatsapp->businessAccounts->settings-><a href="./src/Services/Whatsapp/BusinessAccounts/SettingsService.php">retrieve</a>(...$params)</code>
+- <code title="patch /whatsapp/business_accounts/{id}/settings">$client->whatsapp->businessAccounts->settings-><a href="./src/Services/Whatsapp/BusinessAccounts/SettingsService.php">update</a>(...$params)</code>
 
 ## Templates
 
 Methods:
 
-- <code title="post /v2/whatsapp/message_templates">$client->whatsapp->templates-><a href="./src/Services/Whatsapp/TemplatesService.php">create</a>(...$params)</code>
-- <code title="get /v2/whatsapp/message_templates">$client->whatsapp->templates-><a href="./src/Services/Whatsapp/TemplatesService.php">list</a>(...$params)</code>
+- <code title="post /whatsapp/message_templates">$client->whatsapp->templates-><a href="./src/Services/Whatsapp/TemplatesService.php">create</a>(...$params)</code>
+- <code title="get /whatsapp/message_templates">$client->whatsapp->templates-><a href="./src/Services/Whatsapp/TemplatesService.php">list</a>(...$params)</code>
 
 ## PhoneNumbers
 
 Methods:
 
-- <code title="get /v2/whatsapp/phone_numbers">$client->whatsapp->phoneNumbers-><a href="./src/Services/Whatsapp/PhoneNumbersService.php">list</a>(...$params)</code>
-- <code title="delete /v2/whatsapp/phone_numbers/{phone_number}">$client->whatsapp->phoneNumbers-><a href="./src/Services/Whatsapp/PhoneNumbersService.php">delete</a>(...$params)</code>
+- <code title="get /whatsapp/phone_numbers">$client->whatsapp->phoneNumbers-><a href="./src/Services/Whatsapp/PhoneNumbersService.php">list</a>(...$params)</code>
+- <code title="delete /whatsapp/phone_numbers/{phone_number}">$client->whatsapp->phoneNumbers-><a href="./src/Services/Whatsapp/PhoneNumbersService.php">delete</a>(...$params)</code>
 - <code title="get /whatsapp/phone_numbers">$client->whatsapp->phoneNumbers-><a href="./src/Services/Whatsapp/PhoneNumbersService.php">get</a>(...$params)</code>
-- <code title="post /v2/whatsapp/phone_numbers/{phone_number}/resend_verification">$client->whatsapp->phoneNumbers-><a href="./src/Services/Whatsapp/PhoneNumbersService.php">resendVerification</a>(...$params)</code>
-- <code title="get /v2/whatsapp/phone_numbers/{phone_number}/conversation_window">$client->whatsapp->phoneNumbers-><a href="./src/Services/Whatsapp/PhoneNumbersService.php">retrieveConversationWindow</a>(...$params)</code>
+- <code title="post /whatsapp/phone_numbers/{phone_number}/resend_verification">$client->whatsapp->phoneNumbers-><a href="./src/Services/Whatsapp/PhoneNumbersService.php">resendVerification</a>(...$params)</code>
+- <code title="get /whatsapp/phone_numbers/{phone_number}/conversation_window">$client->whatsapp->phoneNumbers-><a href="./src/Services/Whatsapp/PhoneNumbersService.php">retrieveConversationWindow</a>(...$params)</code>
 - <code title="get /whatsapp/phone_numbers/{phone_number}">$client->whatsapp->phoneNumbers-><a href="./src/Services/Whatsapp/PhoneNumbersService.php">retrievePhoneNumber</a>(...$params)</code>
-- <code title="post /v2/whatsapp/phone_numbers/{phone_number}/verify">$client->whatsapp->phoneNumbers-><a href="./src/Services/Whatsapp/PhoneNumbersService.php">verify</a>(...$params)</code>
+- <code title="post /whatsapp/phone_numbers/{phone_number}/verify">$client->whatsapp->phoneNumbers-><a href="./src/Services/Whatsapp/PhoneNumbersService.php">verify</a>(...$params)</code>
 
 ### CallingSettings
 
 Methods:
 
-- <code title="get /v2/whatsapp/phone_numbers/{phone_number}/calling_settings">$client->whatsapp->phoneNumbers->callingSettings-><a href="./src/Services/Whatsapp/PhoneNumbers/CallingSettingsService.php">retrieve</a>(...$params)</code>
-- <code title="patch /v2/whatsapp/phone_numbers/{phone_number}/calling_settings">$client->whatsapp->phoneNumbers->callingSettings-><a href="./src/Services/Whatsapp/PhoneNumbers/CallingSettingsService.php">update</a>(...$params)</code>
+- <code title="get /whatsapp/phone_numbers/{phone_number}/calling_settings">$client->whatsapp->phoneNumbers->callingSettings-><a href="./src/Services/Whatsapp/PhoneNumbers/CallingSettingsService.php">retrieve</a>(...$params)</code>
+- <code title="patch /whatsapp/phone_numbers/{phone_number}/calling_settings">$client->whatsapp->phoneNumbers->callingSettings-><a href="./src/Services/Whatsapp/PhoneNumbers/CallingSettingsService.php">update</a>(...$params)</code>
 
 ### Profile
 
 Methods:
 
-- <code title="get /v2/whatsapp/phone_numbers/{phone_number}/profile">$client->whatsapp->phoneNumbers->profile-><a href="./src/Services/Whatsapp/PhoneNumbers/ProfileService.php">retrieve</a>(...$params)</code>
-- <code title="patch /v2/whatsapp/phone_numbers/{phone_number}/profile">$client->whatsapp->phoneNumbers->profile-><a href="./src/Services/Whatsapp/PhoneNumbers/ProfileService.php">update</a>(...$params)</code>
+- <code title="get /whatsapp/phone_numbers/{phone_number}/profile">$client->whatsapp->phoneNumbers->profile-><a href="./src/Services/Whatsapp/PhoneNumbers/ProfileService.php">retrieve</a>(...$params)</code>
+- <code title="patch /whatsapp/phone_numbers/{phone_number}/profile">$client->whatsapp->phoneNumbers->profile-><a href="./src/Services/Whatsapp/PhoneNumbers/ProfileService.php">update</a>(...$params)</code>
 
 #### Photo
 
 Methods:
 
-- <code title="get /v2/whatsapp/phone_numbers/{phone_number}/profile/photo">$client->whatsapp->phoneNumbers->profile->photo-><a href="./src/Services/Whatsapp/PhoneNumbers/Profile/PhotoService.php">retrieve</a>(...$params)</code>
-- <code title="delete /v2/whatsapp/phone_numbers/{phone_number}/profile/photo">$client->whatsapp->phoneNumbers->profile->photo-><a href="./src/Services/Whatsapp/PhoneNumbers/Profile/PhotoService.php">delete</a>(...$params)</code>
-- <code title="post /v2/whatsapp/phone_numbers/{phone_number}/profile/photo">$client->whatsapp->phoneNumbers->profile->photo-><a href="./src/Services/Whatsapp/PhoneNumbers/Profile/PhotoService.php">upload</a>(...$params)</code>
+- <code title="get /whatsapp/phone_numbers/{phone_number}/profile/photo">$client->whatsapp->phoneNumbers->profile->photo-><a href="./src/Services/Whatsapp/PhoneNumbers/Profile/PhotoService.php">retrieve</a>(...$params)</code>
+- <code title="delete /whatsapp/phone_numbers/{phone_number}/profile/photo">$client->whatsapp->phoneNumbers->profile->photo-><a href="./src/Services/Whatsapp/PhoneNumbers/Profile/PhotoService.php">delete</a>(...$params)</code>
+- <code title="post /whatsapp/phone_numbers/{phone_number}/profile/photo">$client->whatsapp->phoneNumbers->profile->photo-><a href="./src/Services/Whatsapp/PhoneNumbers/Profile/PhotoService.php">upload</a>(...$params)</code>
 
 ### ConversationalComponents
 
 Methods:
 
-- <code title="get /v2/whatsapp/phone_numbers/{phone_number}/conversational_components">$client->whatsapp->phoneNumbers->conversationalComponents-><a href="./src/Services/Whatsapp/PhoneNumbers/ConversationalComponentsService.php">list</a>(...$params)</code>
-- <code title="patch /v2/whatsapp/phone_numbers/{phone_number}/conversational_components">$client->whatsapp->phoneNumbers->conversationalComponents-><a href="./src/Services/Whatsapp/PhoneNumbers/ConversationalComponentsService.php">patchAll</a>(...$params)</code>
+- <code title="get /whatsapp/phone_numbers/{phone_number}/conversational_components">$client->whatsapp->phoneNumbers->conversationalComponents-><a href="./src/Services/Whatsapp/PhoneNumbers/ConversationalComponentsService.php">list</a>(...$params)</code>
+- <code title="patch /whatsapp/phone_numbers/{phone_number}/conversational_components">$client->whatsapp->phoneNumbers->conversationalComponents-><a href="./src/Services/Whatsapp/PhoneNumbers/ConversationalComponentsService.php">patchAll</a>(...$params)</code>
 
 ### CallingRouting
 
@@ -2820,8 +2820,8 @@ Methods:
 
 Methods:
 
-- <code title="get /v2/whatsapp/user_data">$client->whatsapp->userData-><a href="./src/Services/Whatsapp/UserDataService.php">retrieve</a>()</code>
-- <code title="patch /v2/whatsapp/user_data">$client->whatsapp->userData-><a href="./src/Services/Whatsapp/UserDataService.php">update</a>(...$params)</code>
+- <code title="get /whatsapp/user_data">$client->whatsapp->userData-><a href="./src/Services/Whatsapp/UserDataService.php">retrieve</a>()</code>
+- <code title="patch /whatsapp/user_data">$client->whatsapp->userData-><a href="./src/Services/Whatsapp/UserDataService.php">update</a>(...$params)</code>
 
 ## Signup
 

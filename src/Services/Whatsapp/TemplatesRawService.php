@@ -62,7 +62,7 @@ final class TemplatesRawService implements TemplatesRawContract
         // @phpstan-ignore-next-line return.type
         return $this->client->request(
             method: 'post',
-            path: 'v2/whatsapp/message_templates',
+            path: 'whatsapp/message_templates',
             body: (object) $parsed,
             options: $options,
             convert: TemplateNewResponse::class,
@@ -100,7 +100,7 @@ final class TemplatesRawService implements TemplatesRawContract
         // @phpstan-ignore-next-line return.type
         return $this->client->request(
             method: 'get',
-            path: 'v2/whatsapp/message_templates',
+            path: 'whatsapp/message_templates',
             query: Util::array_transform_keys(
                 $parsed,
                 [

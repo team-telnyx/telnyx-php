@@ -47,7 +47,7 @@ final class BusinessAccountsRawService implements BusinessAccountsRawContract
         // @phpstan-ignore-next-line return.type
         return $this->client->request(
             method: 'get',
-            path: ['v2/whatsapp/business_accounts/%1$s', $id],
+            path: ['whatsapp/business_accounts/%1$s', $id],
             options: $requestOptions,
             convert: BusinessAccountGetResponse::class,
         );
@@ -77,7 +77,7 @@ final class BusinessAccountsRawService implements BusinessAccountsRawContract
         // @phpstan-ignore-next-line return.type
         return $this->client->request(
             method: 'get',
-            path: 'v2/whatsapp/business_accounts',
+            path: 'whatsapp/business_accounts',
             query: Util::array_transform_keys(
                 $parsed,
                 ['pageNumber' => 'page[number]', 'pageSize' => 'page[size]']
@@ -107,7 +107,7 @@ final class BusinessAccountsRawService implements BusinessAccountsRawContract
         // @phpstan-ignore-next-line return.type
         return $this->client->request(
             method: 'delete',
-            path: ['v2/whatsapp/business_accounts/%1$s', $id],
+            path: ['whatsapp/business_accounts/%1$s', $id],
             options: $requestOptions,
             convert: null,
         );

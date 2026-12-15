@@ -46,7 +46,7 @@ final class PhotoRawService implements PhotoRawContract
         // @phpstan-ignore-next-line return.type
         return $this->client->request(
             method: 'get',
-            path: ['v2/whatsapp/phone_numbers/%1$s/profile/photo', $phoneNumber],
+            path: ['whatsapp/phone_numbers/%1$s/profile/photo', $phoneNumber],
             options: $requestOptions,
             convert: PhotoGetResponse::class,
         );
@@ -71,7 +71,7 @@ final class PhotoRawService implements PhotoRawContract
         // @phpstan-ignore-next-line return.type
         return $this->client->request(
             method: 'delete',
-            path: ['v2/whatsapp/phone_numbers/%1$s/profile/photo', $phoneNumber],
+            path: ['whatsapp/phone_numbers/%1$s/profile/photo', $phoneNumber],
             options: $requestOptions,
             convert: null,
         );
@@ -103,7 +103,7 @@ final class PhotoRawService implements PhotoRawContract
         // @phpstan-ignore-next-line return.type
         return $this->client->request(
             method: 'post',
-            path: ['v2/whatsapp/phone_numbers/%1$s/profile/photo', $phoneNumber],
+            path: ['whatsapp/phone_numbers/%1$s/profile/photo', $phoneNumber],
             headers: ['Content-Type' => 'multipart/form-data'],
             body: (object) $parsed,
             options: $options,

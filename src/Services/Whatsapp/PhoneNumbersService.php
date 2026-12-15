@@ -17,8 +17,8 @@ use Telnyx\Services\Whatsapp\PhoneNumbers\ProfileService;
 use Telnyx\Whatsapp\PhoneNumbers\PhoneNumberGetConversationWindowResponse;
 use Telnyx\Whatsapp\PhoneNumbers\PhoneNumberGetPhoneNumberResponse;
 use Telnyx\Whatsapp\PhoneNumbers\PhoneNumberGetResponse;
-use Telnyx\Whatsapp\PhoneNumbers\PhoneNumberListResponse;
 use Telnyx\Whatsapp\PhoneNumbers\PhoneNumberResendVerificationParams\VerificationMethod;
+use Telnyx\Whatsapp\PhoneNumbers\WhatsappPhoneResponse;
 
 /**
  * Manage Whatsapp phone numbers.
@@ -67,11 +67,11 @@ final class PhoneNumbersService implements PhoneNumbersContract
     /**
      * @api
      *
-     * Returns WhatsApp phone numbers linked to the authenticated Telnyx account.
+     * Retrieve a list of the phone numbers registered for WhatsApp on your account.
      *
      * @param RequestOpts|null $requestOptions
      *
-     * @return DefaultFlatPagination<PhoneNumberListResponse>
+     * @return DefaultFlatPagination<WhatsappPhoneResponse>
      *
      * @throws APIException
      */

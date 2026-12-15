@@ -45,7 +45,7 @@ final class CallingSettingsRawService implements CallingSettingsRawContract
         // @phpstan-ignore-next-line return.type
         return $this->client->request(
             method: 'get',
-            path: ['v2/whatsapp/phone_numbers/%1$s/calling_settings', $phoneNumber],
+            path: ['whatsapp/phone_numbers/%1$s/calling_settings', $phoneNumber],
             options: $requestOptions,
             convert: CallingSettingGetResponse::class,
         );
@@ -77,7 +77,7 @@ final class CallingSettingsRawService implements CallingSettingsRawContract
         // @phpstan-ignore-next-line return.type
         return $this->client->request(
             method: 'patch',
-            path: ['v2/whatsapp/phone_numbers/%1$s/calling_settings', $phoneNumber],
+            path: ['whatsapp/phone_numbers/%1$s/calling_settings', $phoneNumber],
             body: (object) $parsed,
             options: $options,
             convert: CallingSettingUpdateResponse::class,
