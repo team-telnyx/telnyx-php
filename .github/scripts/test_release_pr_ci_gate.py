@@ -11,7 +11,7 @@ class PHPReleasePRGateTests(unittest.TestCase):
         self.assertIn('classify_production_ci.py --event-path',ci)
         self.assertNotIn('>> "$GITHUB_OUTPUT"',ci)
         self.assertEqual(ci.count('needs: classify-production-ci'),2)
-        self.assertEqual(ci.count("if: needs.classify-production-ci.outputs.run_full == 'true'"),2)
+        self.assertEqual(ci.count("if: ${{ !cancelled() && (needs.classify-production-ci.result != 'success' || needs.classify-production-ci.outputs.run_full == 'true') }}"),2)
         for test in ('test_release_pr_auto_merge.py','test_release_pr_ci_gate.py','test_classify_production_ci.py','test_validate_next_provenance.py','test_verify_packagist_release.py'):
             self.assertIn(test,ci)
 
