@@ -162,9 +162,12 @@ jobs:
           REMOTE_SHA=''
           if [ "$release_pr_count" -eq 1 ]; then
             REMOTE_SHA=$(jq -er --arg repo "$REPO" --arg branch "$PR_BRANCH" --arg base "$BASE_BRANCH" \
-              --arg parent "$RELEASE_BASE" '.[0] | select(.author == "ankitTelnyx" and .id == 253082483 and
-              .repo == $repo and .branch == $branch and .base == $base and .parent == $parent) |
+              '.[0] | select(.author == "ankitTelnyx" and .id == 253082483 and
+              .repo == $repo and .branch == $branch and .base == $base) |
               .sha | select(test("^[0-9a-f]{40}$"))' <<< "$prs")
+            # GitHub can retain an earlier base SHA after master advances.
+            recorded_base=$(jq -er '.[0].parent | select(type == "string" and length == 40 and test("^[0-9a-f]+$"))' <<< "$prs")
+            git merge-base --is-ancestor "$recorded_base" "$RELEASE_BASE"
           fi
 
           git checkout -f --detach "$RELEASE_BASE"
