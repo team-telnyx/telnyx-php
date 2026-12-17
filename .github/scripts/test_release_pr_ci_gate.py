@@ -52,7 +52,9 @@ class PHPReleasePRGateTests(unittest.TestCase):
         release_files = 'RELEASE_FILES=("CHANGELOG.md" "src/Version.php" ".release-please-manifest.json")'
         reconcile_loop = 'for f in CHANGELOG.md src/Version.php .release-please-manifest.json; do'
         self.assertIn(release_files, w)
-        self.assertGreaterEqual(w.count(reconcile_loop), 2)
+        self.assertIn('node - "${RELEASE_FILES[@]}" <<', w)
+        self.assertIn('for (const file of process.argv.slice(2))', w)
+        self.assertEqual(w.count(reconcile_loop), 1)
         self.assertNotIn('RELEASE_FILES=("CHANGELOG.md" "composer.json"', w)
         self.assertNotIn('for f in CHANGELOG.md composer.json', w)
         self.assertIn('git diff --quiet origin/next -- composer.json composer.lock', w)
