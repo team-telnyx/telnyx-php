@@ -172,7 +172,13 @@ case "$1 $2" in
  'api user') printf '%s' '{"login":"ankitTelnyx","id":253082483}' ;;
  'api --paginate') cat "$HOME/prs" ;;
  'auth setup-git') exit 0 ;;
- 'pr create'|'pr edit')
+ 'api -X')
+   if [ "$3" = PATCH ]; then
+     tee "$HOME/payload" | jq -ej '.body' > "$HOME/body" || exit 98
+     if [ -f "$HOME/interrupt" ]; then exit 75; fi
+   fi
+   printf '%s\\n' "$*" >> "$HOME/actions" ;;
+ 'pr create')
    args="$*"
    while [ "$1" != --body-file ]; do shift; done
    cp "$2" "$HOME/body" || exit 98
@@ -264,7 +270,7 @@ fi
                     self.assertNotEqual(result.returncode, 0)
                     self.assertIn('stale info', result.stderr)
                     self.assertEqual(events, [])
-                    self.assertEqual(len(actions), 2)
+                    self.assertEqual(len(actions), 3)
                     self.assertEqual(git('--git-dir=' + str(remote), 'rev-parse', ref), base)
                     continue
                 self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
@@ -278,14 +284,18 @@ fi
                 self.assertIn('## previous', git('show', head + ':CHANGELOG.md'))
                 self.assertIn(env['RELEASE_AS'], git('show', head + ':CHANGELOG.md'))
                 self.assertEqual(json.loads(git('show', head + ':.release-please-manifest.json'))['.'], env['RELEASE_AS'])
-                self.assertEqual(len(actions), index)
-                self.assertTrue(actions[-1].startswith('pr ' + action))
-                self.assertIn('release: ' + env['RELEASE_AS'], actions[-1])
-                self.assertIn('autorelease: pending', actions[-1])
+                if action == 'create':
+                    self.assertEqual(len(actions), 1)
+                    self.assertTrue(actions[0].startswith('pr create '))
+                    self.assertIn('release: ' + env['RELEASE_AS'], actions[0])
+                    self.assertIn('autorelease: pending', actions[0])
                 if action == 'edit':
                     self.assertEqual(head, prs[0]['head']['sha'])
-                    self.assertTrue(actions[-1].startswith('pr edit 42 '))
-                    self.assertIn('--add-label autorelease: pending', actions[-1])
+                    self.assertEqual(len(actions), 3)
+                    self.assertEqual(actions[1], f"api -X PATCH repos/{env['REPO']}/pulls/42 --input -")
+                    self.assertEqual(actions[2], f"api -X POST repos/{env['REPO']}/issues/42/labels -f labels[]=autorelease: pending")
+                    self.assertEqual(json.loads((home / 'payload').read_text()),
+                                     dict(title='release: ' + env['RELEASE_AS'], body=expected_body.decode()))
                     self.assertTrue(expected_body)
                     self.assertEqual((home / 'body').read_bytes(), expected_body)
                 prs = [dict(number=42, user=dict(login='ankitTelnyx', id=253082483), base=dict(ref=env['BASE_BRANCH'], sha=base),
