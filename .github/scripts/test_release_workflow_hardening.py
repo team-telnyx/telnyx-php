@@ -87,6 +87,34 @@ class SingleHeadTests(unittest.TestCase):
         self.assertNotIn('insteadOf', workflow)
         self.assertEqual(workflow.count('git push origin'), 1)
 
+    def test_release_base_ancestry(self):
+        import json, os, subprocess, tempfile, textwrap
+        workflow = Path('.github/workflows/release-please.yml').read_text()
+        gate = textwrap.dedent(workflow.split("REMOTE_SHA=''", 1)[1].split('git checkout -f --detach', 1)[0])
+        with tempfile.TemporaryDirectory() as repo:
+            def git(*args):
+                return subprocess.check_output(['git', *args], cwd=repo, text=True).strip()
+            git('init', '-q')
+            tree = git('write-tree')
+            def commit(label, *args):
+                return git('-c', 'user.name=CI', '-c', 'user.email=ci@example.org',
+                           'commit-tree', tree, '-m', label, *args)
+            old = commit('old')
+            current = commit('master', '-p', old)
+            unrelated = commit('unrelated')
+            for parent, valid in [(old, True), (current, True), (unrelated, False),
+                                  ('0' * 40, False), ('master', False), (None, False)]:
+                with self.subTest(parent=parent):
+                    pr = dict(author='ankitTelnyx', id=253082483, repo='org/sdk', branch='release',
+                              base='master', sha='a' * 40, parent=parent)
+                    env = dict(os.environ, REPO='org/sdk', PR_BRANCH='release', BASE_BRANCH='master',
+                               RELEASE_BASE=current, release_pr_count='1', prs=json.dumps([pr]))
+                    result = subprocess.run(['bash', '-ec', gate + '\necho "$REMOTE_SHA"'],
+                                            cwd=repo, env=env, text=True, capture_output=True)
+                    self.assertEqual(result.returncode == 0, valid, result.stderr)
+                    if valid:
+                        self.assertEqual(result.stdout.strip(), pr['sha'])
+
     def test_create_refresh_stale(self):
         """Set RP_MODULES to the absolute node_modules from install_release_please.sh."""
         import os
