@@ -336,7 +336,7 @@ final class ReposService implements ReposContract
      * @param string $name Path param: The name the imported repository is created under: 2 to 63 characters of letters, digits, '.', '_' and '-', starting with a letter or digit.
      * @param string $namespace path param: The namespace the imported repository is created in
      * @param string $branch Body param: the branch to import; the default when absent
-     * @param int $depth Body param: truncated history depth; full history when absent or zero
+     * @param int $depth Body param: accepted for compatibility; the full history is imported whatever the value. Truncated (shallow) imports are not supported yet.
      * @param string $github Body param: a GitHub repository as owner/name, imported from https://github.com/owner/name.git. A body names exactly one of url and github.
      * @param bool $readOnly Body param
      * @param string $url Body param: the git source to import; the service refuses URLs it does not allow. A body names exactly one of url and github.
