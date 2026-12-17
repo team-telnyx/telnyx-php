@@ -4,21 +4,25 @@ declare(strict_types=1);
 
 namespace Telnyx\Calls\Actions;
 
-use Telnyx\AzureVoiceSettings;
 use Telnyx\Calls\Actions\ActionStartConversationRelayParams\Assistant;
 use Telnyx\Calls\Actions\ActionStartConversationRelayParams\ConversationRelaySettings;
 use Telnyx\Calls\Actions\ActionStartConversationRelayParams\TranscriptionEngine;
 use Telnyx\Calls\Actions\ActionStartConversationRelayParams\VoiceSettings;
+use Telnyx\Calls\Actions\ActionStartConversationRelayParams\VoiceSettings\AwsVoiceSettings;
+use Telnyx\Calls\Actions\ActionStartConversationRelayParams\VoiceSettings\AzureVoiceSettings;
+use Telnyx\Calls\Actions\ActionStartConversationRelayParams\VoiceSettings\ElevenLabsVoiceSettings;
+use Telnyx\Calls\Actions\ActionStartConversationRelayParams\VoiceSettings\InworldVoiceSettings;
+use Telnyx\Calls\Actions\ActionStartConversationRelayParams\VoiceSettings\MinimaxVoiceSettings;
+use Telnyx\Calls\Actions\ActionStartConversationRelayParams\VoiceSettings\ResembleVoiceSettings;
+use Telnyx\Calls\Actions\ActionStartConversationRelayParams\VoiceSettings\SonioxVoiceSettings;
+use Telnyx\Calls\Actions\ActionStartConversationRelayParams\VoiceSettings\TelnyxVoiceSettings;
+use Telnyx\Calls\Actions\ActionStartConversationRelayParams\VoiceSettings\XAIVoiceSettings;
 use Telnyx\Calls\ConversationRelayInterruptionSettings;
 use Telnyx\Calls\ConversationRelayLanguage;
 use Telnyx\Core\Attributes\Optional;
 use Telnyx\Core\Concerns\SdkModel;
 use Telnyx\Core\Concerns\SdkParams;
 use Telnyx\Core\Contracts\BaseModel;
-use Telnyx\InworldVoiceSettings;
-use Telnyx\MinimaxVoiceSettings;
-use Telnyx\ResembleVoiceSettings;
-use Telnyx\XaiVoiceSettings;
 
 /**
  * Start a Conversation Relay session on an active call. Conversation Relay connects the call audio to your WebSocket so your application can exchange realtime messages with the caller while Telnyx handles speech recognition and text-to-speech. Only one AI Assistant or Conversation Relay session can be active on a call at a time.
@@ -241,12 +245,12 @@ final class ActionStartConversationRelayParams implements BaseModel
     public ?string $voice;
 
     /**
-     * The settings associated with the voice selected.
+     * The settings associated with the voice selected. `background_audio` sets audio that loops under the relay session for its whole duration.
      *
      * @var VoiceSettingsVariants|null $voiceSettings
      */
     #[Optional('voice_settings', union: VoiceSettings::class)]
-    public ElevenLabsVoiceSettings|TelnyxVoiceSettings|AwsVoiceSettings|MinimaxVoiceSettings|AzureVoiceSettings|ResembleVoiceSettings|InworldVoiceSettings|XaiVoiceSettings|SonioxVoiceSettings|null $voiceSettings;
+    public \Telnyx\Calls\Actions\ActionStartConversationRelayParams\VoiceSettings\ElevenLabsVoiceSettings|\Telnyx\Calls\Actions\ActionStartConversationRelayParams\VoiceSettings\TelnyxVoiceSettings|\Telnyx\Calls\Actions\ActionStartConversationRelayParams\VoiceSettings\AwsVoiceSettings|MinimaxVoiceSettings|AzureVoiceSettings|ResembleVoiceSettings|InworldVoiceSettings|XAIVoiceSettings|SonioxVoiceSettings|null $voiceSettings;
 
     public function __construct()
     {
@@ -296,7 +300,7 @@ final class ActionStartConversationRelayParams implements BaseModel
         ?string $ttsProvider = null,
         ?string $url = null,
         ?string $voice = null,
-        ElevenLabsVoiceSettings|array|TelnyxVoiceSettings|AwsVoiceSettings|MinimaxVoiceSettings|AzureVoiceSettings|ResembleVoiceSettings|InworldVoiceSettings|XaiVoiceSettings|SonioxVoiceSettings|null $voiceSettings = null,
+        ElevenLabsVoiceSettings|array|TelnyxVoiceSettings|AwsVoiceSettings|MinimaxVoiceSettings|AzureVoiceSettings|ResembleVoiceSettings|InworldVoiceSettings|XAIVoiceSettings|SonioxVoiceSettings|null $voiceSettings = null,
     ): self {
         $self = new self;
 
@@ -624,12 +628,12 @@ final class ActionStartConversationRelayParams implements BaseModel
     }
 
     /**
-     * The settings associated with the voice selected.
+     * The settings associated with the voice selected. `background_audio` sets audio that loops under the relay session for its whole duration.
      *
      * @param VoiceSettingsShape $voiceSettings
      */
     public function withVoiceSettings(
-        ElevenLabsVoiceSettings|array|TelnyxVoiceSettings|AwsVoiceSettings|MinimaxVoiceSettings|AzureVoiceSettings|ResembleVoiceSettings|InworldVoiceSettings|XaiVoiceSettings|SonioxVoiceSettings $voiceSettings,
+        ElevenLabsVoiceSettings|array|TelnyxVoiceSettings|AwsVoiceSettings|MinimaxVoiceSettings|AzureVoiceSettings|ResembleVoiceSettings|InworldVoiceSettings|XAIVoiceSettings|SonioxVoiceSettings $voiceSettings,
     ): self {
         $self = clone $this;
         $self['voiceSettings'] = $voiceSettings;

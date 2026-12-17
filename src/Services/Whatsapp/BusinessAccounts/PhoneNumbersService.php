@@ -11,7 +11,7 @@ use Telnyx\DefaultFlatPagination;
 use Telnyx\RequestOptions;
 use Telnyx\ServiceContracts\Whatsapp\BusinessAccounts\PhoneNumbersContract;
 use Telnyx\Whatsapp\BusinessAccounts\PhoneNumbers\PhoneNumberInitializeVerificationParams\VerificationMethod;
-use Telnyx\Whatsapp\BusinessAccounts\PhoneNumbers\PhoneNumberListResponse;
+use Telnyx\Whatsapp\PhoneNumbers\WhatsappPhoneResponse;
 
 /**
  * @phpstan-import-type RequestOpts from \Telnyx\RequestOptions
@@ -34,12 +34,12 @@ final class PhoneNumbersService implements PhoneNumbersContract
     /**
      * @api
      *
-     * Returns phone numbers registered under the specified WhatsApp Business Account.
+     * List the phone numbers associated with a WhatsApp Business Account.
      *
      * @param string $id Whatsapp Business Account ID
      * @param RequestOpts|null $requestOptions
      *
-     * @return DefaultFlatPagination<PhoneNumberListResponse>
+     * @return DefaultFlatPagination<WhatsappPhoneResponse>
      *
      * @throws APIException
      */
@@ -66,7 +66,7 @@ final class PhoneNumbersService implements PhoneNumbersContract
     /**
      * @api
      *
-     * Starts verification of a phone number for the specified WhatsApp Business Account using the requested verification method.
+     * Start the verification process to register a phone number with a WhatsApp Business Account.
      *
      * @param string $id Whatsapp Business Account ID
      * @param VerificationMethod|value-of<VerificationMethod> $verificationMethod

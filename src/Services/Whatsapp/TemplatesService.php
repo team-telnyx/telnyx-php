@@ -39,7 +39,7 @@ final class TemplatesService implements TemplatesContract
     /**
      * @api
      *
-     * Creates a WhatsApp message template for review and subsequent use in template messages.
+     * Create a new WhatsApp message template. Templates must be approved by WhatsApp before they can be used in messages.
      *
      * @param Category|value-of<Category> $category template category: AUTHENTICATION, UTILITY, or MARKETING
      * @param list<ComponentShape> $components Template components defining message structure. Passed through to Meta Graph API. Templates with variables must include example values. Supports HEADER, BODY, FOOTER, BUTTONS, CAROUSEL and any future Meta component types.
@@ -75,7 +75,7 @@ final class TemplatesService implements TemplatesContract
     /**
      * @api
      *
-     * Returns WhatsApp message templates owned by the authenticated account, including their current review state.
+     * Retrieve the WhatsApp message templates for your WhatsApp Business Accounts.
      *
      * @param FilterCategory|value-of<FilterCategory> $filterCategory Filter by category
      * @param string $filterSearch Search templates by name

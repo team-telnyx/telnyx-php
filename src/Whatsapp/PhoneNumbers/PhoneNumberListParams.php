@@ -10,7 +10,7 @@ use Telnyx\Core\Concerns\SdkParams;
 use Telnyx\Core\Contracts\BaseModel;
 
 /**
- * Returns WhatsApp phone numbers linked to the authenticated Telnyx account.
+ * Retrieve a list of the phone numbers registered for WhatsApp on your account.
  *
  * @see Telnyx\Services\Whatsapp\PhoneNumbersService::list()
  *

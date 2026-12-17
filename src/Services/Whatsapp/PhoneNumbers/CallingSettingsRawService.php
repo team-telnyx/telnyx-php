@@ -29,7 +29,7 @@ final class CallingSettingsRawService implements CallingSettingsRawContract
     /**
      * @api
      *
-     * Returns the WhatsApp calling configuration for the specified phone number.
+     * Retrieve the WhatsApp calling settings for a phone number.
      *
      * @param string $phoneNumber Phone number (E.164 format)
      * @param RequestOpts|null $requestOptions
@@ -45,7 +45,7 @@ final class CallingSettingsRawService implements CallingSettingsRawContract
         // @phpstan-ignore-next-line return.type
         return $this->client->request(
             method: 'get',
-            path: ['v2/whatsapp/phone_numbers/%1$s/calling_settings', $phoneNumber],
+            path: ['whatsapp/phone_numbers/%1$s/calling_settings', $phoneNumber],
             options: $requestOptions,
             convert: CallingSettingGetResponse::class,
         );
@@ -54,7 +54,7 @@ final class CallingSettingsRawService implements CallingSettingsRawContract
     /**
      * @api
      *
-     * Enables or disables WhatsApp calling for the specified phone number.
+     * Enable or disable WhatsApp calling for a phone number and manage its calling configuration.
      *
      * @param string $phoneNumber Phone number (E.164 format)
      * @param array{enabled: bool}|CallingSettingUpdateParams $params
@@ -77,7 +77,7 @@ final class CallingSettingsRawService implements CallingSettingsRawContract
         // @phpstan-ignore-next-line return.type
         return $this->client->request(
             method: 'patch',
-            path: ['v2/whatsapp/phone_numbers/%1$s/calling_settings', $phoneNumber],
+            path: ['whatsapp/phone_numbers/%1$s/calling_settings', $phoneNumber],
             body: (object) $parsed,
             options: $options,
             convert: CallingSettingUpdateResponse::class,

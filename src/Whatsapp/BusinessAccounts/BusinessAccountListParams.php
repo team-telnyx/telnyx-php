@@ -10,7 +10,7 @@ use Telnyx\Core\Concerns\SdkParams;
 use Telnyx\Core\Contracts\BaseModel;
 
 /**
- * Returns WhatsApp Business Accounts linked to the authenticated Telnyx account.
+ * Retrieve a list of the WhatsApp Business Accounts (WABAs) connected to your Telnyx account.
  *
  * @see Telnyx\Services\Whatsapp\BusinessAccountsService::list()
  *

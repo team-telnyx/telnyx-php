@@ -76,6 +76,7 @@ final class CredentialConnectionsService implements CredentialConnectionsContrac
      * @param string|Omitted|null $androidPushCredentialID The uuid of the push credential for Android
      * @param bool $bridgeGenerateComfortNoiseOnCn Stores the connection preference for generating silent RTP toward the opposite call leg when comfort-noise packets (CN, payload type 13) are received during hold. Optional; defaults to false when omitted on creation. Only JSON true and false are accepted; null and non-boolean values are rejected. This preference is independent of default_on_hold_comfort_noise_enabled and does not modify that setting. This API provisions the preference; call-processing behavior is implemented separately.
      * @param bool $callCostInWebhooks specifies if call cost webhooks should be sent for this connection
+     * @param bool $confirmBlindTransfer Whether confirmed blind-transfer handling is requested for this SIP connection. Optional. Defaults to false when omitted on creation. Only JSON true and false are accepted. Null and non-boolean values return HTTP 422. Call handling depends on runtime support.
      * @param bool $defaultOnHoldComfortNoiseEnabled When enabled, Telnyx will generate comfort noise when you place the call on hold. If disabled, you will need to generate comfort noise or on hold music to avoid RTP timeout.
      * @param DtmfType|value-of<DtmfType> $dtmfType Sets the type of DTMF digits sent from Telnyx to this Connection. Note that DTMF digits sent to Telnyx will be accepted in all formats.
      * @param bool $encodeContactHeaderEnabled encode the SIP contact header sent by Telnyx to avoid issues for NAT or ALG scenarios
@@ -108,6 +109,7 @@ final class CredentialConnectionsService implements CredentialConnectionsContrac
         string|Omitted|null $androidPushCredentialID = Omitted::VALUE,
         bool $bridgeGenerateComfortNoiseOnCn = false,
         bool $callCostInWebhooks = false,
+        bool $confirmBlindTransfer = false,
         bool $defaultOnHoldComfortNoiseEnabled = false,
         DtmfType|string $dtmfType = 'RFC 2833',
         bool $encodeContactHeaderEnabled = false,
@@ -139,6 +141,7 @@ final class CredentialConnectionsService implements CredentialConnectionsContrac
                 'androidPushCredentialID' => $androidPushCredentialID,
                 'bridgeGenerateComfortNoiseOnCn' => $bridgeGenerateComfortNoiseOnCn,
                 'callCostInWebhooks' => $callCostInWebhooks,
+                'confirmBlindTransfer' => $confirmBlindTransfer,
                 'defaultOnHoldComfortNoiseEnabled' => $defaultOnHoldComfortNoiseEnabled,
                 'dtmfType' => $dtmfType,
                 'encodeContactHeaderEnabled' => $encodeContactHeaderEnabled,
@@ -199,6 +202,7 @@ final class CredentialConnectionsService implements CredentialConnectionsContrac
      * @param string|Omitted|null $androidPushCredentialID The uuid of the push credential for Android
      * @param bool $bridgeGenerateComfortNoiseOnCn Stores the connection preference for generating silent RTP toward the opposite call leg when comfort-noise packets (CN, payload type 13) are received during hold. Optional; omitting this field preserves the saved value. Only JSON true and false are accepted; null and non-boolean values are rejected. This preference is independent of default_on_hold_comfort_noise_enabled and does not modify that setting. This API provisions the preference; call-processing behavior is implemented separately.
      * @param bool $callCostInWebhooks specifies if call cost webhooks should be sent for this connection
+     * @param bool $confirmBlindTransfer Whether confirmed blind-transfer handling is requested for this SIP connection. Optional. Omit this field to keep the saved value, or send false to disable the preference. Only JSON true and false are accepted. Null and non-boolean values return HTTP 422. Call handling depends on runtime support.
      * @param string $connectionName a user-assigned name to help manage the connection
      * @param bool $conversationPersistence Whether conversation persistence is enabled for this connection. When enabled, calls handled by the connection are transcribed, stored, and indexed. Defaults to false.
      * @param bool $defaultOnHoldComfortNoiseEnabled When enabled, Telnyx will generate comfort noise when you place the call on hold. If disabled, you will need to generate comfort noise or on hold music to avoid RTP timeout.
@@ -233,6 +237,7 @@ final class CredentialConnectionsService implements CredentialConnectionsContrac
         string|Omitted|null $androidPushCredentialID = Omitted::VALUE,
         bool $bridgeGenerateComfortNoiseOnCn = false,
         bool $callCostInWebhooks = false,
+        ?bool $confirmBlindTransfer = null,
         ?string $connectionName = null,
         ?bool $conversationPersistence = null,
         bool $defaultOnHoldComfortNoiseEnabled = false,
@@ -265,6 +270,7 @@ final class CredentialConnectionsService implements CredentialConnectionsContrac
                 'androidPushCredentialID' => $androidPushCredentialID,
                 'bridgeGenerateComfortNoiseOnCn' => $bridgeGenerateComfortNoiseOnCn,
                 'callCostInWebhooks' => $callCostInWebhooks,
+                'confirmBlindTransfer' => $confirmBlindTransfer ?? Omitted::VALUE,
                 'connectionName' => $connectionName ?? Omitted::VALUE,
                 'conversationPersistence' => $conversationPersistence ?? Omitted::VALUE,
                 'defaultOnHoldComfortNoiseEnabled' => $defaultOnHoldComfortNoiseEnabled,

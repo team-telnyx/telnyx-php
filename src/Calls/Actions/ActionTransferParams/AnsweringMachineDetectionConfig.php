@@ -138,7 +138,7 @@ final class AnsweringMachineDetectionConfig implements BaseModel
     public ?int $maximumWordLengthMillis;
 
     /**
-     * Maximum time Telnyx waits, in milliseconds, for the iOS call-screening prompt to end after Premium AMD initially detects a `machine`. Used when `answering_machine_detection` is `premium_ios_call_screening_detection`. Defaults to 5000 milliseconds.
+     * Maximum time Telnyx waits, in milliseconds, for the iOS call-screening prompt to end after Premium AMD initially detects a `machine`. Used when `answering_machine_detection` is `premium_ios_call_screening_detection`. Defaults to 30000 milliseconds.
      */
     #[Optional('prompt_end_timeout_millis')]
     public ?int $promptEndTimeoutMillis;
@@ -404,7 +404,7 @@ final class AnsweringMachineDetectionConfig implements BaseModel
     }
 
     /**
-     * Maximum time Telnyx waits, in milliseconds, for the iOS call-screening prompt to end after Premium AMD initially detects a `machine`. Used when `answering_machine_detection` is `premium_ios_call_screening_detection`. Defaults to 5000 milliseconds.
+     * Maximum time Telnyx waits, in milliseconds, for the iOS call-screening prompt to end after Premium AMD initially detects a `machine`. Used when `answering_machine_detection` is `premium_ios_call_screening_detection`. Defaults to 30000 milliseconds.
      */
     public function withPromptEndTimeoutMillis(
         int $promptEndTimeoutMillis
