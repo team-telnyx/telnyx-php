@@ -97,7 +97,7 @@ final class PhoneNumbersService implements PhoneNumbersContract
     /**
      * @api
      *
-     * Removes the specified phone number from Telnyx WhatsApp management.
+     * Delete a phone number's WhatsApp registration from your account.
      *
      * @param string $phoneNumber Phone number (E.164 format)
      * @param RequestOpts|null $requestOptions
@@ -145,7 +145,7 @@ final class PhoneNumbersService implements PhoneNumbersContract
     /**
      * @api
      *
-     * Requests a new verification code for the specified WhatsApp phone number.
+     * Resend the verification code for a phone number that is being registered with WhatsApp.
      *
      * @param string $phoneNumber Phone number (E.164 format)
      * @param VerificationMethod|value-of<VerificationMethod> $verificationMethod
@@ -213,7 +213,7 @@ final class PhoneNumbersService implements PhoneNumbersContract
     /**
      * @api
      *
-     * Submits the verification code received for the specified WhatsApp phone number.
+     * Submit the verification code to complete WhatsApp registration of a phone number.
      *
      * @param string $phoneNumber Phone number (E.164 format)
      * @param RequestOpts|null $requestOptions

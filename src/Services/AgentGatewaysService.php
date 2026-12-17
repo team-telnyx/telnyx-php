@@ -15,6 +15,7 @@ use Telnyx\DefaultFlatPagination;
 use Telnyx\RequestOptions;
 use Telnyx\ServiceContracts\AgentGatewaysContract;
 use Telnyx\Services\AgentGateways\APIsService;
+use Telnyx\Services\AgentGateways\CaCertificatesService;
 use Telnyx\Services\AgentGateways\GuardrailsService;
 use Telnyx\Services\AgentGateways\KeysService;
 use Telnyx\Services\AgentGateways\McpServersService;
@@ -68,6 +69,11 @@ final class AgentGatewaysService implements AgentGatewaysContract
     public TeamsService $teams;
 
     /**
+     * @api
+     */
+    public CaCertificatesService $caCertificates;
+
+    /**
      * @internal
      */
     public function __construct(private Client $client)
@@ -80,6 +86,7 @@ final class AgentGatewaysService implements AgentGatewaysContract
         $this->policies = new PoliciesService($client);
         $this->policyAttachments = new PolicyAttachmentsService($client);
         $this->teams = new TeamsService($client);
+        $this->caCertificates = new CaCertificatesService($client);
     }
 
     /**

@@ -4,6 +4,19 @@ import unittest
 from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 
+class CITriggerTests(unittest.TestCase):
+    def test_only_development_ci_branches_defer_to_pr_checks(self):
+        ci = (ROOT / ".github/workflows/ci.yml").read_text(encoding="utf-8")
+        push, pr = ci.split("  pull_request:\n", 1)
+        patterns = [line.strip()[3:-1] for line in push.splitlines()
+                    if line.strip().startswith("- '")]
+        self.assertEqual(patterns[-2:], ["!ci/*", "ci/readiness-control"])
+        self.assertEqual(patterns[0], "**")
+        self.assertIn("codegen/stl/**", patterns)
+        self.assertEqual(pr.split("\n\n", 1)[0].split("branches-ignore:\n")[1].splitlines(),
+                         ["      - 'stl-preview-head/**'", "      - 'stl-preview-base/**'"])
+
+
 class PHPReleasePRGateTests(unittest.TestCase):
     def test_classifier_owns_every_full_ci_job(self):
         ci=(ROOT/'.github/workflows/ci.yml').read_text()
@@ -39,7 +52,9 @@ class PHPReleasePRGateTests(unittest.TestCase):
         release_files = 'RELEASE_FILES=("CHANGELOG.md" "src/Version.php" ".release-please-manifest.json")'
         reconcile_loop = 'for f in CHANGELOG.md src/Version.php .release-please-manifest.json; do'
         self.assertIn(release_files, w)
-        self.assertGreaterEqual(w.count(reconcile_loop), 2)
+        self.assertIn('node - "${RELEASE_FILES[@]}" <<', w)
+        self.assertIn('for (const file of process.argv.slice(2))', w)
+        self.assertEqual(w.count(reconcile_loop), 1)
         self.assertNotIn('RELEASE_FILES=("CHANGELOG.md" "composer.json"', w)
         self.assertNotIn('for f in CHANGELOG.md composer.json', w)
         self.assertIn('git diff --quiet origin/next -- composer.json composer.lock', w)

@@ -13,6 +13,7 @@ use Telnyx\MeetingSessions\MeetingSession\Config\RecordingRetention\DeleteAt;
 use Telnyx\MeetingSessions\MeetingSession\Config\RecordingRetention\Hours;
 use Telnyx\MeetingSessions\MeetingSession\Config\RecordingScreenshareParticipants;
 use Telnyx\MeetingSessions\MeetingSession\Config\RecordingView;
+use Telnyx\MeetingSessions\MeetingSession\Config\SignIn;
 use Telnyx\MeetingSessions\MeetingSessionLeavePolicy;
 
 /**
@@ -20,6 +21,7 @@ use Telnyx\MeetingSessions\MeetingSessionLeavePolicy;
  * @phpstan-import-type DeepfakeDetectionShape from \Telnyx\MeetingSessions\MeetingSession\Config\DeepfakeDetection
  * @phpstan-import-type MeetingSessionLeavePolicyShape from \Telnyx\MeetingSessions\MeetingSessionLeavePolicy
  * @phpstan-import-type RecordingRetentionShape from \Telnyx\MeetingSessions\MeetingSession\Config\RecordingRetention
+ * @phpstan-import-type SignInShape from \Telnyx\MeetingSessions\MeetingSession\Config\SignIn
  *
  * @phpstan-type ConfigShape = array{
  *   bargeIn: bool,
@@ -33,6 +35,7 @@ use Telnyx\MeetingSessions\MeetingSessionLeavePolicy;
  *   recordingRetention?: RecordingRetentionShape|null,
  *   recordingScreenshareParticipants?: null|RecordingScreenshareParticipants|value-of<RecordingScreenshareParticipants>,
  *   recordingView?: null|RecordingView|value-of<RecordingView>,
+ *   signIn?: null|SignIn|SignInShape,
  * }
  */
 final class Config implements BaseModel
@@ -116,6 +119,12 @@ final class Config implements BaseModel
     public ?string $recordingView;
 
     /**
+     * The sign-in settings frozen at creation: the login group reference and the applied mode. Account addresses and secrets are never returned.
+     */
+    #[Optional('sign_in')]
+    public ?SignIn $signIn;
+
+    /**
      * `new Config()` is missing required properties by the API.
      *
      * To enforce required parameters use
@@ -157,6 +166,7 @@ final class Config implements BaseModel
      * @param RecordingRetentionShape|null $recordingRetention
      * @param RecordingScreenshareParticipants|value-of<RecordingScreenshareParticipants>|null $recordingScreenshareParticipants
      * @param RecordingView|value-of<RecordingView>|null $recordingView
+     * @param SignIn|SignInShape|null $signIn
      */
     public static function with(
         bool $bargeIn,
@@ -170,6 +180,7 @@ final class Config implements BaseModel
         Hours|array|DeleteAt|null $recordingRetention = null,
         RecordingScreenshareParticipants|string|null $recordingScreenshareParticipants = null,
         RecordingView|string|null $recordingView = null,
+        SignIn|array|null $signIn = null,
     ): self {
         $self = new self;
 
@@ -185,6 +196,7 @@ final class Config implements BaseModel
         null !== $recordingRetention && $self['recordingRetention'] = $recordingRetention;
         null !== $recordingScreenshareParticipants && $self['recordingScreenshareParticipants'] = $recordingScreenshareParticipants;
         null !== $recordingView && $self['recordingView'] = $recordingView;
+        null !== $signIn && $self['signIn'] = $signIn;
 
         return $self;
     }
@@ -320,6 +332,19 @@ final class Config implements BaseModel
     {
         $self = clone $this;
         $self['recordingView'] = $recordingView;
+
+        return $self;
+    }
+
+    /**
+     * The sign-in settings frozen at creation: the login group reference and the applied mode. Account addresses and secrets are never returned.
+     *
+     * @param SignIn|SignInShape $signIn
+     */
+    public function withSignIn(SignIn|array $signIn): self
+    {
+        $self = clone $this;
+        $self['signIn'] = $signIn;
 
         return $self;
     }

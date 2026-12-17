@@ -29,7 +29,7 @@ final class CallingSettingsRawService implements CallingSettingsRawContract
     /**
      * @api
      *
-     * Returns the WhatsApp calling configuration for the specified phone number.
+     * Retrieve the WhatsApp calling settings for a phone number.
      *
      * @param string $phoneNumber Phone number (E.164 format)
      * @param RequestOpts|null $requestOptions
@@ -54,7 +54,7 @@ final class CallingSettingsRawService implements CallingSettingsRawContract
     /**
      * @api
      *
-     * Enables or disables WhatsApp calling for the specified phone number.
+     * Enable or disable WhatsApp calling for a phone number and manage its calling configuration.
      *
      * @param string $phoneNumber Phone number (E.164 format)
      * @param array{enabled: bool}|CallingSettingUpdateParams $params

@@ -7,6 +7,8 @@ namespace Telnyx\ServiceContracts\PhoneNumbers;
 use Telnyx\Core\Exceptions\APIException;
 use Telnyx\PhoneNumbers\Actions\ActionChangeBundleStatusResponse;
 use Telnyx\PhoneNumbers\Actions\ActionEnableEmergencyResponse;
+use Telnyx\PhoneNumbers\Actions\ActionUpdateDisablePidfloMimeResponse;
+use Telnyx\PhoneNumbers\Actions\ActionUpdateEnablePidfloMimeResponse;
 use Telnyx\PhoneNumbers\Actions\ActionVerifyOwnershipResponse;
 use Telnyx\RequestOptions;
 
@@ -46,6 +48,32 @@ interface ActionsContract
         bool $emergencyEnabled,
         RequestOptions|array|null $requestOptions = null,
     ): ActionEnableEmergencyResponse;
+
+    /**
+     * @api
+     *
+     * @param string $id identifies the resource
+     * @param RequestOpts|null $requestOptions
+     *
+     * @throws APIException
+     */
+    public function updateDisablePidfloMime(
+        string $id,
+        RequestOptions|array|null $requestOptions = null
+    ): ActionUpdateDisablePidfloMimeResponse;
+
+    /**
+     * @api
+     *
+     * @param string $id identifies the resource
+     * @param RequestOpts|null $requestOptions
+     *
+     * @throws APIException
+     */
+    public function updateEnablePidfloMime(
+        string $id,
+        RequestOptions|array|null $requestOptions = null
+    ): ActionUpdateEnablePidfloMimeResponse;
 
     /**
      * @api

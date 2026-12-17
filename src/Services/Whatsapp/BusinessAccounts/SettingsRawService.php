@@ -29,7 +29,7 @@ final class SettingsRawService implements SettingsRawContract
     /**
      * @api
      *
-     * Returns account-level settings for the specified WhatsApp Business Account.
+     * Retrieve the settings of a WhatsApp Business Account.
      *
      * @param string $id Whatsapp Business Account ID
      * @param RequestOpts|null $requestOptions
@@ -54,7 +54,7 @@ final class SettingsRawService implements SettingsRawContract
     /**
      * @api
      *
-     * Updates the supplied account-level settings for the specified WhatsApp Business Account.
+     * Update the settings of a WhatsApp Business Account.
      *
      * @param string $id Whatsapp Business Account ID
      * @param array{

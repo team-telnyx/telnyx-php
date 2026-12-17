@@ -11,6 +11,8 @@ use Telnyx\PhoneNumbers\Actions\ActionChangeBundleStatusParams;
 use Telnyx\PhoneNumbers\Actions\ActionChangeBundleStatusResponse;
 use Telnyx\PhoneNumbers\Actions\ActionEnableEmergencyParams;
 use Telnyx\PhoneNumbers\Actions\ActionEnableEmergencyResponse;
+use Telnyx\PhoneNumbers\Actions\ActionUpdateDisablePidfloMimeResponse;
+use Telnyx\PhoneNumbers\Actions\ActionUpdateEnablePidfloMimeResponse;
 use Telnyx\PhoneNumbers\Actions\ActionVerifyOwnershipParams;
 use Telnyx\PhoneNumbers\Actions\ActionVerifyOwnershipResponse;
 use Telnyx\RequestOptions;
@@ -94,6 +96,56 @@ final class ActionsRawService implements ActionsRawContract
             body: (object) $parsed,
             options: $options,
             convert: ActionEnableEmergencyResponse::class,
+        );
+    }
+
+    /**
+     * @api
+     *
+     * Disable dynamic emergency calling with PIDF-LO MIME on this phone number. If standard emergency calling is active, its registered address and configuration stay in effect. Send the request without a body.
+     *
+     * @param string $id identifies the resource
+     * @param RequestOpts|null $requestOptions
+     *
+     * @return BaseResponse<ActionUpdateDisablePidfloMimeResponse>
+     *
+     * @throws APIException
+     */
+    public function updateDisablePidfloMime(
+        string $id,
+        RequestOptions|array|null $requestOptions = null
+    ): BaseResponse {
+        // @phpstan-ignore-next-line return.type
+        return $this->client->request(
+            method: 'patch',
+            path: ['phone_numbers/%1$s/actions/disable_pidflo_mime', $id],
+            options: $requestOptions,
+            convert: ActionUpdateDisablePidfloMimeResponse::class,
+        );
+    }
+
+    /**
+     * @api
+     *
+     * Enable dynamic emergency calling so the caller can supply a location in a PIDF-LO MIME attachment in the SIP INVITE. The account must have accepted the emergency calling terms, and the number must be eligible for updates. Numbers using Operator Connect dynamic emergency calling are ineligible. Standard emergency calling can remain active. Send the request without a body.
+     *
+     * @param string $id identifies the resource
+     * @param RequestOpts|null $requestOptions
+     *
+     * @return BaseResponse<ActionUpdateEnablePidfloMimeResponse>
+     *
+     * @throws APIException
+     */
+    public function updateEnablePidfloMime(
+        string $id,
+        RequestOptions|array|null $requestOptions = null
+    ): BaseResponse {
+        // @phpstan-ignore-next-line return.type
+        return $this->client->request(
+            method: 'patch',
+            path: ['phone_numbers/%1$s/actions/enable_pidflo_mime', $id],
+            options: $requestOptions,
+            convert: ActionUpdateEnablePidfloMimeResponse::class,
         );
     }
 

@@ -31,7 +31,7 @@ final class BusinessAccountsRawService implements BusinessAccountsRawContract
     /**
      * @api
      *
-     * Returns the configuration and status of the specified WhatsApp Business Account.
+     * Retrieve the details of a specific WhatsApp Business Account.
      *
      * @param string $id Whatsapp Business Account ID
      * @param RequestOpts|null $requestOptions
@@ -56,7 +56,7 @@ final class BusinessAccountsRawService implements BusinessAccountsRawContract
     /**
      * @api
      *
-     * Returns WhatsApp Business Accounts linked to the authenticated Telnyx account.
+     * Retrieve a list of the WhatsApp Business Accounts (WABAs) connected to your Telnyx account.
      *
      * @param array{pageNumber?: int, pageSize?: int}|BusinessAccountListParams $params
      * @param RequestOpts|null $requestOptions
@@ -91,7 +91,7 @@ final class BusinessAccountsRawService implements BusinessAccountsRawContract
     /**
      * @api
      *
-     * Unlinks and deletes the specified WhatsApp Business Account resource from Telnyx.
+     * Delete a WhatsApp Business Account connection from your Telnyx account.
      *
      * @param string $id Whatsapp Business Account ID
      * @param RequestOpts|null $requestOptions

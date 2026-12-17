@@ -10,7 +10,7 @@ use Telnyx\Core\Concerns\SdkParams;
 use Telnyx\Core\Contracts\BaseModel;
 
 /**
- * Submits the verification code received for the specified WhatsApp phone number.
+ * Submit the verification code to complete WhatsApp registration of a phone number.
  *
  * @see Telnyx\Services\Whatsapp\PhoneNumbersService::verify()
  *

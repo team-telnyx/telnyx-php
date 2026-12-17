@@ -14,7 +14,7 @@ use Telnyx\ServiceContracts\Whatsapp\BusinessAccounts\PhoneNumbersRawContract;
 use Telnyx\Whatsapp\BusinessAccounts\PhoneNumbers\PhoneNumberInitializeVerificationParams;
 use Telnyx\Whatsapp\BusinessAccounts\PhoneNumbers\PhoneNumberInitializeVerificationParams\VerificationMethod;
 use Telnyx\Whatsapp\BusinessAccounts\PhoneNumbers\PhoneNumberListParams;
-use Telnyx\Whatsapp\BusinessAccounts\PhoneNumbers\PhoneNumberListResponse;
+use Telnyx\Whatsapp\PhoneNumbers\WhatsappPhoneResponse;
 
 /**
  * @phpstan-import-type RequestOpts from \Telnyx\RequestOptions
@@ -30,13 +30,13 @@ final class PhoneNumbersRawService implements PhoneNumbersRawContract
     /**
      * @api
      *
-     * Returns phone numbers registered under the specified WhatsApp Business Account.
+     * List the phone numbers associated with a WhatsApp Business Account.
      *
      * @param string $id Whatsapp Business Account ID
      * @param array{pageNumber?: int, pageSize?: int}|PhoneNumberListParams $params
      * @param RequestOpts|null $requestOptions
      *
-     * @return BaseResponse<DefaultFlatPagination<PhoneNumberListResponse>>
+     * @return BaseResponse<DefaultFlatPagination<WhatsappPhoneResponse>>
      *
      * @throws APIException
      */
@@ -59,7 +59,7 @@ final class PhoneNumbersRawService implements PhoneNumbersRawContract
                 ['pageNumber' => 'page[number]', 'pageSize' => 'page[size]']
             ),
             options: $options,
-            convert: PhoneNumberListResponse::class,
+            convert: WhatsappPhoneResponse::class,
             page: DefaultFlatPagination::class,
         );
     }
@@ -67,7 +67,7 @@ final class PhoneNumbersRawService implements PhoneNumbersRawContract
     /**
      * @api
      *
-     * Starts verification of a phone number for the specified WhatsApp Business Account using the requested verification method.
+     * Start the verification process to register a phone number with a WhatsApp Business Account.
      *
      * @param string $id Whatsapp Business Account ID
      * @param array{

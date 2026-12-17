@@ -4,22 +4,22 @@ declare(strict_types=1);
 
 namespace Telnyx\Calls;
 
-use Telnyx\AzureVoiceSettings;
-use Telnyx\Calls\Actions\AwsVoiceSettings;
 use Telnyx\Calls\Actions\ConversationRelayTranscriptionEngineConfig;
-use Telnyx\Calls\Actions\ElevenLabsVoiceSettings;
-use Telnyx\Calls\Actions\SonioxVoiceSettings;
-use Telnyx\Calls\Actions\TelnyxVoiceSettings;
 use Telnyx\Calls\ConversationRelayLanguage\TranscriptionEngine;
 use Telnyx\Calls\ConversationRelayLanguage\VoiceSettings;
+use Telnyx\Calls\ConversationRelayLanguage\VoiceSettings\AwsVoiceSettings;
+use Telnyx\Calls\ConversationRelayLanguage\VoiceSettings\AzureVoiceSettings;
+use Telnyx\Calls\ConversationRelayLanguage\VoiceSettings\ElevenLabsVoiceSettings;
+use Telnyx\Calls\ConversationRelayLanguage\VoiceSettings\InworldVoiceSettings;
+use Telnyx\Calls\ConversationRelayLanguage\VoiceSettings\MinimaxVoiceSettings;
+use Telnyx\Calls\ConversationRelayLanguage\VoiceSettings\ResembleVoiceSettings;
+use Telnyx\Calls\ConversationRelayLanguage\VoiceSettings\SonioxVoiceSettings;
+use Telnyx\Calls\ConversationRelayLanguage\VoiceSettings\TelnyxVoiceSettings;
+use Telnyx\Calls\ConversationRelayLanguage\VoiceSettings\XAIVoiceSettings;
 use Telnyx\Core\Attributes\Optional;
 use Telnyx\Core\Attributes\Required;
 use Telnyx\Core\Concerns\SdkModel;
 use Telnyx\Core\Contracts\BaseModel;
-use Telnyx\InworldVoiceSettings;
-use Telnyx\MinimaxVoiceSettings;
-use Telnyx\ResembleVoiceSettings;
-use Telnyx\XaiVoiceSettings;
 
 /**
  * @phpstan-import-type VoiceSettingsVariants from \Telnyx\Calls\ConversationRelayLanguage\VoiceSettings
@@ -87,12 +87,12 @@ final class ConversationRelayLanguage implements BaseModel
     public ?string $voice;
 
     /**
-     * The settings associated with the voice selected.
+     * The settings associated with the voice selected. `background_audio` replaces the session's background audio while this language is active; a language without one uses the top-level `voice_settings.background_audio`.
      *
      * @var VoiceSettingsVariants|null $voiceSettings
      */
     #[Optional('voice_settings', union: VoiceSettings::class)]
-    public ElevenLabsVoiceSettings|TelnyxVoiceSettings|AwsVoiceSettings|MinimaxVoiceSettings|AzureVoiceSettings|ResembleVoiceSettings|InworldVoiceSettings|XaiVoiceSettings|SonioxVoiceSettings|null $voiceSettings;
+    public ElevenLabsVoiceSettings|TelnyxVoiceSettings|AwsVoiceSettings|MinimaxVoiceSettings|AzureVoiceSettings|ResembleVoiceSettings|InworldVoiceSettings|XAIVoiceSettings|SonioxVoiceSettings|null $voiceSettings;
 
     /**
      * `new ConversationRelayLanguage()` is missing required properties by the API.
@@ -130,7 +130,7 @@ final class ConversationRelayLanguage implements BaseModel
         ?string $transcriptionProvider = null,
         ?string $ttsProvider = null,
         ?string $voice = null,
-        ElevenLabsVoiceSettings|array|TelnyxVoiceSettings|AwsVoiceSettings|MinimaxVoiceSettings|AzureVoiceSettings|ResembleVoiceSettings|InworldVoiceSettings|XaiVoiceSettings|SonioxVoiceSettings|null $voiceSettings = null,
+        ElevenLabsVoiceSettings|array|TelnyxVoiceSettings|AwsVoiceSettings|MinimaxVoiceSettings|AzureVoiceSettings|ResembleVoiceSettings|InworldVoiceSettings|XAIVoiceSettings|SonioxVoiceSettings|null $voiceSettings = null,
     ): self {
         $self = new self;
 
@@ -232,12 +232,12 @@ final class ConversationRelayLanguage implements BaseModel
     }
 
     /**
-     * The settings associated with the voice selected.
+     * The settings associated with the voice selected. `background_audio` replaces the session's background audio while this language is active; a language without one uses the top-level `voice_settings.background_audio`.
      *
      * @param VoiceSettingsShape $voiceSettings
      */
     public function withVoiceSettings(
-        ElevenLabsVoiceSettings|array|TelnyxVoiceSettings|AwsVoiceSettings|MinimaxVoiceSettings|AzureVoiceSettings|ResembleVoiceSettings|InworldVoiceSettings|XaiVoiceSettings|SonioxVoiceSettings $voiceSettings,
+        ElevenLabsVoiceSettings|array|TelnyxVoiceSettings|AwsVoiceSettings|MinimaxVoiceSettings|AzureVoiceSettings|ResembleVoiceSettings|InworldVoiceSettings|XAIVoiceSettings|SonioxVoiceSettings $voiceSettings,
     ): self {
         $self = clone $this;
         $self['voiceSettings'] = $voiceSettings;

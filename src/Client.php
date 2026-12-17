@@ -15,6 +15,7 @@ use Telnyx\Services\ActionsService;
 use Telnyx\Services\AddressesService;
 use Telnyx\Services\AdvancedOrdersService;
 use Telnyx\Services\AgentGatewaysService;
+use Telnyx\Services\AgentReposService;
 use Telnyx\Services\AIService;
 use Telnyx\Services\AlphanumericSenderIDsService;
 use Telnyx\Services\ArtifactDownloadsService;
@@ -97,6 +98,7 @@ use Telnyx\Services\LlmTokenGatewayService;
 use Telnyx\Services\MachinePaymentsService;
 use Telnyx\Services\ManagedAccountsService;
 use Telnyx\Services\MediaService;
+use Telnyx\Services\MeetingBotLoginGroupsService;
 use Telnyx\Services\MeetingBotService;
 use Telnyx\Services\MeetingSessionsService;
 use Telnyx\Services\MessagesService;
@@ -1256,6 +1258,16 @@ class Client extends BaseClient
      */
     public AudioWatermarkDetectionsService $audioWatermarkDetections;
 
+    /**
+     * @api
+     */
+    public AgentReposService $agentRepos;
+
+    /**
+     * @api
+     */
+    public MeetingBotLoginGroupsService $meetingBotLoginGroups;
+
     private ?string $oauthAccessToken = null;
 
     private ?int $oauthTokenExpiresAt = null;
@@ -1533,6 +1545,8 @@ class Client extends BaseClient
         $this->iam = new IamService($this);
         $this->sttIntegrations = new SttIntegrationsService($this);
         $this->audioWatermarkDetections = new AudioWatermarkDetectionsService($this);
+        $this->agentRepos = new AgentReposService($this);
+        $this->meetingBotLoginGroups = new MeetingBotLoginGroupsService($this);
     }
 
     /** @return array<string,string> */

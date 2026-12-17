@@ -4,50 +4,24 @@ declare(strict_types=1);
 
 namespace Telnyx\AI\Assistants\Tests\TestSuites\Runs;
 
-use Telnyx\Core\Attributes\Required;
+use Telnyx\Core\Attributes\Optional;
 use Telnyx\Core\Concerns\SdkModel;
 use Telnyx\Core\Contracts\BaseModel;
 
 /**
- * @phpstan-type MetaShape = array{
- *   pageNumber: int, pageSize: int, totalPages: int, totalResults: int
- * }
+ * @phpstan-type MetaShape = array{nextCursor?: string|null, pageSize?: int|null}
  */
 final class Meta implements BaseModel
 {
     /** @use SdkModel<MetaShape> */
     use SdkModel;
 
-    #[Required('page_number')]
-    public int $pageNumber;
+    #[Optional('next_cursor')]
+    public ?string $nextCursor;
 
-    #[Required('page_size')]
-    public int $pageSize;
+    #[Optional('page_size')]
+    public ?int $pageSize;
 
-    #[Required('total_pages')]
-    public int $totalPages;
-
-    #[Required('total_results')]
-    public int $totalResults;
-
-    /**
-     * `new Meta()` is missing required properties by the API.
-     *
-     * To enforce required parameters use
-     * ```
-     * Meta::with(pageNumber: ..., pageSize: ..., totalPages: ..., totalResults: ...)
-     * ```
-     *
-     * Otherwise ensure the following setters are called
-     *
-     * ```
-     * (new Meta)
-     *   ->withPageNumber(...)
-     *   ->withPageSize(...)
-     *   ->withTotalPages(...)
-     *   ->withTotalResults(...)
-     * ```
-     */
     public function __construct()
     {
         $this->initialize();
@@ -59,25 +33,21 @@ final class Meta implements BaseModel
      * You must use named parameters to construct any parameters with a default value.
      */
     public static function with(
-        int $pageNumber,
-        int $pageSize,
-        int $totalPages,
-        int $totalResults
+        ?string $nextCursor = null,
+        ?int $pageSize = null
     ): self {
         $self = new self;
 
-        $self['pageNumber'] = $pageNumber;
-        $self['pageSize'] = $pageSize;
-        $self['totalPages'] = $totalPages;
-        $self['totalResults'] = $totalResults;
+        null !== $nextCursor && $self['nextCursor'] = $nextCursor;
+        null !== $pageSize && $self['pageSize'] = $pageSize;
 
         return $self;
     }
 
-    public function withPageNumber(int $pageNumber): self
+    public function withNextCursor(string $nextCursor): self
     {
         $self = clone $this;
-        $self['pageNumber'] = $pageNumber;
+        $self['nextCursor'] = $nextCursor;
 
         return $self;
     }
@@ -86,22 +56,6 @@ final class Meta implements BaseModel
     {
         $self = clone $this;
         $self['pageSize'] = $pageSize;
-
-        return $self;
-    }
-
-    public function withTotalPages(int $totalPages): self
-    {
-        $self = clone $this;
-        $self['totalPages'] = $totalPages;
-
-        return $self;
-    }
-
-    public function withTotalResults(int $totalResults): self
-    {
-        $self = clone $this;
-        $self['totalResults'] = $totalResults;
 
         return $self;
     }

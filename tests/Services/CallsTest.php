@@ -207,7 +207,13 @@ final class CallsTest extends TestCase
                         'ttsProvider' => 'telnyx',
                         'voice' => 'Telnyx.Ultra.alloy',
                         'voiceSettings' => [
-                            'type' => 'elevenlabs', 'apiKeyRef' => 'my_elevenlabs_api_key',
+                            'type' => 'elevenlabs',
+                            'apiKeyRef' => 'my_elevenlabs_api_key',
+                            'backgroundAudio' => [
+                                'type' => 'predefined_media',
+                                'value' => 'office',
+                                'volume' => 0.5,
+                            ],
                         ],
                     ],
                 ],
@@ -221,7 +227,13 @@ final class CallsTest extends TestCase
                 ],
                 'ttsProvider' => 'telnyx',
                 'voice' => 'Telnyx.KokoroTTS.af',
-                'voiceSettings' => ['type' => 'telnyx', 'voiceSpeed' => 1],
+                'voiceSettings' => [
+                    'type' => 'elevenlabs',
+                    'apiKeyRef' => 'my_elevenlabs_api_key',
+                    'backgroundAudio' => [
+                        'type' => 'predefined_media', 'value' => 'office', 'volume' => 0.5,
+                    ],
+                ],
             ],
             customHeaders: [
                 ['name' => 'head_1', 'value' => 'val_1'],

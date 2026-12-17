@@ -11,7 +11,7 @@ use Telnyx\Core\Contracts\BaseModel;
 use Telnyx\Whatsapp\Templates\TemplateListParams\FilterCategory;
 
 /**
- * Returns WhatsApp message templates owned by the authenticated account, including their current review state.
+ * Retrieve the WhatsApp message templates for your WhatsApp Business Accounts.
  *
  * @see Telnyx\Services\Whatsapp\TemplatesService::list()
  *

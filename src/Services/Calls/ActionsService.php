@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace Telnyx\Services\Calls;
 
 use Telnyx\AI\Assistants\Assistant;
-use Telnyx\AzureVoiceSettings;
 use Telnyx\Calls\Actions\ActionAddAIAssistantMessagesResponse;
 use Telnyx\Calls\Actions\ActionAnswerParams\DeepfakeDetection;
 use Telnyx\Calls\Actions\ActionAnswerParams\PreferredCodecs;
@@ -54,6 +53,15 @@ use Telnyx\Calls\Actions\ActionSpeakResponse;
 use Telnyx\Calls\Actions\ActionStartAIAssistantResponse;
 use Telnyx\Calls\Actions\ActionStartConversationRelayParams\ConversationRelaySettings;
 use Telnyx\Calls\Actions\ActionStartConversationRelayParams\TranscriptionEngine;
+use Telnyx\Calls\Actions\ActionStartConversationRelayParams\VoiceSettings\AwsVoiceSettings;
+use Telnyx\Calls\Actions\ActionStartConversationRelayParams\VoiceSettings\AzureVoiceSettings;
+use Telnyx\Calls\Actions\ActionStartConversationRelayParams\VoiceSettings\ElevenLabsVoiceSettings;
+use Telnyx\Calls\Actions\ActionStartConversationRelayParams\VoiceSettings\InworldVoiceSettings;
+use Telnyx\Calls\Actions\ActionStartConversationRelayParams\VoiceSettings\MinimaxVoiceSettings;
+use Telnyx\Calls\Actions\ActionStartConversationRelayParams\VoiceSettings\ResembleVoiceSettings;
+use Telnyx\Calls\Actions\ActionStartConversationRelayParams\VoiceSettings\SonioxVoiceSettings;
+use Telnyx\Calls\Actions\ActionStartConversationRelayParams\VoiceSettings\TelnyxVoiceSettings;
+use Telnyx\Calls\Actions\ActionStartConversationRelayParams\VoiceSettings\XAIVoiceSettings;
 use Telnyx\Calls\Actions\ActionStartConversationRelayResponse;
 use Telnyx\Calls\Actions\ActionStartForkingParams\StreamType;
 use Telnyx\Calls\Actions\ActionStartForkingResponse;
@@ -97,7 +105,6 @@ use Telnyx\Calls\Actions\ActionTransferParams\SipTransportProtocol;
 use Telnyx\Calls\Actions\ActionTransferResponse;
 use Telnyx\Calls\Actions\ActionUpdateClientStateResponse;
 use Telnyx\Calls\Actions\AIAssistantJoinParticipant;
-use Telnyx\Calls\Actions\AwsVoiceSettings;
 use Telnyx\Calls\Actions\ConversationRelayInterruptible;
 use Telnyx\Calls\Actions\ConversationRelayTranscriptionEngineConfig;
 use Telnyx\Calls\Actions\DeepgramFluxConfig;
@@ -106,11 +113,8 @@ use Telnyx\Calls\Actions\DeepgramNova2Config;
 use Telnyx\Calls\Actions\DeepgramNova2SpecialtyConfig;
 use Telnyx\Calls\Actions\DeepgramNova3Config;
 use Telnyx\Calls\Actions\DeepgramNova3MedicalConfig;
-use Telnyx\Calls\Actions\ElevenLabsVoiceSettings;
 use Telnyx\Calls\Actions\GoogleTranscriptionLanguage;
 use Telnyx\Calls\Actions\InterruptionSettings;
-use Telnyx\Calls\Actions\SonioxVoiceSettings;
-use Telnyx\Calls\Actions\TelnyxVoiceSettings;
 use Telnyx\Calls\Actions\TranscriptionConfig;
 use Telnyx\Calls\Actions\TranscriptionEngineAConfig;
 use Telnyx\Calls\Actions\TranscriptionEngineAssemblyaiConfig;
@@ -144,12 +148,9 @@ use Telnyx\Calls\StreamCodec;
 use Telnyx\Client;
 use Telnyx\Core\Exceptions\APIException;
 use Telnyx\Core\Omitted;
-use Telnyx\InworldVoiceSettings;
-use Telnyx\MinimaxVoiceSettings;
 use Telnyx\RequestOptions;
-use Telnyx\ResembleVoiceSettings;
 use Telnyx\ServiceContracts\Calls\ActionsContract;
-use Telnyx\XaiVoiceSettings;
+use Telnyx\XaiVoiceSettings as XaiVoiceSettings2;
 
 /**
  * Call Control command operations.
@@ -655,7 +656,7 @@ final class ActionsService implements ActionsContract
         TranscriptionConfig|array|null $transcription = null,
         int $userResponseTimeoutMs = 10000,
         string $voice = 'Telnyx.KokoroTTS.af',
-        ElevenLabsVoiceSettings|array|TelnyxVoiceSettings|AwsVoiceSettings|AzureVoiceSettings|ResembleVoiceSettings|XaiVoiceSettings|SonioxVoiceSettings|null $voiceSettings = null,
+        \Telnyx\Calls\Actions\ElevenLabsVoiceSettings|array|\Telnyx\Calls\Actions\TelnyxVoiceSettings|\Telnyx\Calls\Actions\AwsVoiceSettings|\Telnyx\AzureVoiceSettings|\Telnyx\ResembleVoiceSettings|XaiVoiceSettings2|\Telnyx\Calls\Actions\SonioxVoiceSettings|null $voiceSettings = null,
         RequestOptions|array|null $requestOptions = null,
     ): ActionGatherUsingAIResponse {
         $params = array_filter(
@@ -828,7 +829,7 @@ final class ActionsService implements ActionsContract
         string $terminatingDigit = '#',
         int $timeoutMillis = 60000,
         string $validDigits = '0123456789#*',
-        ElevenLabsVoiceSettings|array|TelnyxVoiceSettings|AwsVoiceSettings|MinimaxVoiceSettings|AzureVoiceSettings|ResembleVoiceSettings|InworldVoiceSettings|XaiVoiceSettings|SonioxVoiceSettings|null $voiceSettings = null,
+        \Telnyx\Calls\Actions\ElevenLabsVoiceSettings|array|\Telnyx\Calls\Actions\TelnyxVoiceSettings|\Telnyx\Calls\Actions\AwsVoiceSettings|\Telnyx\MinimaxVoiceSettings|\Telnyx\AzureVoiceSettings|\Telnyx\ResembleVoiceSettings|\Telnyx\InworldVoiceSettings|XaiVoiceSettings2|\Telnyx\Calls\Actions\SonioxVoiceSettings|null $voiceSettings = null,
         RequestOptions|array|null $requestOptions = null,
     ): ActionGatherUsingSpeakResponse {
         $params = array_filter(
@@ -1383,7 +1384,7 @@ final class ActionsService implements ActionsContract
         \Telnyx\Calls\Actions\ActionSpeakParams\ServiceLevel|string $serviceLevel = 'premium',
         ?string $stop = null,
         TargetLegs|string $targetLegs = 'self',
-        ElevenLabsVoiceSettings|array|TelnyxVoiceSettings|AwsVoiceSettings|MinimaxVoiceSettings|AzureVoiceSettings|ResembleVoiceSettings|InworldVoiceSettings|XaiVoiceSettings|SonioxVoiceSettings|null $voiceSettings = null,
+        \Telnyx\Calls\Actions\ElevenLabsVoiceSettings|array|\Telnyx\Calls\Actions\TelnyxVoiceSettings|\Telnyx\Calls\Actions\AwsVoiceSettings|\Telnyx\MinimaxVoiceSettings|\Telnyx\AzureVoiceSettings|\Telnyx\ResembleVoiceSettings|\Telnyx\InworldVoiceSettings|XaiVoiceSettings2|\Telnyx\Calls\Actions\SonioxVoiceSettings|null $voiceSettings = null,
         RequestOptions|array|null $requestOptions = null,
     ): ActionSpeakResponse {
         $params = array_filter(
@@ -1514,7 +1515,7 @@ final class ActionsService implements ActionsContract
      * - **Soniox:** Use `Soniox.<ModelId>.<VoiceId>` (e.g., `Soniox.tts-rt-v2.Emma`). Supported model: `tts-rt-v2`. Browse the catalog via the [Voices API](https://developers.telnyx.com/api-reference/text-to-speech-commands/list-available-voices). Every voice speaks all supported languages; set `language` to the two-letter ISO 639-1 code of the text, for example `it`. SSML is not supported. Use `voice_settings` to configure `speed` (0.7 to 1.3) and `reduce_silence`.
      * - **xAI:** Use `xAI.<VoiceId>` (e.g., `xAI.eve`). Available voices: `eve`, `ara`, `rex`, `sal`, `leo`.
      * - **Humain:** Use `Humain.<VoiceId>` (e.g., `Humain.sara-ar`). Available voices: `sara-en`, `abdulaziz-en`, `sara-ar`, `abdulaziz-ar`, `nourah-ar`, `abdullah-ar`. Native Arabic (Saudi dialect) and English voices only — no `ModelId` segment.
-     * @param VoiceSettingsShape4 $voiceSettings The settings associated with the voice selected
+     * @param VoiceSettingsShape4 $voiceSettings The settings associated with the voice selected. `background_audio` sets audio that loops under the relay session for its whole duration.
      * @param RequestOpts|null $requestOptions
      *
      * @throws APIException
@@ -1544,7 +1545,7 @@ final class ActionsService implements ActionsContract
         ?string $ttsProvider = null,
         ?string $url = null,
         string $voice = 'Telnyx.KokoroTTS.af',
-        ElevenLabsVoiceSettings|array|TelnyxVoiceSettings|AwsVoiceSettings|MinimaxVoiceSettings|AzureVoiceSettings|ResembleVoiceSettings|InworldVoiceSettings|XaiVoiceSettings|SonioxVoiceSettings|null $voiceSettings = null,
+        ElevenLabsVoiceSettings|array|TelnyxVoiceSettings|AwsVoiceSettings|MinimaxVoiceSettings|AzureVoiceSettings|ResembleVoiceSettings|InworldVoiceSettings|XAIVoiceSettings|SonioxVoiceSettings|null $voiceSettings = null,
         RequestOptions|array|null $requestOptions = null,
     ): ActionStartConversationRelayResponse {
         $params = array_filter(

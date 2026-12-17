@@ -35,7 +35,7 @@ final class TemplatesRawService implements TemplatesRawContract
     /**
      * @api
      *
-     * Creates a WhatsApp message template for review and subsequent use in template messages.
+     * Create a new WhatsApp message template. Templates must be approved by WhatsApp before they can be used in messages.
      *
      * @param array{
      *   category: Category|value-of<Category>,
@@ -72,7 +72,7 @@ final class TemplatesRawService implements TemplatesRawContract
     /**
      * @api
      *
-     * Returns WhatsApp message templates owned by the authenticated account, including their current review state.
+     * Retrieve the WhatsApp message templates for your WhatsApp Business Accounts.
      *
      * @param array{
      *   filterCategory?: FilterCategory|value-of<FilterCategory>,

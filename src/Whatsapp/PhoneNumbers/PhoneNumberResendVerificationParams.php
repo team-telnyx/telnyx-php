@@ -11,7 +11,7 @@ use Telnyx\Core\Contracts\BaseModel;
 use Telnyx\Whatsapp\PhoneNumbers\PhoneNumberResendVerificationParams\VerificationMethod;
 
 /**
- * Requests a new verification code for the specified WhatsApp phone number.
+ * Resend the verification code for a phone number that is being registered with WhatsApp.
  *
  * @see Telnyx\Services\Whatsapp\PhoneNumbersService::resendVerification()
  *

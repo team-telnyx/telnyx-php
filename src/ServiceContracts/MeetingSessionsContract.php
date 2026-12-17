@@ -13,6 +13,7 @@ use Telnyx\MeetingSessions\MeetingSessionCreateParams\RecordingRetention\DeleteA
 use Telnyx\MeetingSessions\MeetingSessionCreateParams\RecordingRetention\Hours;
 use Telnyx\MeetingSessions\MeetingSessionCreateParams\RecordingScreenshareParticipants;
 use Telnyx\MeetingSessions\MeetingSessionCreateParams\RecordingView;
+use Telnyx\MeetingSessions\MeetingSessionCreateParams\SignIn;
 use Telnyx\MeetingSessions\MeetingSessionDeleteRecordingMediaResponse;
 use Telnyx\MeetingSessions\MeetingSessionDeleteTranscriptResponse;
 use Telnyx\MeetingSessions\MeetingSessionGetEventsResponse;
@@ -32,6 +33,7 @@ use Telnyx\RequestOptions;
  * @phpstan-import-type MeetingSessionLeavePolicyShape from \Telnyx\MeetingSessions\MeetingSessionLeavePolicy
  * @phpstan-import-type MeetingSessionRecordingDestinationShape from \Telnyx\MeetingSessions\MeetingSessionRecordingDestination
  * @phpstan-import-type RecordingRetentionShape from \Telnyx\MeetingSessions\MeetingSessionCreateParams\RecordingRetention
+ * @phpstan-import-type SignInShape from \Telnyx\MeetingSessions\MeetingSessionCreateParams\SignIn
  * @phpstan-import-type RequestOpts from \Telnyx\RequestOptions
  */
 interface MeetingSessionsContract
@@ -54,6 +56,7 @@ interface MeetingSessionsContract
      * @param RecordingRetentionShape $recordingRetention Deletes the recording automatically. Supply exactly one of hours, days, or delete_at. Requires recording to be enabled: on Google Meet and Teams that means recording_export.bucket, and recording: false with a retention policy is rejected with 400. On Zoom the recording held by the Meeting service is deleted; that recording is removed after 167 hours at the latest, so a longer policy does not keep it longer. Fixed at creation. Only the recording is deleted; the session, transcript, events, and artifacts are kept. Returns 503 not_configured when automatic deletion is unavailable.
      * @param RecordingScreenshareParticipants|value-of<RecordingScreenshareParticipants> $recordingScreenshareParticipants Where participant video goes in the recording while a screen is shared, on Google Meet, Teams, and Zoom. overlap (default) keeps the default layout, in which participant video can cover part of the shared screen. beside places participant video in a column next to the shared screen. hide records the shared screen alone. When nobody is sharing, the frame follows recording_view. Accepted at creation only; does not enable recording by itself.
      * @param RecordingView|value-of<RecordingView> $recordingView Recording layout while nobody is sharing a screen. Defaults to speaker_view. gallery_view_v2 is a Zoom grid that also draws a named tile for participants whose camera is off; Google Meet and Teams treat it as gallery_view and return it as gallery_view. audio_only records a Zoom meeting without video; Google Meet and Teams reject it with 422 unsupported_capability. speaker_view_no_sidebar applies to Google Meet and Teams and is ignored for Zoom. Accepted at creation only; does not enable recording by itself.
+     * @param SignIn|SignInShape $signIn Join as one of the accounts in a login group owned by the authenticated account, instead of as an anonymous guest. Google Meet and Teams only. The bot uses the account's own display name and picture; `bot_name` is not shown. A signed-in bot never falls back to joining as a guest: when its sign-in fails, the session fails with `failure_reason` `join_failed`. See [Signed-in bots](/docs/meeting/join-meeting/signed-in-bots).
      * @param string $speakOnEnter Text the bot speaks after joining. Available for sessions without a digital avatar. With an AI Assistant, the greeting waits until the assistant is connected. Rejected with 400 invalid_request when assistant.avatar is true.
      * @param bool $summarizeOnEnd if true, generate a summary artifact when the session ends
      * @param string $voice Session-default voice identifier used for `speak_on_enter` and ordinary speak actions. A voice supplied on an individual speak action overrides this default for that utterance. With an assistant attached, its conversational voice remains configured on the assistant.
@@ -78,6 +81,7 @@ interface MeetingSessionsContract
         Hours|array|Days|DeleteAt|null $recordingRetention = null,
         RecordingScreenshareParticipants|string $recordingScreenshareParticipants = 'overlap',
         RecordingView|string $recordingView = 'speaker_view',
+        SignIn|array|null $signIn = null,
         ?string $speakOnEnter = null,
         bool $summarizeOnEnd = false,
         ?string $voice = null,

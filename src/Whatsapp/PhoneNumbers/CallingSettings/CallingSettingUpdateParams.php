@@ -10,7 +10,7 @@ use Telnyx\Core\Concerns\SdkParams;
 use Telnyx\Core\Contracts\BaseModel;
 
 /**
- * Enables or disables WhatsApp calling for the specified phone number.
+ * Enable or disable WhatsApp calling for a phone number and manage its calling configuration.
  *
  * @see Telnyx\Services\Whatsapp\PhoneNumbers\CallingSettingsService::update()
  *

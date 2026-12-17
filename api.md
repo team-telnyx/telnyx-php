@@ -1613,6 +1613,8 @@ Methods:
 
 - <code title="patch /phone_numbers/{id}/actions/bundle_status_change">$client->phoneNumbers->actions-><a href="./src/Services/PhoneNumbers/ActionsService.php">changeBundleStatus</a>(...$params)</code>
 - <code title="post /phone_numbers/{id}/actions/enable_emergency">$client->phoneNumbers->actions-><a href="./src/Services/PhoneNumbers/ActionsService.php">enableEmergency</a>(...$params)</code>
+- <code title="patch /phone_numbers/{id}/actions/disable_pidflo_mime">$client->phoneNumbers->actions-><a href="./src/Services/PhoneNumbers/ActionsService.php">updateDisablePidfloMime</a>(...$params)</code>
+- <code title="patch /phone_numbers/{id}/actions/enable_pidflo_mime">$client->phoneNumbers->actions-><a href="./src/Services/PhoneNumbers/ActionsService.php">updateEnablePidfloMime</a>(...$params)</code>
 - <code title="post /phone_numbers/actions/verify_ownership">$client->phoneNumbers->actions-><a href="./src/Services/PhoneNumbers/ActionsService.php">verifyOwnership</a>(...$params)</code>
 
 ## CsvDownloads
@@ -3646,6 +3648,15 @@ Methods:
 - <code title="put /agent_gateways/{instance_id}/teams/{team_id}/tool_permissions">$client->agentGateways->teams->toolPermissions-><a href="./src/Services/AgentGateways/Teams/ToolPermissionsService.php">create</a>(...$params)</code>
 - <code title="get /agent_gateways/{instance_id}/teams/{team_id}/tool_permissions">$client->agentGateways->teams->toolPermissions-><a href="./src/Services/AgentGateways/Teams/ToolPermissionsService.php">list</a>(...$params)</code>
 
+## CaCertificates
+
+Methods:
+
+- <code title="post /agent_gateways/{instance_id}/ca_certificates">$client->agentGateways->caCertificates-><a href="./src/Services/AgentGateways/CaCertificatesService.php">create</a>(...$params)</code>
+- <code title="get /agent_gateways/{instance_id}/ca_certificates/{certificate_id}">$client->agentGateways->caCertificates-><a href="./src/Services/AgentGateways/CaCertificatesService.php">retrieve</a>(...$params)</code>
+- <code title="get /agent_gateways/{instance_id}/ca_certificates">$client->agentGateways->caCertificates-><a href="./src/Services/AgentGateways/CaCertificatesService.php">list</a>(...$params)</code>
+- <code title="delete /agent_gateways/{instance_id}/ca_certificates/{certificate_id}">$client->agentGateways->caCertificates-><a href="./src/Services/AgentGateways/CaCertificatesService.php">delete</a>(...$params)</code>
+
 # CalendarConnections
 
 Methods:
@@ -3835,3 +3846,100 @@ Methods:
 Methods:
 
 - <code title="post /audio_watermark_detections">$client->audioWatermarkDetections-><a href="./src/Services/AudioWatermarkDetectionsService.php">create</a>(...$params)</code>
+
+# AgentRepos
+
+Methods:
+
+- <code title="get /agent_repos/events">$client->agentRepos-><a href="./src/Services/AgentReposService.php">retrieveEvents</a>(...$params)</code>
+
+## Maintenance
+
+Methods:
+
+- <code title="post /agent_repos/maintenance/sweep">$client->agentRepos->maintenance-><a href="./src/Services/AgentRepos/MaintenanceService.php">sweep</a>()</code>
+
+## Namespaces
+
+Methods:
+
+- <code title="post /agent_repos/namespaces">$client->agentRepos->namespaces-><a href="./src/Services/AgentRepos/NamespacesService.php">create</a>(...$params)</code>
+- <code title="get /agent_repos/namespaces/{namespace}">$client->agentRepos->namespaces-><a href="./src/Services/AgentRepos/NamespacesService.php">retrieve</a>(...$params)</code>
+- <code title="get /agent_repos/namespaces">$client->agentRepos->namespaces-><a href="./src/Services/AgentRepos/NamespacesService.php">list</a>(...$params)</code>
+- <code title="delete /agent_repos/namespaces/{namespace}">$client->agentRepos->namespaces-><a href="./src/Services/AgentRepos/NamespacesService.php">delete</a>(...$params)</code>
+
+### Repos
+
+Methods:
+
+- <code title="post /agent_repos/namespaces/{namespace}/repos">$client->agentRepos->namespaces->repos-><a href="./src/Services/AgentRepos/Namespaces/ReposService.php">create</a>(...$params)</code>
+- <code title="get /agent_repos/namespaces/{namespace}/repos/{name}">$client->agentRepos->namespaces->repos-><a href="./src/Services/AgentRepos/Namespaces/ReposService.php">retrieve</a>(...$params)</code>
+- <code title="patch /agent_repos/namespaces/{namespace}/repos/{name}">$client->agentRepos->namespaces->repos-><a href="./src/Services/AgentRepos/Namespaces/ReposService.php">update</a>(...$params)</code>
+- <code title="get /agent_repos/namespaces/{namespace}/repos">$client->agentRepos->namespaces->repos-><a href="./src/Services/AgentRepos/Namespaces/ReposService.php">list</a>(...$params)</code>
+- <code title="delete /agent_repos/namespaces/{namespace}/repos/{name}">$client->agentRepos->namespaces->repos-><a href="./src/Services/AgentRepos/Namespaces/ReposService.php">delete</a>(...$params)</code>
+- <code title="post /agent_repos/namespaces/{namespace}/repos/{name}/commits">$client->agentRepos->namespaces->repos-><a href="./src/Services/AgentRepos/Namespaces/ReposService.php">commits</a>(...$params)</code>
+- <code title="post /agent_repos/namespaces/{namespace}/repos/{name}/compact">$client->agentRepos->namespaces->repos-><a href="./src/Services/AgentRepos/Namespaces/ReposService.php">compact</a>(...$params)</code>
+- <code title="post /agent_repos/namespaces/{namespace}/repos/{name}/fork">$client->agentRepos->namespaces->repos-><a href="./src/Services/AgentRepos/Namespaces/ReposService.php">fork</a>(...$params)</code>
+- <code title="post /agent_repos/namespaces/{namespace}/repos/{name}/import">$client->agentRepos->namespaces->repos-><a href="./src/Services/AgentRepos/Namespaces/ReposService.php">import</a>(...$params)</code>
+- <code title="get /agent_repos/namespaces/{namespace}/repos/{name}/blob/{hash}">$client->agentRepos->namespaces->repos-><a href="./src/Services/AgentRepos/Namespaces/ReposService.php">retrieveBlob</a>(...$params)</code>
+- <code title="get /agent_repos/namespaces/{namespace}/repos/{name}/file">$client->agentRepos->namespaces->repos-><a href="./src/Services/AgentRepos/Namespaces/ReposService.php">retrieveFile</a>(...$params)</code>
+- <code title="get /agent_repos/namespaces/{namespace}/repos/{name}/commit/{hash}">$client->agentRepos->namespaces->repos-><a href="./src/Services/AgentRepos/Namespaces/ReposService.php">retrieveGet</a>(...$params)</code>
+- <code title="get /agent_repos/namespaces/{namespace}/repos/{name}/tree/{hash}">$client->agentRepos->namespaces->repos-><a href="./src/Services/AgentRepos/Namespaces/ReposService.php">retrieveGet3</a>(...$params)</code>
+- <code title="get /agent_repos/namespaces/{namespace}/repos/{name}/log">$client->agentRepos->namespaces->repos-><a href="./src/Services/AgentRepos/Namespaces/ReposService.php">retrieveLog</a>(...$params)</code>
+- <code title="get /agent_repos/namespaces/{namespace}/repos/{name}/raw/{ref}/{path}">$client->agentRepos->namespaces->repos-><a href="./src/Services/AgentRepos/Namespaces/ReposService.php">retrieveRaw</a>(...$params)</code>
+- <code title="get /agent_repos/namespaces/{namespace}/repos/{name}/refs">$client->agentRepos->namespaces->repos-><a href="./src/Services/AgentRepos/Namespaces/ReposService.php">retrieveRefs</a>(...$params)</code>
+- <code title="get /agent_repos/namespaces/{namespace}/repos/{name}/tokens">$client->agentRepos->namespaces->repos-><a href="./src/Services/AgentRepos/Namespaces/ReposService.php">retrieveTokens</a>(...$params)</code>
+
+#### Branches
+
+Methods:
+
+- <code title="post /agent_repos/namespaces/{namespace}/repos/{name}/branches">$client->agentRepos->namespaces->repos->branches-><a href="./src/Services/AgentRepos/Namespaces/Repos/BranchesService.php">create</a>(...$params)</code>
+- <code title="delete /agent_repos/namespaces/{namespace}/repos/{name}/branches/{branch}">$client->agentRepos->namespaces->repos->branches-><a href="./src/Services/AgentRepos/Namespaces/Repos/BranchesService.php">delete</a>(...$params)</code>
+
+### Tokens
+
+Methods:
+
+- <code title="post /agent_repos/namespaces/{namespace}/tokens">$client->agentRepos->namespaces->tokens-><a href="./src/Services/AgentRepos/Namespaces/TokensService.php">create</a>(...$params)</code>
+- <code title="delete /agent_repos/namespaces/{namespace}/tokens/{id}">$client->agentRepos->namespaces->tokens-><a href="./src/Services/AgentRepos/Namespaces/TokensService.php">delete</a>(...$params)</code>
+
+## Storage
+
+Methods:
+
+- <code title="put /agent_repos/storage">$client->agentRepos->storage-><a href="./src/Services/AgentRepos/StorageService.php">create</a>(...$params)</code>
+- <code title="get /agent_repos/storage">$client->agentRepos->storage-><a href="./src/Services/AgentRepos/StorageService.php">list</a>()</code>
+- <code title="delete /agent_repos/storage">$client->agentRepos->storage-><a href="./src/Services/AgentRepos/StorageService.php">deleteAll</a>()</code>
+
+## Usage
+
+Methods:
+
+- <code title="get /agent_repos/usage">$client->agentRepos->usage-><a href="./src/Services/AgentRepos/UsageService.php">list</a>()</code>
+- <code title="get /agent_repos/usage/operations">$client->agentRepos->usage-><a href="./src/Services/AgentRepos/UsageService.php">retrieveOperations</a>(...$params)</code>
+
+## Webhook
+
+Methods:
+
+- <code title="put /agent_repos/webhook">$client->agentRepos->webhook-><a href="./src/Services/AgentRepos/WebhookService.php">create</a>(...$params)</code>
+- <code title="get /agent_repos/webhook">$client->agentRepos->webhook-><a href="./src/Services/AgentRepos/WebhookService.php">list</a>()</code>
+- <code title="delete /agent_repos/webhook">$client->agentRepos->webhook-><a href="./src/Services/AgentRepos/WebhookService.php">deleteAll</a>()</code>
+- <code title="post /agent_repos/webhook/deliver">$client->agentRepos->webhook-><a href="./src/Services/AgentRepos/WebhookService.php">deliver</a>()</code>
+
+# MeetingBotLoginGroups
+
+Methods:
+
+- <code title="post /meeting_bot_login_groups">$client->meetingBotLoginGroups-><a href="./src/Services/MeetingBotLoginGroupsService.php">create</a>(...$params)</code>
+- <code title="get /meeting_bot_login_groups/{id}">$client->meetingBotLoginGroups-><a href="./src/Services/MeetingBotLoginGroupsService.php">retrieve</a>(...$params)</code>
+- <code title="get /meeting_bot_login_groups">$client->meetingBotLoginGroups-><a href="./src/Services/MeetingBotLoginGroupsService.php">list</a>()</code>
+- <code title="delete /meeting_bot_login_groups/{id}">$client->meetingBotLoginGroups-><a href="./src/Services/MeetingBotLoginGroupsService.php">delete</a>(...$params)</code>
+
+## Logins
+
+Methods:
+
+- <code title="post /meeting_bot_login_groups/{id}/logins">$client->meetingBotLoginGroups->logins-><a href="./src/Services/MeetingBotLoginGroups/LoginsService.php">create</a>(...$params)</code>
+- <code title="delete /meeting_bot_login_groups/{id}/logins/{login_id}">$client->meetingBotLoginGroups->logins-><a href="./src/Services/MeetingBotLoginGroups/LoginsService.php">delete</a>(...$params)</code>
