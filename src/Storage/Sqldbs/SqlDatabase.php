@@ -15,7 +15,9 @@ use Telnyx\Storage\Sqldbs\SqlDatabase\Status;
  *   createdAt?: \DateTimeInterface|null,
  *   name?: string|null,
  *   recordType?: string|null,
+ *   region?: string|null,
  *   status?: null|Status|value-of<Status>,
+ *   storageRegion?: string|null,
  *   updatedAt?: \DateTimeInterface|null,
  * }
  */
@@ -37,12 +39,24 @@ final class SqlDatabase implements BaseModel
     public ?string $recordType;
 
     /**
+     * Region hosting the database, set at creation. Absent for databases hosted in the platform's default region.
+     */
+    #[Optional]
+    public ?string $region;
+
+    /**
      * Provisioning status. A database is usable once `status` is `provision_ok`. Once deletion completes, the database no longer appears in the API.
      *
      * @var value-of<Status>|null $status
      */
     #[Optional(enum: Status::class)]
     public ?string $status;
+
+    /**
+     * Region holding the database's artifacts (export dumps and import upload slots), mapped from `region` at create. Present only when `region` is set.
+     */
+    #[Optional('storage_region')]
+    public ?string $storageRegion;
 
     #[Optional('updated_at')]
     public ?\DateTimeInterface $updatedAt;
@@ -64,7 +78,9 @@ final class SqlDatabase implements BaseModel
         ?\DateTimeInterface $createdAt = null,
         ?string $name = null,
         ?string $recordType = null,
+        ?string $region = null,
         Status|string|null $status = null,
+        ?string $storageRegion = null,
         ?\DateTimeInterface $updatedAt = null,
     ): self {
         $self = new self;
@@ -73,7 +89,9 @@ final class SqlDatabase implements BaseModel
         null !== $createdAt && $self['createdAt'] = $createdAt;
         null !== $name && $self['name'] = $name;
         null !== $recordType && $self['recordType'] = $recordType;
+        null !== $region && $self['region'] = $region;
         null !== $status && $self['status'] = $status;
+        null !== $storageRegion && $self['storageRegion'] = $storageRegion;
         null !== $updatedAt && $self['updatedAt'] = $updatedAt;
 
         return $self;
@@ -112,6 +130,17 @@ final class SqlDatabase implements BaseModel
     }
 
     /**
+     * Region hosting the database, set at creation. Absent for databases hosted in the platform's default region.
+     */
+    public function withRegion(string $region): self
+    {
+        $self = clone $this;
+        $self['region'] = $region;
+
+        return $self;
+    }
+
+    /**
      * Provisioning status. A database is usable once `status` is `provision_ok`. Once deletion completes, the database no longer appears in the API.
      *
      * @param Status|value-of<Status> $status
@@ -120,6 +149,17 @@ final class SqlDatabase implements BaseModel
     {
         $self = clone $this;
         $self['status'] = $status;
+
+        return $self;
+    }
+
+    /**
+     * Region holding the database's artifacts (export dumps and import upload slots), mapped from `region` at create. Present only when `region` is set.
+     */
+    public function withStorageRegion(string $storageRegion): self
+    {
+        $self = clone $this;
+        $self['storageRegion'] = $storageRegion;
 
         return $self;
     }

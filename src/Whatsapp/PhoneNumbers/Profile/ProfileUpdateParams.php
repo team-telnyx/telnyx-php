@@ -10,7 +10,7 @@ use Telnyx\Core\Concerns\SdkParams;
 use Telnyx\Core\Contracts\BaseModel;
 
 /**
- * Updates the supplied business-profile fields for the specified WhatsApp phone number.
+ * Update the WhatsApp business profile associated with a phone number.
  *
  * @see Telnyx\Services\Whatsapp\PhoneNumbers\ProfileService::update()
  *

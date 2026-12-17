@@ -38,6 +38,7 @@ use Telnyx\IPConnections\IPConnectionCreateParams\WebhookAPIVersion;
  *   androidPushCredentialID?: string|null,
  *   bridgeGenerateComfortNoiseOnCn?: bool|null,
  *   callCostInWebhooks?: bool|null,
+ *   confirmBlindTransfer?: bool|null,
  *   connectionName?: string|null,
  *   defaultOnHoldComfortNoiseEnabled?: bool|null,
  *   dtmfType?: null|DtmfType|value-of<DtmfType>,
@@ -97,6 +98,12 @@ final class IPConnectionCreateParams implements BaseModel
      */
     #[Optional('call_cost_in_webhooks')]
     public ?bool $callCostInWebhooks;
+
+    /**
+     * Whether confirmed blind-transfer handling is requested for this SIP connection. Optional. Defaults to false when omitted on creation. Only JSON true and false are accepted. Null and non-boolean values return HTTP 422. Call handling depends on runtime support.
+     */
+    #[Optional('confirm_blind_transfer')]
+    public ?bool $confirmBlindTransfer;
 
     #[Optional('connection_name')]
     public ?string $connectionName;
@@ -254,6 +261,7 @@ final class IPConnectionCreateParams implements BaseModel
         AnchorsiteOverride|string|null $anchorsiteOverride = null,
         ?bool $bridgeGenerateComfortNoiseOnCn = null,
         ?bool $callCostInWebhooks = null,
+        ?bool $confirmBlindTransfer = null,
         ?string $connectionName = null,
         ?bool $defaultOnHoldComfortNoiseEnabled = null,
         DtmfType|string|null $dtmfType = null,
@@ -278,6 +286,7 @@ final class IPConnectionCreateParams implements BaseModel
         Omitted::VALUE !== $androidPushCredentialID && $self['androidPushCredentialID'] = $androidPushCredentialID;
         null !== $bridgeGenerateComfortNoiseOnCn && $self['bridgeGenerateComfortNoiseOnCn'] = $bridgeGenerateComfortNoiseOnCn;
         null !== $callCostInWebhooks && $self['callCostInWebhooks'] = $callCostInWebhooks;
+        null !== $confirmBlindTransfer && $self['confirmBlindTransfer'] = $confirmBlindTransfer;
         null !== $connectionName && $self['connectionName'] = $connectionName;
         null !== $defaultOnHoldComfortNoiseEnabled && $self['defaultOnHoldComfortNoiseEnabled'] = $defaultOnHoldComfortNoiseEnabled;
         null !== $dtmfType && $self['dtmfType'] = $dtmfType;
@@ -358,6 +367,17 @@ final class IPConnectionCreateParams implements BaseModel
     {
         $self = clone $this;
         $self['callCostInWebhooks'] = $callCostInWebhooks;
+
+        return $self;
+    }
+
+    /**
+     * Whether confirmed blind-transfer handling is requested for this SIP connection. Optional. Defaults to false when omitted on creation. Only JSON true and false are accepted. Null and non-boolean values return HTTP 422. Call handling depends on runtime support.
+     */
+    public function withConfirmBlindTransfer(bool $confirmBlindTransfer): self
+    {
+        $self = clone $this;
+        $self['confirmBlindTransfer'] = $confirmBlindTransfer;
 
         return $self;
     }

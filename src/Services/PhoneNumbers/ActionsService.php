@@ -9,6 +9,8 @@ use Telnyx\Core\Exceptions\APIException;
 use Telnyx\Core\Omitted;
 use Telnyx\PhoneNumbers\Actions\ActionChangeBundleStatusResponse;
 use Telnyx\PhoneNumbers\Actions\ActionEnableEmergencyResponse;
+use Telnyx\PhoneNumbers\Actions\ActionUpdateDisablePidfloMimeResponse;
+use Telnyx\PhoneNumbers\Actions\ActionUpdateEnablePidfloMimeResponse;
 use Telnyx\PhoneNumbers\Actions\ActionVerifyOwnershipResponse;
 use Telnyx\RequestOptions;
 use Telnyx\ServiceContracts\PhoneNumbers\ActionsContract;
@@ -85,6 +87,46 @@ final class ActionsService implements ActionsContract
 
         // @phpstan-ignore-next-line argument.type
         $response = $this->raw->enableEmergency($id, params: $params, requestOptions: $requestOptions);
+
+        return $response->parse();
+    }
+
+    /**
+     * @api
+     *
+     * Disable dynamic emergency calling with PIDF-LO MIME on this phone number. If standard emergency calling is active, its registered address and configuration stay in effect. Send the request without a body.
+     *
+     * @param string $id identifies the resource
+     * @param RequestOpts|null $requestOptions
+     *
+     * @throws APIException
+     */
+    public function updateDisablePidfloMime(
+        string $id,
+        RequestOptions|array|null $requestOptions = null
+    ): ActionUpdateDisablePidfloMimeResponse {
+        // @phpstan-ignore-next-line argument.type
+        $response = $this->raw->updateDisablePidfloMime($id, requestOptions: $requestOptions);
+
+        return $response->parse();
+    }
+
+    /**
+     * @api
+     *
+     * Enable dynamic emergency calling so the caller can supply a location in a PIDF-LO MIME attachment in the SIP INVITE. The account must have accepted the emergency calling terms, and the number must be eligible for updates. Numbers using Operator Connect dynamic emergency calling are ineligible. Standard emergency calling can remain active. Send the request without a body.
+     *
+     * @param string $id identifies the resource
+     * @param RequestOpts|null $requestOptions
+     *
+     * @throws APIException
+     */
+    public function updateEnablePidfloMime(
+        string $id,
+        RequestOptions|array|null $requestOptions = null
+    ): ActionUpdateEnablePidfloMimeResponse {
+        // @phpstan-ignore-next-line argument.type
+        $response = $this->raw->updateEnablePidfloMime($id, requestOptions: $requestOptions);
 
         return $response->parse();
     }

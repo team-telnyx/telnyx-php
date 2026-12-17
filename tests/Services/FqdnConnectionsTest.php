@@ -66,6 +66,7 @@ final class FqdnConnectionsTest extends TestCase
             androidPushCredentialID: '06b09dfd-7154-4980-8b75-cebf7a9d4f8e',
             bridgeGenerateComfortNoiseOnCn: false,
             callCostInWebhooks: false,
+            confirmBlindTransfer: false,
             defaultOnHoldComfortNoiseEnabled: true,
             dtmfType: DtmfType::RFC_2833,
             encodeContactHeaderEnabled: true,

@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Telnyx\Storage\Sqldbs;
 
+use Telnyx\Core\Attributes\Optional;
 use Telnyx\Core\Attributes\Required;
 use Telnyx\Core\Concerns\SdkModel;
 use Telnyx\Core\Concerns\SdkParams;
@@ -14,7 +15,7 @@ use Telnyx\Core\Contracts\BaseModel;
  *
  * @see Telnyx\Services\Storage\SqldbsService::create()
  *
- * @phpstan-type SqldbCreateParamsShape = array{name: string}
+ * @phpstan-type SqldbCreateParamsShape = array{name: string, region?: string|null}
  */
 final class SqldbCreateParams implements BaseModel
 {
@@ -27,6 +28,12 @@ final class SqldbCreateParams implements BaseModel
      */
     #[Required]
     public string $name;
+
+    /**
+     * Region to host the database in, for example `us-east-2` or `eu-west-1`. The region is fixed at creation and cannot be changed later. Omitted values place the database in the platform's default region; regional responses expose the value as `region`.
+     */
+    #[Optional]
+    public ?string $region;
 
     /**
      * `new SqldbCreateParams()` is missing required properties by the API.
@@ -52,11 +59,13 @@ final class SqldbCreateParams implements BaseModel
      *
      * You must use named parameters to construct any parameters with a default value.
      */
-    public static function with(string $name): self
+    public static function with(string $name, ?string $region = null): self
     {
         $self = new self;
 
         $self['name'] = $name;
+
+        null !== $region && $self['region'] = $region;
 
         return $self;
     }
@@ -68,6 +77,17 @@ final class SqldbCreateParams implements BaseModel
     {
         $self = clone $this;
         $self['name'] = $name;
+
+        return $self;
+    }
+
+    /**
+     * Region to host the database in, for example `us-east-2` or `eu-west-1`. The region is fixed at creation and cannot be changed later. Omitted values place the database in the platform's default region; regional responses expose the value as `region`.
+     */
+    public function withRegion(string $region): self
+    {
+        $self = clone $this;
+        $self['region'] = $region;
 
         return $self;
     }

@@ -35,7 +35,7 @@ final class SettingsService implements SettingsContract
     /**
      * @api
      *
-     * Returns account-level settings for the specified WhatsApp Business Account.
+     * Retrieve the settings of a WhatsApp Business Account.
      *
      * @param string $id Whatsapp Business Account ID
      * @param RequestOpts|null $requestOptions
@@ -55,7 +55,7 @@ final class SettingsService implements SettingsContract
     /**
      * @api
      *
-     * Updates the supplied account-level settings for the specified WhatsApp Business Account.
+     * Update the settings of a WhatsApp Business Account.
      *
      * @param string $id Whatsapp Business Account ID
      * @param string $timezone IANA timezone identifier

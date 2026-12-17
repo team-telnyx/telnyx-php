@@ -35,7 +35,7 @@ final class PhotoService implements PhotoContract
     /**
      * @api
      *
-     * Returns the current business-profile photo for the specified WhatsApp phone number.
+     * Retrieve the profile photo of a WhatsApp phone number.
      *
      * @param string $phoneNumber Phone number (E.164 format)
      * @param RequestOpts|null $requestOptions
@@ -55,7 +55,7 @@ final class PhotoService implements PhotoContract
     /**
      * @api
      *
-     * Removes the business-profile photo from the specified WhatsApp phone number.
+     * Delete the profile photo of a WhatsApp phone number.
      *
      * @param string $phoneNumber Phone number (E.164 format)
      * @param RequestOpts|null $requestOptions
@@ -75,7 +75,7 @@ final class PhotoService implements PhotoContract
     /**
      * @api
      *
-     * Uploads and assigns a business-profile photo to the specified WhatsApp phone number.
+     * Upload a new profile photo for a WhatsApp phone number.
      *
      * @param string $phoneNumber Phone number (E.164 format)
      * @param string|FileParam $file Image file (JPEG recommended, max 10 MB)

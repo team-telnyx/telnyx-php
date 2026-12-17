@@ -37,7 +37,7 @@ final class SqldbsRawService implements SqldbsRawContract
      *
      * Creates a new SQL database. Provisioning is asynchronous: the database is returned with status `pending` and becomes usable once it reaches `provision_ok`.
      *
-     * @param array{name: string}|SqldbCreateParams $params
+     * @param array{name: string, region?: string}|SqldbCreateParams $params
      * @param RequestOpts|null $requestOptions
      *
      * @return BaseResponse<SqlDatabaseResponseWrapper>

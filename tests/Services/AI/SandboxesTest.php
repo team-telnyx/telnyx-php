@@ -67,6 +67,7 @@ final class SandboxesTest extends TestCase
             name: 'train-run-42',
             queueTimeout: 1800,
             readinessProbe: ['tcpPort' => 1, 'exec' => null],
+            secrets: ['_1k__0'],
             tags: ['project' => 'llm-ft'],
             timeout: 36000,
             workdir: '/app',

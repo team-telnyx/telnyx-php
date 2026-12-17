@@ -92,6 +92,9 @@ final class MeetingSessionsTest extends TestCase
             recordingRetention: ['days' => 30],
             recordingScreenshareParticipants: 'overlap',
             recordingView: 'speaker_view',
+            signIn: [
+                'loginGroupID' => 'blg_Ab12Cd34Ef56Gh78', 'mode' => 'only_if_required',
+            ],
             speakOnEnter: 'x',
             summarizeOnEnd: true,
             voice: 'x',

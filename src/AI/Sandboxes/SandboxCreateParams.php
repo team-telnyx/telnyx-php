@@ -16,11 +16,13 @@ use Telnyx\Core\Omitted;
 /**
  * Creates a sandbox and returns it at once in state `queued`. It then starts in the background (`queued` → `preparing`, when its GPUs need preparing → `scheduled` → `starting` → `running`); follow it with `GET /ai/sandboxes/{sandbox_id}`, or wait for it to end with `GET /ai/sandboxes/{sandbox_id}/wait`.
  *
- * Set `gpu` to a type and a count from its `allowed_counts`, as listed by `GET /ai/sandbox-gpu-types`. Currently each type lists one count, its node's GPU count, so a sandbox rents a whole GPU node. Its CPU, memory and disk come from the type.
+ * Set `gpu` to a type and a count from its `allowed_counts`, as listed by `GET /ai/sandbox-gpu-types`: from one GPU up to the type's largest count, which is a whole GPU node. The sandbox's CPU, memory and disk are the type's per-GPU sizes × the count.
  *
  * Defaults: `timeout` 300 s (send `null` for no limit), `queue_timeout` 600 s, network mode `public`.
  *
  * When there's no capacity, the sandbox waits in the queue for up to `queue_timeout`; queued and preparing time isn't billed. A create that would take your organization over its GPU limit for the type fails at once with `quota_exceeded`; contact support to raise the limit.
+ *
+ * Each identifier in `secrets` names one of your organization's integration secrets and becomes an environment variable named by the identifier in upper case (`hf_token` → `HF_TOKEN`), holding the secret's value when the sandbox starts. Only `bearer` secrets whose identifiers are lowercase letters, digits and `_` (not starting with a digit) can be named; anything else fails at once with `invalid_env` or `unknown_secret`. A secret deleted before the sandbox starts ends it with `secret_not_found`.
  *
  * Send an `Idempotency-Key`: if the response is lost, a retry with the same key returns the same sandbox instead of starting (and billing) a second one.
  *
@@ -43,6 +45,7 @@ use Telnyx\Core\Omitted;
  *   name?: string|null,
  *   queueTimeout?: int|null,
  *   readinessProbe?: ReadinessProbeShape|null,
+ *   secrets?: list<string>|null,
  *   tags?: array<string,string>|null,
  *   timeout?: int|null,
  *   workdir?: string|null,
@@ -56,7 +59,7 @@ final class SandboxCreateParams implements BaseModel
     use SdkParams;
 
     /**
-     * The GPU type and a count from its `allowed_counts`, as listed by `GET /ai/sandbox-gpu-types`. Currently that's the node's GPU count, so the sandbox gets a whole node of that type, with the type's CPU, memory and disk.
+     * The GPU type and a count from its `allowed_counts`, as listed by `GET /ai/sandbox-gpu-types`. The sandbox gets that many GPUs of the type, with the type's per-GPU CPU, memory and disk × the count.
      */
     #[Required]
     public GPUSpec $gpu;
@@ -90,7 +93,7 @@ final class SandboxCreateParams implements BaseModel
     public ?array $command;
 
     /**
-     * Environment variables, on top of the image's. Names must be POSIX names and can't start with `TELNYX_SANDBOX_`; at most 256 variables, 32 KiB each and 256 KiB in total (else `invalid_env`).
+     * Environment variables, on top of the image's. Names must be POSIX names and can't start with `TELNYX_SANDBOX_`; at most 256 variables, 32 KiB each and 256 KiB in total (else `invalid_env`). A secret wins over a plain variable of the same name.
      *
      * @var array<string,string>|null $env
      */
@@ -128,6 +131,14 @@ final class SandboxCreateParams implements BaseModel
      */
     #[Optional('readiness_probe', nullable: true)]
     public TcpPortProbe|ExecProbe|null $readinessProbe;
+
+    /**
+     * Identifiers of integration secrets, each given to the sandbox as an environment variable named by the identifier in upper case (`hf_token` → `HF_TOKEN`), holding the secret's value when the sandbox starts. Identifiers must be lowercase letters, digits and `_`, not starting with a digit, at most 253 characters; at most 32 secrets, none twice (else `invalid_env`). Only `bearer` secrets of your organization can be named (else `unknown_secret`). A secret wins over an `env` variable of the same name. Values are never stored or returned. If a secret is deleted before the sandbox starts, the sandbox ends with `secret_not_found`.
+     *
+     * @var list<string>|null $secrets
+     */
+    #[Optional(list: 'string')]
+    public ?array $secrets;
 
     /**
      * Your own key/value labels, e.g. `{"project": "llm-ft"}`. At most 20 tags; keys 1–63 characters, values up to 255. Filter on them with `GET /ai/sandboxes?tag[<key>]=<value>`.
@@ -182,6 +193,7 @@ final class SandboxCreateParams implements BaseModel
      * @param list<string>|Omitted|null $command
      * @param ReadinessProbeShape|Omitted|null $readinessProbe
      * @param array<string,string>|null $env
+     * @param list<string>|null $secrets
      * @param array<string,string>|null $tags
      */
     public static function with(
@@ -198,6 +210,7 @@ final class SandboxCreateParams implements BaseModel
         ?bool $blockNetwork = null,
         ?array $env = null,
         ?int $queueTimeout = null,
+        ?array $secrets = null,
         ?array $tags = null,
         ?string $idempotencyKey = null,
     ): self {
@@ -215,6 +228,7 @@ final class SandboxCreateParams implements BaseModel
         Omitted::VALUE !== $name && $self['name'] = $name;
         null !== $queueTimeout && $self['queueTimeout'] = $queueTimeout;
         Omitted::VALUE !== $readinessProbe && $self['readinessProbe'] = $readinessProbe;
+        null !== $secrets && $self['secrets'] = $secrets;
         null !== $tags && $self['tags'] = $tags;
         Omitted::VALUE !== $timeout && $self['timeout'] = $timeout;
         Omitted::VALUE !== $workdir && $self['workdir'] = $workdir;
@@ -224,7 +238,7 @@ final class SandboxCreateParams implements BaseModel
     }
 
     /**
-     * The GPU type and a count from its `allowed_counts`, as listed by `GET /ai/sandbox-gpu-types`. Currently that's the node's GPU count, so the sandbox gets a whole node of that type, with the type's CPU, memory and disk.
+     * The GPU type and a count from its `allowed_counts`, as listed by `GET /ai/sandbox-gpu-types`. The sandbox gets that many GPUs of the type, with the type's per-GPU CPU, memory and disk × the count.
      *
      * @param GPUSpec|GPUSpecShape $gpu
      */
@@ -287,7 +301,7 @@ final class SandboxCreateParams implements BaseModel
     }
 
     /**
-     * Environment variables, on top of the image's. Names must be POSIX names and can't start with `TELNYX_SANDBOX_`; at most 256 variables, 32 KiB each and 256 KiB in total (else `invalid_env`).
+     * Environment variables, on top of the image's. Names must be POSIX names and can't start with `TELNYX_SANDBOX_`; at most 256 variables, 32 KiB each and 256 KiB in total (else `invalid_env`). A secret wins over a plain variable of the same name.
      *
      * @param array<string,string> $env
      */
@@ -353,6 +367,19 @@ final class SandboxCreateParams implements BaseModel
     ): self {
         $self = clone $this;
         $self['readinessProbe'] = $readinessProbe;
+
+        return $self;
+    }
+
+    /**
+     * Identifiers of integration secrets, each given to the sandbox as an environment variable named by the identifier in upper case (`hf_token` → `HF_TOKEN`), holding the secret's value when the sandbox starts. Identifiers must be lowercase letters, digits and `_`, not starting with a digit, at most 253 characters; at most 32 secrets, none twice (else `invalid_env`). Only `bearer` secrets of your organization can be named (else `unknown_secret`). A secret wins over an `env` variable of the same name. Values are never stored or returned. If a secret is deleted before the sandbox starts, the sandbox ends with `secret_not_found`.
+     *
+     * @param list<string> $secrets
+     */
+    public function withSecrets(array $secrets): self
+    {
+        $self = clone $this;
+        $self['secrets'] = $secrets;
 
         return $self;
     }
