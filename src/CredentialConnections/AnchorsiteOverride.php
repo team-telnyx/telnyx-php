@@ -25,7 +25,5 @@ enum AnchorsiteOverride: string
 
     case TORONTO_CANADA = 'Toronto, Canada';
 
-    case VANCOUVER_CANADA = 'Vancouver, Canada';
-
     case FRANKFURT_GERMANY = 'Frankfurt, Germany';
 }

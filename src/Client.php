@@ -203,6 +203,7 @@ use Telnyx\Services\VirtualCrossConnectsCoverageService;
 use Telnyx\Services\VirtualCrossConnectsService;
 use Telnyx\Services\VoiceClonesService;
 use Telnyx\Services\VoiceDesignsService;
+use Telnyx\Services\VoiceSamplesService;
 use Telnyx\Services\VoiceSDKCallReportsService;
 use Telnyx\Services\WebhookDeliveriesService;
 use Telnyx\Services\WebhooksService;
@@ -1268,6 +1269,11 @@ class Client extends BaseClient
      */
     public MeetingBotLoginGroupsService $meetingBotLoginGroups;
 
+    /**
+     * @api
+     */
+    public VoiceSamplesService $voiceSamples;
+
     private ?string $oauthAccessToken = null;
 
     private ?int $oauthTokenExpiresAt = null;
@@ -1547,6 +1553,7 @@ class Client extends BaseClient
         $this->audioWatermarkDetections = new AudioWatermarkDetectionsService($this);
         $this->agentRepos = new AgentReposService($this);
         $this->meetingBotLoginGroups = new MeetingBotLoginGroupsService($this);
+        $this->voiceSamples = new VoiceSamplesService($this);
     }
 
     /** @return array<string,string> */

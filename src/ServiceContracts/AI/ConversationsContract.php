@@ -10,6 +10,7 @@ use Telnyx\AI\Conversations\ConversationGetResponse;
 use Telnyx\AI\Conversations\ConversationListResponse;
 use Telnyx\AI\Conversations\ConversationUpdateResponse;
 use Telnyx\Core\Exceptions\APIException;
+use Telnyx\Core\Omitted;
 use Telnyx\RequestOptions;
 
 /**
@@ -120,6 +121,7 @@ interface ConversationsContract
      * @param string $conversationID Path param: The ID of the conversation
      * @param string $role Body param
      * @param string $content Body param
+     * @param \DateTimeInterface|Omitted|null $endedAt Body param: When the message turn ended. On user messages, the time end-of-speech was detected; on assistant messages, the time the response finished. Optional on message create; null while the message has not ended.
      * @param array<string,MetadataShape> $metadata Body param
      * @param string $name Body param
      * @param \DateTimeInterface $sentAt Body param
@@ -135,6 +137,7 @@ interface ConversationsContract
         string $conversationID,
         string $role,
         string $content = '',
+        \DateTimeInterface|Omitted|null $endedAt = Omitted::VALUE,
         ?array $metadata = null,
         ?string $name = null,
         ?\DateTimeInterface $sentAt = null,

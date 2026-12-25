@@ -7,6 +7,7 @@ namespace Telnyx\ServiceContracts\Enterprises\Reputation;
 use Telnyx\Core\Contracts\BaseResponse;
 use Telnyx\Core\Exceptions\APIException;
 use Telnyx\Enterprises\Reputation\EnterpriseReputationPublicWrapped;
+use Telnyx\Enterprises\Reputation\Loa\LoaListResponse;
 use Telnyx\Enterprises\Reputation\Loa\LoaRenderParams;
 use Telnyx\Enterprises\Reputation\Loa\LoaUpdateParams;
 use Telnyx\RequestOptions;
@@ -31,6 +32,21 @@ interface LoaRawContract
         string $enterpriseID,
         array|LoaUpdateParams $params,
         RequestOptions|array|null $requestOptions = null,
+    ): BaseResponse;
+
+    /**
+     * @api
+     *
+     * @param string $enterpriseID The enterprise id. Lowercase UUID.
+     * @param RequestOpts|null $requestOptions
+     *
+     * @return BaseResponse<LoaListResponse>
+     *
+     * @throws APIException
+     */
+    public function list(
+        string $enterpriseID,
+        RequestOptions|array|null $requestOptions = null
     ): BaseResponse;
 
     /**

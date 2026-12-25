@@ -2874,6 +2874,7 @@ Methods:
 - <code title="delete /voice_clones/{id}">$client->voiceClones-><a href="./src/Services/VoiceClonesService.php">delete</a>(...$params)</code>
 - <code title="post /voice_clones/from_upload">$client->voiceClones-><a href="./src/Services/VoiceClonesService.php">createFromUpload</a>(...$params)</code>
 - <code title="get /voice_clones/{id}/sample">$client->voiceClones-><a href="./src/Services/VoiceClonesService.php">downloadSample</a>(...$params)</code>
+- <code title="post /voice_clones/from_sample">$client->voiceClones-><a href="./src/Services/VoiceClonesService.php">fromSample</a>(...$params)</code>
 
 # VoiceDesigns
 
@@ -2936,6 +2937,7 @@ Methods:
 Methods:
 
 - <code title="patch /enterprises/{enterprise_id}/reputation/loa">$client->enterprises->reputation->loa-><a href="./src/Services/Enterprises/Reputation/LoaService.php">update</a>(...$params)</code>
+- <code title="get /enterprises/{enterprise_id}/reputation/loa">$client->enterprises->reputation->loa-><a href="./src/Services/Enterprises/Reputation/LoaService.php">list</a>(...$params)</code>
 - <code title="post /enterprises/{enterprise_id}/reputation/loa">$client->enterprises->reputation->loa-><a href="./src/Services/Enterprises/Reputation/LoaService.php">render</a>(...$params)</code>
 
 ### Remediation
@@ -3943,3 +3945,15 @@ Methods:
 
 - <code title="post /meeting_bot_login_groups/{id}/logins">$client->meetingBotLoginGroups->logins-><a href="./src/Services/MeetingBotLoginGroups/LoginsService.php">create</a>(...$params)</code>
 - <code title="delete /meeting_bot_login_groups/{id}/logins/{login_id}">$client->meetingBotLoginGroups->logins-><a href="./src/Services/MeetingBotLoginGroups/LoginsService.php">delete</a>(...$params)</code>
+
+# VoiceSamples
+
+Methods:
+
+- <code title="post /voice_samples">$client->voiceSamples-><a href="./src/Services/VoiceSamplesService.php">create</a>(...$params)</code>
+- <code title="get /voice_samples/{id}">$client->voiceSamples-><a href="./src/Services/VoiceSamplesService.php">retrieve</a>(...$params)</code>
+- <code title="get /voice_samples">$client->voiceSamples-><a href="./src/Services/VoiceSamplesService.php">list</a>(...$params)</code>
+- <code title="delete /voice_samples/{id}">$client->voiceSamples-><a href="./src/Services/VoiceSamplesService.php">delete</a>(...$params)</code>
+- <code title="post /voice_samples/from_clone">$client->voiceSamples-><a href="./src/Services/VoiceSamplesService.php">fromClone</a>(...$params)</code>
+- <code title="get /voice_samples/{id}/audio">$client->voiceSamples-><a href="./src/Services/VoiceSamplesService.php">retrieveAudio</a>(...$params)</code>
+- <code title="get /voice_samples/{id}/reference">$client->voiceSamples-><a href="./src/Services/VoiceSamplesService.php">retrieveReference</a>(...$params)</code>

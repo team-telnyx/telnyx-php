@@ -91,6 +91,7 @@ final class ReputationRawService implements ReputationRawContract
      * - `403` - Phone Number Reputation Terms of Service not accepted.
      * - `404` - enterprise does not exist or does not belong to your account.
      * - `400` - reputation already enabled for this enterprise.
+     * - `400` - `loa_template_version` is not a known Telnyx reputation LOA template name (error code `10015`, `detail` lists the accepted names).
      * - `422` - `loa_document_id` missing or `check_frequency` invalid.
      *
      * **Pricing:** This is a billable action. See https://telnyx.com/pricing/numbers for current pricing.
@@ -99,6 +100,7 @@ final class ReputationRawService implements ReputationRawContract
      * @param array{
      *   loaDocumentID: string,
      *   checkFrequency?: ReputationCheckFrequency|value-of<ReputationCheckFrequency>,
+     *   loaTemplateVersion?: string,
      * }|ReputationEnableParams $params
      * @param RequestOpts|null $requestOptions
      *

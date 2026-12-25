@@ -199,4 +199,42 @@ final class VoiceClonesTest extends TestCase
         // @phpstan-ignore-next-line method.alreadyNarrowedType
         $this->assertIsString($result);
     }
+
+    #[Test]
+    public function testFromSample(): void
+    {
+        if (UnsupportedMockTests::$skip) {
+            $this->markTestSkipped('Mock server tests are disabled');
+        }
+
+        $result = $this->client->voiceClones->fromSample(
+            name: 'Narrator (Qwen3TTS)',
+            voiceSampleID: '7a1c2e4b-5d6f-4a8b-9c0d-1e2f3a4b5c6d',
+        );
+
+        // @phpstan-ignore-next-line method.alreadyNarrowedType
+        $this->assertInstanceOf(VoiceCloneResponse::class, $result);
+    }
+
+    #[Test]
+    public function testFromSampleWithOptionalParams(): void
+    {
+        if (UnsupportedMockTests::$skip) {
+            $this->markTestSkipped('Mock server tests are disabled');
+        }
+
+        $result = $this->client->voiceClones->fromSample(
+            name: 'Narrator (Qwen3TTS)',
+            voiceSampleID: '7a1c2e4b-5d6f-4a8b-9c0d-1e2f3a4b5c6d',
+            gender: 'female',
+            label: 'label',
+            language: 'language',
+            modelID: 'Qwen3TTS',
+            provider: 'telnyx',
+            refText: 'ref_text',
+        );
+
+        // @phpstan-ignore-next-line method.alreadyNarrowedType
+        $this->assertInstanceOf(VoiceCloneResponse::class, $result);
+    }
 }

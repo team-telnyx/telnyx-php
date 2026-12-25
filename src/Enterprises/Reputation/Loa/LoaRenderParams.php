@@ -12,7 +12,7 @@ use Telnyx\Enterprises\Reputation\Loa\LoaRenderParams\Agent;
 use Telnyx\Enterprises\Reputation\Loa\LoaRenderParams\Signature;
 
 /**
- * Render the LOA for this enterprise as a PDF. The enterprise identity, address, and authorized-representative contact are taken from the enterprise record; the optional `agent` block is supplied only when a third-party partner manages the numbers. The response is the PDF itself (unsigned unless a `signature` is provided). Sign it and upload it to the Telnyx Documents API (`POST /v2/documents`, see https://developers.telnyx.com/api/documents) to obtain the `loa_document_id` required by `POST .../reputation`.
+ * Render the LOA for this enterprise as a PDF. The enterprise identity, address, and authorized-representative contact are taken from the enterprise record; the optional `agent` block is supplied only when a third-party partner manages the numbers. The response is the PDF itself (unsigned unless a `signature` is provided). Sign it and upload it to the Telnyx Documents API (`POST /v2/documents`, see https://developers.telnyx.com/api/documents) to obtain the `loa_document_id` required by `POST .../reputation`. `GET .../reputation/loa` tells you which form is rendered; pass its `template_version` as `loa_template_version` together with the `loa_document_id`.
  *
  * @see Telnyx\Services\Enterprises\Reputation\LoaService::render()
  *
