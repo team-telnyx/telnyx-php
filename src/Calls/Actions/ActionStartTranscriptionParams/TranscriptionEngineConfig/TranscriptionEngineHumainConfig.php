@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Telnyx\Calls\Actions;
+namespace Telnyx\Calls\Actions\ActionStartTranscriptionParams\TranscriptionEngineConfig;
 
-use Telnyx\Calls\Actions\TranscriptionEngineHumainConfig\Language;
-use Telnyx\Calls\Actions\TranscriptionEngineHumainConfig\TranscriptionEngine;
-use Telnyx\Calls\Actions\TranscriptionEngineHumainConfig\TranscriptionModel;
+use Telnyx\Calls\Actions\ActionStartTranscriptionParams\TranscriptionEngineConfig\TranscriptionEngineHumainConfig\Language;
+use Telnyx\Calls\Actions\ActionStartTranscriptionParams\TranscriptionEngineConfig\TranscriptionEngineHumainConfig\TranscriptionEngine;
+use Telnyx\Calls\Actions\ActionStartTranscriptionParams\TranscriptionEngineConfig\TranscriptionEngineHumainConfig\TranscriptionModel;
 use Telnyx\Core\Attributes\Optional;
 use Telnyx\Core\Concerns\SdkModel;
 use Telnyx\Core\Contracts\BaseModel;

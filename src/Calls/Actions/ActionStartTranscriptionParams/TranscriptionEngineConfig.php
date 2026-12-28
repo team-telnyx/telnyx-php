@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Telnyx\Calls\Actions\ActionStartTranscriptionParams;
 
+use Telnyx\Calls\Actions\ActionStartTranscriptionParams\TranscriptionEngineConfig\TranscriptionEngineHumainConfig;
 use Telnyx\Calls\Actions\DeepgramFluxConfig;
 use Telnyx\Calls\Actions\DeepgramFluxMultiConfig;
 use Telnyx\Calls\Actions\DeepgramNova2Config;
@@ -18,7 +19,6 @@ use Telnyx\Calls\Actions\TranscriptionEngineCohereConfig;
 use Telnyx\Calls\Actions\TranscriptionEngineCommunityConfig;
 use Telnyx\Calls\Actions\TranscriptionEngineFishAudioConfig;
 use Telnyx\Calls\Actions\TranscriptionEngineGoogleConfig;
-use Telnyx\Calls\Actions\TranscriptionEngineHumainConfig;
 use Telnyx\Calls\Actions\TranscriptionEngineParakeetConfig;
 use Telnyx\Calls\Actions\TranscriptionEngineReson8Config;
 use Telnyx\Calls\Actions\TranscriptionEngineSonioxConfig;
@@ -46,7 +46,7 @@ use Telnyx\Core\Conversion\Contracts\ConverterSource;
  * @phpstan-import-type TranscriptionEngineSpeechmaticsConfigShape from \Telnyx\Calls\Actions\TranscriptionEngineSpeechmaticsConfig
  * @phpstan-import-type TranscriptionEngineSonioxConfigShape from \Telnyx\Calls\Actions\TranscriptionEngineSonioxConfig
  * @phpstan-import-type TranscriptionEngineParakeetConfigShape from \Telnyx\Calls\Actions\TranscriptionEngineParakeetConfig
- * @phpstan-import-type TranscriptionEngineHumainConfigShape from \Telnyx\Calls\Actions\TranscriptionEngineHumainConfig
+ * @phpstan-import-type TranscriptionEngineHumainConfigShape from \Telnyx\Calls\Actions\ActionStartTranscriptionParams\TranscriptionEngineConfig\TranscriptionEngineHumainConfig
  * @phpstan-import-type TranscriptionEngineReson8ConfigShape from \Telnyx\Calls\Actions\TranscriptionEngineReson8Config
  * @phpstan-import-type TranscriptionEngineFishAudioConfigShape from \Telnyx\Calls\Actions\TranscriptionEngineFishAudioConfig
  * @phpstan-import-type TranscriptionEngineCohereConfigShape from \Telnyx\Calls\Actions\TranscriptionEngineCohereConfig

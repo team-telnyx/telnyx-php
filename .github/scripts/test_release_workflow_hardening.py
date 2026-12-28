@@ -9,6 +9,18 @@ from release_pr_auto_merge import GateError, GateConfig, require_version_only_ch
 
 
 class ReleaseWorkflowHardeningTests(unittest.TestCase):
+    def test_phpstan_cache_is_pr_local(self):
+        lint = Path('.github/workflows/ci.yml').read_text().split('\n  lint:')[1].split('\n  test:')[0]
+        cache = lint.split('      - name: PHPStan result cache')[-1].split('      - name: Run lints')[0]
+        self.assertIn("if: github.event_name == 'pull_request' && github.base_ref == 'master' && github.event.pull_request.head.repo.full_name == github.repository\n", cache)
+        self.assertIn('path: ${{ runner.temp }}/phpstan/resultCache.php', cache)
+        self.assertIn("phpstan-v1-${{ github.event.pull_request.number }}-${{ steps.php.outputs.php-version }}-${{ hashFiles('composer.json', 'composer.lock', 'phpstan*.neon*', 'scripts/lint') }}", cache)
+        self.assertNotIn('restore-keys', cache)
+        step = lint.split('      - name: Run lints')[1].split('      - name:')[0]
+        self.assertNotIn('if:', step)
+        self.assertIn('TMPDIR: ${{ runner.temp }}', step)
+        self.assertIn('run: ./scripts/lint', step)
+
     def test_mixed_manifests_allow_only_the_expected_version_field(self):
         cases: list[tuple[str, str, str, str]] = [
             ("toml-version", "version = \"4.179.0\"\ndependencies = [\"safe\"]\n", "version = \"4.178.0\"\ndependencies = [\"safe\"]\n", "4.179.0"),
