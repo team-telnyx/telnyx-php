@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace Telnyx;
 
+// Source-only change for the PHPStan consumer diagnostic.
+
 use Http\Discovery\Psr17FactoryDiscovery;
 use Telnyx\Core\BaseClient;
 use Telnyx\Core\Implementation\GuzzleHttpClient;

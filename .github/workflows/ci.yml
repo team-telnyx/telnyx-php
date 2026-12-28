@@ -132,6 +132,7 @@ jobs:
         env:
           CI_HEAD_TOKEN: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository && startsWith(github.head_ref, 'release-please--') && github.token || '' }}
           TMPDIR: ${{ runner.temp }}
+          SHELL_VERBOSITY: 3
         run: ./scripts/lint
 
       - name: Publish protected master baseline
