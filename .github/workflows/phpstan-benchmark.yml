@@ -1,0 +1,90 @@
+name: PHPStan baseline experiment
+on:
+  pull_request:
+    branches: [master]
+    paths: [.github/workflows/phpstan-benchmark.yml]
+permissions:
+  contents: read
+jobs:
+  benchmark:
+    if: github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'ci/phpstan-base-benchmark'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      BASE: ${{ github.event.pull_request.base.sha }}
+      SAMPLE: 8373d5738f5f013af1dc74cc3e21c46b8e7815a3
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: shivammathur/setup-php@accd6127cb78bee3e8082180cb391013d204ef9f
+        with:
+          php-version: '8.3'
+      - name: Verify inputs and install once from base
+        run: |
+          test "$(git rev-parse HEAD)" = "$BASE"
+          git diff --exit-code "$BASE" "$SAMPLE" -- composer.json composer.lock 'phpstan*' scripts/lint
+          git diff --shortstat "$BASE" "$SAMPLE" -- src tests
+          test -n "$(git diff --name-only "$BASE" "$SAMPLE" -- src tests)"
+          composer install --no-interaction --no-plugins --no-scripts
+          vendor/bin/phpstan --version
+          sha256sum composer.lock
+      - name: Full analysis with and without the base result cache
+        shell: python
+        run: |
+          import json, os, re, shutil, subprocess, tempfile, time
+          from pathlib import Path
+
+          base, sample = os.environ['BASE'], os.environ['SAMPLE']
+          print(f'base={base} sample={sample}', flush=True)
+          root = Path(tempfile.mkdtemp(dir=os.environ['RUNNER_TEMP']))
+          tmp = root / 'phpstan'
+          cache = tmp / 'resultCache.php'
+          seed = root / 'base.php'
+          probe = Path('src/PhpstanBenchmarkProbe.php').resolve()
+
+          def analyse(label, reuse=False, broken=False):
+              if tmp.exists():
+                  shutil.rmtree(tmp)
+              tmp.mkdir()
+              if reuse:
+                  shutil.copyfile(seed, cache)
+              start = time.monotonic()
+              result = subprocess.run([
+                  'vendor/bin/phpstan', 'analyse', '--memory-limit=12G',
+                  '--no-progress', '--error-format=json', '-vvv',
+              ], env=dict(os.environ, TMPDIR=str(root)), capture_output=True, text=True)
+              print(f'{label}: {time.monotonic()-start:.2f}s exit={result.returncode}', flush=True)
+              print(result.stderr, flush=True)
+              marker = (r'Result cache restored\. [1-9]\d* files will be reanalysed' if reuse
+                        else 'Result cache not used because the cache file does not exist')
+              if not re.search(marker, result.stderr) or result.returncode != int(broken):
+                  raise SystemExit(f'{label}: unexpected cache state or exit')
+              report = json.loads(result.stdout)
+              if report['errors'] or report['totals'] != {'errors': 0, 'file_errors': int(broken)}:
+                  raise SystemExit(report)
+              if broken:
+                  messages = report['files'][str(probe)]['messages']
+                  print(messages)
+                  if len(messages) != 1 or messages[0]['identifier'] != 'return.type':
+                      raise SystemExit('missing probe diagnostic')
+              return report
+
+          analyse('base')
+          cache.rename(seed)
+          print(f'seed_bytes={seed.stat().st_size}')
+          # Replace only the analysed paths, including deletions. Never install sample dependencies.
+          subprocess.run(['git', 'restore', '--source', sample, '--staged', '--worktree', '--', 'src', 'tests'], check=True)
+          subprocess.run(['git', 'diff', '--exit-code', sample, '--', 'src', 'tests'], check=True)
+          for broken in (False, True):
+              if broken:
+                  with probe.open('x') as out:
+                      out.write("<?php\nfunction phpstanBenchmarkProbe(): int { return 'bad'; }\n")
+              case = 'injected' if broken else 'changed'
+              cold = analyse(case + '-cold', broken=broken)
+              seeded = analyse(case + '-seeded', reuse=True, broken=broken)
+              if cold != seeded:
+                  raise SystemExit(f'{case}: diagnostic mismatch')
+              print(f'{case}: JSON parity')
