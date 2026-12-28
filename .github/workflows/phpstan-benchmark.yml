@@ -58,7 +58,7 @@ jobs:
               ], env=dict(os.environ, TMPDIR=str(root)), capture_output=True, text=True)
               print(f'{label}: {time.monotonic()-start:.2f}s exit={result.returncode}', flush=True)
               print(result.stderr, flush=True)
-              marker = (r'Result cache restored\. [1-9]\d* files will be reanalysed' if reuse
+              marker = (r'Result cache restored(?: in \d+(?:\.\d+)? seconds?)?\. [1-9]\d* files will be reanalysed' if reuse
                         else 'Result cache not used because the cache file does not exist')
               if not re.search(marker, result.stderr) or result.returncode != int(broken):
                   raise SystemExit(f'{label}: unexpected cache state or exit')
