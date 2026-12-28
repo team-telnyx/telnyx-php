@@ -53,6 +53,7 @@ jobs:
       - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
 
       - name: Set up PHP
+        id: php
         uses: shivammathur/setup-php@accd6127cb78bee3e8082180cb391013d204ef9f # 2.37.0
         with:
           php-version: '8.3'
@@ -63,10 +64,19 @@ jobs:
           CI_HEAD_TOKEN: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository && startsWith(github.head_ref, 'release-please--') && github.token || '' }}
         run: ./scripts/bootstrap
 
+      # Result caches are executable. Never share them between PRs or with pushes.
+      - name: PHPStan result cache
+        if: github.event_name == 'pull_request' && github.base_ref == 'master' && github.event.pull_request.head.repo.full_name == github.repository
+        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
+        with:
+          path: ${{ runner.temp }}/phpstan/resultCache.php
+          key: phpstan-v1-${{ github.event.pull_request.number }}-${{ steps.php.outputs.php-version }}-${{ hashFiles('composer.json', 'composer.lock', 'phpstan*.neon*', 'scripts/lint') }}
+
       - name: Run lints
         shell: python3 .github/scripts/classify_production_ci.py --watch bash -e {0}
         env:
           CI_HEAD_TOKEN: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository && startsWith(github.head_ref, 'release-please--') && github.token || '' }}
+          TMPDIR: ${{ runner.temp }}
         run: ./scripts/lint
 
       - name: Validate release gate policy
@@ -76,6 +86,7 @@ jobs:
           python3 .github/scripts/test_classify_production_ci.py -v
           python3 .github/scripts/test_validate_next_provenance.py -v
           python3 .github/scripts/test_verify_packagist_release.py -v
+          python3 .github/scripts/test_release_workflow_hardening.py -v
 
   test:
     needs: classify-production-ci
@@ -91,6 +102,7 @@ jobs:
       - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
 
       - name: Set up PHP
+        id: php
         uses: shivammathur/setup-php@accd6127cb78bee3e8082180cb391013d204ef9f # 2.37.0
         with:
           php-version: '8.3'
