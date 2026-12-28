@@ -9,6 +9,47 @@ from release_pr_auto_merge import GateError, GateConfig, require_version_only_ch
 
 
 class ReleaseWorkflowHardeningTests(unittest.TestCase):
+    def test_verified_base_cache(self):
+        import hashlib, io, json, tempfile, zipfile, textwrap
+        from unittest.mock import patch
+        workflow = Path('.github/workflows/ci.yml').read_text()
+        self.assertIn('Restore verified master baseline', workflow)
+        step = workflow.split('Restore verified master baseline')[1].split('      - name:')[0]
+        self.assertIn("github.event.pull_request.head.repo.full_name == github.repository", step)
+        self.assertIn("steps.local_cache.outputs.cache-hit != 'true'", step)
+        self.assertIn('github.ref_protected', workflow)
+        code = textwrap.dedent(step.split('run: |\n')[1])
+        data = io.BytesIO()
+        with zipfile.ZipFile(data, 'w') as archive:
+            archive.writestr('resultCache.php', b'baseline')
+        payload = data.getvalue()
+        digest = 'sha256:' + hashlib.sha256(payload).hexdigest()
+        repo = 'team-telnyx/telnyx-php'
+        base = '1' * 40
+        run = dict(id=14, event='push', head_sha=base, head_branch='master',
+                   conclusion='success', path='.github/workflows/ci.yml',
+                   head_repository={'full_name': repo}, repository={'full_name': repo})
+        item = dict(id=15, name='key', expired=False, digest=digest, size_in_bytes=len(payload))
+        for change, artifact, valid in [({}, {}, True), ({'event':'pull_request'}, {}, False),
+                ({'head_sha':'2'*40}, {}, False), ({'head_branch':'other'}, {}, False),
+                ({'conclusion':'failure'}, {}, False), ({'path':'other'}, {}, False),
+                ({}, {'expired':True}, False), ({}, {'digest':'invalid'}, False),
+                ({}, {'name':'other'}, False), ({'head_repository':{'full_name':'fork'}}, {}, False)]:
+            with self.subTest(change=change, artifact=artifact), tempfile.TemporaryDirectory() as tmp:
+                def request(args, **kw):
+                    if '/runs?' in args[-1]:
+                        return json.dumps({'workflow_runs':[dict(run, **change)]}).encode()
+                    if args[-1].endswith('/runs/14/artifacts'):
+                        return json.dumps({'artifacts':[dict(item, **artifact)]}).encode()
+                    self.assertTrue(args[-1].endswith('/artifacts/15/zip'))
+                    return payload
+                with patch.dict('os.environ', RUNNER_TEMP=tmp, BASE=base, SEED='key'), patch('subprocess.check_output', request):
+                    exec(code, {})
+                target = Path(tmp, 'phpstan', 'resultCache.php')
+                self.assertEqual(target.exists(), valid)
+                if valid:
+                    self.assertEqual(target.read_bytes(), b'baseline')
+
     def test_phpstan_cache_is_pr_local(self):
         lint = Path('.github/workflows/ci.yml').read_text().split('\n  lint:')[1].split('\n  test:')[0]
         cache = lint.split('      - name: PHPStan result cache')[-1].split('      - name: Run lints')[0]
