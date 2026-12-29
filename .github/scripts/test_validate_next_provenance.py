@@ -5,6 +5,8 @@ import unittest
 from release_pr_auto_merge import GateError
 from validate_next_provenance import (
     PRODUCTION_POLICY_PATHS,
+    CACHE_REMOVALS,
+    require_cache_removal,
     api_tree,
     changed_paths,
     require_policy_parity,
@@ -16,6 +18,24 @@ B = ("100644", "blob", "b" * 40)
 
 
 class PHPNextProvenanceTests(unittest.TestCase):
+    def test_staging_phpstan_files_can_only_be_removed(self):
+        cache = {
+            ".github/scripts/phpstan_cache.py": A,
+            ".github/scripts/test_phpstan_cache.py": A,
+            ".github/workflows/phpstan-seed.yml": A,
+        }
+        require_cache_removal({}, {}, {})
+        for path in cache:
+            for tree in ({path: A}, {path: B}):
+                for position in range(3):
+                    trees = [{}, {}, {}]
+                    trees[position] = tree
+                    with self.subTest(path=path, position=position), self.assertRaises(GateError):
+                        require_cache_removal(*trees)
+        require_only_allowed_changes(cache, {}, CACHE_REMOVALS, "promotion")
+        with self.assertRaises(GateError):
+            require_only_allowed_changes({".github/scripts/phpstan_extra.py": A}, {}, CACHE_REMOVALS, "promotion")
+
     def test_generated_tree_change_is_rejected(self):
         with self.assertRaisesRegex(GateError, "src/generated.go"):
             require_only_allowed_changes(
