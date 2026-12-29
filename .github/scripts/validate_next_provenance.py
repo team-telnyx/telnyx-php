@@ -53,6 +53,22 @@ PRODUCTION_POLICY_PATHS = frozenset(
     }
 )
 
+# Staging uses standalone PHPStan helpers; production embeds caching in ci.yml.
+CACHE_REMOVALS = frozenset(
+    {
+        ".github/scripts/phpstan_cache.py",
+        ".github/scripts/test_phpstan_cache.py",
+        ".github/workflows/phpstan-seed.yml",
+    }
+)
+
+
+def require_cache_removal(*trees: Mapping[str, TreeEntry]) -> None:
+    for tree in trees:
+        unexpected = sorted(CACHE_REMOVALS.intersection(tree))
+        _require(not unexpected, "staging PHPStan files in production: %s" % ", ".join(unexpected))
+
+
 STAGING_ONLY_PATHS = frozenset(
     {
         ".github/scripts/attest-staging-promotion.py",
@@ -181,9 +197,11 @@ def validate(repository: str, expected_next: str, token: str) -> Tuple[str, str]
     default_tree = client._ls_tree(default_sha)
     next_tree = client._ls_tree(current_next)
 
+    require_cache_removal(promotion_tree, default_tree, next_tree)
     promotion_allowed = (
         set(PRODUCTION_POLICY_PATHS)
         | set(STAGING_ONLY_PATHS)
+        | set(CACHE_REMOVALS)
         | set(PROMOTION_TRANSFORM_PATHS)
         | set(config.release_files)
     )
