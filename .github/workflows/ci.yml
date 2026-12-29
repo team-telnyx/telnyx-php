@@ -40,6 +40,10 @@ jobs:
         run: python3 .github/scripts/classify_production_ci.py --event-path "$GITHUB_EVENT_PATH"
 
   lint:
+    permissions:
+      contents: read
+      actions: read
+      pull-requests: read
     needs: classify-production-ci
     timeout-minutes: 10
     name: lint
@@ -66,11 +70,62 @@ jobs:
 
       # Result caches are executable. Never share them between PRs or with pushes.
       - name: PHPStan result cache
+        id: local_cache
         if: github.event_name == 'pull_request' && github.base_ref == 'master' && github.event.pull_request.head.repo.full_name == github.repository
         uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
         with:
           path: ${{ runner.temp }}/phpstan/resultCache.php
           key: phpstan-v1-${{ github.event.pull_request.number }}-${{ steps.php.outputs.php-version }}-${{ hashFiles('composer.json', 'composer.lock', 'phpstan*.neon*', 'scripts/lint') }}
+
+      - name: Restore verified master baseline
+        if: github.event_name == 'pull_request' && github.base_ref == 'master' && github.event.pull_request.head.repo.full_name == github.repository && steps.local_cache.outputs.cache-hit != 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BASE: ${{ github.event.pull_request.base.sha }}
+          SEED: phpstan-master-v1-${{ steps.php.outputs.php-version }}-${{ hashFiles('composer.json', 'composer.lock', 'phpstan*.neon*', 'scripts/lint') }}
+        shell: python
+        run: |
+          import hashlib, io, json, os, stat, subprocess, tempfile, zipfile
+          from pathlib import Path
+
+          repo = 'team-telnyx/telnyx-php'
+          base = os.environ['BASE']
+          target = Path(os.environ['RUNNER_TEMP'], 'phpstan', 'resultCache.php')
+          limit = 512 << 20
+
+          def api(path):
+              return subprocess.check_output(['gh', 'api', f'repos/{repo}/actions/{path}'], timeout=20)
+
+          def restore():
+              runs = json.loads(api(f'workflows/ci.yml/runs?branch=master&event=push&head_sha={base}&status=success'))
+              run = next(r for r in runs['workflow_runs'] if
+                         r['repository']['full_name'] == r['head_repository']['full_name'] == repo
+                         and r['event'] == 'push' and r['head_branch'] == 'master'
+                         and r['head_sha'] == base and r['conclusion'] == 'success'
+                         and r['path'] == '.github/workflows/ci.yml')
+              items = json.loads(api(f"runs/{run['id']}/artifacts"))['artifacts']
+              item, = [a for a in items if a['name'] == os.environ['SEED'] and not a['expired']
+                       and 0 < a['size_in_bytes'] <= limit]
+              raw = api(f"artifacts/{item['id']}/zip")
+              if len(raw) != item['size_in_bytes'] or 'sha256:' + hashlib.sha256(raw).hexdigest() != item['digest']:
+                  raise ValueError('invalid artifact')
+              with zipfile.ZipFile(io.BytesIO(raw)) as archive:
+                  entry, = archive.infolist()
+                  if (entry.filename != target.name or not 0 < entry.file_size <= limit
+                          or stat.S_IFMT(entry.external_attr >> 16) not in (0, stat.S_IFREG)):
+                      raise ValueError('invalid payload')
+                  target.parent.mkdir(exist_ok=True)
+                  with tempfile.TemporaryDirectory(dir=target.parent) as tmp:
+                      verified = Path(tmp, 'verified')
+                      verified.write_bytes(archive.read(entry))
+                      verified.replace(target)
+              print(f"Verified master seed: run {run['id']} artifact {item['id']}")
+
+          target.unlink(missing_ok=True)
+          try:
+              restore()
+          except Exception as exc:
+              print(f'::notice::No verified seed ({type(exc).__name__}); running cold')
 
       - name: Run lints
         shell: python3 .github/scripts/classify_production_ci.py --watch bash -e {0}
@@ -78,6 +133,16 @@ jobs:
           CI_HEAD_TOKEN: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository && startsWith(github.head_ref, 'release-please--') && github.token || '' }}
           TMPDIR: ${{ runner.temp }}
         run: ./scripts/lint
+
+      - name: Publish protected master baseline
+        if: github.repository == 'team-telnyx/telnyx-php' && github.event_name == 'push' && github.ref == 'refs/heads/master' && github.ref_protected
+        continue-on-error: true
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: phpstan-master-v1-${{ steps.php.outputs.php-version }}-${{ hashFiles('composer.json', 'composer.lock', 'phpstan*.neon*', 'scripts/lint') }}
+          path: ${{ runner.temp }}/phpstan/resultCache.php
+          retention-days: 7
+          if-no-files-found: error
 
       - name: Validate release gate policy
         run: |

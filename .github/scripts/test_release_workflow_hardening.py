@@ -9,6 +9,60 @@ from release_pr_auto_merge import GateError, GateConfig, require_version_only_ch
 
 
 class ReleaseWorkflowHardeningTests(unittest.TestCase):
+    def test_verified_base_cache(self):
+        import hashlib, io, json, tempfile, zipfile, textwrap
+        from unittest.mock import patch
+        workflow = Path('.github/workflows/ci.yml').read_text()
+        self.assertIn('Restore verified master baseline', workflow)
+        step = workflow.split('Restore verified master baseline')[1].split('      - name:')[0]
+        self.assertIn("github.event.pull_request.head.repo.full_name == github.repository", step)
+        self.assertIn("steps.local_cache.outputs.cache-hit != 'true'", step)
+        publisher = workflow.split('Publish protected master baseline')[1].split('      - name:')[0]
+        self.assertIn("if: github.repository == 'team-telnyx/telnyx-php' && github.event_name == 'push' "
+                      "&& github.ref == 'refs/heads/master' && github.ref_protected\n", publisher)
+        key = ("phpstan-master-v1-${{ steps.php.outputs.php-version }}-"
+               "${{ hashFiles('composer.json', 'composer.lock', 'phpstan*.neon*', 'scripts/lint') }}")
+        self.assertIn('SEED: ' + key + '\n', step)
+        self.assertIn('name: ' + key + '\n', publisher)
+        code = textwrap.dedent(step.split('run: |\n')[1])
+        def package(filename):
+            data = io.BytesIO()
+            with zipfile.ZipFile(data, 'w') as archive:
+                archive.writestr(filename, b'baseline')
+            raw = data.getvalue()
+            return raw, dict(id=15, name='key', expired=False, size_in_bytes=len(raw),
+                             digest='sha256:' + hashlib.sha256(raw).hexdigest())
+
+        repo = 'team-telnyx/telnyx-php'
+        base = '1' * 40
+        run = dict(id=14, event='push', head_sha=base, head_branch='master',
+                   conclusion='success', path='.github/workflows/ci.yml',
+                   head_repository={'full_name': repo}, repository={'full_name': repo})
+        payload, item = package('resultCache.php')
+        wrong_file, wrong_item = package('unexpected.php')
+        for change, artifact, valid in [({}, {}, True), ({'event':'pull_request'}, {}, False),
+                ({'head_sha':'2'*40}, {}, False), ({'head_branch':'other'}, {}, False),
+                ({'conclusion':'failure'}, {}, False), ({'path':'other'}, {}, False),
+                ({}, wrong_item, False), ({}, {'size_in_bytes':len(payload) + 1}, False),
+                ({}, {'expired':True}, False), ({}, {'digest':'invalid'}, False),
+                ({}, {'name':'other'}, False), ({'head_repository':{'full_name':'fork'}}, {}, False)]:
+            with self.subTest(change=change, artifact=artifact), tempfile.TemporaryDirectory() as tmp:
+                def request(args, **kw):
+                    if '/runs?' in args[-1]:
+                        return json.dumps({'workflow_runs':[dict(run, **change)]}).encode()
+                    if args[-1].endswith('/runs/14/artifacts'):
+                        return json.dumps({'artifacts':[dict(item, **artifact)]}).encode()
+                    self.assertTrue(args[-1].endswith('/artifacts/15/zip'))
+                    return wrong_file if artifact is wrong_item else payload
+                target = Path(tmp, 'phpstan', 'resultCache.php')
+                target.parent.mkdir()
+                target.write_bytes(b'stale')
+                with patch.dict('os.environ', RUNNER_TEMP=tmp, BASE=base, SEED='key'), patch('subprocess.check_output', request):
+                    exec(code, {})
+                self.assertEqual(target.exists(), valid)
+                if valid:
+                    self.assertEqual(target.read_bytes(), b'baseline')
+
     def test_phpstan_cache_is_pr_local(self):
         lint = Path('.github/workflows/ci.yml').read_text().split('\n  lint:')[1].split('\n  test:')[0]
         cache = lint.split('      - name: PHPStan result cache')[-1].split('      - name: Run lints')[0]
@@ -18,6 +72,8 @@ class ReleaseWorkflowHardeningTests(unittest.TestCase):
         self.assertNotIn('restore-keys', cache)
         step = lint.split('      - name: Run lints')[1].split('      - name:')[0]
         self.assertNotIn('if:', step)
+        self.assertNotIn('continue-on-error:', step)
+        self.assertNotIn('continue-on-error:', lint.split('    steps:')[0])
         self.assertIn('TMPDIR: ${{ runner.temp }}', step)
         self.assertIn('run: ./scripts/lint', step)
 
