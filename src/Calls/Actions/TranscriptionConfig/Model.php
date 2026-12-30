@@ -16,7 +16,6 @@ namespace Telnyx\Calls\Actions\TranscriptionConfig;
  * - `soniox/stt-rt-v4` and `soniox/stt-rt-v6` for live streaming multilingual transcription with automatic language detection.
  * - `nvidia/parakeet-v3` for multilingual transcription with automatic language detection.
  * - `omi-health/omi-med-stt-v1` for English-only medical transcription (Parakeet-based).
- * - `humain/realtime` for live streaming transcription with native Arabic and Arabic/English code-switching support.
  * - `reson8/turns` for live streaming turn-based transcription of 10 European languages with automatic language detection.
  * - `fish/transcribe-stream-2` for live streaming turn-based transcription with automatic language detection across 29 languages.
  * - `cohere/ar-stt` for non-streaming Arabic and English transcription.
@@ -59,8 +58,6 @@ enum Model: string
     case NVIDIA_PARAKEET_V3 = 'nvidia/parakeet-v3';
 
     case OMI_HEALTH_OMI_MED_STT_V1 = 'omi-health/omi-med-stt-v1';
-
-    case HUMAIN_REALTIME = 'humain/realtime';
 
     case RESON8_TURNS = 'reson8/turns';
 
