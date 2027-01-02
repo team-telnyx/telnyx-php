@@ -226,6 +226,7 @@ final class ConversationsRawService implements ConversationsRawContract
      * @param array{
      *   role: string,
      *   content?: string,
+     *   endedAt?: \DateTimeInterface|null,
      *   metadata?: array<string,MetadataShape>,
      *   name?: string,
      *   sentAt?: \DateTimeInterface,

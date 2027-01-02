@@ -18,9 +18,11 @@ use Telnyx\VoiceClones\VoiceCloneListParams\Sort;
  * @see Telnyx\Services\VoiceClonesService::list()
  *
  * @phpstan-type VoiceCloneListParamsShape = array{
+ *   filterImportable?: bool|null,
  *   filterModelID?: null|FilterModelID|value-of<FilterModelID>,
  *   filterName?: string|null,
  *   filterProvider?: null|FilterProvider|value-of<FilterProvider>,
+ *   filterVoiceSampleID?: string|null,
  *   pageNumber?: int|null,
  *   pageSize?: int|null,
  *   sort?: null|Sort|value-of<Sort>,
@@ -31,6 +33,12 @@ final class VoiceCloneListParams implements BaseModel
     /** @use SdkModel<VoiceCloneListParamsShape> */
     use SdkModel;
     use SdkParams;
+
+    /**
+     * When `true`, only voice clones that `POST /voice_samples/from_clone` accepts: uploaded clones with their own stored audio that do not back a voice sample yet.
+     */
+    #[Optional]
+    public ?bool $filterImportable;
 
     /**
      * Filter by TTS model. Case-insensitive.
@@ -53,6 +61,12 @@ final class VoiceCloneListParams implements BaseModel
      */
     #[Optional(enum: FilterProvider::class)]
     public ?string $filterProvider;
+
+    /**
+     * Only voice clones created from, or turned into, this voice sample. A malformed ID returns an empty list.
+     */
+    #[Optional]
+    public ?string $filterVoiceSampleID;
 
     /**
      * Page number for pagination (1-based).
@@ -89,21 +103,36 @@ final class VoiceCloneListParams implements BaseModel
      * @param Sort|value-of<Sort>|null $sort
      */
     public static function with(
+        ?bool $filterImportable = null,
         FilterModelID|string|null $filterModelID = null,
         ?string $filterName = null,
         FilterProvider|string|null $filterProvider = null,
+        ?string $filterVoiceSampleID = null,
         ?int $pageNumber = null,
         ?int $pageSize = null,
         Sort|string|null $sort = null,
     ): self {
         $self = new self;
 
+        null !== $filterImportable && $self['filterImportable'] = $filterImportable;
         null !== $filterModelID && $self['filterModelID'] = $filterModelID;
         null !== $filterName && $self['filterName'] = $filterName;
         null !== $filterProvider && $self['filterProvider'] = $filterProvider;
+        null !== $filterVoiceSampleID && $self['filterVoiceSampleID'] = $filterVoiceSampleID;
         null !== $pageNumber && $self['pageNumber'] = $pageNumber;
         null !== $pageSize && $self['pageSize'] = $pageSize;
         null !== $sort && $self['sort'] = $sort;
+
+        return $self;
+    }
+
+    /**
+     * When `true`, only voice clones that `POST /voice_samples/from_clone` accepts: uploaded clones with their own stored audio that do not back a voice sample yet.
+     */
+    public function withFilterImportable(bool $filterImportable): self
+    {
+        $self = clone $this;
+        $self['filterImportable'] = $filterImportable;
 
         return $self;
     }
@@ -142,6 +171,17 @@ final class VoiceCloneListParams implements BaseModel
     ): self {
         $self = clone $this;
         $self['filterProvider'] = $filterProvider;
+
+        return $self;
+    }
+
+    /**
+     * Only voice clones created from, or turned into, this voice sample. A malformed ID returns an empty list.
+     */
+    public function withFilterVoiceSampleID(string $filterVoiceSampleID): self
+    {
+        $self = clone $this;
+        $self['filterVoiceSampleID'] = $filterVoiceSampleID;
 
         return $self;
     }

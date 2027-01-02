@@ -42,7 +42,7 @@ final class ProfileService implements ProfileContract
     /**
      * @api
      *
-     * Returns the business profile displayed for the specified WhatsApp phone number.
+     * Retrieve the WhatsApp business profile associated with a phone number.
      *
      * @param string $phoneNumber Phone number (E.164 format)
      * @param RequestOpts|null $requestOptions
@@ -62,7 +62,7 @@ final class ProfileService implements ProfileContract
     /**
      * @api
      *
-     * Updates the supplied business-profile fields for the specified WhatsApp phone number.
+     * Update the WhatsApp business profile associated with a phone number.
      *
      * @param string $phoneNumber Phone number (E.164 format)
      * @param string $profileID Messaging profile ID for inbound messages

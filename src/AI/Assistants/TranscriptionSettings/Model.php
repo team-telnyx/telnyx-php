@@ -18,7 +18,6 @@ namespace Telnyx\AI\Assistants\TranscriptionSettings;
  * - `soniox/stt-rt-v4`, `soniox/stt-rt-v5`, and `soniox/stt-rt-v6` are multilingual streaming models with automatic language detection, configurable endpointing, term biasing (`context`), and `language_hints`.
  * - `nvidia/parakeet-v3` is a multilingual transcription model with automatic language detection.
  * - `omi-health/omi-med-stt-v1` is an English-only medical transcription model (Parakeet-based).
- * - `humain/realtime` is a streaming model with native Arabic and Arabic/English code-switching support.
  * - `reson8/turns` is a turn-based streaming model covering 10 European languages with automatic language detection.
  * - `fish/transcribe-stream-2` is a vendor-hosted turn-based streaming model that detects the language of each turn across 29 languages.
  * - `cohere/ar-stt` is a non-streaming Arabic and English transcription model.
@@ -58,8 +57,6 @@ enum Model: string
     case NVIDIA_PARAKEET_V3 = 'nvidia/parakeet-v3';
 
     case OMI_HEALTH_OMI_MED_STT_V1 = 'omi-health/omi-med-stt-v1';
-
-    case HUMAIN_REALTIME = 'humain/realtime';
 
     case RESON8_TURNS = 'reson8/turns';
 

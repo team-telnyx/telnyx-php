@@ -41,6 +41,7 @@ use Telnyx\UacConnections\UacConnection\WebhookAPIVersion;
  *   authentication?: null|Authentication|value-of<Authentication>,
  *   bridgeGenerateComfortNoiseOnCn?: bool|null,
  *   callCostInWebhooks?: bool|null,
+ *   confirmBlindTransfer?: bool|null,
  *   connectionName?: string|null,
  *   createdAt?: string|null,
  *   defaultOnHoldComfortNoiseEnabled?: bool|null,
@@ -124,6 +125,12 @@ final class UacConnection implements BaseModel
      */
     #[Optional('call_cost_in_webhooks')]
     public ?bool $callCostInWebhooks;
+
+    /**
+     * Whether confirmed blind-transfer handling is requested for this SIP connection. Returns the saved value. The preference defaults to false on creation. Call handling depends on runtime support.
+     */
+    #[Optional('confirm_blind_transfer')]
+    public ?bool $confirmBlindTransfer;
 
     #[Optional('connection_name')]
     public ?string $connectionName;
@@ -363,6 +370,7 @@ final class UacConnection implements BaseModel
         Authentication|string|null $authentication = null,
         ?bool $bridgeGenerateComfortNoiseOnCn = null,
         ?bool $callCostInWebhooks = null,
+        ?bool $confirmBlindTransfer = null,
         ?string $connectionName = null,
         ?string $createdAt = null,
         ?bool $defaultOnHoldComfortNoiseEnabled = null,
@@ -398,6 +406,7 @@ final class UacConnection implements BaseModel
         null !== $authentication && $self['authentication'] = $authentication;
         null !== $bridgeGenerateComfortNoiseOnCn && $self['bridgeGenerateComfortNoiseOnCn'] = $bridgeGenerateComfortNoiseOnCn;
         null !== $callCostInWebhooks && $self['callCostInWebhooks'] = $callCostInWebhooks;
+        null !== $confirmBlindTransfer && $self['confirmBlindTransfer'] = $confirmBlindTransfer;
         null !== $connectionName && $self['connectionName'] = $connectionName;
         null !== $createdAt && $self['createdAt'] = $createdAt;
         null !== $defaultOnHoldComfortNoiseEnabled && $self['defaultOnHoldComfortNoiseEnabled'] = $defaultOnHoldComfortNoiseEnabled;
@@ -514,6 +523,17 @@ final class UacConnection implements BaseModel
     {
         $self = clone $this;
         $self['callCostInWebhooks'] = $callCostInWebhooks;
+
+        return $self;
+    }
+
+    /**
+     * Whether confirmed blind-transfer handling is requested for this SIP connection. Returns the saved value. The preference defaults to false on creation. Call handling depends on runtime support.
+     */
+    public function withConfirmBlindTransfer(bool $confirmBlindTransfer): self
+    {
+        $self = clone $this;
+        $self['confirmBlindTransfer'] = $confirmBlindTransfer;
 
         return $self;
     }

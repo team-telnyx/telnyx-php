@@ -50,7 +50,10 @@ final class SqldbsTest extends TestCase
             $this->markTestSkipped('Mock server tests are disabled');
         }
 
-        $result = $this->client->storage->sqldbs->create(name: 'my-database');
+        $result = $this->client->storage->sqldbs->create(
+            name: 'my-database',
+            region: 'us-east-2'
+        );
 
         // @phpstan-ignore-next-line method.alreadyNarrowedType
         $this->assertInstanceOf(SqlDatabaseResponseWrapper::class, $result);

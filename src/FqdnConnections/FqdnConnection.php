@@ -35,6 +35,7 @@ use Telnyx\FqdnConnections\FqdnConnection\TransferCallerID;
  *   bridgeGenerateComfortNoiseOnCn?: bool|null,
  *   callCostEnabled?: bool|null,
  *   callCostInWebhooks?: bool|null,
+ *   confirmBlindTransfer?: bool|null,
  *   conversationPersistence?: bool|null,
  *   createdAt?: string|null,
  *   defaultOnHoldComfortNoiseEnabled?: bool|null,
@@ -131,6 +132,12 @@ final class FqdnConnection implements BaseModel
      */
     #[Optional('call_cost_in_webhooks')]
     public ?bool $callCostInWebhooks;
+
+    /**
+     * Whether confirmed blind-transfer handling is requested for this SIP connection. Returns the saved value. The preference defaults to false on creation. Call handling depends on runtime support.
+     */
+    #[Optional('confirm_blind_transfer')]
+    public ?bool $confirmBlindTransfer;
 
     /**
      * Whether conversation persistence is enabled for this connection. When enabled, calls handled by the connection are transcribed, stored, and indexed. Defaults to false.
@@ -393,6 +400,7 @@ final class FqdnConnection implements BaseModel
         ?bool $bridgeGenerateComfortNoiseOnCn = null,
         ?bool $callCostEnabled = null,
         ?bool $callCostInWebhooks = null,
+        ?bool $confirmBlindTransfer = null,
         ?bool $conversationPersistence = null,
         ?string $createdAt = null,
         ?bool $defaultOnHoldComfortNoiseEnabled = null,
@@ -436,6 +444,7 @@ final class FqdnConnection implements BaseModel
         null !== $bridgeGenerateComfortNoiseOnCn && $self['bridgeGenerateComfortNoiseOnCn'] = $bridgeGenerateComfortNoiseOnCn;
         null !== $callCostEnabled && $self['callCostEnabled'] = $callCostEnabled;
         null !== $callCostInWebhooks && $self['callCostInWebhooks'] = $callCostInWebhooks;
+        null !== $confirmBlindTransfer && $self['confirmBlindTransfer'] = $confirmBlindTransfer;
         null !== $conversationPersistence && $self['conversationPersistence'] = $conversationPersistence;
         null !== $createdAt && $self['createdAt'] = $createdAt;
         null !== $defaultOnHoldComfortNoiseEnabled && $self['defaultOnHoldComfortNoiseEnabled'] = $defaultOnHoldComfortNoiseEnabled;
@@ -574,6 +583,17 @@ final class FqdnConnection implements BaseModel
     {
         $self = clone $this;
         $self['callCostInWebhooks'] = $callCostInWebhooks;
+
+        return $self;
+    }
+
+    /**
+     * Whether confirmed blind-transfer handling is requested for this SIP connection. Returns the saved value. The preference defaults to false on creation. Call handling depends on runtime support.
+     */
+    public function withConfirmBlindTransfer(bool $confirmBlindTransfer): self
+    {
+        $self = clone $this;
+        $self['confirmBlindTransfer'] = $confirmBlindTransfer;
 
         return $self;
     }

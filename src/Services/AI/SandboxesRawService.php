@@ -46,11 +46,13 @@ final class SandboxesRawService implements SandboxesRawContract
      *
      * Creates a sandbox and returns it at once in state `queued`. It then starts in the background (`queued` → `preparing`, when its GPUs need preparing → `scheduled` → `starting` → `running`); follow it with `GET /ai/sandboxes/{sandbox_id}`, or wait for it to end with `GET /ai/sandboxes/{sandbox_id}/wait`.
      *
-     * Set `gpu` to a type and a count from its `allowed_counts`, as listed by `GET /ai/sandbox-gpu-types`. Currently each type lists one count, its node's GPU count, so a sandbox rents a whole GPU node. Its CPU, memory and disk come from the type.
+     * Set `gpu` to a type and a count from its `allowed_counts`, as listed by `GET /ai/sandbox-gpu-types`: from one GPU up to the type's largest count, which is a whole GPU node. The sandbox's CPU, memory and disk are the type's per-GPU sizes × the count.
      *
      * Defaults: `timeout` 300 s (send `null` for no limit), `queue_timeout` 600 s, network mode `public`.
      *
      * When there's no capacity, the sandbox waits in the queue for up to `queue_timeout`; queued and preparing time isn't billed. A create that would take your organization over its GPU limit for the type fails at once with `quota_exceeded`; contact support to raise the limit.
+     *
+     * Each identifier in `secrets` names one of your organization's integration secrets and becomes an environment variable named by the identifier in upper case (`hf_token` → `HF_TOKEN`), holding the secret's value when the sandbox starts. Only `bearer` secrets whose identifiers are lowercase letters, digits and `_` (not starting with a digit) can be named; anything else fails at once with `invalid_env` or `unknown_secret`. A secret deleted before the sandbox starts ends it with `secret_not_found`.
      *
      * Send an `Idempotency-Key`: if the response is lost, a retry with the same key returns the same sandbox instead of starting (and billing) a second one.
      *
@@ -66,6 +68,7 @@ final class SandboxesRawService implements SandboxesRawContract
      *   name?: string|null,
      *   queueTimeout?: int,
      *   readinessProbe?: ReadinessProbeShape|null,
+     *   secrets?: list<string>,
      *   tags?: array<string,string>,
      *   timeout?: int|null,
      *   workdir?: string|null,

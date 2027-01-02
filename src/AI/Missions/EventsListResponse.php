@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace Telnyx\AI\Missions;
 
-use Telnyx\AI\Assistants\Tests\TestSuites\Runs\Meta;
 use Telnyx\AI\Missions\Runs\Events\EventData;
 use Telnyx\Core\Attributes\Required;
 use Telnyx\Core\Concerns\SdkModel;
@@ -12,10 +11,11 @@ use Telnyx\Core\Contracts\BaseModel;
 
 /**
  * @phpstan-import-type EventDataShape from \Telnyx\AI\Missions\Runs\Events\EventData
- * @phpstan-import-type MetaShape from \Telnyx\AI\Assistants\Tests\TestSuites\Runs\Meta
+ * @phpstan-import-type InferenceMissionsMetaShape from \Telnyx\AI\Missions\InferenceMissionsMeta
  *
  * @phpstan-type EventsListResponseShape = array{
- *   data: list<EventData|EventDataShape>, meta: Meta|MetaShape
+ *   data: list<EventData|EventDataShape>,
+ *   meta: InferenceMissionsMeta|InferenceMissionsMetaShape,
  * }
  */
 final class EventsListResponse implements BaseModel
@@ -28,7 +28,7 @@ final class EventsListResponse implements BaseModel
     public array $data;
 
     #[Required]
-    public Meta $meta;
+    public InferenceMissionsMeta $meta;
 
     /**
      * `new EventsListResponse()` is missing required properties by the API.
@@ -55,10 +55,12 @@ final class EventsListResponse implements BaseModel
      * You must use named parameters to construct any parameters with a default value.
      *
      * @param list<EventData|EventDataShape> $data
-     * @param Meta|MetaShape $meta
+     * @param InferenceMissionsMeta|InferenceMissionsMetaShape $meta
      */
-    public static function with(array $data, Meta|array $meta): self
-    {
+    public static function with(
+        array $data,
+        InferenceMissionsMeta|array $meta
+    ): self {
         $self = new self;
 
         $self['data'] = $data;
@@ -79,9 +81,9 @@ final class EventsListResponse implements BaseModel
     }
 
     /**
-     * @param Meta|MetaShape $meta
+     * @param InferenceMissionsMeta|InferenceMissionsMetaShape $meta
      */
-    public function withMeta(Meta|array $meta): self
+    public function withMeta(InferenceMissionsMeta|array $meta): self
     {
         $self = clone $this;
         $self['meta'] = $meta;

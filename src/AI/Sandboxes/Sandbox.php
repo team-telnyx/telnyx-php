@@ -45,6 +45,7 @@ use Telnyx\Core\Contracts\BaseModel;
  *   readinessProbe: ReadinessProbeShape|null,
  *   ready: bool,
  *   resolved: null|Resolved|ResolvedShape,
+ *   secrets: list<string>,
  *   startedAt: \DateTimeInterface|null,
  *   state: SandboxState|value-of<SandboxState>,
  *   tags: array<string,string>,
@@ -205,6 +206,14 @@ final class Sandbox implements BaseModel
     public ?Resolved $resolved;
 
     /**
+     * The identifiers of the integration secrets given to the sandbox as environment variables. Values are never shown.
+     *
+     * @var list<string> $secrets
+     */
+    #[Required(list: 'string')]
+    public array $secrets;
+
+    /**
      * When it entered `running`.
      */
     #[Required('started_at')]
@@ -235,7 +244,7 @@ final class Sandbox implements BaseModel
     public ?\DateTimeInterface $terminatedAt;
 
     /**
-     * Why the sandbox ended, when there's more to say than `termination_reason`. Set in two cases only. With `image_pull_failed`, before the sandbox ran: the registry's own message, or what Telnyx's checks of the image found (the reference, the image's platform, ENTRYPOINT/CMD, WorkingDir or User). Text from your registry is shown as received, cleaned of control characters. With `internal_error`: a short reason from Telnyx, such as the sandbox's disk not being ready.
+     * Why the sandbox ended, when there's more to say than `termination_reason`. Set in three cases only. With `image_pull_failed`, before the sandbox ran: the registry's own message, or what Telnyx's checks of the image found (the reference, the image's platform, ENTRYPOINT/CMD, WorkingDir or User). Text from your registry is shown as received, cleaned of control characters. With `internal_error`: a short reason from Telnyx, such as the sandbox's disk not being ready. With `secret_not_found`: which secret couldn't be read, and why.
      */
     #[Required('termination_message')]
     public ?string $terminationMessage;
@@ -243,7 +252,7 @@ final class Sandbox implements BaseModel
     /**
      * Why the sandbox ended. Always set once `state` is `terminated`.
      *
-     * - Before running: `queue_timeout`, `terminated_by_user` (cancelled while queued), `image_pull_failed` (the image can't be used; `termination_message` says why when it's known), `no_command` (the image has no ENTRYPOINT or CMD and no `command` was given), `account_suspended`, `killed_by_operator`, `spend_limit_reached`, `internal_error`.
+     * - Before running: `queue_timeout`, `terminated_by_user` (cancelled while queued), `image_pull_failed` (the image can't be used; `termination_message` says why when it's known), `no_command` (the image has no ENTRYPOINT or CMD and no `command` was given), `secret_not_found` (a secret named in `secrets` couldn't be read when the sandbox started; `termination_message` says which), `account_suspended`, `killed_by_operator`, `spend_limit_reached`, `internal_error`.
      * - From running: `exit` (see `exit_code`), `timeout`, `idle_timeout`, `terminated_by_user`, `oom_killed`, `disk_limit_exceeded`, `account_suspended`, `killed_by_operator`, `spend_limit_reached`, `node_lost`, `internal_error`.
      *
      * `spend_limit_reached`: your account, or the API key that created the sandbox, reached its Sandboxes spend limit. A sandbox ended this way isn't restarted when the limit is raised.
@@ -292,6 +301,7 @@ final class Sandbox implements BaseModel
      *   readinessProbe: ...,
      *   ready: ...,
      *   resolved: ...,
+     *   secrets: ...,
      *   startedAt: ...,
      *   state: ...,
      *   tags: ...,
@@ -328,6 +338,7 @@ final class Sandbox implements BaseModel
      *   ->withReadinessProbe(...)
      *   ->withReady(...)
      *   ->withResolved(...)
+     *   ->withSecrets(...)
      *   ->withStartedAt(...)
      *   ->withState(...)
      *   ->withTags(...)
@@ -357,6 +368,7 @@ final class Sandbox implements BaseModel
      * @param NetworkMode|value-of<NetworkMode> $networkMode
      * @param ReadinessProbeShape|null $readinessProbe
      * @param Resolved|ResolvedShape|null $resolved
+     * @param list<string> $secrets
      * @param SandboxState|value-of<SandboxState> $state
      * @param array<string,string> $tags
      * @param TerminationReason|value-of<TerminationReason>|null $terminationReason
@@ -383,6 +395,7 @@ final class Sandbox implements BaseModel
         TcpPortProbe|array|ExecProbe|null $readinessProbe,
         bool $ready,
         Resolved|array|null $resolved,
+        array $secrets,
         ?\DateTimeInterface $startedAt,
         SandboxState|string $state,
         array $tags,
@@ -415,6 +428,7 @@ final class Sandbox implements BaseModel
         $self['readinessProbe'] = $readinessProbe;
         $self['ready'] = $ready;
         $self['resolved'] = $resolved;
+        $self['secrets'] = $secrets;
         $self['startedAt'] = $startedAt;
         $self['state'] = $state;
         $self['tags'] = $tags;
@@ -685,6 +699,19 @@ final class Sandbox implements BaseModel
     }
 
     /**
+     * The identifiers of the integration secrets given to the sandbox as environment variables. Values are never shown.
+     *
+     * @param list<string> $secrets
+     */
+    public function withSecrets(array $secrets): self
+    {
+        $self = clone $this;
+        $self['secrets'] = $secrets;
+
+        return $self;
+    }
+
+    /**
      * When it entered `running`.
      */
     public function withStartedAt(?\DateTimeInterface $startedAt): self
@@ -735,7 +762,7 @@ final class Sandbox implements BaseModel
     }
 
     /**
-     * Why the sandbox ended, when there's more to say than `termination_reason`. Set in two cases only. With `image_pull_failed`, before the sandbox ran: the registry's own message, or what Telnyx's checks of the image found (the reference, the image's platform, ENTRYPOINT/CMD, WorkingDir or User). Text from your registry is shown as received, cleaned of control characters. With `internal_error`: a short reason from Telnyx, such as the sandbox's disk not being ready.
+     * Why the sandbox ended, when there's more to say than `termination_reason`. Set in three cases only. With `image_pull_failed`, before the sandbox ran: the registry's own message, or what Telnyx's checks of the image found (the reference, the image's platform, ENTRYPOINT/CMD, WorkingDir or User). Text from your registry is shown as received, cleaned of control characters. With `internal_error`: a short reason from Telnyx, such as the sandbox's disk not being ready. With `secret_not_found`: which secret couldn't be read, and why.
      */
     public function withTerminationMessage(?string $terminationMessage): self
     {
@@ -748,7 +775,7 @@ final class Sandbox implements BaseModel
     /**
      * Why the sandbox ended. Always set once `state` is `terminated`.
      *
-     * - Before running: `queue_timeout`, `terminated_by_user` (cancelled while queued), `image_pull_failed` (the image can't be used; `termination_message` says why when it's known), `no_command` (the image has no ENTRYPOINT or CMD and no `command` was given), `account_suspended`, `killed_by_operator`, `spend_limit_reached`, `internal_error`.
+     * - Before running: `queue_timeout`, `terminated_by_user` (cancelled while queued), `image_pull_failed` (the image can't be used; `termination_message` says why when it's known), `no_command` (the image has no ENTRYPOINT or CMD and no `command` was given), `secret_not_found` (a secret named in `secrets` couldn't be read when the sandbox started; `termination_message` says which), `account_suspended`, `killed_by_operator`, `spend_limit_reached`, `internal_error`.
      * - From running: `exit` (see `exit_code`), `timeout`, `idle_timeout`, `terminated_by_user`, `oom_killed`, `disk_limit_exceeded`, `account_suspended`, `killed_by_operator`, `spend_limit_reached`, `node_lost`, `internal_error`.
      *
      * `spend_limit_reached`: your account, or the API key that created the sandbox, reached its Sandboxes spend limit. A sandbox ended this way isn't restarted when the limit is raised.

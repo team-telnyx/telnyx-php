@@ -12,6 +12,7 @@ use Telnyx\MeetingSessions\MeetingSessionCreateParams;
 use Telnyx\MeetingSessions\MeetingSessionCreateParams\Assistant;
 use Telnyx\MeetingSessions\MeetingSessionCreateParams\RecordingScreenshareParticipants;
 use Telnyx\MeetingSessions\MeetingSessionCreateParams\RecordingView;
+use Telnyx\MeetingSessions\MeetingSessionCreateParams\SignIn;
 use Telnyx\MeetingSessions\MeetingSessionDeleteRecordingMediaResponse;
 use Telnyx\MeetingSessions\MeetingSessionDeleteTranscriptResponse;
 use Telnyx\MeetingSessions\MeetingSessionGetEventsResponse;
@@ -36,6 +37,7 @@ use Telnyx\ServiceContracts\MeetingSessionsRawContract;
  * @phpstan-import-type MeetingSessionLeavePolicyShape from \Telnyx\MeetingSessions\MeetingSessionLeavePolicy
  * @phpstan-import-type MeetingSessionRecordingDestinationShape from \Telnyx\MeetingSessions\MeetingSessionRecordingDestination
  * @phpstan-import-type RecordingRetentionShape from \Telnyx\MeetingSessions\MeetingSessionCreateParams\RecordingRetention
+ * @phpstan-import-type SignInShape from \Telnyx\MeetingSessions\MeetingSessionCreateParams\SignIn
  * @phpstan-import-type RequestOpts from \Telnyx\RequestOptions
  */
 final class MeetingSessionsRawService implements MeetingSessionsRawContract
@@ -67,6 +69,7 @@ final class MeetingSessionsRawService implements MeetingSessionsRawContract
      *   recordingRetention?: RecordingRetentionShape,
      *   recordingScreenshareParticipants?: RecordingScreenshareParticipants|value-of<RecordingScreenshareParticipants>,
      *   recordingView?: value-of<RecordingView>,
+     *   signIn?: SignIn|SignInShape,
      *   speakOnEnter?: string,
      *   summarizeOnEnd?: bool,
      *   voice?: string,

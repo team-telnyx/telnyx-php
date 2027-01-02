@@ -9,6 +9,8 @@ use Telnyx\Client;
 use Telnyx\Core\Util;
 use Telnyx\PhoneNumbers\Actions\ActionChangeBundleStatusResponse;
 use Telnyx\PhoneNumbers\Actions\ActionEnableEmergencyResponse;
+use Telnyx\PhoneNumbers\Actions\ActionUpdateDisablePidfloMimeResponse;
+use Telnyx\PhoneNumbers\Actions\ActionUpdateEnablePidfloMimeResponse;
 use Telnyx\PhoneNumbers\Actions\ActionVerifyOwnershipResponse;
 use Tests\UnsupportedMockTests;
 
@@ -94,6 +96,42 @@ final class ActionsTest extends TestCase
 
         // @phpstan-ignore-next-line method.alreadyNarrowedType
         $this->assertInstanceOf(ActionEnableEmergencyResponse::class, $result);
+    }
+
+    #[Test]
+    public function testUpdateDisablePidfloMime(): void
+    {
+        if (UnsupportedMockTests::$skip) {
+            $this->markTestSkipped('Mock server tests are disabled');
+        }
+
+        $result = $this->client->phoneNumbers->actions->updateDisablePidfloMime(
+            '1293384261075731499'
+        );
+
+        // @phpstan-ignore-next-line method.alreadyNarrowedType
+        $this->assertInstanceOf(
+            ActionUpdateDisablePidfloMimeResponse::class,
+            $result
+        );
+    }
+
+    #[Test]
+    public function testUpdateEnablePidfloMime(): void
+    {
+        if (UnsupportedMockTests::$skip) {
+            $this->markTestSkipped('Mock server tests are disabled');
+        }
+
+        $result = $this->client->phoneNumbers->actions->updateEnablePidfloMime(
+            '1293384261075731499'
+        );
+
+        // @phpstan-ignore-next-line method.alreadyNarrowedType
+        $this->assertInstanceOf(
+            ActionUpdateEnablePidfloMimeResponse::class,
+            $result
+        );
     }
 
     #[Test]

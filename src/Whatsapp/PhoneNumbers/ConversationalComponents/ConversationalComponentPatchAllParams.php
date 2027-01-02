@@ -11,7 +11,7 @@ use Telnyx\Core\Contracts\BaseModel;
 use Telnyx\Whatsapp\PhoneNumbers\ConversationalComponents\ConversationalComponentPatchAllParams\Command;
 
 /**
- * Updates the conversational components configured for the specified WhatsApp phone number.
+ * Update the conversational components configuration, such as welcome messages and commands, for a WhatsApp phone number.
  *
  * @see Telnyx\Services\Whatsapp\PhoneNumbers\ConversationalComponentsService::patchAll()
  *

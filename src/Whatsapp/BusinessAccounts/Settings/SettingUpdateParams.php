@@ -10,7 +10,7 @@ use Telnyx\Core\Concerns\SdkParams;
 use Telnyx\Core\Contracts\BaseModel;
 
 /**
- * Updates the supplied account-level settings for the specified WhatsApp Business Account.
+ * Update the settings of a WhatsApp Business Account.
  *
  * @see Telnyx\Services\Whatsapp\BusinessAccounts\SettingsService::update()
  *

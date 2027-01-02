@@ -8,6 +8,7 @@ use PHPUnit\Framework\TestCase;
 use Telnyx\Client;
 use Telnyx\Core\Util;
 use Telnyx\Enterprises\Reputation\EnterpriseReputationPublicWrapped;
+use Telnyx\Enterprises\Reputation\Loa\LoaListResponse;
 use Tests\UnsupportedMockTests;
 
 /**
@@ -54,10 +55,26 @@ final class LoaTest extends TestCase
         $result = $this->client->enterprises->reputation->loa->update(
             '4a6192a4-573d-446d-b3ce-aff9117272a6',
             loaDocumentID: '2a7e8337-e803-4057-a4ae-26c40eb0bc6c',
+            loaTemplateVersion: 'reputation_loa_v2',
         );
 
         // @phpstan-ignore-next-line method.alreadyNarrowedType
         $this->assertInstanceOf(EnterpriseReputationPublicWrapped::class, $result);
+    }
+
+    #[Test]
+    public function testList(): void
+    {
+        if (UnsupportedMockTests::$skip) {
+            $this->markTestSkipped('Mock server tests are disabled');
+        }
+
+        $result = $this->client->enterprises->reputation->loa->list(
+            '4a6192a4-573d-446d-b3ce-aff9117272a6'
+        );
+
+        // @phpstan-ignore-next-line method.alreadyNarrowedType
+        $this->assertInstanceOf(LoaListResponse::class, $result);
     }
 
     #[Test]

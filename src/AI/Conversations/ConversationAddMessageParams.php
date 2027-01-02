@@ -12,6 +12,7 @@ use Telnyx\Core\Concerns\SdkModel;
 use Telnyx\Core\Concerns\SdkParams;
 use Telnyx\Core\Contracts\BaseModel;
 use Telnyx\Core\Conversion\MapOf;
+use Telnyx\Core\Omitted;
 
 /**
  * Add a new message to the conversation. Used to insert a new messages to a conversation manually ( without using chat endpoint ).
@@ -26,6 +27,7 @@ use Telnyx\Core\Conversion\MapOf;
  * @phpstan-type ConversationAddMessageParamsShape = array{
  *   role: string,
  *   content?: string|null,
+ *   endedAt?: \DateTimeInterface|null,
  *   metadata?: array<string,MetadataShape>|null,
  *   name?: string|null,
  *   sentAt?: \DateTimeInterface|null,
@@ -46,6 +48,12 @@ final class ConversationAddMessageParams implements BaseModel
 
     #[Optional]
     public ?string $content;
+
+    /**
+     * When the message turn ended. On user messages, the time end-of-speech was detected; on assistant messages, the time the response finished. Optional on message create; null while the message has not ended.
+     */
+    #[Optional('ended_at', nullable: true)]
+    public ?\DateTimeInterface $endedAt;
 
     /** @var array<string,MetadataVariants>|null $metadata */
     #[Optional(map: Metadata::class)]
@@ -101,6 +109,7 @@ final class ConversationAddMessageParams implements BaseModel
      */
     public static function with(
         string $role,
+        \DateTimeInterface|Omitted|null $endedAt = Omitted::VALUE,
         ?string $content = null,
         ?array $metadata = null,
         ?string $name = null,
@@ -115,6 +124,7 @@ final class ConversationAddMessageParams implements BaseModel
         $self['role'] = $role;
 
         null !== $content && $self['content'] = $content;
+        Omitted::VALUE !== $endedAt && $self['endedAt'] = $endedAt;
         null !== $metadata && $self['metadata'] = $metadata;
         null !== $name && $self['name'] = $name;
         null !== $sentAt && $self['sentAt'] = $sentAt;
@@ -138,6 +148,17 @@ final class ConversationAddMessageParams implements BaseModel
     {
         $self = clone $this;
         $self['content'] = $content;
+
+        return $self;
+    }
+
+    /**
+     * When the message turn ended. On user messages, the time end-of-speech was detected; on assistant messages, the time the response finished. Optional on message create; null while the message has not ended.
+     */
+    public function withEndedAt(?\DateTimeInterface $endedAt): self
+    {
+        $self = clone $this;
+        $self['endedAt'] = $endedAt;
 
         return $self;
     }

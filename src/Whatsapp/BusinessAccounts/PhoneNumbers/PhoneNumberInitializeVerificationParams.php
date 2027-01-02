@@ -12,7 +12,7 @@ use Telnyx\Core\Contracts\BaseModel;
 use Telnyx\Whatsapp\BusinessAccounts\PhoneNumbers\PhoneNumberInitializeVerificationParams\VerificationMethod;
 
 /**
- * Starts verification of a phone number for the specified WhatsApp Business Account using the requested verification method.
+ * Start the verification process to register a phone number with a WhatsApp Business Account.
  *
  * @see Telnyx\Services\Whatsapp\BusinessAccounts\PhoneNumbersService::initializeVerification()
  *

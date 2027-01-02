@@ -11,6 +11,7 @@ use Telnyx\Core\Attributes\Optional;
 use Telnyx\Core\Attributes\Required;
 use Telnyx\Core\Concerns\SdkModel;
 use Telnyx\Core\Contracts\BaseModel;
+use Telnyx\Core\Omitted;
 
 /**
  * @phpstan-import-type MetadataVariants from \Telnyx\AI\Conversations\Messages\MessageListResponse\Metadata
@@ -21,6 +22,7 @@ use Telnyx\Core\Contracts\BaseModel;
  *   role: Role|value-of<Role>,
  *   text: string,
  *   createdAt?: \DateTimeInterface|null,
+ *   endedAt?: \DateTimeInterface|null,
  *   metadata?: array<string,MetadataShape>|null,
  *   sentAt?: \DateTimeInterface|null,
  *   toolCalls?: list<ToolCall|ToolCallShape>|null,
@@ -50,6 +52,12 @@ final class MessageListResponse implements BaseModel
      */
     #[Optional('created_at')]
     public ?\DateTimeInterface $createdAt;
+
+    /**
+     * When the message turn ended. On user messages, the time end-of-speech was detected; on assistant messages, the time the response finished. Optional on message create; null while the message has not ended.
+     */
+    #[Optional('ended_at', nullable: true)]
+    public ?\DateTimeInterface $endedAt;
 
     /** @var array<string,MetadataVariants>|null $metadata */
     #[Optional(map: Metadata::class)]
@@ -100,6 +108,7 @@ final class MessageListResponse implements BaseModel
     public static function with(
         Role|string $role,
         string $text,
+        \DateTimeInterface|Omitted|null $endedAt = Omitted::VALUE,
         ?\DateTimeInterface $createdAt = null,
         ?array $metadata = null,
         ?\DateTimeInterface $sentAt = null,
@@ -111,6 +120,7 @@ final class MessageListResponse implements BaseModel
         $self['text'] = $text;
 
         null !== $createdAt && $self['createdAt'] = $createdAt;
+        Omitted::VALUE !== $endedAt && $self['endedAt'] = $endedAt;
         null !== $metadata && $self['metadata'] = $metadata;
         null !== $sentAt && $self['sentAt'] = $sentAt;
         null !== $toolCalls && $self['toolCalls'] = $toolCalls;
@@ -149,6 +159,17 @@ final class MessageListResponse implements BaseModel
     {
         $self = clone $this;
         $self['createdAt'] = $createdAt;
+
+        return $self;
+    }
+
+    /**
+     * When the message turn ended. On user messages, the time end-of-speech was detected; on assistant messages, the time the response finished. Optional on message create; null while the message has not ended.
+     */
+    public function withEndedAt(?\DateTimeInterface $endedAt): self
+    {
+        $self = clone $this;
+        $self['endedAt'] = $endedAt;
 
         return $self;
     }

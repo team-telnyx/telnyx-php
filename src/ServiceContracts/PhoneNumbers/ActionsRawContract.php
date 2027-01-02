@@ -10,6 +10,8 @@ use Telnyx\PhoneNumbers\Actions\ActionChangeBundleStatusParams;
 use Telnyx\PhoneNumbers\Actions\ActionChangeBundleStatusResponse;
 use Telnyx\PhoneNumbers\Actions\ActionEnableEmergencyParams;
 use Telnyx\PhoneNumbers\Actions\ActionEnableEmergencyResponse;
+use Telnyx\PhoneNumbers\Actions\ActionUpdateDisablePidfloMimeResponse;
+use Telnyx\PhoneNumbers\Actions\ActionUpdateEnablePidfloMimeResponse;
 use Telnyx\PhoneNumbers\Actions\ActionVerifyOwnershipParams;
 use Telnyx\PhoneNumbers\Actions\ActionVerifyOwnershipResponse;
 use Telnyx\RequestOptions;
@@ -51,6 +53,36 @@ interface ActionsRawContract
         string $id,
         array|ActionEnableEmergencyParams $params,
         RequestOptions|array|null $requestOptions = null,
+    ): BaseResponse;
+
+    /**
+     * @api
+     *
+     * @param string $id identifies the resource
+     * @param RequestOpts|null $requestOptions
+     *
+     * @return BaseResponse<ActionUpdateDisablePidfloMimeResponse>
+     *
+     * @throws APIException
+     */
+    public function updateDisablePidfloMime(
+        string $id,
+        RequestOptions|array|null $requestOptions = null
+    ): BaseResponse;
+
+    /**
+     * @api
+     *
+     * @param string $id identifies the resource
+     * @param RequestOpts|null $requestOptions
+     *
+     * @return BaseResponse<ActionUpdateEnablePidfloMimeResponse>
+     *
+     * @throws APIException
+     */
+    public function updateEnablePidfloMime(
+        string $id,
+        RequestOptions|array|null $requestOptions = null
     ): BaseResponse;
 
     /**

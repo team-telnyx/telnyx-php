@@ -124,6 +124,7 @@ final class ConversationsTest extends TestCase
             '182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e',
             role: 'Role',
             content: '',
+            endedAt: new \DateTimeImmutable('2019-12-27T18:11:19.117Z'),
             metadata: ['foo' => 'string'],
             name: 'Name',
             sentAt: new \DateTimeImmutable('2024-01-23T18:10:02.574Z'),

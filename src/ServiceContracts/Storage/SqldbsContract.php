@@ -21,13 +21,15 @@ interface SqldbsContract
      * @api
      *
      * @param string $name Database name. Lowercase letters, numbers, and hyphens only; must start and end with a letter or number.
+     * @param string $region Region to host the database in, for example `us-east-2` or `eu-west-1`. The region is fixed at creation and cannot be changed later. Omitted values place the database in the platform's default region; regional responses expose the value as `region`.
      * @param RequestOpts|null $requestOptions
      *
      * @throws APIException
      */
     public function create(
         string $name,
-        RequestOptions|array|null $requestOptions = null
+        ?string $region = null,
+        RequestOptions|array|null $requestOptions = null,
     ): SqlDatabaseResponseWrapper;
 
     /**

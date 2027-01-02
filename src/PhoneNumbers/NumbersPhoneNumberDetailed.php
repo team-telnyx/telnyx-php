@@ -45,6 +45,7 @@ use Telnyx\PhoneNumbers\NumbersPhoneNumberDetailed\Status;
  *   messagingCampaignID?: string|null,
  *   messagingProfileID?: string|null,
  *   messagingProfileName?: string|null,
+ *   pidfloMimeEnabled?: bool|null,
  *   sourceType?: null|SourceType|value-of<SourceType>,
  *   t38FaxGatewayEnabled?: bool|null,
  *   updatedAt?: string|null,
@@ -235,6 +236,12 @@ final class NumbersPhoneNumberDetailed implements BaseModel
     public ?string $messagingProfileName;
 
     /**
+     * Whether dynamic emergency calling with PIDF-LO MIME is enabled for this phone number. If the field is omitted, the response does not report this setting.
+     */
+    #[Optional('pidflo_mime_enabled')]
+    public ?bool $pidfloMimeEnabled;
+
+    /**
      * Indicates if the phone number was purchased or ported in. For some numbers this information may not be available.
      *
      * @var value-of<SourceType>|null $sourceType
@@ -338,6 +345,7 @@ final class NumbersPhoneNumberDetailed implements BaseModel
         EmergencyStatus|string|null $emergencyStatus = null,
         ?bool $hdVoiceEnabled = null,
         InboundCallScreening|string|null $inboundCallScreening = null,
+        ?bool $pidfloMimeEnabled = null,
         ?bool $t38FaxGatewayEnabled = null,
         ?string $updatedAt = null,
     ): self {
@@ -372,6 +380,7 @@ final class NumbersPhoneNumberDetailed implements BaseModel
         Omitted::VALUE !== $messagingCampaignID && $self['messagingCampaignID'] = $messagingCampaignID;
         Omitted::VALUE !== $messagingProfileID && $self['messagingProfileID'] = $messagingProfileID;
         Omitted::VALUE !== $messagingProfileName && $self['messagingProfileName'] = $messagingProfileName;
+        null !== $pidfloMimeEnabled && $self['pidfloMimeEnabled'] = $pidfloMimeEnabled;
         Omitted::VALUE !== $sourceType && $self['sourceType'] = $sourceType;
         null !== $t38FaxGatewayEnabled && $self['t38FaxGatewayEnabled'] = $t38FaxGatewayEnabled;
         null !== $updatedAt && $self['updatedAt'] = $updatedAt;
@@ -698,6 +707,17 @@ final class NumbersPhoneNumberDetailed implements BaseModel
     ): self {
         $self = clone $this;
         $self['messagingProfileName'] = $messagingProfileName;
+
+        return $self;
+    }
+
+    /**
+     * Whether dynamic emergency calling with PIDF-LO MIME is enabled for this phone number. If the field is omitted, the response does not report this setting.
+     */
+    public function withPidfloMimeEnabled(bool $pidfloMimeEnabled): self
+    {
+        $self = clone $this;
+        $self['pidfloMimeEnabled'] = $pidfloMimeEnabled;
 
         return $self;
     }
