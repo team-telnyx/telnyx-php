@@ -11,6 +11,7 @@ use Telnyx\RequestOptions;
 use Telnyx\VoiceClones\VoiceCloneCreateFromUploadParams;
 use Telnyx\VoiceClones\VoiceCloneCreateParams;
 use Telnyx\VoiceClones\VoiceCloneData;
+use Telnyx\VoiceClones\VoiceCloneFromSampleParams;
 use Telnyx\VoiceClones\VoiceCloneListParams;
 use Telnyx\VoiceClones\VoiceCloneResponse;
 use Telnyx\VoiceClones\VoiceCloneUpdateParams;
@@ -110,5 +111,20 @@ interface VoiceClonesRawContract
     public function downloadSample(
         string $id,
         RequestOptions|array|null $requestOptions = null
+    ): BaseResponse;
+
+    /**
+     * @api
+     *
+     * @param array<string,mixed>|VoiceCloneFromSampleParams $params
+     * @param RequestOpts|null $requestOptions
+     *
+     * @return BaseResponse<VoiceCloneResponse>
+     *
+     * @throws APIException
+     */
+    public function fromSample(
+        array|VoiceCloneFromSampleParams $params,
+        RequestOptions|array|null $requestOptions = null,
     ): BaseResponse;
 }

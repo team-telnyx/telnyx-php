@@ -17,6 +17,7 @@ use Telnyx\MeetingSessions\MeetingSessionCreateParams\RecordingRetention\DeleteA
 use Telnyx\MeetingSessions\MeetingSessionCreateParams\RecordingRetention\Hours;
 use Telnyx\MeetingSessions\MeetingSessionCreateParams\RecordingScreenshareParticipants;
 use Telnyx\MeetingSessions\MeetingSessionCreateParams\RecordingView;
+use Telnyx\MeetingSessions\MeetingSessionCreateParams\SignIn;
 
 /**
  * Creates a meeting session and returns 201, or 200 for a replay. Use a unique `idempotency_key` per intended join and reuse the same key and request on retries. Reusing a key with a different join configuration or meeting URL can return 409 invalid_state. Always retry with the original request. The session can pass through joining and waiting_for_admission before active. Optional `camera_image` input is write-only and applies when no assistant avatar takes precedence. An ignored URL is not fetched. An effective URL source is resolved before bot creation; the source URL and image bytes are not returned in the session response. Treat signed URLs as credentials. With `assistant.avatar: true`, the assistant is read before the bot is created: an assistant without a Telnyx avatar configured is rejected with 400 `invalid_request` (message prefix `assistant_avatar_not_configured:`), an unknown assistant with 400 `invalid_request` (prefix `assistant_not_found:`), and a failed lookup with 503 `assistant_lookup_unavailable`; no bot is created in any of these cases.
@@ -30,6 +31,7 @@ use Telnyx\MeetingSessions\MeetingSessionCreateParams\RecordingView;
  * @phpstan-import-type MeetingSessionLeavePolicyShape from \Telnyx\MeetingSessions\MeetingSessionLeavePolicy
  * @phpstan-import-type MeetingSessionRecordingDestinationShape from \Telnyx\MeetingSessions\MeetingSessionRecordingDestination
  * @phpstan-import-type RecordingRetentionShape from \Telnyx\MeetingSessions\MeetingSessionCreateParams\RecordingRetention
+ * @phpstan-import-type SignInShape from \Telnyx\MeetingSessions\MeetingSessionCreateParams\SignIn
  *
  * @phpstan-type MeetingSessionCreateParamsShape = array{
  *   meetingURL: string,
@@ -47,6 +49,7 @@ use Telnyx\MeetingSessions\MeetingSessionCreateParams\RecordingView;
  *   recordingRetention?: RecordingRetentionShape|null,
  *   recordingScreenshareParticipants?: null|RecordingScreenshareParticipants|value-of<RecordingScreenshareParticipants>,
  *   recordingView?: null|RecordingView|value-of<RecordingView>,
+ *   signIn?: null|SignIn|SignInShape,
  *   speakOnEnter?: string|null,
  *   summarizeOnEnd?: bool|null,
  *   voice?: string|null,
@@ -163,6 +166,12 @@ final class MeetingSessionCreateParams implements BaseModel
     public ?string $recordingView;
 
     /**
+     * Join as one of the accounts in a login group owned by the authenticated account, instead of as an anonymous guest. Google Meet and Teams only. The bot uses the account's own display name and picture; `bot_name` is not shown. A signed-in bot never falls back to joining as a guest: when its sign-in fails, the session fails with `failure_reason` `join_failed`. See [Signed-in bots](/docs/meeting/join-meeting/signed-in-bots).
+     */
+    #[Optional('sign_in')]
+    public ?SignIn $signIn;
+
+    /**
      * Text the bot speaks after joining. Available for sessions without a digital avatar. With an AI Assistant, the greeting waits until the assistant is connected. Rejected with 400 invalid_request when assistant.avatar is true.
      */
     #[Optional('speak_on_enter')]
@@ -218,6 +227,7 @@ final class MeetingSessionCreateParams implements BaseModel
      * @param RecordingRetentionShape|null $recordingRetention
      * @param RecordingScreenshareParticipants|value-of<RecordingScreenshareParticipants>|null $recordingScreenshareParticipants
      * @param RecordingView|value-of<RecordingView>|null $recordingView
+     * @param SignIn|SignInShape|null $signIn
      */
     public static function with(
         string $meetingURL,
@@ -235,6 +245,7 @@ final class MeetingSessionCreateParams implements BaseModel
         Hours|array|Days|DeleteAt|null $recordingRetention = null,
         RecordingScreenshareParticipants|string|null $recordingScreenshareParticipants = null,
         RecordingView|string|null $recordingView = null,
+        SignIn|array|null $signIn = null,
         ?string $speakOnEnter = null,
         ?bool $summarizeOnEnd = null,
         ?string $voice = null,
@@ -258,6 +269,7 @@ final class MeetingSessionCreateParams implements BaseModel
         null !== $recordingRetention && $self['recordingRetention'] = $recordingRetention;
         null !== $recordingScreenshareParticipants && $self['recordingScreenshareParticipants'] = $recordingScreenshareParticipants;
         null !== $recordingView && $self['recordingView'] = $recordingView;
+        null !== $signIn && $self['signIn'] = $signIn;
         null !== $speakOnEnter && $self['speakOnEnter'] = $speakOnEnter;
         null !== $summarizeOnEnd && $self['summarizeOnEnd'] = $summarizeOnEnd;
         null !== $voice && $self['voice'] = $voice;
@@ -448,6 +460,19 @@ final class MeetingSessionCreateParams implements BaseModel
     {
         $self = clone $this;
         $self['recordingView'] = $recordingView;
+
+        return $self;
+    }
+
+    /**
+     * Join as one of the accounts in a login group owned by the authenticated account, instead of as an anonymous guest. Google Meet and Teams only. The bot uses the account's own display name and picture; `bot_name` is not shown. A signed-in bot never falls back to joining as a guest: when its sign-in fails, the session fails with `failure_reason` `join_failed`. See [Signed-in bots](/docs/meeting/join-meeting/signed-in-bots).
+     *
+     * @param SignIn|SignInShape $signIn
+     */
+    public function withSignIn(SignIn|array $signIn): self
+    {
+        $self = clone $this;
+        $self['signIn'] = $signIn;
 
         return $self;
     }

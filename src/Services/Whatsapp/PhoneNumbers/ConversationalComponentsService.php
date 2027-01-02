@@ -37,7 +37,7 @@ final class ConversationalComponentsService implements ConversationalComponentsC
     /**
      * @api
      *
-     * Returns the conversational components configured for the specified WhatsApp phone number.
+     * Retrieve the conversational components configuration for a WhatsApp phone number.
      *
      * @param string $phoneNumber Phone number (E.164 format)
      * @param RequestOpts|null $requestOptions
@@ -57,7 +57,7 @@ final class ConversationalComponentsService implements ConversationalComponentsC
     /**
      * @api
      *
-     * Updates the conversational components configured for the specified WhatsApp phone number.
+     * Update the conversational components configuration, such as welcome messages and commands, for a WhatsApp phone number.
      *
      * @param string $phoneNumber Phone number (E.164 format)
      * @param list<Command|CommandShape> $commands List of commands

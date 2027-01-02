@@ -11,7 +11,7 @@ use Telnyx\Core\Contracts\BaseModel;
 use Telnyx\Core\FileParam;
 
 /**
- * Uploads and assigns a business-profile photo to the specified WhatsApp phone number.
+ * Upload a new profile photo for a WhatsApp phone number.
  *
  * @see Telnyx\Services\Whatsapp\PhoneNumbers\Profile\PhotoService::upload()
  *

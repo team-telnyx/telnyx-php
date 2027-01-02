@@ -21,8 +21,6 @@ enum Provider: string
 
     case PARAKEET = 'parakeet';
 
-    case HUMAIN = 'humain';
-
     case RESON8 = 'reson8';
 
     case FISH = 'fish';

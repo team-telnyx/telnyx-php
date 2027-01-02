@@ -29,7 +29,7 @@ final class ProfileRawService implements ProfileRawContract
     /**
      * @api
      *
-     * Returns the business profile displayed for the specified WhatsApp phone number.
+     * Retrieve the WhatsApp business profile associated with a phone number.
      *
      * @param string $phoneNumber Phone number (E.164 format)
      * @param RequestOpts|null $requestOptions
@@ -45,7 +45,7 @@ final class ProfileRawService implements ProfileRawContract
         // @phpstan-ignore-next-line return.type
         return $this->client->request(
             method: 'get',
-            path: ['v2/whatsapp/phone_numbers/%1$s/profile', $phoneNumber],
+            path: ['whatsapp/phone_numbers/%1$s/profile', $phoneNumber],
             options: $requestOptions,
             convert: ProfileGetResponse::class,
         );
@@ -54,7 +54,7 @@ final class ProfileRawService implements ProfileRawContract
     /**
      * @api
      *
-     * Updates the supplied business-profile fields for the specified WhatsApp phone number.
+     * Update the WhatsApp business profile associated with a phone number.
      *
      * @param string $phoneNumber Phone number (E.164 format)
      * @param array{
@@ -86,7 +86,7 @@ final class ProfileRawService implements ProfileRawContract
         // @phpstan-ignore-next-line return.type
         return $this->client->request(
             method: 'patch',
-            path: ['v2/whatsapp/phone_numbers/%1$s/profile', $phoneNumber],
+            path: ['whatsapp/phone_numbers/%1$s/profile', $phoneNumber],
             body: (object) $parsed,
             options: $options,
             convert: ProfileUpdateResponse::class,

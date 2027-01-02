@@ -1,5 +1,17 @@
 # Changelog
 
+## [7.114.0](https://github.com/team-telnyx/telnyx-php/compare/v7.113.0...v7.114.0) (2027-01-02)
+
+
+### Features
+
+* promote from staging 6e248d8 ([02aea5a](https://github.com/team-telnyx/telnyx-php/commit/02aea5a51a14ff03986e84d6a744cf599e973c9a))
+
+
+### Bug Fixes
+
+* **ci:** validate removal of staging-only PHPStan files during promotion ([#416](https://github.com/team-telnyx/telnyx-php/issues/416)) ([de46767](https://github.com/team-telnyx/telnyx-php/commit/de467678f480f63c56194b33bd151f3b3f165212))
+
 ## [7.113.0](https://github.com/team-telnyx/telnyx-php/compare/v7.112.0...v7.113.0) (2026-12-12)
 
 

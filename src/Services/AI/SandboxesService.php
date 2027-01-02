@@ -68,25 +68,28 @@ final class SandboxesService implements SandboxesContract
      *
      * Creates a sandbox and returns it at once in state `queued`. It then starts in the background (`queued` → `preparing`, when its GPUs need preparing → `scheduled` → `starting` → `running`); follow it with `GET /ai/sandboxes/{sandbox_id}`, or wait for it to end with `GET /ai/sandboxes/{sandbox_id}/wait`.
      *
-     * Set `gpu` to a type and a count from its `allowed_counts`, as listed by `GET /ai/sandbox-gpu-types`. Currently each type lists one count, its node's GPU count, so a sandbox rents a whole GPU node. Its CPU, memory and disk come from the type.
+     * Set `gpu` to a type and a count from its `allowed_counts`, as listed by `GET /ai/sandbox-gpu-types`: from one GPU up to the type's largest count, which is a whole GPU node. The sandbox's CPU, memory and disk are the type's per-GPU sizes × the count.
      *
      * Defaults: `timeout` 300 s (send `null` for no limit), `queue_timeout` 600 s, network mode `public`.
      *
      * When there's no capacity, the sandbox waits in the queue for up to `queue_timeout`; queued and preparing time isn't billed. A create that would take your organization over its GPU limit for the type fails at once with `quota_exceeded`; contact support to raise the limit.
      *
+     * Each identifier in `secrets` names one of your organization's integration secrets and becomes an environment variable named by the identifier in upper case (`hf_token` → `HF_TOKEN`), holding the secret's value when the sandbox starts. Only `bearer` secrets whose identifiers are lowercase letters, digits and `_` (not starting with a digit) can be named; anything else fails at once with `invalid_env` or `unknown_secret`. A secret deleted before the sandbox starts ends it with `secret_not_found`.
+     *
      * Send an `Idempotency-Key`: if the response is lost, a retry with the same key returns the same sandbox instead of starting (and billing) a second one.
      *
-     * @param GPUSpec|GPUSpecShape $gpu Body param: The GPU type and a count from its `allowed_counts`, as listed by `GET /ai/sandbox-gpu-types`. Currently that's the node's GPU count, so the sandbox gets a whole node of that type, with the type's CPU, memory and disk.
+     * @param GPUSpec|GPUSpecShape $gpu Body param: The GPU type and a count from its `allowed_counts`, as listed by `GET /ai/sandbox-gpu-types`. The sandbox gets that many GPUs of the type, with the type's per-GPU CPU, memory and disk × the count.
      * @param ImageSpec|ImageSpecShape $image Body param: The container image to run. The image must be publicly pullable and have a `linux/amd64` variant.
      * @param bool $blockNetwork Body param: No network at all, not even DNS (network mode `blocked`). Can't be combined with `cidr_allowlist`.
      * @param list<string>|Omitted|null $cidrAllowlist Body param: Allow outbound traffic only to these CIDRs (network mode `allowlist`). Internal address ranges are always excluded; a CIDR entirely inside them fails with `cidr_not_allowed`. DNS isn't included: allow your resolver's addresses, or connect by IP. Can't be combined with `block_network`.
      * @param list<string>|Omitted|null $command Body param: Full argv to run, replacing the image's ENTRYPOINT and CMD. Omit it to run the image's own ENTRYPOINT + CMD; if the image has neither, the sandbox ends with `termination_reason: no_command`.
-     * @param array<string,string> $env Body param: Environment variables, on top of the image's. Names must be POSIX names and can't start with `TELNYX_SANDBOX_`; at most 256 variables, 32 KiB each and 256 KiB in total (else `invalid_env`).
+     * @param array<string,string> $env Body param: Environment variables, on top of the image's. Names must be POSIX names and can't start with `TELNYX_SANDBOX_`; at most 256 variables, 32 KiB each and 256 KiB in total (else `invalid_env`). A secret wins over a plain variable of the same name.
      * @param int|Omitted|null $idleTimeout Body param: End the sandbox (reason `idle_timeout`) after this many seconds of no activity. Activity is an exec running, starting or finishing, and stdin written to an exec or to the main process. Reading output doesn't count, nor do file calls (reading, writing, listing or deleting files), nor does the main process's own work: a sandbox whose main process is a server, with nothing else going on, ends after `idle_timeout`. Must not exceed `timeout` when that is a number. Default: none.
      * @param string|Omitted|null $logBucket Body param: Your own Cloud Storage bucket for this sandbox's logs. It must exist, belong to your organization, be in the Cloud Storage region this service keeps sandbox logs in, and be writable; otherwise the create fails with `log_bucket_not_allowed`. Omit it to use a bucket created for you in your account, with a 30-day lifecycle rule; the sandbox waits for that bucket before it waits for capacity.
      * @param string|Omitted|null $name Body param: Optional name, unique among your non-terminated sandboxes (else `name_conflict`); reusable once the sandbox holding it is terminated. Look it up with `GET /ai/sandboxes?name=…`.
      * @param int $queueTimeout Body param: How long to wait before placement, in seconds: resolving the image, waiting for capacity and preparing GPUs all count. Then the sandbox ends with `queue_timeout`, so with `0` it always does. Queued and preparing time isn't billed.
      * @param ReadinessProbeShape|Omitted|null $readinessProbe Body param: How to tell the sandbox is ready; drives the `ready` field. Set exactly one of `tcp_port` or `exec`; the other may be omitted or `null`.
+     * @param list<string> $secrets Body param: Identifiers of integration secrets, each given to the sandbox as an environment variable named by the identifier in upper case (`hf_token` → `HF_TOKEN`), holding the secret's value when the sandbox starts. Identifiers must be lowercase letters, digits and `_`, not starting with a digit, at most 253 characters; at most 32 secrets, none twice (else `invalid_env`). Only `bearer` secrets of your organization can be named (else `unknown_secret`). A secret wins over an `env` variable of the same name. Values are never stored or returned. If a secret is deleted before the sandbox starts, the sandbox ends with `secret_not_found`.
      * @param array<string,string> $tags Body param: Your own key/value labels, e.g. `{"project": "llm-ft"}`. At most 20 tags; keys 1–63 characters, values up to 255. Filter on them with `GET /ai/sandboxes?tag[<key>]=<value>`.
      * @param int|Omitted|null $timeout Body param: Maximum lifetime in seconds. Omitted: 300 s. `null`: no limit; the sandbox runs until it's terminated. There's no maximum. Send an explicit `null` for no limit: a client that drops null fields gets the 300 s default.
      * @param string|Omitted|null $workdir Body param: Absolute working directory (else `invalid_workdir`). Defaults to the image's WorkingDir, then `/`. Execs default to it too.
@@ -107,6 +110,7 @@ final class SandboxesService implements SandboxesContract
         string|Omitted|null $name = Omitted::VALUE,
         int $queueTimeout = 600,
         Omitted|TcpPortProbe|array|ExecProbe|null $readinessProbe = Omitted::VALUE,
+        ?array $secrets = null,
         ?array $tags = null,
         int|Omitted|null $timeout = Omitted::VALUE,
         string|Omitted|null $workdir = Omitted::VALUE,
@@ -126,6 +130,7 @@ final class SandboxesService implements SandboxesContract
                 'name' => $name,
                 'queueTimeout' => $queueTimeout,
                 'readinessProbe' => $readinessProbe,
+                'secrets' => $secrets ?? Omitted::VALUE,
                 'tags' => $tags ?? Omitted::VALUE,
                 'timeout' => $timeout,
                 'workdir' => $workdir,

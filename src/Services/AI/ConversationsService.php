@@ -243,6 +243,7 @@ final class ConversationsService implements ConversationsContract
      * @param string $conversationID Path param: The ID of the conversation
      * @param string $role Body param
      * @param string $content Body param
+     * @param \DateTimeInterface|Omitted|null $endedAt Body param: When the message turn ended. On user messages, the time end-of-speech was detected; on assistant messages, the time the response finished. Optional on message create; null while the message has not ended.
      * @param array<string,MetadataShape> $metadata Body param
      * @param string $name Body param
      * @param \DateTimeInterface $sentAt Body param
@@ -258,6 +259,7 @@ final class ConversationsService implements ConversationsContract
         string $conversationID,
         string $role,
         string $content = '',
+        \DateTimeInterface|Omitted|null $endedAt = Omitted::VALUE,
         ?array $metadata = null,
         ?string $name = null,
         ?\DateTimeInterface $sentAt = null,
@@ -271,6 +273,7 @@ final class ConversationsService implements ConversationsContract
             [
                 'role' => $role,
                 'content' => $content,
+                'endedAt' => $endedAt,
                 'metadata' => $metadata ?? Omitted::VALUE,
                 'name' => $name ?? Omitted::VALUE,
                 'sentAt' => $sentAt ?? Omitted::VALUE,

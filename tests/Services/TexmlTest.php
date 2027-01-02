@@ -84,7 +84,7 @@ final class TexmlTest extends TestCase
             machineDetectionBeepSpectralMinPurity: 0.8,
             machineDetectionBeepSpectralRejectFaxCng: true,
             machineDetectionBeepSpectralWindow: 100,
-            machineDetectionPromptEndTimeout: 5000,
+            machineDetectionPromptEndTimeout: 30000,
             machineDetectionSilenceTimeout: 2000,
             machineDetectionSpeechEndThreshold: 2000,
             machineDetectionSpeechThreshold: 2000,

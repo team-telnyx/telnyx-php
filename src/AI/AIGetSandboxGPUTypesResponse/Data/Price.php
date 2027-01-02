@@ -9,7 +9,7 @@ use Telnyx\Core\Concerns\SdkModel;
 use Telnyx\Core\Contracts\BaseModel;
 
 /**
- * One billed unit.
+ * What one unit of a type costs.
  *
  * @phpstan-type PriceShape = array{
  *   amount: string, currency: string, sku: string, unit: string
@@ -33,13 +33,13 @@ final class Price implements BaseModel
     public string $currency;
 
     /**
-     * Billing SKU, e.g. `sandbox.node.b300`.
+     * Billing code the type is charged under, e.g. `SANDBOXES-B300-USA`.
      */
     #[Required]
     public string $sku;
 
     /**
-     * Billing unit, e.g. `node-second`.
+     * What `amount` pays for: `gpu-minute`, one GPU for one minute.
      */
     #[Required]
     public string $unit;
@@ -107,7 +107,7 @@ final class Price implements BaseModel
     }
 
     /**
-     * Billing SKU, e.g. `sandbox.node.b300`.
+     * Billing code the type is charged under, e.g. `SANDBOXES-B300-USA`.
      */
     public function withSKU(string $sku): self
     {
@@ -118,7 +118,7 @@ final class Price implements BaseModel
     }
 
     /**
-     * Billing unit, e.g. `node-second`.
+     * What `amount` pays for: `gpu-minute`, one GPU for one minute.
      */
     public function withUnit(string $unit): self
     {

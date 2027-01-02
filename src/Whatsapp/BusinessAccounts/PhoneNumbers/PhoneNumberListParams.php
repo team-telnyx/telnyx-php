@@ -10,7 +10,7 @@ use Telnyx\Core\Concerns\SdkParams;
 use Telnyx\Core\Contracts\BaseModel;
 
 /**
- * Returns phone numbers registered under the specified WhatsApp Business Account.
+ * List the phone numbers associated with a WhatsApp Business Account.
  *
  * @see Telnyx\Services\Whatsapp\BusinessAccounts\PhoneNumbersService::list()
  *

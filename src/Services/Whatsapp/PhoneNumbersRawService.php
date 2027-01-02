@@ -16,11 +16,11 @@ use Telnyx\Whatsapp\PhoneNumbers\PhoneNumberGetParams;
 use Telnyx\Whatsapp\PhoneNumbers\PhoneNumberGetPhoneNumberResponse;
 use Telnyx\Whatsapp\PhoneNumbers\PhoneNumberGetResponse;
 use Telnyx\Whatsapp\PhoneNumbers\PhoneNumberListParams;
-use Telnyx\Whatsapp\PhoneNumbers\PhoneNumberListResponse;
 use Telnyx\Whatsapp\PhoneNumbers\PhoneNumberResendVerificationParams;
 use Telnyx\Whatsapp\PhoneNumbers\PhoneNumberResendVerificationParams\VerificationMethod;
 use Telnyx\Whatsapp\PhoneNumbers\PhoneNumberRetrieveConversationWindowParams;
 use Telnyx\Whatsapp\PhoneNumbers\PhoneNumberVerifyParams;
+use Telnyx\Whatsapp\PhoneNumbers\WhatsappPhoneResponse;
 
 /**
  * Manage Whatsapp phone numbers.
@@ -38,12 +38,12 @@ final class PhoneNumbersRawService implements PhoneNumbersRawContract
     /**
      * @api
      *
-     * Returns WhatsApp phone numbers linked to the authenticated Telnyx account.
+     * Retrieve a list of the phone numbers registered for WhatsApp on your account.
      *
      * @param array{pageNumber?: int, pageSize?: int}|PhoneNumberListParams $params
      * @param RequestOpts|null $requestOptions
      *
-     * @return BaseResponse<DefaultFlatPagination<PhoneNumberListResponse>>
+     * @return BaseResponse<DefaultFlatPagination<WhatsappPhoneResponse>>
      *
      * @throws APIException
      */
@@ -59,13 +59,13 @@ final class PhoneNumbersRawService implements PhoneNumbersRawContract
         // @phpstan-ignore-next-line return.type
         return $this->client->request(
             method: 'get',
-            path: 'v2/whatsapp/phone_numbers',
+            path: 'whatsapp/phone_numbers',
             query: Util::array_transform_keys(
                 $parsed,
                 ['pageNumber' => 'page[number]', 'pageSize' => 'page[size]']
             ),
             options: $options,
-            convert: PhoneNumberListResponse::class,
+            convert: WhatsappPhoneResponse::class,
             page: DefaultFlatPagination::class,
         );
     }
@@ -73,7 +73,7 @@ final class PhoneNumbersRawService implements PhoneNumbersRawContract
     /**
      * @api
      *
-     * Removes the specified phone number from Telnyx WhatsApp management.
+     * Delete a phone number's WhatsApp registration from your account.
      *
      * @param string $phoneNumber Phone number (E.164 format)
      * @param RequestOpts|null $requestOptions
@@ -89,7 +89,7 @@ final class PhoneNumbersRawService implements PhoneNumbersRawContract
         // @phpstan-ignore-next-line return.type
         return $this->client->request(
             method: 'delete',
-            path: ['v2/whatsapp/phone_numbers/%1$s', $phoneNumber],
+            path: ['whatsapp/phone_numbers/%1$s', $phoneNumber],
             options: $requestOptions,
             convert: null,
         );
@@ -132,7 +132,7 @@ final class PhoneNumbersRawService implements PhoneNumbersRawContract
     /**
      * @api
      *
-     * Requests a new verification code for the specified WhatsApp phone number.
+     * Resend the verification code for a phone number that is being registered with WhatsApp.
      *
      * @param string $phoneNumber Phone number (E.164 format)
      * @param array{
@@ -157,9 +157,7 @@ final class PhoneNumbersRawService implements PhoneNumbersRawContract
         // @phpstan-ignore-next-line return.type
         return $this->client->request(
             method: 'post',
-            path: [
-                'v2/whatsapp/phone_numbers/%1$s/resend_verification', $phoneNumber,
-            ],
+            path: ['whatsapp/phone_numbers/%1$s/resend_verification', $phoneNumber],
             body: (object) $parsed,
             options: $options,
             convert: null,
@@ -194,9 +192,7 @@ final class PhoneNumbersRawService implements PhoneNumbersRawContract
         // @phpstan-ignore-next-line return.type
         return $this->client->request(
             method: 'get',
-            path: [
-                'v2/whatsapp/phone_numbers/%1$s/conversation_window', $phoneNumber,
-            ],
+            path: ['whatsapp/phone_numbers/%1$s/conversation_window', $phoneNumber],
             query: Util::array_transform_keys(
                 $parsed,
                 ['destinationNumber' => 'destination_number']
@@ -234,7 +230,7 @@ final class PhoneNumbersRawService implements PhoneNumbersRawContract
     /**
      * @api
      *
-     * Submits the verification code received for the specified WhatsApp phone number.
+     * Submit the verification code to complete WhatsApp registration of a phone number.
      *
      * @param string $phoneNumber Phone number (E.164 format)
      * @param array{code: string}|PhoneNumberVerifyParams $params
@@ -257,7 +253,7 @@ final class PhoneNumbersRawService implements PhoneNumbersRawContract
         // @phpstan-ignore-next-line return.type
         return $this->client->request(
             method: 'post',
-            path: ['v2/whatsapp/phone_numbers/%1$s/verify', $phoneNumber],
+            path: ['whatsapp/phone_numbers/%1$s/verify', $phoneNumber],
             body: (object) $parsed,
             options: $options,
             convert: null,

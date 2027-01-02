@@ -33,6 +33,7 @@ use Telnyx\VoiceClones\VoiceCloneData\Status;
  *   sourceVoiceDesignVersion?: int|null,
  *   status?: null|Status|value-of<Status>,
  *   updatedAt?: \DateTimeInterface|null,
+ *   voiceSampleID?: string|null,
  * }
  */
 final class VoiceCloneData implements BaseModel
@@ -117,13 +118,13 @@ final class VoiceCloneData implements BaseModel
     public ?string $recordType;
 
     /**
-     * UUID of the source voice design. `null` for upload-based clones.
+     * UUID of the source voice design. `null` for clones created from an upload or a voice sample.
      */
     #[Optional('source_voice_design_id', nullable: true)]
     public ?string $sourceVoiceDesignID;
 
     /**
-     * Version of the source voice design used. `null` for upload-based clones.
+     * Version of the source voice design used. `null` for clones created from an upload or a voice sample.
      */
     #[Optional('source_voice_design_version', nullable: true)]
     public ?int $sourceVoiceDesignVersion;
@@ -141,6 +142,12 @@ final class VoiceCloneData implements BaseModel
      */
     #[Optional('updated_at')]
     public ?\DateTimeInterface $updatedAt;
+
+    /**
+     * UUID of the voice sample this clone was created from or backs, if any. Becomes `null` when that voice sample is deleted.
+     */
+    #[Optional('voice_sample_id', nullable: true)]
+    public ?string $voiceSampleID;
 
     public function __construct()
     {
@@ -166,6 +173,7 @@ final class VoiceCloneData implements BaseModel
         string|Omitted|null $providerVoiceID = Omitted::VALUE,
         string|Omitted|null $sourceVoiceDesignID = Omitted::VALUE,
         int|Omitted|null $sourceVoiceDesignVersion = Omitted::VALUE,
+        string|Omitted|null $voiceSampleID = Omitted::VALUE,
         ?string $id = null,
         ?\DateTimeInterface $createdAt = null,
         ModelID|string|null $modelID = null,
@@ -193,6 +201,7 @@ final class VoiceCloneData implements BaseModel
         Omitted::VALUE !== $sourceVoiceDesignVersion && $self['sourceVoiceDesignVersion'] = $sourceVoiceDesignVersion;
         null !== $status && $self['status'] = $status;
         null !== $updatedAt && $self['updatedAt'] = $updatedAt;
+        Omitted::VALUE !== $voiceSampleID && $self['voiceSampleID'] = $voiceSampleID;
 
         return $self;
     }
@@ -330,7 +339,7 @@ final class VoiceCloneData implements BaseModel
     }
 
     /**
-     * UUID of the source voice design. `null` for upload-based clones.
+     * UUID of the source voice design. `null` for clones created from an upload or a voice sample.
      */
     public function withSourceVoiceDesignID(?string $sourceVoiceDesignID): self
     {
@@ -341,7 +350,7 @@ final class VoiceCloneData implements BaseModel
     }
 
     /**
-     * Version of the source voice design used. `null` for upload-based clones.
+     * Version of the source voice design used. `null` for clones created from an upload or a voice sample.
      */
     public function withSourceVoiceDesignVersion(
         ?int $sourceVoiceDesignVersion
@@ -372,6 +381,17 @@ final class VoiceCloneData implements BaseModel
     {
         $self = clone $this;
         $self['updatedAt'] = $updatedAt;
+
+        return $self;
+    }
+
+    /**
+     * UUID of the voice sample this clone was created from or backs, if any. Becomes `null` when that voice sample is deleted.
+     */
+    public function withVoiceSampleID(?string $voiceSampleID): self
+    {
+        $self = clone $this;
+        $self['voiceSampleID'] = $voiceSampleID;
 
         return $self;
     }

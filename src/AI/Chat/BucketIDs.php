@@ -20,7 +20,7 @@ final class BucketIDs implements BaseModel
     use SdkModel;
 
     /**
-     * List of [embedded storage buckets](https://developers.telnyx.com/api-reference/embeddings/embed-documents) to use for retrieval-augmented generation.
+     * List of [embedded storage buckets](https://developers.telnyx.com/api-reference/embeddings/embed-documents) to use for retrieval-augmented generation. Multiple buckets can be searched through a single retrieval tool: list them all here. An assistant allows only one tool of type `retrieval` (HTTP 400 with error code 10015 otherwise), so a per-language or per-topic knowledge base is added by appending its bucket id to this array, not by attaching a second retrieval tool.
      *
      * @var list<string> $bucketIDs
      */
@@ -73,7 +73,7 @@ final class BucketIDs implements BaseModel
     }
 
     /**
-     * List of [embedded storage buckets](https://developers.telnyx.com/api-reference/embeddings/embed-documents) to use for retrieval-augmented generation.
+     * List of [embedded storage buckets](https://developers.telnyx.com/api-reference/embeddings/embed-documents) to use for retrieval-augmented generation. Multiple buckets can be searched through a single retrieval tool: list them all here. An assistant allows only one tool of type `retrieval` (HTTP 400 with error code 10015 otherwise), so a per-language or per-topic knowledge base is added by appending its bucket id to this array, not by attaching a second retrieval tool.
      *
      * @param list<string> $bucketIDs
      */

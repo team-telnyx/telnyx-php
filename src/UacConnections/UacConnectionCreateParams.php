@@ -40,6 +40,7 @@ use Telnyx\UacConnections\UacConnectionCreateParams\WebhookAPIVersion;
  *   androidPushCredentialID?: string|null,
  *   bridgeGenerateComfortNoiseOnCn?: bool|null,
  *   callCostInWebhooks?: bool|null,
+ *   confirmBlindTransfer?: bool|null,
  *   defaultOnHoldComfortNoiseEnabled?: bool|null,
  *   dtmfType?: null|DtmfType|value-of<DtmfType>,
  *   encodeContactHeaderEnabled?: bool|null,
@@ -107,6 +108,12 @@ final class UacConnectionCreateParams implements BaseModel
      */
     #[Optional('call_cost_in_webhooks')]
     public ?bool $callCostInWebhooks;
+
+    /**
+     * Whether confirmed blind-transfer handling is requested for this SIP connection. Optional. Defaults to false when omitted on creation. Only JSON true and false are accepted. Null and non-boolean values return HTTP 422. Call handling depends on runtime support.
+     */
+    #[Optional('confirm_blind_transfer')]
+    public ?bool $confirmBlindTransfer;
 
     /**
      * When enabled, Telnyx will generate comfort noise when you place the call on hold. If disabled, you will need to generate comfort noise or on hold music to avoid RTP timeout.
@@ -299,6 +306,7 @@ final class UacConnectionCreateParams implements BaseModel
         AnchorsiteOverride|string|null $anchorsiteOverride = null,
         ?bool $bridgeGenerateComfortNoiseOnCn = null,
         ?bool $callCostInWebhooks = null,
+        ?bool $confirmBlindTransfer = null,
         ?bool $defaultOnHoldComfortNoiseEnabled = null,
         DtmfType|string|null $dtmfType = null,
         ?bool $encodeContactHeaderEnabled = null,
@@ -327,6 +335,7 @@ final class UacConnectionCreateParams implements BaseModel
         Omitted::VALUE !== $androidPushCredentialID && $self['androidPushCredentialID'] = $androidPushCredentialID;
         null !== $bridgeGenerateComfortNoiseOnCn && $self['bridgeGenerateComfortNoiseOnCn'] = $bridgeGenerateComfortNoiseOnCn;
         null !== $callCostInWebhooks && $self['callCostInWebhooks'] = $callCostInWebhooks;
+        null !== $confirmBlindTransfer && $self['confirmBlindTransfer'] = $confirmBlindTransfer;
         null !== $defaultOnHoldComfortNoiseEnabled && $self['defaultOnHoldComfortNoiseEnabled'] = $defaultOnHoldComfortNoiseEnabled;
         null !== $dtmfType && $self['dtmfType'] = $dtmfType;
         null !== $encodeContactHeaderEnabled && $self['encodeContactHeaderEnabled'] = $encodeContactHeaderEnabled;
@@ -420,6 +429,17 @@ final class UacConnectionCreateParams implements BaseModel
     {
         $self = clone $this;
         $self['callCostInWebhooks'] = $callCostInWebhooks;
+
+        return $self;
+    }
+
+    /**
+     * Whether confirmed blind-transfer handling is requested for this SIP connection. Optional. Defaults to false when omitted on creation. Only JSON true and false are accepted. Null and non-boolean values return HTTP 422. Call handling depends on runtime support.
+     */
+    public function withConfirmBlindTransfer(bool $confirmBlindTransfer): self
+    {
+        $self = clone $this;
+        $self['confirmBlindTransfer'] = $confirmBlindTransfer;
 
         return $self;
     }

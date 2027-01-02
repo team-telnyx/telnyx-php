@@ -14,6 +14,9 @@ use Telnyx\ServiceContracts\VoiceClonesRawContract;
 use Telnyx\VoiceClones\VoiceCloneCreateFromUploadParams;
 use Telnyx\VoiceClones\VoiceCloneCreateParams;
 use Telnyx\VoiceClones\VoiceCloneData;
+use Telnyx\VoiceClones\VoiceCloneFromSampleParams;
+use Telnyx\VoiceClones\VoiceCloneFromSampleParams\ModelID;
+use Telnyx\VoiceClones\VoiceCloneFromSampleParams\Provider;
 use Telnyx\VoiceClones\VoiceCloneListParams;
 use Telnyx\VoiceClones\VoiceCloneListParams\FilterModelID;
 use Telnyx\VoiceClones\VoiceCloneListParams\FilterProvider;
@@ -111,9 +114,11 @@ final class VoiceClonesRawService implements VoiceClonesRawContract
      * Returns a paginated list of voice clones belonging to the authenticated account.
      *
      * @param array{
+     *   filterImportable?: bool,
      *   filterModelID?: FilterModelID|value-of<FilterModelID>,
      *   filterName?: string,
      *   filterProvider?: FilterProvider|value-of<FilterProvider>,
+     *   filterVoiceSampleID?: string,
      *   pageNumber?: int,
      *   pageSize?: int,
      *   sort?: Sort|value-of<Sort>,
@@ -140,9 +145,11 @@ final class VoiceClonesRawService implements VoiceClonesRawContract
             query: Util::array_transform_keys(
                 $parsed,
                 [
+                    'filterImportable' => 'filter[importable]',
                     'filterModelID' => 'filter[model_id]',
                     'filterName' => 'filter[name]',
                     'filterProvider' => 'filter[provider]',
+                    'filterVoiceSampleID' => 'filter[voice_sample_id]',
                     'pageNumber' => 'page[number]',
                     'pageSize' => 'page[size]',
                 ],
@@ -235,6 +242,46 @@ final class VoiceClonesRawService implements VoiceClonesRawContract
             headers: ['Accept' => 'audio/wav'],
             options: $requestOptions,
             convert: 'string',
+        );
+    }
+
+    /**
+     * @api
+     *
+     * Clones a stored voice sample with any provider and model. The sample is cut per model: 10 seconds, cut at a pause for Qwen3TTS, Bayan, and Resemble; up to 60 seconds for Ultra; as is for Minimax. For models that use a transcript (Qwen3TTS, Bayan), `ref_text` is transcribed from that exact cut unless given. Automatic transcription is available only in US data locality; elsewhere, Bayan clones require `ref_text`. Preview the cut and its transcript with `GET /voice_samples/{id}/reference`. Ultra clones return `202` with status `pending`; all other models return `201` with status `active`.
+     *
+     * @param array{
+     *   name: string,
+     *   voiceSampleID: string,
+     *   gender?: VoiceCloneFromSampleParams\Gender|value-of<VoiceCloneFromSampleParams\Gender>,
+     *   label?: string,
+     *   language?: string,
+     *   modelID?: ModelID|value-of<ModelID>,
+     *   provider?: Provider|value-of<Provider>,
+     *   refText?: string,
+     * }|VoiceCloneFromSampleParams $params
+     * @param RequestOpts|null $requestOptions
+     *
+     * @return BaseResponse<VoiceCloneResponse>
+     *
+     * @throws APIException
+     */
+    public function fromSample(
+        array|VoiceCloneFromSampleParams $params,
+        RequestOptions|array|null $requestOptions = null,
+    ): BaseResponse {
+        [$parsed, $options] = VoiceCloneFromSampleParams::parseRequest(
+            $params,
+            $requestOptions,
+        );
+
+        // @phpstan-ignore-next-line return.type
+        return $this->client->request(
+            method: 'post',
+            path: 'voice_clones/from_sample',
+            body: (object) $parsed,
+            options: $options,
+            convert: VoiceCloneResponse::class,
         );
     }
 }

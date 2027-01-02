@@ -12,7 +12,7 @@ use Telnyx\Core\Concerns\SdkModel;
 use Telnyx\Core\Contracts\BaseModel;
 
 /**
- * A GPU type you can rent; only types you can rent now are listed. Currently a sandbox of this type gets a whole node.
+ * A GPU type you can rent; only types you can rent now are listed.
  *
  * @phpstan-import-type CPUShape from \Telnyx\AI\AIGetSandboxGPUTypesResponse\Data\CPU
  * @phpstan-import-type IntRangeShape from \Telnyx\AI\IntRange
@@ -34,7 +34,7 @@ final class Data implements BaseModel
     use SdkModel;
 
     /**
-     * The GPU counts that can be requested as `gpu.count`. Currently each type lists exactly one, its node's GPU count, so a sandbox rents the whole node. Read `gpu.count` from this list rather than hard-coding it.
+     * The GPU counts that can be requested as `gpu.count`, in ascending order. The largest is the number of GPUs on a node of this type, so it rents the whole node. Read `gpu.count` from this list rather than hard-coding it.
      *
      * @var list<int> $allowedCounts
      */
@@ -60,7 +60,7 @@ final class Data implements BaseModel
     public IntRange $memoryMib;
 
     /**
-     * Prices, billed per second while running; `null` until published.
+     * Your organization's current price for this type, billed per second while a sandbox runs. A sandbox costs `amount` × `gpu.count` per minute. Prices can change, and a change applies to running sandboxes too. `null` when the price isn't available right now; it doesn't mean the type is free.
      *
      * @var list<Price>|null $prices
      */
@@ -147,7 +147,7 @@ final class Data implements BaseModel
     }
 
     /**
-     * The GPU counts that can be requested as `gpu.count`. Currently each type lists exactly one, its node's GPU count, so a sandbox rents the whole node. Read `gpu.count` from this list rather than hard-coding it.
+     * The GPU counts that can be requested as `gpu.count`, in ascending order. The largest is the number of GPUs on a node of this type, so it rents the whole node. Read `gpu.count` from this list rather than hard-coding it.
      *
      * @param list<int> $allowedCounts
      */
@@ -199,7 +199,7 @@ final class Data implements BaseModel
     }
 
     /**
-     * Prices, billed per second while running; `null` until published.
+     * Your organization's current price for this type, billed per second while a sandbox runs. A sandbox costs `amount` × `gpu.count` per minute. Prices can change, and a change applies to running sandboxes too. `null` when the price isn't available right now; it doesn't mean the type is free.
      *
      * @param list<Price|PriceShape>|null $prices
      */

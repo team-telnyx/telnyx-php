@@ -8,6 +8,7 @@ use Telnyx\Core\Attributes\Optional;
 use Telnyx\Core\Concerns\SdkModel;
 use Telnyx\Core\Contracts\BaseModel;
 use Telnyx\PhoneNumbers\Actions\NumbersPhoneNumberWithVoiceSettings\CallerIDNameLookupTier;
+use Telnyx\PhoneNumbers\Actions\NumbersPhoneNumberWithVoiceSettings\Emergency;
 use Telnyx\PhoneNumbers\Actions\NumbersPhoneNumberWithVoiceSettings\InboundCallScreening;
 use Telnyx\PhoneNumbers\Actions\NumbersPhoneNumberWithVoiceSettings\UsagePaymentMethod;
 use Telnyx\PhoneNumbers\Voice\CallForwarding;
@@ -19,7 +20,7 @@ use Telnyx\PhoneNumbers\Voice\NumbersCnamListing;
  * @phpstan-import-type CallForwardingShape from \Telnyx\PhoneNumbers\Voice\CallForwarding
  * @phpstan-import-type CallRecordingShape from \Telnyx\PhoneNumbers\Voice\CallRecording
  * @phpstan-import-type NumbersCnamListingShape from \Telnyx\PhoneNumbers\Voice\NumbersCnamListing
- * @phpstan-import-type EmergencySettingsShape from \Telnyx\PhoneNumbers\Actions\EmergencySettings
+ * @phpstan-import-type EmergencyShape from \Telnyx\PhoneNumbers\Actions\NumbersPhoneNumberWithVoiceSettings\Emergency
  * @phpstan-import-type MediaFeaturesShape from \Telnyx\PhoneNumbers\Voice\MediaFeatures
  *
  * @phpstan-type NumbersPhoneNumberWithVoiceSettingsShape = array{
@@ -31,7 +32,7 @@ use Telnyx\PhoneNumbers\Voice\NumbersCnamListing;
  *   cnamListing?: null|NumbersCnamListing|NumbersCnamListingShape,
  *   connectionID?: string|null,
  *   customerReference?: string|null,
- *   emergency?: null|EmergencySettings|EmergencySettingsShape,
+ *   emergency?: null|Emergency|EmergencyShape,
  *   inboundCallScreening?: null|InboundCallScreening|value-of<InboundCallScreening>,
  *   mediaFeatures?: null|MediaFeatures|MediaFeaturesShape,
  *   phoneNumber?: string|null,
@@ -100,7 +101,7 @@ final class NumbersPhoneNumberWithVoiceSettings implements BaseModel
      * The emergency services settings for a phone number.
      */
     #[Optional]
-    public ?EmergencySettings $emergency;
+    public ?Emergency $emergency;
 
     /**
      * The inbound_call_screening setting is a phone number configuration option variable that allows users to configure their settings to block or flag fraudulent calls. It can be set to disabled, reject_calls, or flag_calls. This feature has an additional per-number monthly cost associated with it.
@@ -162,7 +163,7 @@ final class NumbersPhoneNumberWithVoiceSettings implements BaseModel
      * @param CallRecording|CallRecordingShape|null $callRecording
      * @param CallerIDNameLookupTier|value-of<CallerIDNameLookupTier>|null $callerIDNameLookupTier
      * @param NumbersCnamListing|NumbersCnamListingShape|null $cnamListing
-     * @param EmergencySettings|EmergencySettingsShape|null $emergency
+     * @param Emergency|EmergencyShape|null $emergency
      * @param InboundCallScreening|value-of<InboundCallScreening>|null $inboundCallScreening
      * @param MediaFeatures|MediaFeaturesShape|null $mediaFeatures
      * @param UsagePaymentMethod|value-of<UsagePaymentMethod>|null $usagePaymentMethod
@@ -176,7 +177,7 @@ final class NumbersPhoneNumberWithVoiceSettings implements BaseModel
         NumbersCnamListing|array|null $cnamListing = null,
         ?string $connectionID = null,
         ?string $customerReference = null,
-        EmergencySettings|array|null $emergency = null,
+        Emergency|array|null $emergency = null,
         InboundCallScreening|string|null $inboundCallScreening = null,
         MediaFeatures|array|null $mediaFeatures = null,
         ?string $phoneNumber = null,
@@ -308,9 +309,9 @@ final class NumbersPhoneNumberWithVoiceSettings implements BaseModel
     /**
      * The emergency services settings for a phone number.
      *
-     * @param EmergencySettings|EmergencySettingsShape $emergency
+     * @param Emergency|EmergencyShape $emergency
      */
-    public function withEmergency(EmergencySettings|array $emergency): self
+    public function withEmergency(Emergency|array $emergency): self
     {
         $self = clone $this;
         $self['emergency'] = $emergency;

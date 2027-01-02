@@ -63,6 +63,8 @@ final class LanguageVoice implements BaseModel
     /**
      * Language boost for the entry's voice. The accepted values depend on the entry's voice (the common set below is the superset; the API rejects a value the entry's voice does not accept). Set to `auto` for automatic language detection. Dynamic variable templates are only supported on the assistant-level `voice_settings.language_boost`, not on an entry.
      *
+     * The plain language names here are the common superset; the regional locales in this list are accepted only when the entry's voice is a Telnyx Ultra voice (`Telnyx.Ultra.*`), which also accepts them in `<base>-<REGION>` form (`es-MX`, `en-GB`, …), canonicalized the same way as the parent `voice_settings.language_boost`.
+     *
      * @var value-of<LanguageBoost>|null $languageBoost
      */
     #[Optional(
@@ -230,6 +232,8 @@ final class LanguageVoice implements BaseModel
 
     /**
      * Language boost for the entry's voice. The accepted values depend on the entry's voice (the common set below is the superset; the API rejects a value the entry's voice does not accept). Set to `auto` for automatic language detection. Dynamic variable templates are only supported on the assistant-level `voice_settings.language_boost`, not on an entry.
+     *
+     * The plain language names here are the common superset; the regional locales in this list are accepted only when the entry's voice is a Telnyx Ultra voice (`Telnyx.Ultra.*`), which also accepts them in `<base>-<REGION>` form (`es-MX`, `en-GB`, …), canonicalized the same way as the parent `voice_settings.language_boost`.
      *
      * @param LanguageBoost|value-of<LanguageBoost>|null $languageBoost
      */

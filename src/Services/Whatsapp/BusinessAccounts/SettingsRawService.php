@@ -29,7 +29,7 @@ final class SettingsRawService implements SettingsRawContract
     /**
      * @api
      *
-     * Returns account-level settings for the specified WhatsApp Business Account.
+     * Retrieve the settings of a WhatsApp Business Account.
      *
      * @param string $id Whatsapp Business Account ID
      * @param RequestOpts|null $requestOptions
@@ -45,7 +45,7 @@ final class SettingsRawService implements SettingsRawContract
         // @phpstan-ignore-next-line return.type
         return $this->client->request(
             method: 'get',
-            path: ['v2/whatsapp/business_accounts/%1$s/settings', $id],
+            path: ['whatsapp/business_accounts/%1$s/settings', $id],
             options: $requestOptions,
             convert: SettingGetResponse::class,
         );
@@ -54,7 +54,7 @@ final class SettingsRawService implements SettingsRawContract
     /**
      * @api
      *
-     * Updates the supplied account-level settings for the specified WhatsApp Business Account.
+     * Update the settings of a WhatsApp Business Account.
      *
      * @param string $id Whatsapp Business Account ID
      * @param array{
@@ -84,7 +84,7 @@ final class SettingsRawService implements SettingsRawContract
         // @phpstan-ignore-next-line return.type
         return $this->client->request(
             method: 'patch',
-            path: ['v2/whatsapp/business_accounts/%1$s/settings', $id],
+            path: ['whatsapp/business_accounts/%1$s/settings', $id],
             body: (object) $parsed,
             options: $options,
             convert: SettingUpdateResponse::class,
